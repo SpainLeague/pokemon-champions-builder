@@ -5,9 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from import_champions_catalog import is_selectable_form
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "app/src/main/assets/catalog/champions-catalog.json"
 SPRITES = ROOT / "app/src/main/assets/sprites/sprite-manifest.json"
+SOURCE_ROSTER = ROOT / "app/src/main/assets/catalog/source/roster-mc.json"
 
 EXPECTED_MC_FORM_ADDITIONS = {"absol-mega-z", "garchomp-mega-z", "lucario-mega-z"}
 NONSELECTABLE_IDS = {"aegislash-blade", "mimikyu-busted", "morpeko-hangry", "palafin-hero",
@@ -31,6 +34,15 @@ def main() -> None:
     sprites = json.loads(SPRITES.read_text(encoding="utf-8"))
 
     pokemon = catalog["pokemon"]
+    source_roster = json.loads(SOURCE_ROSTER.read_text(encoding="utf-8"))
+    expected_mc_ids = {form_id for form_id in source_roster["pokemon"] if is_selectable_form(form_id)}
+    actual_mc_ids = {row["formId"] for row in pokemon if row.get("introducedIn") != "M-D"}
+    if len(expected_mc_ids) != 345:
+        raise SystemExit(f"Expected 345 selectable M-C source forms after curation, found {len(expected_mc_ids)}")
+    if actual_mc_ids != expected_mc_ids:
+        missing_ids = sorted(expected_mc_ids - actual_mc_ids)
+        extra_ids = sorted(actual_mc_ids - expected_mc_ids)
+        raise SystemExit(f"Selectable M-C roster mismatch; missing={missing_ids[:20]}, extra={extra_ids[:20]}")
     ids = [row["formId"] for row in pokemon]
     if len(ids) != len(set(ids)):
         raise SystemExit("Duplicate Pokémon formId in catalog")
