@@ -22,5 +22,6 @@ class ShowdownExporterTest {
         assertTrue(text.contains("Ability: Flash Fire"))
         assertTrue(text.contains("Level: 50"))
         assertTrue(text.contains("- Heat Wave"))
+        assertTrue(!text.contains("Nature"))
     }
 }
