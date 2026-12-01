@@ -1,0 +1,41 @@
+package com.spainleague.pokemonbuilder.data.local
+
+import androidx.room.Dao
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface PokemonCatalogDao {
+    @Query("""
+        SELECT DISTINCT p.* FROM pokemon_forms p
+        LEFT JOIN form_abilities fa ON fa.formId = p.formId
+        LEFT JOIN pokemon_abilities a ON a.abilityId = fa.abilityId
+        LEFT JOIN form_moves fm ON fm.formId = p.formId
+        LEFT JOIN pokemon_moves m ON m.moveId = fm.moveId
+        WHERE p.introducedIn <= :regulation
+          AND (
+            :search IS NULL
+            OR p.nameEs LIKE '%' || :search || '%'
+            OR p.nameEn LIKE '%' || :search || '%'
+            OR p.formLabelEs LIKE '%' || :search || '%'
+            OR a.nameEs LIKE '%' || :search || '%'
+            OR a.nameEn LIKE '%' || :search || '%'
+            OR m.nameEs LIKE '%' || :search || '%'
+            OR m.nameEn LIKE '%' || :search || '%'
+          )
+          AND (
+            :type IS NULL
+            OR p.primaryType = :type
+            OR p.secondaryType = :type
+          )
+        ORDER BY p.nationalDex, p.formId
+    """)
+    fun observeForms(
+        regulation: String,
+        search: String?,
+        type: String?
+    ): Flow<List<PokemonFormEntity>>
+
+    @Query("SELECT * FROM pokemon_forms WHERE formId = :formId LIMIT 1")
+    fun observeForm(formId: String): Flow<PokemonFormEntity?>
+}
