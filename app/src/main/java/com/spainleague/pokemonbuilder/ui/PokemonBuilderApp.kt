@@ -123,7 +123,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
 
     // Mantiene toda la interfaz dentro del área segura del sistema:
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
-    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         if (editingTeamId != 0L) {
             TeamEditorScreen(
                 teamId = editingTeamId,
@@ -1662,9 +1662,12 @@ private fun baseStatColor(value: Int): Color {
         Color(0xFF43A047),
         Color(0xFF00BFA5)
     )
-    val position = value.coerceIn(0, 255) / 255f * (stops.size - 1)
-    val index = position.toInt().coerceAtMost(stops.size - 2)
-    val fraction = position - index
+    // Adelanta los cambios de color sin modificar la longitud de las barras.
+    val thresholds = listOf(0f, 0.16f, 0.36f, 0.60f, 0.82f)
+    val normalized = value.coerceIn(0, 255) / 255f
+    val segment = (0 until thresholds.lastIndex).firstOrNull { normalized <= thresholds[it + 1] } ?: thresholds.lastIndex - 1
+    val fraction = ((normalized - thresholds[segment]) / (thresholds[segment + 1] - thresholds[segment])).coerceIn(0f, 1f)
+    val index = segment
     val start = stops[index]
     val end = stops[index + 1]
     return Color(
