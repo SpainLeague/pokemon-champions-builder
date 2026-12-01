@@ -611,11 +611,6 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                     }
                 }
             }
-            Text(
-                "Cualquier multiplicador >1: rojo · ×4 o más: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: azul.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
             defensiveSummary.filter { it.redirects.isNotEmpty() }.forEach { summary ->
                 Text(
                     "Redirección de ${summary.attackType.displayNameEs}: ${summary.redirects.joinToString()}",
