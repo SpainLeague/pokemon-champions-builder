@@ -105,7 +105,11 @@ class DefensiveAnalysisTest {
         assertEquals(0.5, DefensiveAnalysis.multiplier(profile,
             IncomingMove(PokemonType.NORMAL, DamageCategory.PHYSICAL, isContact = true)), 0.0)
         assertEquals(1.0, DefensiveAnalysis.multiplier(profile,
+            IncomingMove(PokemonType.NORMAL, DamageCategory.SPECIAL)), 0.0)
+        assertEquals(0.5, DefensiveAnalysis.multiplier(profile,
             IncomingMove(PokemonType.NORMAL, DamageCategory.SPECIAL, isContact = true)), 0.0)
+        assertEquals(2.0, DefensiveAnalysis.multiplier(profile,
+            IncomingMove(PokemonType.FIRE, DamageCategory.SPECIAL)), 0.0)
     }
 
     @Test
