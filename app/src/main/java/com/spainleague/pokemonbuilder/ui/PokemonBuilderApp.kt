@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Pokedex
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -46,7 +46,7 @@ fun PokemonBuilderApp() {
                             val image = when (tab) {
                                 MainTab.Teams -> Icons.Filled.Groups
                                 MainTab.Advice -> Icons.Filled.Lightbulb
-                                MainTab.Pokedex -> Icons.Filled.Pokedex
+                                MainTab.Pokedex -> Icons.Filled.MenuBook
                             }
                             Icon(imageVector = image, contentDescription = tab.label)
                         },
