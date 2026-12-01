@@ -43,11 +43,11 @@ MD_FORM_OVERRIDES = {
     "tatsugiri-stretchy": {"nameEs": "Tatsugiri (Forma Extendida)", "nameEn": "Tatsugiri (Stretchy Form)", "formLabelEs": "Forma Extendida",
         "introducedIn": "M-D", "isMega": False, "abilities": ["commander", "stormdrain"]},
     "tatsugiri-mega": {"nameEs": "Mega-Tatsugiri (Forma Curvada)", "nameEn": "Mega Tatsugiri (Curly Form)", "formLabelEs": "Mega · Forma Curvada",
-        "introducedIn": "M-D", "isMega": True, "abilities": ["premiumgrade"]},
+        "introducedIn": "M-D", "isMega": True, "abilities": ["megatatsugirientryboost"]},
     "tatsugiri-droopy-mega": {"nameEs": "Mega-Tatsugiri (Forma Caída)", "nameEn": "Mega Tatsugiri (Droopy Form)", "formLabelEs": "Mega · Forma Caída",
-        "introducedIn": "M-D", "isMega": True, "abilities": ["premiumgrade"]},
+        "introducedIn": "M-D", "isMega": True, "abilities": ["megatatsugirientryboost"]},
     "tatsugiri-stretchy-mega": {"nameEs": "Mega-Tatsugiri (Forma Extendida)", "nameEn": "Mega Tatsugiri (Stretchy Form)", "formLabelEs": "Mega · Forma Extendida",
-        "introducedIn": "M-D", "isMega": True, "abilities": ["premiumgrade"]},
+        "introducedIn": "M-D", "isMega": True, "abilities": ["megatatsugirientryboost"]},
 }
 MD_FORM_IDS = list(MD_FORM_OVERRIDES.keys())
 
@@ -110,12 +110,18 @@ def main():
         abilities = [base.get("ability1"), base.get("ability2"), base.get("abilityHidden")]
         abilities = list(dict.fromkeys(x for x in abilities if x))
         learnset = champions.get("learnset", [])
-        if not learnset and form_id.endswith("-mega"):
-            base_id = form_id[:-5]
-            try:
-                learnset = get_json(f"data/mods/champions/pokemon/{base_id}.json").get("learnset", [])
-            except Exception:
-                learnset = []
+        # Cosmetic, regional and Mega forms inherit the Champions learnset from
+        # their canonical base species when the form-specific record has none.
+        # This is still Champions data (not a main-series learnset).
+        if not learnset:
+            base_species = base.get("baseSpecies") or form_id
+            if base_species != form_id:
+                try:
+                    learnset = get_json(
+                        f"data/mods/champions/pokemon/{base_species}.json"
+                    ).get("learnset", [])
+                except Exception:
+                    learnset = []
         return {
             "formId": form_id,
             "speciesId": base.get("dexNum", 0),
@@ -181,8 +187,15 @@ def main():
     extra_abilities = {
         "watercompaction": ("Hidrorrefuerzo", "Water Compaction",
             "Aumenta la Defensa dos niveles al recibir daño de un movimiento de tipo Agua."),
-        "premiumgrade": ("Habilidad de Mega-Tatsugiri (nombre pendiente)", "Premium Grade (provisional)",
-            "Aumenta el Ataque Especial un nivel cada vez que entra en combate; nombre pendiente de confirmación oficial en inglés."),
+        "waterveil": ("Velo Agua", "Water Veil",
+            "Impide que el Pokémon sea quemado."),
+        "commander": ("Comandar", "Commander",
+            "Si Tatsugiri tiene a Dondozo como aliado activo, se activa el efecto de Comandar."),
+        "stormdrain": ("Colector", "Storm Drain",
+            "Atrae los movimientos de tipo Agua hacia el Pokémon, lo hace inmune a ellos y aumenta su Ataque Especial."),
+        "megatatsugirientryboost": ("Habilidad de Mega-Tatsugiri (nombre pendiente)",
+            "Mega Tatsugiri entry boost (provisional)",
+            "Aumenta el Ataque Especial un nivel cada vez que entra en combate; nombre oficial pendiente."),
     }
     existing_abilities = {x["abilityId"] for x in abilities}
     for ability_id, names in extra_abilities.items():
