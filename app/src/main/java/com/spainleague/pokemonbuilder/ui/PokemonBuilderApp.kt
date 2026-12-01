@@ -1611,17 +1611,18 @@ private fun BaseStatsPanel(
     specialAttack: Int, specialDefense: Int, speed: Int
 ) {
     val stats = listOf(
-        Triple("PS", hp, Color(0xFFD66B62)),
-        Triple("Ataque", attack, Color(0xFFE09A45)),
-        Triple("Defensa", defense, Color(0xFF4F9ACB)),
-        Triple("At. Esp.", specialAttack, Color(0xFF9672C8)),
-        Triple("Def. Esp.", specialDefense, Color(0xFF55A889)),
-        Triple("Velocidad", speed, Color(0xFFC49A45))
+        "PS" to hp,
+        "Ataque" to attack,
+        "Defensa" to defense,
+        "At. Esp." to specialAttack,
+        "Def. Esp." to specialDefense,
+        "Velocidad" to speed
     )
     val total = stats.sumOf { it.second }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            stats.forEach { (label, value, color) ->
+            stats.forEach { (label, value) ->
+                val color = baseStatColor(value)
                 Row(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1649,6 +1650,28 @@ private fun BaseStatsPanel(
             }
         }
     }
+}
+
+private fun baseStatColor(value: Int): Color {
+    // De menor a mayor: rojo, naranja, amarillo, verde y turquesa.
+    val stops = listOf(
+        Color(0xFFE53935),
+        Color(0xFFFB8C00),
+        Color(0xFFFDD835),
+        Color(0xFF43A047),
+        Color(0xFF00BFA5)
+    )
+    val position = value.coerceIn(0, 255) / 255f * (stops.size - 1)
+    val index = position.toInt().coerceAtMost(stops.size - 2)
+    val fraction = position - index
+    val start = stops[index]
+    val end = stops[index + 1]
+    return Color(
+        red = start.red + (end.red - start.red) * fraction,
+        green = start.green + (end.green - start.green) * fraction,
+        blue = start.blue + (end.blue - start.blue) * fraction,
+        alpha = 1f
+    )
 }
 
 @Composable
