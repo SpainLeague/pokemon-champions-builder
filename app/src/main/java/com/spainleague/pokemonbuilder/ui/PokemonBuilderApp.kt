@@ -123,7 +123,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
 
     // Mantiene toda la interfaz dentro del área segura del sistema:
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
-    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         if (editingTeamId != 0L) {
             TeamEditorScreen(
                 teamId = editingTeamId,
