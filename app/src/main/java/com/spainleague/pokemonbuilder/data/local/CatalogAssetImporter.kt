@@ -7,6 +7,28 @@ import org.json.JSONObject
 
 /** Refreshes the bundled catalog idempotently. The app does not contact the data source at runtime. */
 object CatalogAssetImporter {
+    private val preservedGenderForms = setOf("meowstic-f", "indeedee-f", "basculegion-f")
+    private val retiredFormAliases = mapOf(
+        "aegislash-blade" to "aegislash",
+        "mimikyu-busted" to "mimikyu",
+        "morpeko-hangry" to "morpeko",
+        "palafin-hero" to "palafin",
+        "polteageist-antique" to "polteageist",
+        "maushold-three" to "maushold",
+        "sinistcha-masterpiece" to "sinistcha"
+    )
+
+    internal fun canonicalSelectableFormId(formId: String): String {
+        retiredFormAliases[formId]?.let { return it }
+        if (formId.endsWith("-f") && formId !in preservedGenderForms) {
+            return formId.removeSuffix("-f")
+        }
+        listOf("vivillon-", "furfrou-", "alcremie-", "florges-", "castform-").firstOrNull {
+            formId.startsWith(it)
+        }?.let { return it.removeSuffix("-") }
+        return formId
+    }
+
     suspend fun importCatalog(context: Context, database: PokemonBuilderDatabase) {
         val dao = database.pokemonCatalogDao()
 
@@ -82,12 +104,63 @@ object CatalogAssetImporter {
             }
         }
 
+        val teamDao = database.teamDao()
+        val validFormIds = forms.map { it.formId }.toSet()
+        val abilitiesByForm = formAbilities.groupBy { it.formId }
+            .mapValues { (_, rows) -> rows.map { it.abilityId }.toSet() }
+        val movesByForm = formMoves.groupBy { it.formId }
+            .mapValues { (_, rows) -> rows.map { it.moveId }.toSet() }
+
         database.withTransaction {
-            // Replace catalog relationships on every launch so new regulation data is picked up
-            // even when a previous app version already populated Room.
+            // Migrate saved teams before replacing catalog rows. Removed cosmetic/battle-only
+            // variants collapse to their selectable base form; unknown references become empty slots.
+            val migratedSlots = teamDao.getAllSlots().mapNotNull { slot ->
+                val oldFormId = slot.formId ?: return@mapNotNull null
+                if (oldFormId in validFormIds) {
+                    val allowedAbilities = abilitiesByForm[oldFormId].orEmpty()
+                    val allowedMoves = movesByForm[oldFormId].orEmpty()
+                    slot.copy(
+                        abilityId = slot.abilityId?.takeIf { it in allowedAbilities },
+                        move1Id = slot.move1Id?.takeIf { it in allowedMoves },
+                        move2Id = slot.move2Id?.takeIf { it in allowedMoves },
+                        move3Id = slot.move3Id?.takeIf { it in allowedMoves },
+                        move4Id = slot.move4Id?.takeIf { it in allowedMoves }
+                    )
+                } else {
+                    val canonicalId = canonicalSelectableFormId(oldFormId)
+                    if (canonicalId in validFormIds) {
+                        slot.copy(
+                            formId = canonicalId,
+                            abilityId = null,
+                            move1Id = null,
+                            move2Id = null,
+                            move3Id = null,
+                            move4Id = null
+                        )
+                    } else {
+                        slot.copy(
+                            formId = null,
+                            abilityId = null,
+                            itemId = null,
+                            move1Id = null,
+                            move2Id = null,
+                            move3Id = null,
+                            move4Id = null
+                        )
+                    }
+                }
+            }
+            teamDao.upsertSlots(migratedSlots)
+
+            // Replace all catalog tables so forms removed from the curated roster cannot linger in Room.
             dao.clearFormAbilities()
             dao.clearFormMoves()
             dao.clearFormRegulations()
+            dao.clearForms()
+            dao.clearAbilities()
+            dao.clearMoves()
+            dao.clearItems()
+            dao.clearRegulations()
             dao.insertRegulations(
                 listOf(
                     RegulationEntity("M-A", "Regulación M-A", null, null),
