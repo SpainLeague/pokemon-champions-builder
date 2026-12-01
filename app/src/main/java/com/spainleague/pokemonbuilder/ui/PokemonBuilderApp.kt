@@ -3,6 +3,7 @@ package com.spainleague.pokemonbuilder.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -269,9 +270,6 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
-    var itemSlot by remember { mutableIntStateOf(-1) }
-    var moveSlot by remember { mutableIntStateOf(-1) }
-    var moveNumber by remember { mutableIntStateOf(1) }
     var showExportDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -476,27 +474,6 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                 } ?: "Sin asignar"
                                 Text("Habilidad: $abilityName")
                             }
-                            OutlinedButton(
-                                onClick = { itemSlot = index },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text("Objeto: ${slot.itemId?.replace('-', ' ') ?: "Sin objeto"}")
-                            }
-                            Text("Movimientos", style = MaterialTheme.typography.labelLarge)
-                            (1..4).forEach { moveIndex ->
-                                val moveId = when (moveIndex) {
-                                    1 -> slot.move1Id
-                                    2 -> slot.move2Id
-                                    3 -> slot.move3Id
-                                    else -> slot.move4Id
-                                }
-                                OutlinedButton(
-                                    onClick = { moveSlot = index; moveNumber = moveIndex },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("Movimiento $moveIndex: ${moveId?.replace('-', ' ') ?: "Sin asignar"}")
-                                }
-                            }
                             TextButton(
                                 onClick = {
                                     val updated = slots.map {
@@ -540,39 +517,41 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             ) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Ataque", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
+                        Text("Tipo", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
                         profiles.forEach { profile ->
                             formsById[profile.formId]?.let { form ->
                                 PokemonSprite(form, Modifier.width(54.dp).height(48.dp).padding(horizontal = 2.dp))
                             }
                         }
+                        Text("Debilidades", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
+                        Text("Resistencias", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
                     }
                     PokemonType.entries.forEach { attackType ->
                         Row(
                             modifier = Modifier.padding(vertical = 2.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                attackType.displayNameEs,
-                                modifier = Modifier.width(92.dp),
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                            Box(modifier = Modifier.width(92.dp), contentAlignment = Alignment.CenterStart) {
+                                PokemonTypeBadge(attackType.displayNameEs)
+                            }
                             profiles.forEach { profile ->
                                 val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
-                                // Se replica la escala de la web: ×2/×½ suaves y ×4/×¼ intensos.
-                                // ×1 se representa con una raya y ×0 conserva el estilo neutro.
-                                val cellColor = when (multiplier) {
-                                    4.0 -> Color(0xFFFFB8B8)
-                                    2.0 -> Color(0xFFFFE0E0)
-                                    0.25 -> Color(0xFFB7E4C7)
-                                    0.5 -> Color(0xFFE2F2E5)
+                                // Todo multiplicador superior a 1 es una debilidad (rojo).
+                                // ×0 usa azul para diferenciarlo visualmente de ×1 (—).
+                                val cellColor = when {
+                                    multiplier == 0.0 -> Color(0xFFDCE6F1)
+                                    multiplier >= 4.0 -> Color(0xFFFFB8B8)
+                                    multiplier > 1.0 -> Color(0xFFFFE0E0)
+                                    multiplier <= 0.25 -> Color(0xFFB7E4C7)
+                                    multiplier <= 0.5 -> Color(0xFFE2F2E5)
                                     else -> MaterialTheme.colorScheme.surfaceVariant
                                 }
-                                val labelColor = when (multiplier) {
-                                    4.0 -> Color(0xFF8F1010)
-                                    2.0 -> Color(0xFF9B1C1C)
-                                    0.25 -> Color(0xFF145C2E)
-                                    0.5 -> Color(0xFF286B3B)
+                                val labelColor = when {
+                                    multiplier == 0.0 -> Color(0xFF27445F)
+                                    multiplier >= 4.0 -> Color(0xFF8F1010)
+                                    multiplier > 1.0 -> Color(0xFF9B1C1C)
+                                    multiplier <= 0.25 -> Color(0xFF145C2E)
+                                    multiplier <= 0.5 -> Color(0xFF286B3B)
                                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                                 }
                                 Surface(
@@ -586,7 +565,10 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                             0.25 -> "×¼"
                                             0.5 -> "×½"
                                             1.0 -> "—"
+                                            1.5 -> "×1.5"
                                             2.0 -> "×2"
+                                            2.5 -> "×2.5"
+                                            3.5 -> "×3.5"
                                             4.0 -> "×4"
                                             else -> "×${multiplier}"
                                         },
@@ -597,12 +579,25 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     )
                                 }
                             }
+                            val teamSummary = defensiveSummary.first { it.attackType == attackType }
+                            Text(
+                                if (teamSummary.weakTo.isEmpty()) "—" else teamSummary.weakTo.joinToString("\n"),
+                                modifier = Modifier.width(132.dp).padding(horizontal = 4.dp, vertical = 3.dp),
+                                color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9B1C1C),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Text(
+                                if (teamSummary.resist.isEmpty()) "—" else teamSummary.resist.joinToString("\n"),
+                                modifier = Modifier.width(132.dp).padding(horizontal = 4.dp, vertical = 3.dp),
+                                color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF286B3B),
+                                style = MaterialTheme.typography.bodySmall
+                            )
                         }
                     }
                 }
             }
             Text(
-                "×2: rojo suave · ×4: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: neutro.",
+                "Cualquier multiplicador >1: rojo · ×4 o más: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: azul.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -811,19 +806,30 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                         items(sortedEligibleForms, key = { it.formId }) { form ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().clickable {
-                                    val updated = slots.map { slot ->
-                                        if (slot.slotIndex == selectingSlot) slot.copy(
-                                            formId = form.formId,
-                                            abilityId = null,
-                                            itemId = MegaStoneResolver.itemIdFor(form.formId),
-                                            move1Id = null,
-                                            move2Id = null,
-                                            move3Id = null,
-                                            move4Id = null
-                                        ) else slot
+                                    scope.launch {
+                                        // Load the form's actual ability list before deciding whether
+                                        // a single defensive ability can be selected automatically.
+                                        val availableAbilities = catalog.observeAbilitiesForForm(form.formId).first()
+                                        val automaticAbilityId = availableAbilities.singleOrNull()
+                                            ?.abilityId
+                                            ?.takeIf { DefensiveAbilityCatalog.isDefensive(it) }
+                                        val updated = slots.map { slot ->
+                                            if (slot.slotIndex == selectingSlot) slot.copy(
+                                                formId = form.formId,
+                                                abilityId = automaticAbilityId,
+                                                itemId = MegaStoneResolver.itemIdFor(form.formId),
+                                                move1Id = null,
+                                                move2Id = null,
+                                                move3Id = null,
+                                                move4Id = null
+                                            ) else slot
+                                        }
+                                        dao.saveTeam(
+                                            team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                            updated
+                                        )
+                                        selectingSlot = -1
                                     }
-                                    persist(team, updated)
-                                    selectingSlot = -1
                                 }.padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -872,53 +878,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
         }
     }
 
-    if (itemSlot >= 0) {
-        val slot = slots.firstOrNull { it.slotIndex == itemSlot }
-        if (slot != null) {
-            ItemPickerDialog(
-                selectedItemId = slot.itemId,
-                onDismiss = { itemSlot = -1 },
-                onSelect = { itemId ->
-                    val updated = slots.map {
-                        if (it.slotIndex == itemSlot) it.copy(itemId = itemId) else it
-                    }
-                    persist(team, updated)
-                    itemSlot = -1
-                }
-            )
-        } else itemSlot = -1
-    }
 
-    if (moveSlot >= 0) {
-        val slot = slots.firstOrNull { it.slotIndex == moveSlot }
-        val formId = slot?.formId
-        if (slot != null && formId != null) {
-            val selectedMoveId = when (moveNumber) {
-                1 -> slot.move1Id
-                2 -> slot.move2Id
-                3 -> slot.move3Id
-                else -> slot.move4Id
-            }
-            MovePickerDialog(
-                formId = formId,
-                selectedMoveId = selectedMoveId,
-                onDismiss = { moveSlot = -1 },
-                onSelect = { moveId ->
-                    val updated = slots.map { current ->
-                        if (current.slotIndex != moveSlot) current
-                        else when (moveNumber) {
-                            1 -> current.copy(move1Id = moveId)
-                            2 -> current.copy(move2Id = moveId)
-                            3 -> current.copy(move3Id = moveId)
-                            else -> current.copy(move4Id = moveId)
-                        }
-                    }
-                    persist(team, updated)
-                    moveSlot = -1
-                }
-            )
-        } else moveSlot = -1
-    }
 }
 
 @Composable
