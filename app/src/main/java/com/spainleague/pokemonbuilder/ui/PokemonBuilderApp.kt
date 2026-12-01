@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -371,47 +373,50 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Button(
-            onClick = { persist(team.copy(name = nameDraft.trim().ifBlank { team.name }), slots) },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Guardar nombre") }
-        OutlinedButton(
-            onClick = {
-                scope.launch {
-                    val itemById = catalog.observeItems().first().associateBy { it.itemId }
-                    val sets = slots.mapNotNull { slot ->
-                        val form = slot.formId?.let { formsById[it] } ?: return@mapNotNull null
-                        val abilities = catalog.observeAbilitiesForForm(form.formId).first()
-                        val moves = catalog.observeMovesForForm(form.formId).first().associateBy { it.moveId }
-                        val selectedAbility = abilities.firstOrNull { it.abilityId == slot.abilityId }
-                            ?: abilities.firstOrNull()
-                        val selectedMoves = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
-                            .mapNotNull { moves[it]?.nameEn }
-                        ShowdownPokemonSet(
-                            speciesEnglishName = form.nameEn,
-                            nickname = slot.nickname,
-                            itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
-                            abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
-                            natureEnglishName = null,
-                            hpEv = slot.evHp,
-                            attackEv = slot.evAtk,
-                            defenseEv = slot.evDef,
-                            specialAttackEv = slot.evSpA,
-                            specialDefenseEv = slot.evSpD,
-                            speedEv = slot.evSpe,
-                            movesEnglish = selectedMoves
-                        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Button(
+                onClick = { persist(team.copy(name = nameDraft.trim().ifBlank { team.name }), slots) },
+                modifier = Modifier.weight(1f).heightIn(min = 36.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+            ) { Text("Guardar nombre", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
+            OutlinedButton(
+                onClick = {
+                    scope.launch {
+                        val itemById = catalog.observeItems().first().associateBy { it.itemId }
+                        val sets = slots.mapNotNull { slot ->
+                            val form = slot.formId?.let { formsById[it] } ?: return@mapNotNull null
+                            val abilities = catalog.observeAbilitiesForForm(form.formId).first()
+                            val moves = catalog.observeMovesForForm(form.formId).first().associateBy { it.moveId }
+                            val selectedAbility = abilities.firstOrNull { it.abilityId == slot.abilityId }
+                                ?: abilities.firstOrNull()
+                            val selectedMoves = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
+                                .mapNotNull { moves[it]?.nameEn }
+                            ShowdownPokemonSet(
+                                speciesEnglishName = form.nameEn,
+                                nickname = slot.nickname,
+                                itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
+                                abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
+                                natureEnglishName = null,
+                                hpEv = slot.evHp,
+                                attackEv = slot.evAtk,
+                                defenseEv = slot.evDef,
+                                specialAttackEv = slot.evSpA,
+                                specialDefenseEv = slot.evSpD,
+                                speedEv = slot.evSpe,
+                                movesEnglish = selectedMoves
+                            )
+                        }
+                        exportText = ShowdownExporter.export(sets)
+                        showExportDialog = true
                     }
-                    exportText = ShowdownExporter.export(sets)
-                    showExportDialog = true
-                }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Exportar a Showdown") }
-        OutlinedButton(
-            onClick = { importMessage = null; showImportDialog = true },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Importar desde Showdown") }
+                },
+                modifier = Modifier.weight(1f).heightIn(min = 36.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+            ) { Text("Exportar", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
+        }
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -524,40 +529,86 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                     Text("• $note", style = MaterialTheme.typography.bodySmall)
                 }
             }
-            Text("Cobertura defensiva", style = MaterialTheme.typography.titleMedium)
+            Text("Tabla de resistencias y debilidades", style = MaterialTheme.typography.titleMedium)
             Text(
-                if (uncovered.isEmpty()) "No se detectan debilidades de tipo."
-                else "Tipos frente a los que hay al menos un Pokémon vulnerable:",
-                color = if (uncovered.isEmpty()) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall
+                "Multiplicador recibido por cada Pokémon. Se tienen en cuenta sus tipos y habilidades defensivas.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            defensiveSummary.forEach { summary ->
-                if (summary.weakTo.isNotEmpty() || summary.resist.isNotEmpty() ||
-                    summary.immune.isNotEmpty() || summary.redirects.isNotEmpty()
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(summary.attackType.displayNameEs, style = MaterialTheme.typography.labelLarge)
-                        if (summary.weakTo.isNotEmpty()) Text(
-                            "Débiles: ${summary.weakTo.joinToString()}",
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        if (summary.resist.isNotEmpty()) Text(
-                            "Resisten: ${summary.resist.joinToString()}",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        if (summary.immune.isNotEmpty()) Text(
-                            "Inmunes: ${summary.immune.joinToString()}",
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        if (summary.redirects.isNotEmpty()) Text(
-                            "Redirección: ${summary.redirects.joinToString()}",
-                            style = MaterialTheme.typography.bodySmall
-                        )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("Ataque", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
+                        profiles.forEach { profile ->
+                            Text(
+                                profile.displayName,
+                                modifier = Modifier.width(58.dp).padding(horizontal = 2.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 2
+                            )
+                        }
+                    }
+                    PokemonType.entries.forEach { attackType ->
+                        Row(
+                            modifier = Modifier.padding(vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                attackType.displayNameEs,
+                                modifier = Modifier.width(92.dp),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            profiles.forEach { profile ->
+                                val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
+                                val cellColor = when (multiplier) {
+                                    4.0 -> Color(0xFFFFD6D6)
+                                    0.25 -> Color(0xFFD8F3DC)
+                                    else -> MaterialTheme.colorScheme.surfaceVariant
+                                }
+                                val labelColor = when (multiplier) {
+                                    4.0 -> Color(0xFF9B1C1C)
+                                    0.25 -> Color(0xFF176B36)
+                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                                Surface(
+                                    modifier = Modifier.width(54.dp).padding(horizontal = 2.dp),
+                                    color = cellColor,
+                                    shape = RoundedCornerShape(6.dp)
+                                ) {
+                                    Text(
+                                        when (multiplier) {
+                                            0.0 -> "×0"
+                                            0.25 -> "×¼"
+                                            0.5 -> "×½"
+                                            1.0 -> "×1"
+                                            2.0 -> "×2"
+                                            4.0 -> "×4"
+                                            else -> "×${multiplier}"
+                                        },
+                                        modifier = Modifier.padding(vertical = 5.dp),
+                                        color = labelColor,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
+            }
+            Text(
+                "×4: debilidad extrema · ×¼: resistencia extrema · ×0: inmunidad.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            defensiveSummary.filter { it.redirects.isNotEmpty() }.forEach { summary ->
+                Text(
+                    "Redirección de ${summary.attackType.displayNameEs}: ${summary.redirects.joinToString()}",
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
         }
     }
