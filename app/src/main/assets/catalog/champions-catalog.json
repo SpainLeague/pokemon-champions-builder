@@ -13474,7 +13474,7 @@
       "specialAttack": 75,
       "specialDefense": 60,
       "speed": 151,
-      "introducedIn": "M-A",
+      "introducedIn": "M-C",
       "isMega": true,
       "spriteKey": "absol-mega-z",
       "abilities": [
@@ -15714,7 +15714,7 @@
       "specialAttack": 141,
       "specialDefense": 85,
       "speed": 151,
-      "introducedIn": "M-A",
+      "introducedIn": "M-C",
       "isMega": true,
       "spriteKey": "garchomp-mega-z",
       "abilities": [
@@ -16024,7 +16024,7 @@
       "specialAttack": 164,
       "specialDefense": 70,
       "speed": 151,
-      "introducedIn": "M-A",
+      "introducedIn": "M-C",
       "isMega": true,
       "spriteKey": "lucario-mega-z",
       "abilities": [
