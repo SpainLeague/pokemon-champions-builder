@@ -119,7 +119,7 @@ object DefensiveAbilityCatalog {
     }
 
     fun effectFor(abilityIdOrName: String?): AbilityEffect =
-        effects[canonicalId(abilityIdOrName)] ?: AbilityEffect()
+        canonicalId(abilityIdOrName)?.let { effects[it] } ?: AbilityEffect()
 
     /**
      * Describes defensive effects that are conditional or do not fit a static
