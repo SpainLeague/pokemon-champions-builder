@@ -12,6 +12,8 @@ data class AbilityEffect(
     val bulletMoveImmunity: Boolean = false,
     val powderMoveImmunity: Boolean = false,
     val weatherDamageImmunity: Boolean = false,
+    val fullHpDamageMultiplier: Double = 1.0,
+    val redirectsTypes: Set<PokemonType> = emptySet(),
     val wonderGuard: Boolean = false
 )
 
@@ -22,8 +24,8 @@ object DefensiveAbilityCatalog {
         "water-absorb" to AbilityEffect(immuneTo = setOf(PokemonType.WATER)),
         "volt-absorb" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC)),
         "motor-drive" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC)),
-        "lightning-rod" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC)),
-        "storm-drain" to AbilityEffect(immuneTo = setOf(PokemonType.WATER)),
+        "lightning-rod" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC), redirectsTypes = setOf(PokemonType.ELECTRIC)),
+        "storm-drain" to AbilityEffect(immuneTo = setOf(PokemonType.WATER), redirectsTypes = setOf(PokemonType.WATER)),
         "sap-sipper" to AbilityEffect(immuneTo = setOf(PokemonType.GRASS)),
         "dry-skin" to AbilityEffect(
             immuneTo = setOf(PokemonType.WATER),
@@ -49,8 +51,8 @@ object DefensiveAbilityCatalog {
         "soundproof" to AbilityEffect(soundMoveImmunity = true),
         "bulletproof" to AbilityEffect(bulletMoveImmunity = true),
         "overcoat" to AbilityEffect(powderMoveImmunity = true, weatherDamageImmunity = true),
-        "multiscale" to AbilityEffect(),
-        "shadow-shield" to AbilityEffect(),
+        "multiscale" to AbilityEffect(fullHpDamageMultiplier = 0.5),
+        "shadow-shield" to AbilityEffect(fullHpDamageMultiplier = 0.5),
         "wonder-guard" to AbilityEffect(wonderGuard = true)
     )
 
@@ -62,12 +64,12 @@ object DefensiveAbilityCatalog {
         "electromotor" to "motor-drive",
         "pararrayos" to "lightning-rod",
         "colector" to "storm-drain",
-        " herbívoro" to "sap-sipper",
+        "herbívoro" to "sap-sipper",
         "piel seca" to "dry-skin",
         "cuerpo horneado" to "well-baked-body",
         "tragatierra" to "earth-eater",
         "sebo" to "thick-fat",
-        " filtro" to "filter",
+        "filtro" to "filter",
         "terrafirme" to "solid-rock",
         "armadura prisma" to "prism-armor",
         "sal purificadora" to "purifying-salt",
