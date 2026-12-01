@@ -28,7 +28,7 @@ The `main` branch is intentionally not being changed during this development pha
 - In-editor validation for six-member limit, duplicate held items and regulation availability.
 - Team defensive coverage view showing weaknesses, resistances, immunities and redirection.
 - Pokédex and team-picker search by Pokémon name, ability or move, type filtering, and sorting by Pokédex number, name, HP or Speed.
-- Offline catalog snapshot imported into the app assets: 486 candidate form records, 222 abilities, 512 usable moves and 168 items, including the nine publicly confirmed M-D forms. The candidate roster is not yet a verified M-D legality list.
+- Offline catalog snapshot imported into the app assets: 354 selectable form records, 222 abilities, 512 moves and 168 items, including the nine publicly confirmed M-D forms. The M-C forms are cross-checked against a community roster reference; final in-game legality verification is still pending.
 - Complete 18-type effectiveness chart.
 - Defensive analysis with type interactions and defensive ability effects, including compact-ID normalization, immunities, damage reduction, move-category effects, indirect-damage immunity and redirection metadata.
 - Initial recommendation screen with three ranked candidates, ability variants, defensive coverage and learnable move-type coverage.
