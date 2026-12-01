@@ -43,6 +43,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
 import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
@@ -57,9 +59,12 @@ import com.spainleague.pokemonbuilder.domain.defense.DefensiveProfile
 import com.spainleague.pokemonbuilder.domain.defense.PokemonType
 import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
 import com.spainleague.pokemonbuilder.domain.team.RecommendationEngine
+import com.spainleague.pokemonbuilder.domain.team.ShowdownExporter
+import com.spainleague.pokemonbuilder.domain.team.ShowdownPokemonSet
 import com.spainleague.pokemonbuilder.ui.ItemSprite
 import com.spainleague.pokemonbuilder.ui.PokemonSprite
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 
 private enum class MainTab(val label: String) {
     Teams("Equipos"),
@@ -206,6 +211,9 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     var itemSlot by remember { mutableIntStateOf(-1) }
     var moveSlot by remember { mutableIntStateOf(-1) }
     var moveNumber by remember { mutableIntStateOf(1) }
+    var showExportDialog by remember { mutableStateOf(false) }
+    var exportText by remember { mutableStateOf("") }
+    val clipboard = LocalClipboardManager.current
     var nameDraft by remember(teamWithSlots?.team?.id) {
         mutableStateOf(teamWithSlots?.team?.name.orEmpty())
     }
@@ -278,6 +286,39 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             onClick = { persist(team.copy(name = nameDraft.trim().ifBlank { team.name }), slots) },
             modifier = Modifier.fillMaxWidth()
         ) { Text("Guardar nombre") }
+        OutlinedButton(
+            onClick = {
+                scope.launch {
+                    val itemById = catalog.observeItems().first().associateBy { it.itemId }
+                    val sets = slots.mapNotNull { slot ->
+                        val form = slot.formId?.let { formsById[it] } ?: return@mapNotNull null
+                        val abilities = catalog.observeAbilitiesForForm(form.formId).first()
+                        val moves = catalog.observeMovesForForm(form.formId).first().associateBy { it.moveId }
+                        val selectedAbility = abilities.firstOrNull { it.abilityId == slot.abilityId }
+                            ?: abilities.firstOrNull()
+                        val selectedMoves = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
+                            .mapNotNull { moves[it]?.nameEn }
+                        ShowdownPokemonSet(
+                            speciesEnglishName = form.nameEn,
+                            nickname = slot.nickname,
+                            itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
+                            abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
+                            natureEnglishName = slot.natureId?.replace('-', ' ')?.replaceFirstChar { it.uppercase() } ?: "Hardy",
+                            hpEv = slot.evHp,
+                            attackEv = slot.evAtk,
+                            defenseEv = slot.evDef,
+                            specialAttackEv = slot.evSpA,
+                            specialDefenseEv = slot.evSpD,
+                            speedEv = slot.evSpe,
+                            movesEnglish = selectedMoves
+                        )
+                    }
+                    exportText = ShowdownExporter.export(sets)
+                    showExportDialog = true
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Exportar a Showdown") }
 
         Text("Plantilla", style = MaterialTheme.typography.titleLarge)
         LazyColumn(
@@ -370,6 +411,33 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall
             )
         }
+    }
+
+    if (showExportDialog) {
+        AlertDialog(
+            onDismissRequest = { showExportDialog = false },
+            title = { Text("Exportación Showdown") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Formato en inglés · Nivel 50")
+                    OutlinedTextField(
+                        value = exportText,
+                        onValueChange = { exportText = it },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp, max = 420.dp),
+                        readOnly = true
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    clipboard.setText(AnnotatedString(exportText))
+                    showExportDialog = false
+                }) { Text("Copiar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExportDialog = false }) { Text("Cerrar") }
+            }
+        )
     }
 
     if (selectingSlot >= 0) {
