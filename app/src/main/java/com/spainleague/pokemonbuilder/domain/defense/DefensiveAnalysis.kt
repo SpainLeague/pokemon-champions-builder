@@ -15,6 +15,7 @@ data class IncomingMove(
     val isBullet: Boolean = false,
     val isPowder: Boolean = false,
     val isWeatherDamage: Boolean = false,
+    val isIndirectDamage: Boolean = false,
     val targetAtFullHp: Boolean = false
 )
 
@@ -50,6 +51,7 @@ object DefensiveAnalysis {
         if (move.isBullet && ability.bulletMoveImmunity) return 0.0
         if (move.isPowder && ability.powderMoveImmunity) return 0.0
         if (move.isWeatherDamage && ability.weatherDamageImmunity) return 0.0
+        if (move.isIndirectDamage && ability.indirectDamageImmunity) return 0.0
 
         var result = typeMultiplier(profile, move.type)
         if (result == 0.0) return 0.0
@@ -59,7 +61,9 @@ object DefensiveAnalysis {
             DamageCategory.SPECIAL -> result *= ability.specialDamageMultiplier
             DamageCategory.STATUS -> return 0.0
         }
-        if (move.isContact) result *= ability.contactDamageMultiplier
+        if (move.isContact && move.category == DamageCategory.PHYSICAL) {
+            result *= ability.contactDamageMultiplier
+        }
         if (move.isSound) result *= ability.soundDamageMultiplier
 
         // Full-HP reductions depend on battle state and are only applied when requested.
