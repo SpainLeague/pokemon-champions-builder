@@ -13,7 +13,7 @@ class ShowdownExporterTest {
                     nickname = "Lumiere",
                     itemEnglishName = "Chandelurite",
                     abilityEnglishName = "Flash Fire",
-                    natureEnglishName = "Modest",
+                    natureEnglishName = null,
                     movesEnglish = listOf("Heat Wave", "Shadow Ball", "Energy Ball", "Trick Room")
                 )
             )
