@@ -32,20 +32,26 @@ data class TeamTypeSummary(
 )
 
 object DefensiveAnalysis {
+    fun typeMultiplier(profile: DefensiveProfile, attackType: PokemonType): Double {
+        val ability = DefensiveAbilityCatalog.effectFor(profile.abilityId)
+        if (attackType in ability.immuneTo) return 0.0
+        var result = TypeChart.multiplier(attackType, profile.types)
+        if (result == 0.0) return 0.0
+        result *= ability.typeDamageMultipliers[attackType] ?: 1.0
+        if (ability.wonderGuard && result <= 1.0) return 0.0
+        if (result > 1.0) result *= ability.superEffectiveDamageMultiplier
+        return result
+    }
+
     fun multiplier(profile: DefensiveProfile, move: IncomingMove): Double {
         val ability = DefensiveAbilityCatalog.effectFor(profile.abilityId)
-        if (move.type in ability.immuneTo) return 0.0
         if (move.isSound && ability.soundMoveImmunity) return 0.0
         if (move.isBullet && ability.bulletMoveImmunity) return 0.0
         if (move.isPowder && ability.powderMoveImmunity) return 0.0
         if (move.isWeatherDamage && ability.weatherDamageImmunity) return 0.0
 
-        var result = TypeChart.multiplier(move.type, profile.types)
+        var result = typeMultiplier(profile, move.type)
         if (result == 0.0) return 0.0
-
-        result *= ability.typeDamageMultipliers[move.type] ?: 1.0
-        if (ability.wonderGuard && result <= 1.0) return 0.0
-        if (result > 1.0) result *= ability.superEffectiveDamageMultiplier
 
         when (move.category) {
             DamageCategory.PHYSICAL -> result *= ability.physicalDamageMultiplier
@@ -55,23 +61,20 @@ object DefensiveAnalysis {
         if (move.isContact) result *= ability.contactDamageMultiplier
         if (move.isSound) result *= ability.soundDamageMultiplier
 
-        // Multiscale and Shadow Shield depend on current HP, so they are applied
-        // only when the caller explicitly supplies that battle-state condition.
-        if (move.targetAtFullHp && profile.abilityId in setOf("multiscale", "shadow-shield")) {
-            result *= 0.5
-        }
+        // Full-HP reductions depend on battle state and are only applied when requested.
+        if (move.targetAtFullHp) result *= ability.fullHpDamageMultiplier
         return result
     }
 
     fun analyzeTeam(team: List<DefensiveProfile>): List<TeamTypeSummary> =
         PokemonType.entries.map { attackType ->
             val matchups = team.map { profile ->
-                profile.displayName to multiplier(profile, IncomingMove(attackType))
+                profile.displayName to typeMultiplier(profile, attackType)
             }
             TeamTypeSummary(
                 attackType = attackType,
                 weakTo = matchups.filter { it.second > 1.0 }.map { it.first },
-                resist = matchups.filter { it.second in 0.0..0.5 }.map { it.first },
+                resist = matchups.filter { it.second > 0.0 && it.second <= 0.5 }.map { it.first },
                 immune = matchups.filter { it.second == 0.0 }.map { it.first }
             )
         }
