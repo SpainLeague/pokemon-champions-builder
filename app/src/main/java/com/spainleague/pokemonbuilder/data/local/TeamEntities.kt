@@ -10,7 +10,9 @@ data class TeamEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val createdAtEpochMs: Long,
-    val updatedAtEpochMs: Long
+    val updatedAtEpochMs: Long,
+    // Regulation belongs to each team; changing one team never changes another.
+    val regulationId: String = "M-C"
 )
 
 @Entity(
