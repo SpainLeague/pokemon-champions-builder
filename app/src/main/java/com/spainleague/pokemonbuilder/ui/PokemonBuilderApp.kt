@@ -62,6 +62,9 @@ import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
 import com.spainleague.pokemonbuilder.domain.team.RecommendationEngine
 import com.spainleague.pokemonbuilder.domain.team.ShowdownExporter
 import com.spainleague.pokemonbuilder.domain.team.ShowdownPokemonSet
+import com.spainleague.pokemonbuilder.domain.team.TeamLegalityValidator
+import com.spainleague.pokemonbuilder.domain.team.TeamMemberSelection
+import com.spainleague.pokemonbuilder.domain.regulation.RegulationId
 import com.spainleague.pokemonbuilder.ui.ItemSprite
 import com.spainleague.pokemonbuilder.ui.PokemonSprite
 import kotlinx.coroutines.launch
@@ -257,6 +260,27 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     }
     val defensiveSummary = DefensiveAnalysis.analyzeTeam(profiles)
     val uncovered = defensiveSummary.filter { it.weakTo.isNotEmpty() }
+    val selectedRegulation = when (team.regulationId) {
+        "M-A" -> RegulationId.MA
+        "M-B" -> RegulationId.MB
+        "M-D" -> RegulationId.MD
+        else -> RegulationId.MC
+    }
+    val introductionByFormId = formsById.mapValues { (_, form) ->
+        when (form.introducedIn) {
+            "M-A" -> RegulationId.MA
+            "M-B" -> RegulationId.MB
+            "M-D" -> RegulationId.MD
+            else -> RegulationId.MC
+        }
+    }
+    val legalityIssues = TeamLegalityValidator.validate(
+        team = slots.mapNotNull { slot ->
+            slot.formId?.let { TeamMemberSelection(it, slot.itemId) }
+        },
+        regulation = selectedRegulation,
+        introductionByFormId = introductionByFormId
+    )
 
     Column(
         modifier = Modifier.fillMaxSize().padding(20.dp),
@@ -321,6 +345,26 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             },
             modifier = Modifier.fillMaxWidth()
         ) { Text("Exportar a Showdown") }
+
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Legalidad del equipo", style = MaterialTheme.typography.titleMedium)
+                if (legalityIssues.isEmpty()) {
+                    Text("Sin conflictos detectados en los datos cargados.")
+                } else {
+                    legalityIssues.forEach { issue ->
+                        Text("• ${issue.detail}", color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                Text(
+                    "La comprobación cubre seis puestos, objetos repetidos y disponibilidad por regulación. " +
+                        "No sustituye la comprobación final dentro de Pokémon Champions.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
 
         Text("Plantilla", style = MaterialTheme.typography.titleLarge)
         LazyColumn(
@@ -406,12 +450,39 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
         if (profiles.isNotEmpty()) {
             Text("Cobertura defensiva", style = MaterialTheme.typography.titleMedium)
             Text(
-                if (uncovered.isEmpty()) "No se detectan debilidades de tipo compartidas."
-                else uncovered.joinToString(" · ") { "${it.attackType.displayNameEs}: ${it.weakTo.size}" },
+                if (uncovered.isEmpty()) "No se detectan debilidades de tipo."
+                else "Tipos frente a los que hay al menos un Pokémon vulnerable:",
                 color = if (uncovered.isEmpty()) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall
             )
+            defensiveSummary.forEach { summary ->
+                if (summary.weakTo.isNotEmpty() || summary.resist.isNotEmpty() ||
+                    summary.immune.isNotEmpty() || summary.redirects.isNotEmpty()
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(summary.attackType.displayNameEs, style = MaterialTheme.typography.labelLarge)
+                        if (summary.weakTo.isNotEmpty()) Text(
+                            "Débiles: ${summary.weakTo.joinToString()}",
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        if (summary.resist.isNotEmpty()) Text(
+                            "Resisten: ${summary.resist.joinToString()}",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        if (summary.immune.isNotEmpty()) Text(
+                            "Inmunes: ${summary.immune.joinToString()}",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        if (summary.redirects.isNotEmpty()) Text(
+                            "Redirección: ${summary.redirects.joinToString()}",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+            }
         }
     }
 
