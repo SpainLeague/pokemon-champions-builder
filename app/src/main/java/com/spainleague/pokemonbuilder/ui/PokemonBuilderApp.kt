@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
@@ -206,6 +207,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var search by remember { mutableStateOf("") }
+    var selectingType by remember { mutableStateOf<String?>(null) }
     var selectingSlot by remember { mutableIntStateOf(-1) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
     var itemSlot by remember { mutableIntStateOf(-1) }
@@ -222,7 +224,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     val eligibleForms by catalog.observeForms(
         regulation = team?.regulationId ?: "M-C",
         search = search.trim().takeIf { it.isNotEmpty() },
-        type = null
+        type = selectingType
     ).collectAsState(initial = emptyList())
     val formsById = allForms.associateBy { it.formId }
 
@@ -393,7 +395,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             ) { Text("Quitar Pokémon") }
                         }
                         OutlinedButton(
-                            onClick = { selectingSlot = index; search = "" },
+                            onClick = { selectingSlot = index; search = ""; selectingType = null },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text(if (form == null) "Elegir Pokémon" else "Cambiar Pokémon") }
                     }
@@ -453,6 +455,22 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                         label = { Text("Nombre, habilidad o movimiento") },
                         singleLine = true
                     )
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        item {
+                            FilterChip(
+                                selected = selectingType == null,
+                                onClick = { selectingType = null },
+                                label = { Text("Todos") }
+                            )
+                        }
+                        items(PokemonType.entries, key = { it.name }) { type ->
+                            FilterChip(
+                                selected = selectingType == type.name.lowercase(),
+                                onClick = { selectingType = type.name.lowercase() },
+                                label = { Text(type.displayNameEs) }
+                            )
+                        }
+                    }
                     LazyColumn(Modifier.heightIn(max = 420.dp)) {
                         items(eligibleForms, key = { it.formId }) { form ->
                             Row(
@@ -803,10 +821,11 @@ private fun PokedexScreen(padding: PaddingValues) {
     val scope = rememberCoroutineScope()
     val regulation by settings.activeRegulation.collectAsState(initial = "M-C")
     var search by remember { mutableStateOf("") }
+    var selectedType by remember { mutableStateOf<String?>(null) }
     val forms by database.pokemonCatalogDao().observeForms(
         regulation = regulation,
         search = search.trim().takeIf { it.isNotEmpty() },
-        type = null
+        type = selectedType
     ).collectAsState(initial = emptyList())
 
     Column(
@@ -827,6 +846,22 @@ private fun PokedexScreen(padding: PaddingValues) {
                     selected = regulation == option,
                     onClick = { scope.launch { settings.setActiveRegulation(option) } },
                     label = { Text(option) }
+                )
+            }
+        }
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            item {
+                FilterChip(
+                    selected = selectedType == null,
+                    onClick = { selectedType = null },
+                    label = { Text("Todos los tipos") }
+                )
+            }
+            items(PokemonType.entries, key = { it.name }) { type ->
+                FilterChip(
+                    selected = selectedType == type.name.lowercase(),
+                    onClick = { selectedType = type.name.lowercase() },
+                    label = { Text(type.displayNameEs) }
                 )
             }
         }
