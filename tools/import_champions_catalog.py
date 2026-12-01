@@ -29,17 +29,28 @@ MC_NEW = {
     "indeedee", "pawmot", "arboliva", "squawkabilly", "mabosstiff", "baxcalibur",
 }
 
-PENDING_MD = [
-    {"id": "heatran", "nameEs": "Heatran", "status": "needs_champions_data"},
-    {"id": "heatran-mega", "nameEs": "Mega-Heatran", "status": "needs_champions_data"},
-    {"id": "dondozo", "nameEs": "Dondozo", "status": "needs_champions_data"},
-    {"id": "tatsugiri-curly", "nameEs": "Tatsugiri (Forma Curvada)", "status": "needs_champions_data"},
-    {"id": "tatsugiri-droopy", "nameEs": "Tatsugiri (Forma Caída)", "status": "needs_champions_data"},
-    {"id": "tatsugiri-stretchy", "nameEs": "Tatsugiri (Forma Extendida)", "status": "needs_champions_data"},
-    {"id": "mega-tatsugiri-curly", "nameEs": "Mega-Tatsugiri (Forma Curvada)", "status": "needs_champions_data"},
-    {"id": "mega-tatsugiri-droopy", "nameEs": "Mega-Tatsugiri (Forma Caída)", "status": "needs_champions_data"},
-    {"id": "mega-tatsugiri-stretchy", "nameEs": "Mega-Tatsugiri (Forma Extendida)", "status": "needs_champions_data"},
-]
+MD_FORM_OVERRIDES = {
+    "heatran": {"nameEs": "Heatran", "nameEn": "Heatran", "formLabelEs": None,
+        "introducedIn": "M-D", "isMega": False, "abilities": ["flashfire", "flamebody"]},
+    "heatran-mega": {"nameEs": "Mega-Heatran", "nameEn": "Mega Heatran", "formLabelEs": "Mega",
+        "introducedIn": "M-D", "isMega": True, "abilities": ["watercompaction"]},
+    "dondozo": {"nameEs": "Dondozo", "nameEn": "Dondozo", "formLabelEs": None,
+        "introducedIn": "M-D", "isMega": False, "abilities": ["unaware", "oblivious", "waterveil"]},
+    "tatsugiri": {"nameEs": "Tatsugiri (Forma Curvada)", "nameEn": "Tatsugiri (Curly Form)", "formLabelEs": "Forma Curvada",
+        "introducedIn": "M-D", "isMega": False, "abilities": ["commander", "stormdrain"]},
+    "tatsugiri-droopy": {"nameEs": "Tatsugiri (Forma Caída)", "nameEn": "Tatsugiri (Droopy Form)", "formLabelEs": "Forma Caída",
+        "introducedIn": "M-D", "isMega": False, "abilities": ["commander", "stormdrain"]},
+    "tatsugiri-stretchy": {"nameEs": "Tatsugiri (Forma Extendida)", "nameEn": "Tatsugiri (Stretchy Form)", "formLabelEs": "Forma Extendida",
+        "introducedIn": "M-D", "isMega": False, "abilities": ["commander", "stormdrain"]},
+    "tatsugiri-mega": {"nameEs": "Mega-Tatsugiri (Forma Curvada)", "nameEn": "Mega Tatsugiri (Curly Form)", "formLabelEs": "Mega · Forma Curvada",
+        "introducedIn": "M-D", "isMega": True, "abilities": ["premiumgrade"]},
+    "tatsugiri-droopy-mega": {"nameEs": "Mega-Tatsugiri (Forma Caída)", "nameEn": "Mega Tatsugiri (Droopy Form)", "formLabelEs": "Mega · Forma Caída",
+        "introducedIn": "M-D", "isMega": True, "abilities": ["premiumgrade"]},
+    "tatsugiri-stretchy-mega": {"nameEs": "Mega-Tatsugiri (Forma Extendida)", "nameEn": "Mega Tatsugiri (Stretchy Form)", "formLabelEs": "Mega · Forma Extendida",
+        "introducedIn": "M-D", "isMega": True, "abilities": ["premiumgrade"]},
+}
+MD_FORM_IDS = list(MD_FORM_OVERRIDES.keys())
+
 
 def get_json(path: str):
     request = urllib.request.Request(BASE + path, headers={"User-Agent": "PokemonChampionsBuilder-catalog-import/1.0"})
@@ -139,6 +150,19 @@ def main():
                 forms.append(future.result())
             except Exception as error:
                 errors.append({"id": form_id, "error": str(error)})
+    # Add every publicly confirmed M-D form using stable IDs from the pinned MIT data source.
+    # The M-D announcement confirms legality; Champions learnsets for these newcomers remain
+    # explicitly unverified until a Champions-specific source is available.
+    existing_ids = {x["formId"] for x in forms}
+    for form_id in MD_FORM_IDS:
+        if form_id in existing_ids:
+            continue
+        record = load_pokemon(form_id)
+        record.update(MD_FORM_OVERRIDES[form_id])
+        record["moves"] = []
+        record["sourceStatus"] = "confirmed_md_identity_stats_and_types_from_pokepc_battle_reference_moves_unverified"
+        record["movesStatus"] = "unverified_champions_learnset"
+        forms.append(record)
     forms.sort(key=lambda x: (x["nationalDex"], x["formId"]))
     if errors:
         raise SystemExit("Catalog import incomplete; unresolved Pokémon records: " + json.dumps(errors[:20], ensure_ascii=False))
@@ -153,6 +177,17 @@ def main():
             "nameEn": translated_name(en_abilities, ability_id, source.get("psName", ability_id)),
             "descriptionEs": None,
         })
+
+    extra_abilities = {
+        "watercompaction": ("Hidrorrefuerzo", "Water Compaction",
+            "Aumenta la Defensa dos niveles al recibir daño de un movimiento de tipo Agua."),
+        "premiumgrade": ("Habilidad de Mega-Tatsugiri (nombre pendiente)", "Premium Grade (provisional)",
+            "Aumenta el Ataque Especial un nivel cada vez que entra en combate; nombre pendiente de confirmación oficial en inglés."),
+    }
+    existing_abilities = {x["abilityId"] for x in abilities}
+    for ability_id, names in extra_abilities.items():
+        if ability_id not in existing_abilities:
+            abilities.append({"abilityId": ability_id, "nameEs": names[0], "nameEn": names[1], "descriptionEs": names[2]})
 
     moves = []
     for move_id in roster["moves"]:
@@ -182,6 +217,17 @@ def main():
             "spriteKey": item_id,
         })
 
+    extra_items = {
+        "heatranite": ("Heatranita", "Heatranite"),
+        "tatsugirinite": ("Tatsugirita", "Tatsugirinite"),
+    }
+    existing_items = {x["itemId"] for x in items}
+    for item_id, names in extra_items.items():
+        if item_id not in existing_items:
+            items.append({"itemId": item_id, "nameEs": names[0], "nameEn": names[1],
+                          "descriptionEs": "Permite megaevolucionar a la forma correspondiente.",
+                          "spriteKey": item_id})
+
     catalog = {
         "schemaVersion": 1,
         "source": {
@@ -193,17 +239,17 @@ def main():
             "attribution": "PokéPC Dataset — https://github.com/pokepc/dataset (MIT). See repository credits for upstream data sources.",
         },
         "status": {
-            "snapshotRegulation": "M-C",
+            "snapshotRegulation": "M-C + confirmed M-D additions",
             "pokemonCandidateCount": len(forms),
-            "mDComplete": False,
+            "mDConfirmedAdditionsIncluded": True,\n            "mDComplete": False,
             "legalRosterVerifiedInGame": False,
-            "notes": "M-C community dataset snapshot. Do not treat this candidate roster as the final M-D legal pool until cross-checked against in-game Roster Info.",
+            "notes": "Cumulative M-A to M-C candidate roster plus nine publicly confirmed M-D forms. Newcomer Champions learnsets remain unverified; the full M-D list of 24 new Pokémon and four Mega Evolutions still requires in-game roster cross-check.",
         },
         "pokemon": forms,
         "abilities": abilities,
         "moves": moves,
         "items": items,
-        "pendingMdAdditions": PENDING_MD,
+        "pendingMdAdditions": [],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
