@@ -30,7 +30,7 @@ object ShowdownExporter {
         append(displayName)
         set.itemEnglishName?.takeIf { it.isNotBlank() }?.let { append(" @ ").append(it) }
         append("\nAbility: ").append(set.abilityEnglishName)
-        append("\nLevel: ").append(set.level.coerceIn(1, 100))
+        append("\nLevel: 50")
 
         val evs = listOf(
             "HP" to set.hpEv,
