@@ -33,6 +33,7 @@ jobs:
         with:
           gradle-version: "8.13"
       - name: Prepare stable Android signing key
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -49,9 +50,10 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Assemble and test
         run: gradle assembleDebug testDebugUnitTest
-      - name: Upload debug APK
+      - name: Upload installable APK (stable signature)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: pokemon-champions-builder-debug
+          name: pokemon-champions-builder-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
