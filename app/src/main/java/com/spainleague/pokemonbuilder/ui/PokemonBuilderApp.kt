@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -19,6 +20,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -32,6 +36,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -43,9 +48,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
 import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
@@ -443,10 +450,9 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                         )
                         if (form != null) {
                             PokemonSprite(form, Modifier.size(64.dp))
-                            Text(
-                                listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                listOfNotNull(form.primaryType, form.secondaryType).forEach { PokemonTypeBadge(it) }
+                            }
                             if (!isLegal) {
                                 Text(
                                     "No disponible en ${team.regulationId}; cambia la regulación o sustituye esta forma.",
@@ -1186,10 +1192,9 @@ private fun PokedexScreen(padding: PaddingValues) {
                             PokemonSprite(form, Modifier.size(64.dp))
                             Column {
                                 Text(form.nameEs, style = MaterialTheme.typography.titleMedium)
-                                Text(
-                                    listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    listOfNotNull(form.primaryType, form.secondaryType).forEach { PokemonTypeBadge(it) }
+                                }
                                 Text(
                                     "PS ${form.hp} · Atq ${form.attack} · Def ${form.defense} · At. Esp. ${form.specialAttack} · Def. Esp. ${form.specialDefense} · Vel ${form.speed}",
                                     style = MaterialTheme.typography.bodySmall
@@ -1238,10 +1243,9 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                         ) {
                             PokemonSprite(form!!, Modifier.size(88.dp))
                             Column {
-                                Text(
-                                    listOfNotNull(form!!.primaryType, form!!.secondaryType).joinToString(" / "),
-                                    style = MaterialTheme.typography.titleSmall
-                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    listOfNotNull(form!!.primaryType, form!!.secondaryType).forEach { PokemonTypeBadge(it) }
+                                }
                                 Text("Regulación inicial: ${form!!.introducedIn}")
                                 Text(if (form!!.isMega) "Megaevolución" else "Forma base / alternativa")
                             }
@@ -1265,11 +1269,15 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                         items(abilities, key = { it.abilityId }) { ability ->
                             Column {
                                 Text(ability.nameEs, style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    ability.descriptionEs ?: ability.nameEn,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                ability.descriptionEs
+                                    ?.takeIf { it.isNotBlank() && !it.equals(ability.nameEs, ignoreCase = true) && !it.equals(ability.nameEn, ignoreCase = true) }
+                                    ?.let { description ->
+                                        Text(
+                                            description,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                             }
                         }
                     }
@@ -1278,11 +1286,29 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                         item { Text("El catálogo aún no contiene movimientos verificados para esta forma.") }
                     } else {
                         items(moves, key = { it.moveId }) { move ->
-                            Text(
-                                "${move.nameEs} · ${move.type} · ${move.category}" +
-                                    (move.power?.let { " · Potencia $it" } ?: ""),
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                            Card(Modifier.fillMaxWidth()) {
+                                Row(
+                                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(move.nameEs, style = MaterialTheme.typography.bodyMedium)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            PokemonTypeBadge(move.type)
+                                            if (move.power != null) {
+                                                Text("Potencia ${move.power}", style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            }
+                                            if (move.accuracy != null) {
+                                                Text("Prec. ${move.accuracy}%", style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            }
+                                        }
+                                    }
+                                    MoveCategoryIcon(move.category)
+                                }
+                            }
                         }
                     }
                 }
@@ -1292,6 +1318,47 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
     )
 }
 
+@Composable
+private fun PokemonTypeBadge(type: String) {
+    val parsed = parsePokemonType(type)
+    val color = when (parsed) {
+        PokemonType.NORMAL -> Color(0xFF9A9A78)
+        PokemonType.FIRE -> Color(0xFFE56B35)
+        PokemonType.WATER -> Color(0xFF4C8FD8)
+        PokemonType.ELECTRIC -> Color(0xFFE0B72F)
+        PokemonType.GRASS -> Color(0xFF68A84F)
+        PokemonType.ICE -> Color(0xFF69BFC0)
+        PokemonType.FIGHTING -> Color(0xFFC34B3D)
+        PokemonType.POISON -> Color(0xFF9955A5)
+        PokemonType.GROUND -> Color(0xFFC49A45)
+        PokemonType.FLYING -> Color(0xFF8A78C5)
+        PokemonType.PSYCHIC -> Color(0xFFE56C91)
+        PokemonType.BUG -> Color(0xFF91A52D)
+        PokemonType.ROCK -> Color(0xFFA58B45)
+        PokemonType.GHOST -> Color(0xFF6D63A8)
+        PokemonType.DRAGON -> Color(0xFF6A57C7)
+        PokemonType.DARK -> Color(0xFF665A50)
+        PokemonType.STEEL -> Color(0xFF7F9AA8)
+        PokemonType.FAIRY -> Color(0xFFD98DB6)
+        null -> Color(0xFF777777)
+    }
+    val label = parsed?.displayNameEs ?: type.replaceFirstChar { it.uppercase() }
+    Surface(color = color, contentColor = Color.White, shape = RoundedCornerShape(50)) {
+        Text(label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold))
+    }
+}
+
+@Composable
+private fun MoveCategoryIcon(category: String) {
+    val normalized = category.lowercase()
+    val (image, tint, description) = when {
+        normalized.contains("physical") || normalized.contains("fis") -> Triple(Icons.Filled.FlashOn, Color(0xFFE36A45), "Movimiento físico")
+        normalized.contains("special") || normalized.contains("esp") -> Triple(Icons.Filled.AutoAwesome, Color(0xFF5797D7), "Movimiento especial")
+        else -> Triple(Icons.Filled.RadioButtonUnchecked, Color(0xFF929292), "Movimiento de estado")
+    }
+    Icon(imageVector = image, contentDescription = description, tint = tint, modifier = Modifier.size(26.dp))
+}
 private fun parsePokemonType(value: String): PokemonType? = when (
     value.uppercase().replace("É", "E").replace("Á", "A").replace("Í", "I").replace("Í", "I")
 ) {
