@@ -1,5 +1,6 @@
 package com.spainleague.pokemonbuilder.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -31,18 +34,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
+import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
+import com.spainleague.pokemonbuilder.data.local.PokemonFormEntity
 import com.spainleague.pokemonbuilder.data.local.RegulationSettingsRepository
 import com.spainleague.pokemonbuilder.data.local.TeamEntity
 import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
+import com.spainleague.pokemonbuilder.data.local.TeamWithSlots
+import com.spainleague.pokemonbuilder.domain.defense.DefensiveAnalysis
+import com.spainleague.pokemonbuilder.domain.defense.DefensiveProfile
+import com.spainleague.pokemonbuilder.domain.defense.PokemonType
+import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
+import com.spainleague.pokemonbuilder.domain.team.RecommendationEngine
 import kotlinx.coroutines.launch
 
 private enum class MainTab(val label: String) {
@@ -54,7 +65,16 @@ private enum class MainTab(val label: String) {
 @Composable
 fun PokemonBuilderApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
+    var editingTeamId by remember { mutableLongStateOf(0L) }
     val tabs = MainTab.entries
+
+    if (editingTeamId != 0L) {
+        TeamEditorScreen(
+            teamId = editingTeamId,
+            onBack = { editingTeamId = 0L }
+        )
+        return
+    }
 
     Scaffold(
         bottomBar = {
@@ -78,7 +98,7 @@ fun PokemonBuilderApp() {
         }
     ) { padding ->
         when (tabs[selectedTab]) {
-            MainTab.Teams -> TeamsScreen(padding)
+            MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it })
             MainTab.Advice -> AdviceScreen(padding)
             MainTab.Pokedex -> PokedexScreen(padding)
         }
@@ -86,7 +106,7 @@ fun PokemonBuilderApp() {
 }
 
 @Composable
-private fun TeamsScreen(padding: PaddingValues) {
+private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val context = LocalContext.current
     val dao = remember { DatabaseProvider.get(context).teamDao() }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
@@ -100,7 +120,7 @@ private fun TeamsScreen(padding: PaddingValues) {
     ) {
         Text("Tus equipos", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "Equipos guardados en este dispositivo.",
+            "Cada equipo conserva su propia regulación. Pulsa uno para editar sus seis puestos.",
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Button(onClick = { showCreateDialog = true }, modifier = Modifier.fillMaxWidth()) {
@@ -112,13 +132,16 @@ private fun TeamsScreen(padding: PaddingValues) {
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(teams, key = { it.team.id }) { team ->
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth().clickable { onOpenTeam(team.team.id) }
+                    ) {
                         Column(Modifier.padding(16.dp)) {
                             Text(team.team.name, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "${team.slots.count { it.formId != null }} de 6 Pokémon añadidos",
+                                "Regulación ${team.team.regulationId} · ${team.slots.count { it.formId != null }} de 6 Pokémon",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            Text("Abrir constructor", style = MaterialTheme.typography.labelLarge)
                         }
                     }
                 }
@@ -145,10 +168,11 @@ private fun TeamsScreen(padding: PaddingValues) {
                         val now = System.currentTimeMillis()
                         val name = teamName.trim()
                         scope.launch {
-                            dao.saveTeam(
+                            val id = dao.saveTeam(
                                 TeamEntity(name = name, createdAtEpochMs = now, updatedAtEpochMs = now),
                                 List(6) { index -> TeamSlotEntity(teamId = 0, slotIndex = index) }
                             )
+                            onOpenTeam(id)
                         }
                         teamName = ""
                         showCreateDialog = false
@@ -163,12 +187,336 @@ private fun TeamsScreen(padding: PaddingValues) {
 }
 
 @Composable
-private fun AdviceScreen(padding: PaddingValues) {
-    PlaceholderScreen(
-        title = "Recomendaciones",
-        message = "El motor inicial de sinergias ya contempla debilidades, resistencias, inmunidades y habilidades defensivas. La pantalla se conectará al catálogo y a tus equipos.",
-        padding = padding
+private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val database = remember { DatabaseProvider.get(context) }
+    val dao = database.teamDao()
+    val catalog = database.pokemonCatalogDao()
+    val teamWithSlots by dao.observeTeam(teamId).collectAsState(initial = null)
+    val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
+    val scope = rememberCoroutineScope()
+    var search by remember { mutableStateOf("") }
+    var selectingSlot by remember { mutableIntStateOf(-1) }
+    var abilitySlot by remember { mutableIntStateOf(-1) }
+    var nameDraft by remember(teamWithSlots?.team?.id) {
+        mutableStateOf(teamWithSlots?.team?.name.orEmpty())
+    }
+
+    val team = teamWithSlots?.team
+    val eligibleForms by catalog.observeForms(
+        regulation = team?.regulationId ?: "M-C",
+        search = search.trim().takeIf { it.isNotEmpty() },
+        type = null
+    ).collectAsState(initial = emptyList())
+    val formsById = allForms.associateBy { it.formId }
+
+    fun persist(updatedTeam: TeamEntity, updatedSlots: List<TeamSlotEntity>) {
+        scope.launch {
+            dao.saveTeam(
+                updatedTeam.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                updatedSlots
+            )
+        }
+    }
+
+    if (team == null || teamWithSlots == null) {
+        Column(Modifier.fillMaxSize().padding(24.dp)) {
+            TextButton(onClick = onBack) { Text("← Volver") }
+            Text("Cargando equipo…")
+        }
+        return
+    }
+
+    val slots = teamWithSlots!!.slots.sortedBy { it.slotIndex }
+    val profiles = slots.mapNotNull { slot ->
+        val form = slot.formId?.let { formsById[it] } ?: return@mapNotNull null
+        DefensiveProfile(
+            formId = form.formId,
+            displayName = form.nameEs,
+            types = formTypes(form),
+            abilityId = slot.abilityId
+        )
+    }
+    val defensiveSummary = DefensiveAnalysis.analyzeTeam(profiles)
+    val uncovered = defensiveSummary.filter { it.weakTo.isNotEmpty() }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        TextButton(onClick = onBack) { Text("← Volver a equipos") }
+        OutlinedTextField(
+            value = nameDraft,
+            onValueChange = { nameDraft = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Nombre del equipo") },
+            singleLine = true
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("M-A", "M-B", "M-C", "M-D").forEach { option ->
+                FilterChip(
+                    selected = team.regulationId == option,
+                    onClick = { persist(team.copy(regulationId = option), slots) },
+                    label = { Text(option) }
+                )
+            }
+        }
+        Text(
+            "La regulación se guarda en este equipo. Los equipos restantes no cambian.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Button(
+            onClick = { persist(team.copy(name = nameDraft.trim().ifBlank { team.name }), slots) },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Guardar nombre") }
+
+        Text("Plantilla", style = MaterialTheme.typography.titleLarge)
+        LazyColumn(
+            modifier = Modifier.weight(1f, fill = true),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(6) { index ->
+                val slot = slots.firstOrNull { it.slotIndex == index }
+                    ?: TeamSlotEntity(teamId = teamId, slotIndex = index)
+                val form = slot.formId?.let { formsById[it] }
+                val isLegal = form != null && form.introducedIn <= team.regulationId
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Puesto ${index + 1}", style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            form?.nameEs ?: "Vacío",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        if (form != null) {
+                            Text(
+                                listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (!isLegal) {
+                                Text(
+                                    "No disponible en ${team.regulationId}; cambia la regulación o sustituye esta forma.",
+                                    color = MaterialTheme.colorScheme.error,
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = { abilitySlot = index },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                val abilityName = slot.abilityId?.let { id ->
+                                    // The stored ID is kept even if the ability catalog is not imported yet.
+                                    id.replace('-', ' ').replaceFirstChar { it.uppercase() }
+                                } ?: "Sin asignar"
+                                Text("Habilidad: $abilityName")
+                            }
+                            TextButton(
+                                onClick = {
+                                    val updated = slots.map {
+                                        if (it.slotIndex == index) it.copy(formId = null, abilityId = null, itemId = null,
+                                            move1Id = null, move2Id = null, move3Id = null, move4Id = null)
+                                        else it
+                                    }
+                                    persist(team, updated)
+                                }
+                            ) { Text("Quitar Pokémon") }
+                        }
+                        OutlinedButton(
+                            onClick = { selectingSlot = index; search = "" },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text(if (form == null) "Elegir Pokémon" else "Cambiar Pokémon") }
+                    }
+                }
+            }
+        }
+
+        if (profiles.isNotEmpty()) {
+            Text("Cobertura defensiva", style = MaterialTheme.typography.titleMedium)
+            Text(
+                if (uncovered.isEmpty()) "No se detectan debilidades de tipo compartidas."
+                else uncovered.joinToString(" · ") { "${it.attackType.displayNameEs}: ${it.weakTo.size}" },
+                color = if (uncovered.isEmpty()) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+
+    if (selectingSlot >= 0) {
+        AlertDialog(
+            onDismissRequest = { selectingSlot = -1 },
+            title = { Text("Elegir Pokémon · ${team.regulationId}") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = search,
+                        onValueChange = { search = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Nombre, habilidad o movimiento") },
+                        singleLine = true
+                    )
+                    LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                        items(eligibleForms, key = { it.formId }) { form ->
+                            Text(
+                                "${form.nameEs} · ${listOfNotNull(form.primaryType, form.secondaryType).joinToString("/")}",
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    val updated = slots.map { slot ->
+                                        if (slot.slotIndex == selectingSlot) slot.copy(
+                                            formId = form.formId,
+                                            abilityId = null,
+                                            itemId = null,
+                                            move1Id = null,
+                                            move2Id = null,
+                                            move3Id = null,
+                                            move4Id = null
+                                        ) else slot
+                                    }
+                                    persist(team, updated)
+                                    selectingSlot = -1
+                                }.padding(vertical = 10.dp)
+                            )
+                        }
+                    }
+                    if (eligibleForms.isEmpty()) {
+                        Text("No hay datos cargados para esta búsqueda. El catálogo debe importarse antes de mostrar resultados.")
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { selectingSlot = -1 }) { Text("Cerrar") }
+            }
+        )
+    }
+
+    if (abilitySlot >= 0) {
+        val slot = slots.firstOrNull { it.slotIndex == abilitySlot }
+        val formId = slot?.formId
+        if (slot != null && formId != null) {
+            AbilityPickerDialog(
+                formId = formId,
+                selectedAbilityId = slot.abilityId,
+                onDismiss = { abilitySlot = -1 },
+                onSelect = { ability ->
+                    val updated = slots.map {
+                        if (it.slotIndex == abilitySlot) it.copy(abilityId = ability.abilityId) else it
+                    }
+                    persist(team, updated)
+                    abilitySlot = -1
+                }
+            )
+        } else {
+            abilitySlot = -1
+        }
+    }
+}
+
+@Composable
+private fun AbilityPickerDialog(
+    formId: String,
+    selectedAbilityId: String?,
+    onDismiss: () -> Unit,
+    onSelect: (PokemonAbilityEntity) -> Unit
+) {
+    val context = LocalContext.current
+    val abilities by remember(formId) {
+        DatabaseProvider.get(context).pokemonCatalogDao().observeAbilitiesForForm(formId)
+    }.collectAsState(initial = emptyList())
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Seleccionar habilidad") },
+        text = {
+            if (abilities.isEmpty()) {
+                Text("No hay habilidades importadas para esta forma.")
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    abilities.forEach { ability ->
+                        TextButton(
+                            onClick = { onSelect(ability) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                (if (ability.abilityId == selectedAbilityId) "✓ " else "") +
+                                    "${ability.nameEs} (${ability.nameEn})"
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } }
     )
+}
+
+@Composable
+private fun AdviceScreen(padding: PaddingValues) {
+    val context = LocalContext.current
+    val database = remember { DatabaseProvider.get(context) }
+    val teams by database.teamDao().observeTeams().collectAsState(initial = emptyList())
+    var selectedTeamId by remember { mutableLongStateOf(0L) }
+    val selectedTeam = teams.firstOrNull { it.team.id == selectedTeamId } ?: teams.firstOrNull()
+    val regulation = selectedTeam?.team?.regulationId ?: "M-C"
+    val forms by database.pokemonCatalogDao().observeForms("M-D", null, null)
+        .collectAsState(initial = emptyList())
+    val byId = forms.associateBy { it.formId }
+    val currentProfiles = selectedTeam?.slots.orEmpty().mapNotNull { slot ->
+        val form = slot.formId?.let { byId[it] } ?: return@mapNotNull null
+        DefensiveProfile(form.formId, form.nameEs, formTypes(form), slot.abilityId)
+    }
+    val candidates = forms.filter { it.introducedIn <= regulation }.map { form ->
+        RecommendationCandidate(
+            profile = DefensiveProfile(form.formId, form.nameEs, formTypes(form))
+        )
+    }
+    val recommendations = RecommendationEngine.rankCandidates(currentProfiles, candidates, limit = 3)
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Recomendaciones", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "Las sugerencias se calculan con las debilidades, resistencias e inmunidades del equipo y respetan su regulación.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (teams.isEmpty()) {
+            Text("Crea un equipo y añade Pokémon para recibir recomendaciones.")
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                teams.forEach { entry ->
+                    FilterChip(
+                        selected = selectedTeam?.team?.id == entry.team.id,
+                        onClick = { selectedTeamId = entry.team.id },
+                        label = { Text(entry.team.name) }
+                    )
+                }
+            }
+            Text("Regulación ${selectedTeam?.team?.regulationId ?: regulation}")
+            if (currentProfiles.isEmpty()) {
+                Text("Añade Pokémon al equipo para analizar su cobertura.")
+            } else if (forms.isEmpty()) {
+                Text("El catálogo todavía no está importado; no se pueden calcular candidatos.")
+            } else {
+                Text("Tres sugerencias principales", style = MaterialTheme.typography.titleLarge)
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(recommendations, key = { it.candidate.profile.formId }) { recommendation ->
+                        Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(14.dp)) {
+                                Text(
+                                    recommendation.candidate.profile.displayName,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text("Puntuación: ${recommendation.score}")
+                                recommendation.reasons.forEach { reason ->
+                                    Text("• $reason", style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -198,7 +546,7 @@ private fun PokedexScreen(padding: PaddingValues) {
             singleLine = true
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("M-C", "M-D").forEach { option ->
+            listOf("M-A", "M-B", "M-C", "M-D").forEach { option ->
                 FilterChip(
                     selected = regulation == option,
                     onClick = { scope.launch { settings.setActiveRegulation(option) } },
@@ -207,7 +555,7 @@ private fun PokedexScreen(padding: PaddingValues) {
             }
         }
         Text(
-            "Regulación activa: $regulation",
+            "Regulación de consulta: $regulation",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -242,19 +590,7 @@ private fun PokedexScreen(padding: PaddingValues) {
     }
 }
 
-@Composable
-private fun PlaceholderScreen(title: String, message: String, padding: PaddingValues) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.Start
-    ) {
-        Text(title, style = MaterialTheme.typography.headlineMedium)
-        Text(
-            text = message,
-            modifier = Modifier.padding(top = 12.dp),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
+private fun formTypes(form: PokemonFormEntity): Set<PokemonType> =
+    listOfNotNull(form.primaryType, form.secondaryType).mapNotNull { value ->
+        runCatching { PokemonType.valueOf(value.uppercase().replace("É", "E")) }.getOrNull()
+    }.toSet()
