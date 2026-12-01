@@ -59,3 +59,31 @@ Before a catalog release:
 5. Verify move learnsets against the Champions move database and mark transfer-only moves.
 6. Confirm the new regulation contains every previously legal form unless the official rules say otherwise.
 7. Run duplicate-ID, missing-field, type-chart and ability-interaction tests.
+
+
+## Catalog research started (1 December 2026)
+
+The full regulation roster can be researched without asking the user to type the Pokémon names manually.
+
+### Working roster reference
+
+- Pokéos M-D roster page reports **402 eligible Pokémon/form entries** and includes a searchable roster: https://www.pokeos.com/es/db/games/champions/ranked-battles/regulation-m-d
+- Its page confirms the cumulative M-A–M-C carry-over and lists the currently confirmed M-D additions. Treat it as a community-maintained working roster, not the official authority.
+- The official Pokémon.com notice remains the legality authority and says the complete list is visible in-game at Recruit → Recruit Pokémon → Roster Info: https://www.pokemon.com/us/news/regulation-set-m-d-is-coming-to-pokemon-champions
+
+### Structured battle-data reference
+
+- The public repository https://github.com/otterlyclueless/pokemon-champions-data provides structured Pokémon roster, stats, moves, abilities, items and learnsets under **CC BY 4.0**.
+- Its README labels the dataset as 258 characters and April 2026-era data. It is useful as a structured starting point, but it is not sufficient by itself for the current M-D roster and must not be imported wholesale as if it were current.
+- Credit is required if any of its data is incorporated: Pokemon Champions Data — https://github.com/otterlyclueless/pokemon-champions-data (CC BY 4.0).
+
+### Important discrepancy to resolve before import
+
+The sources currently expose different counts and snapshots (Pokéos: 402 eligible entries; the structured CC BY dataset: 258 characters). These counts may use different form granularity and update dates. The importer must reconcile entries by stable form identity and regulation introduction, not by comparing raw counts or matching display names alone.
+
+The initial catalog import will therefore be split into:
+1. a regulation legality manifest (which selectable forms are legal in M-A, M-B, M-C and M-D);
+2. a Champions battle-data catalog (types, stats, abilities, moves, items and learnsets);
+3. source metadata per record (URL, retrieval date, confidence/status and any manual verification note).
+
+No record should be marked fully verified merely because it appears in a community roster. Any unresolved stats, ability or learnset differences must remain flagged for review rather than silently filled with main-series assumptions.
