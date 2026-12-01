@@ -32,11 +32,33 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
+      - name: Prepare stable Android signing key
+        id: prepare_signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Sin clave permanente: se compila y ejecutan tests, pero no se publica APK."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/champions-builder-signing.jks"
+          {
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/champions-builder-signing.jks"
+            echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
+            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS"
+            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
       - name: Assemble and test
         run: gradle assembleDebug testDebugUnitTest
-      - name: Upload debug APK
+      - name: Upload installable APK (stable signature)
+        if: steps.prepare_signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: pokemon-champions-builder-debug
+          name: pokemon-champions-builder-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

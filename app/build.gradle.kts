@@ -18,6 +18,26 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val signingStorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    val signingStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+    val signingKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
+    val signingKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+    val hasStableSigning = listOf(
+        signingStorePath, signingStorePassword, signingKeyAlias, signingKeyPassword
+    ).all { !it.isNullOrBlank() }
+
+    if (hasStableSigning) {
+        signingConfigs {
+            create("stable") {
+                storeFile = file(signingStorePath!!)
+                storePassword = signingStorePassword!!
+                keyAlias = signingKeyAlias!!
+                keyPassword = signingKeyPassword!!
+            }
+        }
+        buildTypes.getByName("debug").signingConfig = signingConfigs.getByName("stable")
+    }
+
     buildFeatures { compose = true }
 
     compileOptions {

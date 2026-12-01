@@ -1,5 +1,6 @@
 package com.spainleague.pokemonbuilder.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,9 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.FlashOn
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -49,6 +47,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
@@ -1352,12 +1354,54 @@ private fun PokemonTypeBadge(type: String) {
 @Composable
 private fun MoveCategoryIcon(category: String) {
     val normalized = category.lowercase()
-    val (image, tint, description) = when {
-        normalized.contains("physical") || normalized.contains("fis") -> Triple(Icons.Filled.FlashOn, Color(0xFFE36A45), "Movimiento físico")
-        normalized.contains("special") || normalized.contains("esp") -> Triple(Icons.Filled.AutoAwesome, Color(0xFF5797D7), "Movimiento especial")
-        else -> Triple(Icons.Filled.RadioButtonUnchecked, Color(0xFF929292), "Movimiento de estado")
+    val physical = normalized.contains("physical") || normalized.contains("fis")
+    val special = normalized.contains("special") || normalized.contains("esp")
+    val tile = when {
+        physical -> Color(0xFFE45A35)
+        special -> Color(0xFF547DAA)
+        else -> Color(0xFFAAA69A)
     }
-    Icon(imageVector = image, contentDescription = description, tint = tint, modifier = Modifier.size(26.dp))
+    val description = when {
+        physical -> "Movimiento físico"
+        special -> "Movimiento especial"
+        else -> "Movimiento de estado"
+    }
+
+    Canvas(Modifier.size(width = 38.dp, height = 30.dp)) {
+        drawRoundRect(
+            color = tile,
+            cornerRadius = CornerRadius(size.height * 0.12f),
+        )
+        val white = Color.White
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        if (physical) {
+            // Estallido dentado usado por la categoría física en los juegos.
+            val path = Path()
+            val outer = size.height * 0.39f
+            val inner = size.height * 0.23f
+            for (i in 0 until 24) {
+                val angle = -Math.PI / 2.0 + i * Math.PI / 12.0
+                val radius = if (i % 2 == 0) outer else inner
+                val x = cx + kotlin.math.cos(angle).toFloat() * radius
+                val y = cy + kotlin.math.sin(angle).toFloat() * radius
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            path.close()
+            drawPath(path, white)
+        } else if (special) {
+            // Diana de anillos concéntricos.
+            val radius = size.height * 0.34f
+            drawCircle(white, radius = radius, center = Offset(cx, cy), style = Stroke(width = size.height * 0.075f))
+            drawCircle(white, radius = radius * 0.62f, center = Offset(cx, cy), style = Stroke(width = size.height * 0.07f))
+            drawCircle(white, radius = radius * 0.20f, center = Offset(cx, cy))
+        } else {
+            // Media luna: disco blanco con el recorte desplazado hacia la derecha.
+            val radius = size.height * 0.34f
+            drawCircle(white, radius = radius, center = Offset(cx - radius * 0.08f, cy))
+            drawCircle(tile, radius = radius * 0.88f, center = Offset(cx + radius * 0.43f, cy - radius * 0.08f))
+        }
+    }
 }
 
 private fun parsePokemonType(value: String): PokemonType? = when (
