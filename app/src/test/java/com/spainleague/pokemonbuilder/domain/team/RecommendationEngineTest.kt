@@ -1,0 +1,59 @@
+package com.spainleague.pokemonbuilder.domain.team
+
+import com.spainleague.pokemonbuilder.domain.defense.DefensiveProfile
+import com.spainleague.pokemonbuilder.domain.defense.PokemonType
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class RecommendationEngineTest {
+    @Test
+    fun evaluatesDefensiveAbilityOptionsWhenRankingCandidates() {
+        val currentTeam = listOf(
+            DefensiveProfile(
+                formId = "water-member",
+                displayName = "Water member",
+                types = setOf(PokemonType.WATER)
+            )
+        )
+        val candidate = RecommendationCandidate(
+            profile = DefensiveProfile(
+                formId = "normal-member",
+                displayName = "Normal member",
+                types = setOf(PokemonType.NORMAL)
+            ),
+            availableAbilityIds = listOf("lightning-rod")
+        )
+
+        val recommendation = RecommendationEngine.rankCandidates(
+            currentTeam = currentTeam,
+            candidates = listOf(candidate)
+        ).single()
+
+        assertEquals("lightning-rod", recommendation.candidate.profile.abilityId)
+        assertEquals(6, recommendation.score)
+    }
+
+    @Test
+    fun rewardsLearnableMoveTypesNotAlreadyCoveredBySelectedMoves() {
+        val candidate = RecommendationCandidate(
+            profile = DefensiveProfile(
+                formId = "candidate",
+                displayName = "Candidate",
+                types = setOf(PokemonType.NORMAL)
+            ),
+            learnableMoveTypes = setOf(PokemonType.FIRE, PokemonType.GROUND)
+        )
+
+        val recommendation = RecommendationEngine.rankCandidates(
+            currentTeam = emptyList(),
+            candidates = listOf(candidate),
+            currentCoverageMoveTypes = setOf(PokemonType.FIRE)
+        ).single()
+
+        assertEquals(1, recommendation.score)
+        assertEquals(
+            listOf("Aporta cobertura ofensiva de Tierra"),
+            recommendation.reasons
+        )
+    }
+}
