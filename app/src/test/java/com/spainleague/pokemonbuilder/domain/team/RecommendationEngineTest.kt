@@ -56,4 +56,30 @@ class RecommendationEngineTest {
             recommendation.reasons
         )
     }
+    @Test
+    fun ranksReplacementsThatReduceTeamWeaknesses() {
+        val fireMember = DefensiveProfile(
+            formId = "fire-member",
+            displayName = "Fire member",
+            types = setOf(PokemonType.FIRE)
+        )
+        val waterCandidate = RecommendationCandidate(
+            profile = DefensiveProfile(
+                formId = "water-candidate",
+                displayName = "Water candidate",
+                types = setOf(PokemonType.WATER)
+            )
+        )
+
+        val recommendation = RecommendationEngine.rankReplacements(
+            currentTeam = listOf(fireMember),
+            candidates = listOf(waterCandidate)
+        ).single()
+
+        assertEquals("fire-member", recommendation.replaced.formId)
+        assertEquals("water-candidate", recommendation.candidate.profile.formId)
+        org.junit.Assert.assertTrue(recommendation.score > 0)
+        org.junit.Assert.assertTrue(recommendation.reasons.any { it.contains("Reduce las debilidades") })
+    }
 }
+
