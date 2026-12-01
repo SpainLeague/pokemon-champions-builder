@@ -1108,6 +1108,7 @@ private fun AdviceScreen(padding: PaddingValues) {
     val context = LocalContext.current
     val database = remember { DatabaseProvider.get(context) }
     val teamDao = database.teamDao()
+    val scope = rememberCoroutineScope()
     val teams by teamDao.observeTeams().collectAsState(initial = emptyList())
     var selectedTeamId by remember { mutableLongStateOf(0L) }
     var addedPokemonMessage by remember { mutableStateOf<String?>(null) }
@@ -1238,34 +1239,32 @@ private fun AdviceScreen(padding: PaddingValues) {
                                         val targetTeamId = selectedTeam?.team?.id ?: return@Button
                                         val formId = recommendation.candidate.profile.formId
                                         val abilityId = recommendation.candidate.profile.abilityId
-                                        scope@ run {
-                                            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
-                                                val latestTeam = teamDao.observeTeam(targetTeamId).first()
-                                                if (latestTeam == null) return@launch
-                                                val freeSlot = latestTeam.slots.firstOrNull { it.formId == null }
-                                                if (freeSlot == null) {
-                                                    showFullTeamDialog = true
-                                                    return@launch
-                                                }
-                                                val updatedSlots = latestTeam.slots.map { slot ->
-                                                    if (slot.slotIndex == freeSlot.slotIndex) {
-                                                        slot.copy(
-                                                            formId = formId,
-                                                            abilityId = abilityId,
-                                                            itemId = MegaStoneResolver.itemIdFor(formId),
-                                                            move1Id = null,
-                                                            move2Id = null,
-                                                            move3Id = null,
-                                                            move4Id = null
-                                                        )
-                                                    } else slot
-                                                }
-                                                teamDao.saveTeam(
-                                                    latestTeam.team.copy(updatedAtEpochMs = System.currentTimeMillis()),
-                                                    updatedSlots
-                                                )
-                                                addedPokemonMessage = "${recommendation.candidate.profile.displayName} añadido a ${latestTeam.team.name}."
+                                        scope.launch {
+                                            val latestTeam = teamDao.observeTeam(targetTeamId).first()
+                                            if (latestTeam == null) return@launch
+                                            val freeSlot = latestTeam.slots.firstOrNull { it.formId == null }
+                                            if (freeSlot == null) {
+                                                showFullTeamDialog = true
+                                                return@launch
                                             }
+                                            val updatedSlots = latestTeam.slots.map { slot ->
+                                                if (slot.slotIndex == freeSlot.slotIndex) {
+                                                    slot.copy(
+                                                        formId = formId,
+                                                        abilityId = abilityId,
+                                                        itemId = MegaStoneResolver.itemIdFor(formId),
+                                                        move1Id = null,
+                                                        move2Id = null,
+                                                        move3Id = null,
+                                                        move4Id = null
+                                                    )
+                                                } else slot
+                                            }
+                                            teamDao.saveTeam(
+                                                latestTeam.team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                                updatedSlots
+                                            )
+                                            addedPokemonMessage = "${recommendation.candidate.profile.displayName} añadido a ${latestTeam.team.name}."
                                         }
                                     },
                                     enabled = !teamIsFull,
