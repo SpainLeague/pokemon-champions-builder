@@ -23,6 +23,7 @@ The `main` branch is intentionally not being changed during this development pha
 - Bottom navigation for **Equipos**, **Consejos** and **Pokédex**.
 - Local Room database schema for teams, six team slots, Pokémon forms, abilities, moves, items and regulation metadata.
 - Team creation and local team listing.
+- Pokédex search by Pokémon name, ability or move, with M-C / M-D selector (the catalog data still needs importing).
 - Complete 18-type effectiveness chart.
 - Defensive analysis with type interactions and a first catalog of defensive ability effects, including immunities, damage reduction, move-category effects and redirection metadata.
 - Initial recommendation-ranking engine based on team weaknesses, defensive coverage and supplied move coverage.
@@ -44,4 +45,4 @@ Open the repository root in Android Studio with JDK 17 and Android SDK 36 instal
 gradle assembleDebug testDebugUnitTest
 ```
 
-The CI workflow is configured to publish the debug APK as an artifact once that packaging step is enabled.
+On a successful CI run, the debug APK is uploaded as a GitHub Actions artifact.
