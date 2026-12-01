@@ -229,6 +229,9 @@ private fun SettingsScreen(
 private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val context = LocalContext.current
     val dao = remember { DatabaseProvider.get(context).teamDao() }
+    val catalog = remember { DatabaseProvider.get(context).pokemonCatalogDao() }
+    val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
+    val formsById = remember(allForms) { allForms.associateBy { it.formId } }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var showCreateDialog by remember { mutableStateOf(false) }
@@ -262,6 +265,17 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
                                 "Regulación ${team.team.regulationId} · ${team.slots.count { it.formId != null }} de 6 Pokémon",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            if (team.slots.any { it.formId != null }) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    team.slots.sortedBy { it.slotIndex }.forEach { slot ->
+                                        slot.formId?.let { formId ->
+                                            formsById[formId]?.let { form ->
+                                                PokemonSprite(form, Modifier.size(40.dp))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                             Text("Abrir constructor", style = MaterialTheme.typography.labelLarge)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 TextButton(onClick = {
