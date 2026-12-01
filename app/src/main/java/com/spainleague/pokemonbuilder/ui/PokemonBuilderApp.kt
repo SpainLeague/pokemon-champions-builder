@@ -101,7 +101,7 @@ private enum class MainTab(val label: String) {
 }
 
 @Composable
-fun PokemonBuilderApp(themeMode: String, onThemeModeChange: (String) -> Unit) {
+fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange: (String) -> Unit, onLanguageModeChange: (String) -> Unit) {
     var showSettingsDialog by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableIntStateOf(0) }
     var editingTeamId by remember { mutableLongStateOf(0L) }
@@ -124,6 +124,7 @@ fun PokemonBuilderApp(themeMode: String, onThemeModeChange: (String) -> Unit) {
         if (editingTeamId != 0L) {
             TeamEditorScreen(
                 teamId = editingTeamId,
+                languageMode = languageMode,
                 onBack = { editingTeamId = 0L }
             )
         } else {
@@ -152,7 +153,7 @@ fun PokemonBuilderApp(themeMode: String, onThemeModeChange: (String) -> Unit) {
         when (tabs[selectedTab]) {
             MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it }, onOpenSettings = { showSettingsDialog = true })
             MainTab.Advice -> AdviceScreen(padding)
-            MainTab.Pokedex -> PokedexScreen(padding)
+            MainTab.Pokedex -> PokedexScreen(padding, languageMode)
         }
             }
         }
@@ -161,15 +162,26 @@ fun PokemonBuilderApp(themeMode: String, onThemeModeChange: (String) -> Unit) {
     if (showSettingsDialog) {
         AlertDialog(
             onDismissRequest = { showSettingsDialog = false },
-            title = { Text("Apariencia") },
+            title = { Text("Ajustes") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Tema", style = MaterialTheme.typography.titleSmall)
                     listOf("light" to "Claro", "dark" to "Oscuro", "system" to "Automático (según el móvil)").forEach { (value, label) ->
                         Row(
                             modifier = Modifier.fillMaxWidth().clickable { onThemeModeChange(value) },
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(selected = themeMode == value, onClick = { onThemeModeChange(value) })
+                            Text(label)
+                        }
+                    }
+                    Text("Idioma de habilidades y movimientos", style = MaterialTheme.typography.titleSmall)
+                    listOf("es" to "Español", "en" to "English").forEach { (value, label) ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().clickable { onLanguageModeChange(value) },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(selected = languageMode == value, onClick = { onLanguageModeChange(value) })
                             Text(label)
                         }
                     }
@@ -327,7 +339,7 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit, onOp
 }
 
 @Composable
-private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
+private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val database = remember { DatabaseProvider.get(context) }
     val dao = database.teamDao()
@@ -999,6 +1011,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             AbilityPickerDialog(
                 formId = formId,
                 selectedAbilityId = slot.abilityId,
+                languageMode = languageMode,
                 onDismiss = { abilitySlot = -1 },
                 onSelect = { ability ->
                     val updated = slots.map {
@@ -1020,6 +1033,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
 private fun AbilityPickerDialog(
     formId: String,
     selectedAbilityId: String?,
+    languageMode: String,
     onDismiss: () -> Unit,
     onSelect: (PokemonAbilityEntity) -> Unit
 ) {
@@ -1043,7 +1057,7 @@ private fun AbilityPickerDialog(
                         ) {
                             Text(
                                 (if (ability.abilityId == selectedAbilityId) "✓ " else "") +
-                                    "${ability.nameEs} (${ability.nameEn})"
+                                    if (languageMode == "en") ability.nameEn else ability.nameEs
                             )
                         }
                     }
@@ -1105,6 +1119,7 @@ private fun ItemPickerDialog(
 private fun MovePickerDialog(
     formId: String,
     selectedMoveId: String?,
+    languageMode: String,
     onDismiss: () -> Unit,
     onSelect: (String) -> Unit
 ) {
@@ -1125,7 +1140,7 @@ private fun MovePickerDialog(
                     ) {
                         Text(
                             (if (move.moveId == selectedMoveId) "✓ " else "") +
-                                "${move.nameEs} · ${move.type} · ${move.category}"
+                                "${if (languageMode == "en") move.nameEn else move.nameEs} · ${move.type} · ${move.category}"
                         )
                     }
                 }
@@ -1463,7 +1478,7 @@ private fun AdviceScreen(padding: PaddingValues) {
 }
 
 @Composable
-private fun PokedexScreen(padding: PaddingValues) {
+private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     var detailFormId by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val database = remember { DatabaseProvider.get(context) }
@@ -1636,7 +1651,7 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                     } else {
                         items(abilities, key = { it.abilityId }) { ability ->
                             Column {
-                                Text(ability.nameEs, style = MaterialTheme.typography.bodyLarge)
+                                Text(if (languageMode == "en") ability.nameEn else ability.nameEs, style = MaterialTheme.typography.bodyLarge)
                                 ability.descriptionEs
                                     ?.takeIf { it.isNotBlank() && !it.equals(ability.nameEs, ignoreCase = true) && !it.equals(ability.nameEn, ignoreCase = true) }
                                     ?.let { description ->
@@ -1661,7 +1676,7 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(move.nameEs, style = MaterialTheme.typography.bodyMedium)
+                                        Text(if (languageMode == "en") move.nameEn else move.nameEs, style = MaterialTheme.typography.bodyMedium)
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             PokemonTypeBadge(move.type)
                                             if (move.power != null && move.power > 0) {
