@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Validate the bundled offline Pokémon Champions catalog and M-D additions."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "app/src/main/assets/catalog/champions-catalog.json"
+SPRITES = ROOT / "app/src/main/assets/sprites/sprite-manifest.json"
+
+EXPECTED_MD = {
+    "heatran",
+    "heatran-mega",
+    "dondozo",
+    "tatsugiri",
+    "tatsugiri-droopy",
+    "tatsugiri-stretchy",
+    "tatsugiri-mega",
+    "tatsugiri-droopy-mega",
+    "tatsugiri-stretchy-mega",
+}
+
+
+def main() -> None:
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    sprites = json.loads(SPRITES.read_text(encoding="utf-8"))
+
+    pokemon = catalog["pokemon"]
+    ids = [row["formId"] for row in pokemon]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("Duplicate Pokémon formId in catalog")
+
+    by_id = {row["formId"]: row for row in pokemon}
+    missing = EXPECTED_MD - set(by_id)
+    if missing:
+        raise SystemExit(f"Missing confirmed M-D forms: {sorted(missing)}")
+
+    for form_id in EXPECTED_MD:
+        row = by_id[form_id]
+        if row.get("introducedIn") != "M-D":
+            raise SystemExit(f"{form_id} must be introduced in M-D")
+        for field in ("nameEs", "nameEn", "primaryType", "hp", "attack", "defense",
+                      "specialAttack", "specialDefense", "speed", "abilities", "moves"):
+            if field not in row:
+                raise SystemExit(f"{form_id} is missing {field}")
+        if row.get("movesStatus") != "unverified_champions_learnset":
+            raise SystemExit(f"{form_id} must keep its learnset verification status explicit")
+
+    ability_ids = {row["abilityId"] for row in catalog["abilities"]}
+    item_ids = {row["itemId"] for row in catalog["items"]}
+    for ability_id in ("watercompaction", "premiumgrade"):
+        if ability_id not in ability_ids:
+            raise SystemExit(f"Missing M-D ability: {ability_id}")
+    for item_id in ("heatranite", "tatsugirinite"):
+        if item_id not in item_ids:
+            raise SystemExit(f"Missing M-D Mega Stone: {item_id}")
+
+    if catalog.get("status", {}).get("mDComplete") is not False:
+        raise SystemExit("M-D must not be marked complete before the full roster is verified")
+
+    print(
+        f"Catalog valid: {len(pokemon)} Pokémon forms, "
+        f"{len(catalog['abilities'])} abilities, {len(catalog['moves'])} moves, "
+        f"{len(catalog['items'])} items; {len(EXPECTED_MD)} confirmed M-D forms."
+    )
+
+
+if __name__ == "__main__":
+    main()
