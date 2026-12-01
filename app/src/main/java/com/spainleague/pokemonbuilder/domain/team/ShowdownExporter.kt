@@ -5,7 +5,7 @@ data class ShowdownPokemonSet(
     val nickname: String? = null,
     val itemEnglishName: String? = null,
     val abilityEnglishName: String,
-    val natureEnglishName: String,
+    val natureEnglishName: String? = null,
     val hpEv: Int = 0,
     val attackEv: Int = 0,
     val defenseEv: Int = 0,
@@ -45,7 +45,7 @@ object ShowdownExporter {
             append(evs.joinToString(" / ") { (stat, value) -> "$value $stat" })
         }
 
-        append("\n").append(set.natureEnglishName).append(" Nature")
+        set.natureEnglishName?.takeIf { it.isNotBlank() }?.let { append("\n").append(it).append(" Nature") }
         set.movesEnglish.filter { it.isNotBlank() }.take(4).forEach { move ->
             append("\n- ").append(move)
         }
