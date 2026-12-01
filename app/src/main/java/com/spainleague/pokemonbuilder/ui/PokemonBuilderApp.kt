@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -58,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
@@ -97,18 +99,18 @@ import kotlinx.coroutines.flow.first
 private enum class MainTab(val label: String) {
     Teams("Equipos"),
     Advice("Consejos"),
-    Pokedex("Pokédex")
+    Pokedex("Pokédex"),
+    Settings("Ajustes")
 }
 
 @Composable
 fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange: (String) -> Unit, onLanguageModeChange: (String) -> Unit) {
-    var showSettingsDialog by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableIntStateOf(0) }
     var editingTeamId by remember { mutableLongStateOf(0L) }
     var showExitDialog by remember { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
     // Consejos se conserva implementado, pero queda oculto temporalmente de la navegación.
-    val tabs = listOf(MainTab.Teams, MainTab.Pokedex)
+    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Settings)
 
     BackHandler(enabled = !showExitDialog) {
         when {
@@ -141,6 +143,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                                 MainTab.Teams -> Icons.Filled.Groups
                                 MainTab.Advice -> Icons.Filled.Lightbulb
                                 MainTab.Pokedex -> Icons.Filled.MenuBook
+                                MainTab.Settings -> Icons.Filled.Settings
                             }
                             Icon(imageVector = image, contentDescription = tab.label)
                         },
@@ -151,44 +154,13 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
         }
     ) { padding ->
         when (tabs[selectedTab]) {
-            MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it }, onOpenSettings = { showSettingsDialog = true })
+            MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it })
             MainTab.Advice -> AdviceScreen(padding)
             MainTab.Pokedex -> PokedexScreen(padding, languageMode)
+            MainTab.Settings -> SettingsScreen(padding, themeMode, languageMode, onThemeModeChange, onLanguageModeChange)
         }
             }
         }
-    }
-
-    if (showSettingsDialog) {
-        AlertDialog(
-            onDismissRequest = { showSettingsDialog = false },
-            title = { Text("Ajustes") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Tema", style = MaterialTheme.typography.titleSmall)
-                    listOf("light" to "Claro", "dark" to "Oscuro", "system" to "Automático (según el móvil)").forEach { (value, label) ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().clickable { onThemeModeChange(value) },
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = themeMode == value, onClick = { onThemeModeChange(value) })
-                            Text(label)
-                        }
-                    }
-                    Text("Idioma de habilidades y movimientos", style = MaterialTheme.typography.titleSmall)
-                    listOf("es" to "Español", "en" to "English").forEach { (value, label) ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().clickable { onLanguageModeChange(value) },
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = languageMode == value, onClick = { onLanguageModeChange(value) })
-                            Text(label)
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { showSettingsDialog = false }) { Text("Cerrar") } }
-        )
     }
 
     if (showExitDialog) {
@@ -212,7 +184,46 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
 }
 
 @Composable
-private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit, onOpenSettings: () -> Unit) {
+private fun SettingsScreen(
+    padding: PaddingValues,
+    themeMode: String,
+    languageMode: String,
+    onThemeModeChange: (String) -> Unit,
+    onLanguageModeChange: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text("Ajustes", style = MaterialTheme.typography.headlineMedium)
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Apariencia", style = MaterialTheme.typography.titleMedium)
+                Text("Elige cómo se muestra la aplicación.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                listOf("light" to "Claro", "dark" to "Oscuro", "system" to "Automático (según el móvil)").forEach { (value, label) ->
+                    Row(Modifier.fillMaxWidth().clickable { onThemeModeChange(value) }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected = themeMode == value, onClick = { onThemeModeChange(value) })
+                        Text(label)
+                    }
+                }
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Idioma de habilidades y movimientos", style = MaterialTheme.typography.titleMedium)
+                listOf("es" to "Español", "en" to "English").forEach { (value, label) ->
+                    Row(Modifier.fillMaxWidth().clickable { onLanguageModeChange(value) }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected = languageMode == value, onClick = { onLanguageModeChange(value) })
+                        Text(label)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val context = LocalContext.current
     val dao = remember { DatabaseProvider.get(context).teamDao() }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
@@ -225,14 +236,7 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit, onOp
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("Tus equipos", style = MaterialTheme.typography.headlineMedium)
-            TextButton(onClick = onOpenSettings) { Text("Ajustes") }
-        }
+        Text("Tus equipos", style = MaterialTheme.typography.headlineMedium)
         Text(
             "Cada equipo conserva su propia regulación. Pulsa uno para editar sus seis puestos.",
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -340,6 +344,7 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit, onOp
 
 @Composable
 private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> Unit) {
+    val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val context = LocalContext.current
     val database = remember { DatabaseProvider.get(context) }
     val dao = database.teamDao()
@@ -651,25 +656,25 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     val isStrongWeakness = multiplier >= 3.0
                                     val isQuarterResistance = multiplier == 0.25
                                     val cellColor = when {
-                                        multiplier == 0.0 -> Color(0xFFDCE6F1)
-                                        isStrongWeakness -> Color(0xFFD94B61)
-                                        isWeakness -> Color(0xFFFFE0E0)
-                                        isQuarterResistance -> Color(0xFF278A4B)
-                                        multiplier <= 0.5 -> Color(0xFFE2F2E5)
+                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFF263B4D) else Color(0xFFDCE6F1)
+                                        isStrongWeakness -> if (isDarkTheme) Color(0xFFB83E56) else Color(0xFFD94B61)
+                                        isWeakness -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
+                                        isQuarterResistance -> if (isDarkTheme) Color(0xFF24734A) else Color(0xFF278A4B)
+                                        multiplier <= 0.5 -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
                                         else -> MaterialTheme.colorScheme.surfaceVariant
                                     }
                                     val labelColor = when {
-                                        multiplier == 0.0 -> Color(0xFF27445F)
+                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFFD7E7F5) else Color(0xFF27445F)
                                         isStrongWeakness || isQuarterResistance -> Color.White
-                                        isWeakness -> Color(0xFF9B1C1C)
-                                        multiplier <= 0.5 -> Color(0xFF286B3B)
+                                        isWeakness -> if (isDarkTheme) Color(0xFFFFD6DD) else Color(0xFF9B1C1C)
+                                        multiplier <= 0.5 -> if (isDarkTheme) Color(0xFFC5E8D0) else Color(0xFF286B3B)
                                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                                     }
                                     Surface(
                                         modifier = Modifier.width(54.dp).padding(horizontal = 2.dp).then(
                                             when {
-                                                isStrongWeakness -> Modifier.border(2.dp, Color(0xFFF0A0AD), RoundedCornerShape(6.dp))
-                                                isQuarterResistance -> Modifier.border(2.dp, Color(0xFF83C99B), RoundedCornerShape(6.dp))
+                                                isStrongWeakness -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFFE78A9C) else Color(0xFFF0A0AD), RoundedCornerShape(6.dp))
+                                                isQuarterResistance -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFF66B88A) else Color(0xFF83C99B), RoundedCornerShape(6.dp))
                                                 else -> Modifier
                                             }
                                         ),
@@ -700,12 +705,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
-                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
+                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFE78A9C) else Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
                                 ),
                                 color = when {
                                     teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
-                                    teamSummary.weakTo.size >= 3 -> Color(0xFFE11D48)
-                                    else -> Color(0xFFFFE0E0)
+                                    teamSummary.weakTo.size >= 3 -> if (isDarkTheme) Color(0xFFB83E56) else Color(0xFFE11D48)
+                                    else -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
                                 },
                                 shape = RoundedCornerShape(6.dp)
                             ) {
@@ -715,7 +720,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     color = when {
                                         teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.onSurfaceVariant
                                         teamSummary.weakTo.size >= 3 -> Color.White
-                                        else -> Color(0xFF9B1C1C)
+                                        else -> if (isDarkTheme) Color(0xFFFFD6DD) else Color(0xFF9B1C1C)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -723,12 +728,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             }
                             Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
-                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
+                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF66B88A) else Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
                                 ),
                                 color = when {
                                     teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
-                                    teamSummary.resist.size >= 3 -> Color(0xFF16A34A)
-                                    else -> Color(0xFFE2F2E5)
+                                    teamSummary.resist.size >= 3 -> if (isDarkTheme) Color(0xFF24734A) else Color(0xFF16A34A)
+                                    else -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
                                 },
                                 shape = RoundedCornerShape(6.dp)
                             ) {
@@ -738,7 +743,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     color = when {
                                         teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.onSurfaceVariant
                                         teamSummary.resist.size >= 3 -> Color.White
-                                        else -> Color(0xFF286B3B)
+                                        else -> if (isDarkTheme) Color(0xFFC5E8D0) else Color(0xFF286B3B)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
