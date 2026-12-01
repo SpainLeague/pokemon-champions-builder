@@ -1604,6 +1604,53 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     }
 }
 
+
+@Composable
+private fun BaseStatsPanel(
+    hp: Int, attack: Int, defense: Int,
+    specialAttack: Int, specialDefense: Int, speed: Int
+) {
+    val stats = listOf(
+        Triple("PS", hp, Color(0xFFD66B62)),
+        Triple("Ataque", attack, Color(0xFFE09A45)),
+        Triple("Defensa", defense, Color(0xFF4F9ACB)),
+        Triple("At. Esp.", specialAttack, Color(0xFF9672C8)),
+        Triple("Def. Esp.", specialDefense, Color(0xFF55A889)),
+        Triple("Velocidad", speed, Color(0xFFC49A45))
+    )
+    val total = stats.sumOf { it.second }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            stats.forEach { (label, value, color) ->
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(label, modifier = Modifier.width(76.dp), style = MaterialTheme.typography.bodySmall)
+                    Text(value.toString(), modifier = Modifier.width(34.dp),
+                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Box(
+                        Modifier.weight(1f).height(9.dp)
+                            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(50))
+                    ) {
+                        Box(
+                            Modifier.fillMaxWidth(value.coerceIn(0, 255) / 255f).height(9.dp)
+                                .background(color, RoundedCornerShape(50))
+                        )
+                    }
+                }
+            }
+            androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("Total", style = MaterialTheme.typography.titleSmall)
+                Text(total.toString(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
 @Composable
 private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -1640,15 +1687,16 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
                             }
                         }
                     }
-                    item { Text("Estadísticas base", style = MaterialTheme.typography.titleMedium) }
                     item {
-                        Text(
-                            "PS ${form!!.hp} · Atq ${form!!.attack} · Def ${form!!.defense}\n" +
-                                "At. Esp. ${form!!.specialAttack} · Def. Esp. ${form!!.specialDefense} · Vel ${form!!.speed}"
-                        )
-                        Text(
-                            "Total: ${form!!.hp + form!!.attack + form!!.defense + form!!.specialAttack + form!!.specialDefense + form!!.speed}",
-                            style = MaterialTheme.typography.labelLarge
+                        Text("Estadísticas base", style = MaterialTheme.typography.titleMedium)
+                        Spacer(Modifier.height(4.dp))
+                        BaseStatsPanel(
+                            hp = form!!.hp,
+                            attack = form!!.attack,
+                            defense = form!!.defense,
+                            specialAttack = form!!.specialAttack,
+                            specialDefense = form!!.specialDefense,
+                            speed = form!!.speed
                         )
                     }
                     item { Text("Habilidades", style = MaterialTheme.typography.titleMedium) }
