@@ -522,7 +522,12 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             ) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Tipo", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
+                        Text(
+                            "Tipo",
+                            modifier = Modifier.width(92.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
                         slots.forEach { slot ->
                             val form = slot.formId?.let { formsById[it] }
                             if (form != null) {
@@ -531,8 +536,18 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                 Spacer(Modifier.width(54.dp).height(48.dp))
                             }
                         }
-                        Text("Debilidades", modifier = Modifier.width(76.dp), style = MaterialTheme.typography.labelMedium)
-                        Text("Resistencias", modifier = Modifier.width(76.dp), style = MaterialTheme.typography.labelMedium)
+                        Text(
+                            "Debilidades",
+                            modifier = Modifier.width(76.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                        Text(
+                            "Resistencias",
+                            modifier = Modifier.width(76.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
                     }
                     PokemonType.entries.forEach { attackType ->
                         Row(
@@ -540,7 +555,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(modifier = Modifier.width(92.dp), contentAlignment = Alignment.CenterStart) {
-                                PokemonTypeBadge(attackType.displayNameEs, modifier = Modifier.width(88.dp).height(28.dp))
+                                PokemonTypeBadge(attackType.displayNameEs, uniformSize = true)
                             }
                             slotProfiles.forEach { profile ->
                                 if (profile == null) {
@@ -1356,43 +1371,53 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun PokemonTypeBadge(type: String, modifier: Modifier = Modifier) {
+private fun PokemonTypeBadge(type: String, uniformSize: Boolean = false) {
     val parsed = parsePokemonType(type)
     val color = when (parsed) {
         PokemonType.NORMAL -> Color(0xFF9A9A78)
-        PokemonType.FIRE -> Color(0xFFE56B35)
-        PokemonType.WATER -> Color(0xFF4C8FD8)
-        PokemonType.ELECTRIC -> Color(0xFFE0B72F)
-        PokemonType.GRASS -> Color(0xFF68A84F)
-        PokemonType.ICE -> Color(0xFF69BFC0)
-        PokemonType.FIGHTING -> Color(0xFFC34B3D)
-        PokemonType.POISON -> Color(0xFF9955A5)
-        PokemonType.GROUND -> Color(0xFFC49A45)
-        PokemonType.FLYING -> Color(0xFF8A78C5)
-        PokemonType.PSYCHIC -> Color(0xFFE56C91)
-        PokemonType.BUG -> Color(0xFF91A52D)
-        PokemonType.ROCK -> Color(0xFFA58B45)
-        PokemonType.GHOST -> Color(0xFF6D63A8)
-        PokemonType.DRAGON -> Color(0xFF6A57C7)
-        PokemonType.DARK -> Color(0xFF665A50)
-        PokemonType.STEEL -> Color(0xFF7F9AA8)
-        PokemonType.FAIRY -> Color(0xFFD98DB6)
+        PokemonType.FIRE -> Color(0xFFE66B3D)
+        PokemonType.WATER -> Color(0xFF6390F0)
+        PokemonType.ELECTRIC -> Color(0xFFF2C94C)
+        PokemonType.GRASS -> Color(0xFF7AC74C)
+        PokemonType.ICE -> Color(0xFF96D9D6)
+        PokemonType.FIGHTING -> Color(0xFFC22E28)
+        PokemonType.POISON -> Color(0xFFA33EA1)
+        PokemonType.GROUND -> Color(0xFFE2BF65)
+        PokemonType.FLYING -> Color(0xFFA98FF3)
+        PokemonType.PSYCHIC -> Color(0xFFF95587)
+        PokemonType.BUG -> Color(0xFFA6B91A)
+        PokemonType.ROCK -> Color(0xFFB6A136)
+        PokemonType.GHOST -> Color(0xFF735797)
+        PokemonType.DRAGON -> Color(0xFF6F35FC)
+        PokemonType.DARK -> Color(0xFF705746)
+        PokemonType.STEEL -> Color(0xFFB7B7CE)
+        PokemonType.FAIRY -> Color(0xFFD685AD)
         null -> Color(0xFF777777)
     }
     val label = parsed?.displayNameEs ?: type.replaceFirstChar { it.uppercase() }
-    Surface(modifier = modifier, color = color, contentColor = Color.White, shape = RoundedCornerShape(50)) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(horizontal = 3.dp)) {
+    Surface(color = color, contentColor = Color.White, shape = RoundedCornerShape(50)) {
+        if (uniformSize) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.width(88.dp).height(28.dp).padding(horizontal = 3.dp)
+            ) {
+                Text(
+                    label,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    maxLines = 1
+                )
+            }
+        } else {
             Text(
                 label,
-                modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                maxLines = 1
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
             )
         }
     }
 }
-
 @Composable
 private fun MoveCategoryIcon(category: String) {
     val normalized = category.lowercase()
