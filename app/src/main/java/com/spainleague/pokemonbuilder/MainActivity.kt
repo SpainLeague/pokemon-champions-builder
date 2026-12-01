@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lifecycleScope.launch {
-            CatalogAssetImporter.importIfEmpty(this@MainActivity, DatabaseProvider.get(this@MainActivity))
+            CatalogAssetImporter.importCatalog(this@MainActivity, DatabaseProvider.get(this@MainActivity))
         }
         setContent {
             PokemonBuilderTheme {
