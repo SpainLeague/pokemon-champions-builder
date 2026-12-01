@@ -540,7 +540,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(modifier = Modifier.width(92.dp), contentAlignment = Alignment.CenterStart) {
-                                PokemonTypeBadge(attackType.displayNameEs)
+                                PokemonTypeBadge(attackType.displayNameEs, modifier = Modifier.width(88.dp).height(28.dp))
                             }
                             slotProfiles.forEach { profile ->
                                 if (profile == null) {
@@ -593,20 +593,32 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                 }
                             }
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
-                            Text(
-                                teamSummary.weakTo.size.toString(),
+                            Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
-                                color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9B1C1C),
-                                style = MaterialTheme.typography.bodyMedium,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                            )
-                            Text(
-                                teamSummary.resist.size.toString(),
+                                color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.surfaceVariant else Color(0xFFFFE0E0),
+                                shape = RoundedCornerShape(6.dp)
+                            ) {
+                                Text(
+                                    teamSummary.weakTo.size.toString(),
+                                    modifier = Modifier.padding(vertical = 5.dp),
+                                    color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9B1C1C),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                )
+                            }
+                            Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
-                                color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF286B3B),
-                                style = MaterialTheme.typography.bodyMedium,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                            )
+                                color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.surfaceVariant else Color(0xFFE2F2E5),
+                                shape = RoundedCornerShape(6.dp)
+                            ) {
+                                Text(
+                                    teamSummary.resist.size.toString(),
+                                    modifier = Modifier.padding(vertical = 5.dp),
+                                    color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF286B3B),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                )
+                            }
                         }
                     }
                 }
@@ -1344,7 +1356,7 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun PokemonTypeBadge(type: String) {
+private fun PokemonTypeBadge(type: String, modifier: Modifier = Modifier) {
     val parsed = parsePokemonType(type)
     val color = when (parsed) {
         PokemonType.NORMAL -> Color(0xFF9A9A78)
@@ -1368,9 +1380,16 @@ private fun PokemonTypeBadge(type: String) {
         null -> Color(0xFF777777)
     }
     val label = parsed?.displayNameEs ?: type.replaceFirstChar { it.uppercase() }
-    Surface(color = color, contentColor = Color.White, shape = RoundedCornerShape(50)) {
-        Text(label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold))
+    Surface(modifier = modifier, color = color, contentColor = Color.White, shape = RoundedCornerShape(50)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(horizontal = 3.dp)) {
+            Text(
+                label,
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                maxLines = 1
+            )
+        }
     }
 }
 
