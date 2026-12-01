@@ -2,6 +2,7 @@ package com.spainleague.pokemonbuilder.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -571,24 +572,29 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
                                     // Todo multiplicador superior a 1 es una debilidad (rojo).
                                     // ×0 usa azul para diferenciarlo visualmente de ×1 (—).
+                                    val isStrongWeakness = multiplier > 1.0
+                                    val isQuarterResistance = multiplier == 0.25
                                     val cellColor = when {
                                         multiplier == 0.0 -> Color(0xFFDCE6F1)
-                                        multiplier >= 4.0 -> Color(0xFFFFB8B8)
-                                        multiplier > 1.0 -> Color(0xFFFFE0E0)
-                                        multiplier <= 0.25 -> Color(0xFFB7E4C7)
+                                        isStrongWeakness -> Color(0xFFE11D48)
+                                        isQuarterResistance -> Color(0xFF16A34A)
                                         multiplier <= 0.5 -> Color(0xFFE2F2E5)
                                         else -> MaterialTheme.colorScheme.surfaceVariant
                                     }
                                     val labelColor = when {
                                         multiplier == 0.0 -> Color(0xFF27445F)
-                                        multiplier >= 4.0 -> Color(0xFF8F1010)
-                                        multiplier > 1.0 -> Color(0xFF9B1C1C)
-                                        multiplier <= 0.25 -> Color(0xFF145C2E)
+                                        isStrongWeakness || isQuarterResistance -> Color.White
                                         multiplier <= 0.5 -> Color(0xFF286B3B)
                                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                                     }
                                     Surface(
-                                        modifier = Modifier.width(54.dp).padding(horizontal = 2.dp),
+                                        modifier = Modifier.width(54.dp).padding(horizontal = 2.dp).then(
+                                            when {
+                                                isStrongWeakness -> Modifier.border(2.dp, Color(0xFFFB7185), RoundedCornerShape(6.dp))
+                                                isQuarterResistance -> Modifier.border(2.dp, Color(0xFF4ADE80), RoundedCornerShape(6.dp))
+                                                else -> Modifier
+                                            }
+                                        ),
                                         color = cellColor,
                                         shape = RoundedCornerShape(6.dp)
                                     ) {
@@ -615,10 +621,12 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             }
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Surface(
-                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
+                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
+                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
+                                ),
                                 color = when {
                                     teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
-                                    teamSummary.weakTo.size >= 3 -> Color(0xFFFFB8B8)
+                                    teamSummary.weakTo.size >= 3 -> Color(0xFFE11D48)
                                     else -> Color(0xFFFFE0E0)
                                 },
                                 shape = RoundedCornerShape(6.dp)
@@ -628,7 +636,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     modifier = Modifier.padding(vertical = 5.dp),
                                     color = when {
                                         teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.onSurfaceVariant
-                                        teamSummary.weakTo.size >= 3 -> Color(0xFF8F1010)
+                                        teamSummary.weakTo.size >= 3 -> Color.White
                                         else -> Color(0xFF9B1C1C)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
@@ -636,10 +644,12 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                 )
                             }
                             Surface(
-                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
+                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
+                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
+                                ),
                                 color = when {
                                     teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
-                                    teamSummary.resist.size >= 3 -> Color(0xFFB7E4C7)
+                                    teamSummary.resist.size >= 3 -> Color(0xFF16A34A)
                                     else -> Color(0xFFE2F2E5)
                                 },
                                 shape = RoundedCornerShape(6.dp)
@@ -649,7 +659,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     modifier = Modifier.padding(vertical = 5.dp),
                                     color = when {
                                         teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.onSurfaceVariant
-                                        teamSummary.resist.size >= 3 -> Color(0xFF145C2E)
+                                        teamSummary.resist.size >= 3 -> Color.White
                                         else -> Color(0xFF286B3B)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
