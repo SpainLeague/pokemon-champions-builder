@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val preferences = remember { getSharedPreferences("app_preferences", MODE_PRIVATE) }
             var themeMode by remember { mutableStateOf(preferences.getString("theme_mode", "system") ?: "system") }
+            var languageMode by remember { mutableStateOf(preferences.getString("ability_move_language", "es") ?: "es") }
             val systemDark = isSystemInDarkTheme()
             val darkTheme = when (themeMode) {
                 "dark" -> true
@@ -33,9 +34,14 @@ class MainActivity : ComponentActivity() {
             PokemonBuilderTheme(darkTheme = darkTheme) {
                 PokemonBuilderApp(
                     themeMode = themeMode,
+                    languageMode = languageMode,
                     onThemeModeChange = { mode ->
                         themeMode = mode
                         preferences.edit().putString("theme_mode", mode).apply()
+                    },
+                    onLanguageModeChange = { language ->
+                        languageMode = language
+                        preferences.edit().putString("ability_move_language", language).apply()
                     }
                 )
             }
