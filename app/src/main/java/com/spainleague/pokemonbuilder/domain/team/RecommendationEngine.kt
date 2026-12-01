@@ -19,7 +19,8 @@ object RecommendationEngine {
     fun rankCandidates(
         currentTeam: List<DefensiveProfile>,
         candidates: List<RecommendationCandidate>,
-        limit: Int = 3
+        limit: Int = 3,
+        currentCoverageMoveTypes: Set<PokemonType> = emptySet()
     ): List<TeamRecommendation> {
         val existingIds = currentTeam.map { it.formId }.toSet()
         val baseline = DefensiveAnalysis.analyzeTeam(currentTeam)
@@ -27,36 +28,31 @@ object RecommendationEngine {
         return candidates
             .filterNot { it.profile.formId in existingIds }
             .map { candidate ->
-                val after = DefensiveAnalysis.analyzeTeam(currentTeam + candidate.profile)
                 val reasons = mutableListOf<String>()
                 var score = 0
 
-                baseline.forEachIndexed { index, before ->
-                    val afterRow = after[index]
-                    val reducedWeaknesses = before.weakTo.size - afterRow.weakTo.size
-                    if (reducedWeaknesses > 0) {
-                        score += reducedWeaknesses * 4
-                        reasons += "Ayuda frente a ataques de tipo ${before.attackType.displayNameEs}"
+                baseline.forEach { before ->
+                    val candidateMultiplier = DefensiveAnalysis.typeMultiplier(
+                        candidate.profile,
+                        before.attackType
+                    )
+                    if (before.weakTo.isNotEmpty() && candidateMultiplier in 0.0..0.5) {
+                        score += before.weakTo.size * 4
+                        reasons += "Aporta resistencia frente a ataques de tipo ${before.attackType.displayNameEs}"
+                        if (candidateMultiplier == 0.0) {
+                            score += 2
+                            reasons += "Aporta inmunidad al tipo ${before.attackType.displayNameEs}"
+                        }
+                    } else if (before.weakTo.isNotEmpty() && candidateMultiplier > 1.0) {
+                        score -= before.weakTo.size * 2
                     }
                 }
 
                 val uncoveredTypes = candidate.learnableMoveTypes
-                    .filter { moveType ->
-                        currentTeam.none { moveType in it.types }
-                    }
+                    .filter { moveType -> moveType !in currentCoverageMoveTypes }
                 if (uncoveredTypes.isNotEmpty()) {
                     score += uncoveredTypes.size
                     reasons += "Aporta cobertura ofensiva de ${uncoveredTypes.joinToString { it.displayNameEs }}"
-                }
-
-                val newImmunities = after.sumOf { row ->
-                    row.immune.size
-                } - baseline.sumOf { row ->
-                    row.immune.size
-                }
-                if (newImmunities > 0) {
-                    score += newImmunities * 2
-                    reasons += "Añade inmunidades útiles al equipo"
                 }
 
                 TeamRecommendation(
