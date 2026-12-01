@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "app/src/main/assets/catalog/champions-catalog.json"
 SPRITES = ROOT / "app/src/main/assets/sprites/sprite-manifest.json"
 
+EXPECTED_MC_FORM_ADDITIONS = {"absol-mega-z", "garchomp-mega-z", "lucario-mega-z"}
+
 EXPECTED_MD = {
     "heatran",
     "heatran-mega",
@@ -35,6 +37,12 @@ def main() -> None:
     missing = EXPECTED_MD - set(by_id)
     if missing:
         raise SystemExit(f"Missing confirmed M-D forms: {sorted(missing)}")
+
+    for form_id in EXPECTED_MC_FORM_ADDITIONS:
+        if form_id not in by_id:
+            raise SystemExit(f"Missing M-C Mega form: {form_id}")
+        if by_id[form_id].get("introducedIn") != "M-C":
+            raise SystemExit(f"{form_id} must be introduced in M-C")
 
     for form_id in EXPECTED_MD:
         row = by_id[form_id]
