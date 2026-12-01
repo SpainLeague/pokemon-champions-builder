@@ -16,7 +16,7 @@ import androidx.room.RoomDatabase
         FormAbilityEntity::class,
         FormMoveEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class PokemonBuilderDatabase : RoomDatabase() {
