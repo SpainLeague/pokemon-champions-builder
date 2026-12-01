@@ -53,6 +53,23 @@ MD_FORM_OVERRIDES = {
 }
 MD_FORM_IDS = list(MD_FORM_OVERRIDES.keys())
 
+# PokéPC contains simulator forms that are not separate selectable roster entries.
+# Keep genuine battle-selectable forms (regional forms, Rotom appliances, sizes,
+# gender-specific species forms, Tauros breeds, etc.) and omit cosmetic or in-battle-only variants.
+SELECTABLE_GENDER_FORMS = {"meowstic-f", "indeedee-f", "basculegion-f"}
+BATTLE_ONLY_FORMS = {"aegislash-blade", "mimikyu-busted", "morpeko-hangry", "palafin-hero"}
+OTHER_NONSELECTABLE_FORMS = {"polteageist-antique", "maushold-three", "sinistcha-masterpiece"}
+
+
+def is_selectable_form(form_id: str) -> bool:
+    if form_id.endswith("-f") and form_id not in SELECTABLE_GENDER_FORMS:
+        return False
+    if form_id.startswith(("vivillon-", "furfrou-", "alcremie-", "florges-", "castform-")):
+        return False
+    if form_id in BATTLE_ONLY_FORMS or form_id in OTHER_NONSELECTABLE_FORMS:
+        return False
+    return True
+
 
 def get_json(path: str):
     request = urllib.request.Request(BASE + path, headers={"User-Agent": "PokemonChampionsBuilder-catalog-import/1.0"})
@@ -153,7 +170,8 @@ def main():
     forms = []
     errors = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        futures = {pool.submit(load_pokemon, form_id): form_id for form_id in roster["pokemon"]}
+        selectable_ids = [form_id for form_id in roster["pokemon"] if is_selectable_form(form_id)]
+        futures = {pool.submit(load_pokemon, form_id): form_id for form_id in selectable_ids}
         for future in concurrent.futures.as_completed(futures):
             form_id = futures[future]
             try:
