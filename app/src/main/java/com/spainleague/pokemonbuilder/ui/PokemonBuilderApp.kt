@@ -559,18 +559,20 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             )
                             profiles.forEach { profile ->
                                 val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
-                                // Se resaltan exclusivamente las debilidades ×4 y resistencias ×¼,
-                                // igual que en la web. ×2, ×½, ×1 y ×0 mantienen el estilo neutro.
-                                val isExtremeWeakness = multiplier == 4.0
-                                val isExtremeResistance = multiplier == 0.25
-                                val cellColor = when {
-                                    isExtremeWeakness -> Color(0xFFFFD6D6)
-                                    isExtremeResistance -> Color(0xFFD8F3DC)
+                                // Se replica la escala de la web: ×2/×½ suaves y ×4/×¼ intensos.
+                                // ×1 se representa con una raya y ×0 conserva el estilo neutro.
+                                val cellColor = when (multiplier) {
+                                    4.0 -> Color(0xFFFFB8B8)
+                                    2.0 -> Color(0xFFFFE0E0)
+                                    0.25 -> Color(0xFFB7E4C7)
+                                    0.5 -> Color(0xFFE2F2E5)
                                     else -> MaterialTheme.colorScheme.surfaceVariant
                                 }
-                                val labelColor = when {
-                                    isExtremeWeakness -> Color(0xFF9B1C1C)
-                                    isExtremeResistance -> Color(0xFF176B36)
+                                val labelColor = when (multiplier) {
+                                    4.0 -> Color(0xFF8F1010)
+                                    2.0 -> Color(0xFF9B1C1C)
+                                    0.25 -> Color(0xFF145C2E)
+                                    0.5 -> Color(0xFF286B3B)
                                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                                 }
                                 Surface(
@@ -583,7 +585,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                             0.0 -> "×0"
                                             0.25 -> "×¼"
                                             0.5 -> "×½"
-                                            1.0 -> "×1"
+                                            1.0 -> "—"
                                             2.0 -> "×2"
                                             4.0 -> "×4"
                                             else -> "×${multiplier}"
@@ -600,7 +602,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                 }
             }
             Text(
-                "Rojo: ×2/×4 · Verde: ×½/×¼ · Neutro: ×1/×0.",
+                "×2: rojo suave · ×4: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: neutro.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
