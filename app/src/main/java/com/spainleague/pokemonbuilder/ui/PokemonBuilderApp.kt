@@ -559,17 +559,18 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             )
                             profiles.forEach { profile ->
                                 val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
-                                // ×2/×4 rojo, ×½/×¼ verde y ×0 neutro, como en la tabla web.
-                                val isWeakness = multiplier > 1.0
-                                val isResistance = multiplier > 0.0 && multiplier < 1.0
+                                // Se resaltan exclusivamente las debilidades ×4 y resistencias ×¼,
+                                // igual que en la web. ×2, ×½, ×1 y ×0 mantienen el estilo neutro.
+                                val isExtremeWeakness = multiplier == 4.0
+                                val isExtremeResistance = multiplier == 0.25
                                 val cellColor = when {
-                                    isWeakness -> if (multiplier >= 4.0) Color(0xFFFFD6D6) else Color(0xFFFFE7E7)
-                                    isResistance -> if (multiplier <= 0.25) Color(0xFFD8F3DC) else Color(0xFFE8F5E9)
+                                    isExtremeWeakness -> Color(0xFFFFD6D6)
+                                    isExtremeResistance -> Color(0xFFD8F3DC)
                                     else -> MaterialTheme.colorScheme.surfaceVariant
                                 }
                                 val labelColor = when {
-                                    isWeakness -> Color(0xFF9B1C1C)
-                                    isResistance -> Color(0xFF176B36)
+                                    isExtremeWeakness -> Color(0xFF9B1C1C)
+                                    isExtremeResistance -> Color(0xFF176B36)
                                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                                 }
                                 Surface(
