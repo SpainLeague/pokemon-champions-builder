@@ -874,7 +874,7 @@ private fun PokedexScreen(padding: PaddingValues) {
 }
 
 private fun parsePokemonType(value: String): PokemonType? = when (
-    value.uppercase().replace("É", "E").replace("Á", "A").replace("Í", "I")
+    value.uppercase().replace("É", "E").replace("Á", "A").replace("Í", "I").replace("Í", "I")
 ) {
     "NORMAL" -> PokemonType.NORMAL
     "FUEGO", "FIRE" -> PokemonType.FIRE
