@@ -30,16 +30,12 @@ android {
         signingConfigs {
             create("stable") {
                 storeFile = file(signingStorePath!!)
-                storePassword = signingStorePassword
-                keyAlias = signingKeyAlias
-                keyPassword = signingKeyPassword
+                storePassword = signingStorePassword!!
+                keyAlias = signingKeyAlias!!
+                keyPassword = signingKeyPassword!!
             }
         }
         buildTypes.getByName("debug").signingConfig = signingConfigs.getByName("stable")
-    } else {
-        throw GradleException(
-            "Falta configurar la firma estable: ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS y ANDROID_KEY_PASSWORD."
-        )
     }
 
     buildFeatures { compose = true }
