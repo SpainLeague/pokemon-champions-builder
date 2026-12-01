@@ -41,13 +41,13 @@ Cross-check: https://www.serebii.net/pokemonchampions/rankedbattle/regulationm-d
 
 ## M-D additions represented in the current policy
 
-The current policy contains the user-requested confirmed entries:
+The offline Android catalog now contains the nine publicly named M-D form records:
 - Heatran and Mega Heatran;
 - Dondozo;
 - Tatsugiri Curly, Droopy and Stretchy forms;
 - the three corresponding Mega Tatsugiri forms.
 
-These are the nine form records currently represented in the policy. They are **not** claimed to be the complete M-D additions. The official announcement states 24 new Pokémon and four Mega Evolutions; the remaining entries must be verified against the in-game roster before importing them.
+These nine records are included in the selectable catalog. Their identity, types and reference base stats are sourced from the pinned PokéPC Dataset snapshot; Mega Heatran's Water Compaction and Mega Tatsugiri's new entry-triggered Special Attack boost are recorded from current M-D reporting. The nine new forms' Champions-specific learnsets are not yet verified, so the move lists remain empty rather than being filled with main-series guesses. They can be added to teams and viewed in the Pokédex, but their move pickers remain incomplete. They are **not** claimed to be the complete M-D additions. The official announcement states 24 new Pokémon and four Mega Evolutions; the remaining entries must be verified against the in-game roster before importing them.
 
 ## Import acceptance checks
 
