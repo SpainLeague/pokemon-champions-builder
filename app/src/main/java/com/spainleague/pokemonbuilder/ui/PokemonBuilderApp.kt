@@ -522,7 +522,12 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             ) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Tipo", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
+                        Text(
+                            "Tipo",
+                            modifier = Modifier.width(92.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
                         slots.forEach { slot ->
                             val form = slot.formId?.let { formsById[it] }
                             if (form != null) {
@@ -531,8 +536,18 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                 Spacer(Modifier.width(54.dp).height(48.dp))
                             }
                         }
-                        Text("Debilidades", modifier = Modifier.width(76.dp), style = MaterialTheme.typography.labelMedium)
-                        Text("Resistencias", modifier = Modifier.width(76.dp), style = MaterialTheme.typography.labelMedium)
+                        Text(
+                            "Debilidades",
+                            modifier = Modifier.width(76.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                        Text(
+                            "Resistencias",
+                            modifier = Modifier.width(76.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
                     }
                     PokemonType.entries.forEach { attackType ->
                         Row(
