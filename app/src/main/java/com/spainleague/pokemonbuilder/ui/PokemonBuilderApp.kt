@@ -616,26 +616,42 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
-                                color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.surfaceVariant else Color(0xFFFFE0E0),
+                                color = when {
+                                    teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
+                                    teamSummary.weakTo.size >= 3 -> Color(0xFFFFB8B8)
+                                    else -> Color(0xFFFFE0E0)
+                                },
                                 shape = RoundedCornerShape(6.dp)
                             ) {
                                 Text(
                                     teamSummary.weakTo.size.toString(),
                                     modifier = Modifier.padding(vertical = 5.dp),
-                                    color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9B1C1C),
+                                    color = when {
+                                        teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.onSurfaceVariant
+                                        teamSummary.weakTo.size >= 3 -> Color(0xFF8F1010)
+                                        else -> Color(0xFF9B1C1C)
+                                    },
                                     style = MaterialTheme.typography.bodyMedium,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                             }
                             Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
-                                color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.surfaceVariant else Color(0xFFE2F2E5),
+                                color = when {
+                                    teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
+                                    teamSummary.resist.size >= 3 -> Color(0xFFB7E4C7)
+                                    else -> Color(0xFFE2F2E5)
+                                },
                                 shape = RoundedCornerShape(6.dp)
                             ) {
                                 Text(
                                     teamSummary.resist.size.toString(),
                                     modifier = Modifier.padding(vertical = 5.dp),
-                                    color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF286B3B),
+                                    color = when {
+                                        teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.onSurfaceVariant
+                                        teamSummary.resist.size >= 3 -> Color(0xFF145C2E)
+                                        else -> Color(0xFF286B3B)
+                                    },
                                     style = MaterialTheme.typography.bodyMedium,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
