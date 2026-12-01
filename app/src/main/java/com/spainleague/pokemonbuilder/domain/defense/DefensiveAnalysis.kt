@@ -28,7 +28,8 @@ data class TeamTypeSummary(
     val attackType: PokemonType,
     val weakTo: List<String>,
     val resist: List<String>,
-    val immune: List<String>
+    val immune: List<String>,
+    val redirects: List<String>
 )
 
 object DefensiveAnalysis {
@@ -75,7 +76,10 @@ object DefensiveAnalysis {
                 attackType = attackType,
                 weakTo = matchups.filter { it.second > 1.0 }.map { it.first },
                 resist = matchups.filter { it.second > 0.0 && it.second <= 0.5 }.map { it.first },
-                immune = matchups.filter { it.second == 0.0 }.map { it.first }
+                immune = matchups.filter { it.second == 0.0 }.map { it.first },
+                redirects = team.filter { profile ->
+                    attackType in DefensiveAbilityCatalog.effectFor(profile.abilityId).redirectsTypes
+                }.map { it.displayName }
             )
         }
 }
