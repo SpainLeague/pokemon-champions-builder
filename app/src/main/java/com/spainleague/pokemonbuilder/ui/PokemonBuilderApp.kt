@@ -1593,13 +1593,14 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     detailFormId?.let { formId ->
         PokemonDetailDialog(
             formId = formId,
+            languageMode = languageMode,
             onDismiss = { detailFormId = null }
         )
     }
 }
 
 @Composable
-private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
+private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val dao = remember { DatabaseProvider.get(context).pokemonCatalogDao() }
     val form by remember(formId) { dao.observeForm(formId) }.collectAsState(initial = null)
