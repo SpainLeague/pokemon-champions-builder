@@ -64,11 +64,9 @@ object SpriteUrlResolver {
             sprites.keys().asSequence().firstOrNull { normalize(it) == wanted }
                 ?.let { sprites.optString(it).takeIf(String::isNotBlank) }
         }
-        val fallbackName = if (form.isMega) {
-            form.nameEn.removePrefix("Mega ").removePrefix("mega ") + "-mega"
-        } else {
-            form.spriteKey.ifBlank { form.nameEn }
-        }
+        // Stable catalog IDs preserve unusual form ordering such as Mega Absol Z.
+        // Building the slug from a translated display name can produce a nonexistent asset.
+        val fallbackName = form.spriteKey.ifBlank { form.formId.ifBlank { form.nameEn } }
         val fallback = "https://play.pokemonshowdown.com/sprites/dex/${slug(fallbackName)}.png"
         return listOfNotNull(mapped, fallback).distinct()
     }
@@ -89,8 +87,7 @@ object SpriteUrlResolver {
         } else {
             "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$itemSlug.png"
         }
-        val fallback = if (isMegaStone) null else
-            "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
+        val fallback = "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
         return listOfNotNull(primary, fallback).distinct()
     }
 }
