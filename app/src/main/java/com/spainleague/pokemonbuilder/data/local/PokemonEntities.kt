@@ -71,3 +71,25 @@ data class FormRegulationEntity(
     val formId: String,
     val regulationId: String
 )
+
+@Entity(
+    tableName = "form_abilities",
+    primaryKeys = ["formId", "abilityId"],
+    indices = [Index("abilityId")]
+)
+data class FormAbilityEntity(
+    val formId: String,
+    val abilityId: String,
+    val slot: Int
+)
+
+@Entity(
+    tableName = "form_moves",
+    primaryKeys = ["formId", "moveId"],
+    indices = [Index("moveId")]
+)
+data class FormMoveEntity(
+    val formId: String,
+    val moveId: String,
+    val isTransferOnly: Boolean = false
+)
