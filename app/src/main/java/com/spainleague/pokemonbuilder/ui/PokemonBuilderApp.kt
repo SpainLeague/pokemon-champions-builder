@@ -329,7 +329,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             nickname = slot.nickname,
                             itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
                             abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
-                            natureEnglishName = slot.natureId?.replace('-', ' ')?.replaceFirstChar { it.uppercase() } ?: "Hardy",
+                            natureEnglishName = null,
                             hpEv = slot.evHp,
                             attackEv = slot.evAtk,
                             defenseEv = slot.evDef,
