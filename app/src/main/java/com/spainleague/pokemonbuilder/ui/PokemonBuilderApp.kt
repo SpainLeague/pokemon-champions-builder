@@ -1654,23 +1654,27 @@ private fun BaseStatsPanel(
 }
 
 private fun baseStatColor(value: Int): Color {
-    // De menor a mayor: rojo, naranja, amarillo, verde y turquesa.
+    // Adelanta las transiciones: los valores habituales alcanzan antes los tonos
+    // naranja, amarillo y verde; el turquesa queda reservado para valores muy altos.
     val stops = listOf(
-        Color(0xFFE53935),
-        Color(0xFFFB8C00),
-        Color(0xFFFDD835),
-        Color(0xFF43A047),
-        Color(0xFF00BFA5)
+        0 to Color(0xFFE53935),
+        45 to Color(0xFFFB8C00),
+        95 to Color(0xFFFDD835),
+        145 to Color(0xFF43A047),
+        200 to Color(0xFF00BFA5)
     )
-    val position = value.coerceIn(0, 255) / 255f * (stops.size - 1)
-    val index = position.toInt().coerceAtMost(stops.size - 2)
-    val fraction = position - index
-    val start = stops[index]
-    val end = stops[index + 1]
+    val stat = value.coerceIn(0, 255)
+    val upperIndex = stops.indexOfFirst { it.first >= stat }.let {
+        if (it == -1) stops.lastIndex else it
+    }
+    if (upperIndex == 0) return stops.first().second
+    val (lowerValue, lowerColor) = stops[upperIndex - 1]
+    val (upperValue, upperColor) = stops[upperIndex]
+    val fraction = (stat - lowerValue).toFloat() / (upperValue - lowerValue)
     return Color(
-        red = start.red + (end.red - start.red) * fraction,
-        green = start.green + (end.green - start.green) * fraction,
-        blue = start.blue + (end.blue - start.blue) * fraction,
+        red = lowerColor.red + (upperColor.red - lowerColor.red) * fraction,
+        green = lowerColor.green + (upperColor.green - lowerColor.green) * fraction,
+        blue = lowerColor.blue + (upperColor.blue - lowerColor.blue) * fraction,
         alpha = 1f
     )
 }
