@@ -71,10 +71,10 @@ object CatalogAssetImporter {
                 isMega = row.optBoolean("isMega"),
                 spriteKey = row.optString("spriteKey", formId)
             )
-            row.array("abilities").forEachIndexed { index, abilityId ->
+            row.stringArray("abilities").forEachIndexed { index, abilityId ->
                 formAbilities += FormAbilityEntity(formId, abilityId, index)
             }
-            row.array("moves").forEach { moveId ->
+            row.stringArray("moves").forEach { moveId ->
                 formMoves += FormMoveEntity(formId, moveId)
             }
             val first = REGULATION_ORDER.indexOf(introducedIn).coerceAtLeast(0)
@@ -107,6 +107,13 @@ object CatalogAssetImporter {
     private fun JSONObject.array(name: String): List<JSONObject> {
         val values = optJSONArray(name) ?: JSONArray()
         return (0 until values.length()).mapNotNull { values.optJSONObject(it) }
+    }
+
+    private fun JSONObject.stringArray(name: String): List<String> {
+        val values = optJSONArray(name) ?: JSONArray()
+        return (0 until values.length()).mapNotNull { index ->
+            values.optString(index).takeIf { it.isNotBlank() && it != "null" }
+        }
     }
 
     private fun JSONObject.nullableString(name: String): String? =
