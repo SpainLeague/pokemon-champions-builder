@@ -60,12 +60,12 @@ class DefensiveAnalysisTest {
         )
         assertEquals(
             0.5,
-            DefensiveAnalysis.multiplier(profile, IncomingMove(PokemonType.FIGHTING, DamageCategory.PHYSICAL)),
+            DefensiveAnalysis.multiplier(profile, IncomingMove(PokemonType.WATER, DamageCategory.PHYSICAL)),
             0.0
         )
         assertEquals(
             1.0,
-            DefensiveAnalysis.multiplier(profile, IncomingMove(PokemonType.FIGHTING, DamageCategory.SPECIAL)),
+            DefensiveAnalysis.multiplier(profile, IncomingMove(PokemonType.WATER, DamageCategory.SPECIAL)),
             0.0
         )
     }
