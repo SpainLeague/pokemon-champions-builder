@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -604,37 +605,42 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                // Distribuye las 8 columnas fijas y las seis columnas de Pokémon
+                // dentro del ancho disponible, sin desplazamiento horizontal.
+                val typeColumnWidth = 56.dp
+                val summaryColumnWidth = 38.dp
+                val pokemonColumnWidth = ((maxWidth - typeColumnWidth - summaryColumnWidth * 2) / 6)
+                    .coerceIn(25.dp, 54.dp)
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             "Tipo",
-                            modifier = Modifier.width(92.dp),
-                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.width(typeColumnWidth),
+                            style = MaterialTheme.typography.labelSmall,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
                         slots.forEach { slot ->
                             val form = slot.formId?.let { formsById[it] }
                             if (form != null) {
-                                PokemonSprite(form, Modifier.width(54.dp).height(48.dp).padding(horizontal = 2.dp))
+                                PokemonSprite(form, Modifier.width(pokemonColumnWidth).height(36.dp).padding(horizontal = 1.dp))
                             } else {
-                                Spacer(Modifier.width(54.dp).height(48.dp))
+                                Spacer(Modifier.width(pokemonColumnWidth).height(36.dp))
                             }
                         }
                         Text(
-                            "Debilidades",
-                            modifier = Modifier.width(76.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                            "Deb.",
+                            modifier = Modifier.width(summaryColumnWidth),
+                            style = MaterialTheme.typography.labelSmall,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            maxLines = 1
                         )
                         Text(
-                            "Resistencias",
-                            modifier = Modifier.width(76.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                            "Res.",
+                            modifier = Modifier.width(summaryColumnWidth),
+                            style = MaterialTheme.typography.labelSmall,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            maxLines = 1
                         )
                     }
                     PokemonType.entries.forEach { attackType ->
@@ -642,17 +648,14 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             modifier = Modifier.padding(vertical = 2.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Box(modifier = Modifier.width(92.dp), contentAlignment = Alignment.CenterStart) {
+                            Box(modifier = Modifier.width(typeColumnWidth), contentAlignment = Alignment.CenterStart) {
                                 PokemonTypeBadge(attackType.displayNameEs, uniformSize = true)
                             }
                             slotProfiles.forEach { profile ->
                                 if (profile == null) {
-                                    // Puesto vacío: conserva su columna y deja que se rellene al elegir Pokémon.
-                                    Spacer(Modifier.width(54.dp).height(28.dp))
+                                    Spacer(Modifier.width(pokemonColumnWidth).height(28.dp))
                                 } else {
                                     val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
-                                    // Todo multiplicador superior a 1 es una debilidad (rojo).
-                                    // ×0 usa azul para diferenciarlo visualmente de ×1 (—).
                                     val isWeakness = multiplier > 1.0
                                     val isStrongWeakness = multiplier >= 3.0
                                     val isQuarterResistance = multiplier == 0.25
@@ -672,7 +675,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                                     }
                                     Surface(
-                                        modifier = Modifier.width(54.dp).padding(horizontal = 2.dp).then(
+                                        modifier = Modifier.width(pokemonColumnWidth).padding(horizontal = 1.dp).then(
                                             when {
                                                 isStrongWeakness -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFF5B0BB), RoundedCornerShape(6.dp))
                                                 isQuarterResistance -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF95D5AA), RoundedCornerShape(6.dp))
@@ -698,14 +701,15 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                             modifier = Modifier.padding(vertical = 5.dp),
                                             color = labelColor,
                                             style = MaterialTheme.typography.labelSmall,
-                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                            maxLines = 1
                                         )
                                     }
                                 }
                             }
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Surface(
-                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
+                                modifier = Modifier.width(summaryColumnWidth).padding(horizontal = 2.dp, vertical = 3.dp).then(
                                     if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
                                 ),
                                 color = when {
@@ -723,12 +727,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                         teamSummary.weakTo.size >= 3 -> Color.White
                                         else -> if (isDarkTheme) Color(0xFFFFD6DD) else Color(0xFF9B1C1C)
                                     },
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = MaterialTheme.typography.labelSmall,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                             }
                             Surface(
-                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
+                                modifier = Modifier.width(summaryColumnWidth).padding(horizontal = 2.dp, vertical = 3.dp).then(
                                     if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
                                 ),
                                 color = when {
@@ -746,7 +750,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                         teamSummary.resist.size >= 3 -> Color.White
                                         else -> if (isDarkTheme) Color(0xFFC5E8D0) else Color(0xFF286B3B)
                                     },
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = MaterialTheme.typography.labelSmall,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                             }
@@ -1868,12 +1872,12 @@ private fun PokemonTypeBadge(type: String, uniformSize: Boolean = false) {
         if (uniformSize) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.width(88.dp).height(28.dp).padding(horizontal = 3.dp)
+                modifier = Modifier.width(56.dp).height(24.dp).padding(horizontal = 2.dp)
             ) {
                 Text(
                     label,
                     modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 9.sp),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     maxLines = 1
                 )
