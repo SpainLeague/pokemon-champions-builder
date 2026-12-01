@@ -1,0 +1,92 @@
+package com.spainleague.pokemonbuilder.domain.defense
+
+data class AbilityEffect(
+    val immuneTo: Set<PokemonType> = emptySet(),
+    val typeDamageMultipliers: Map<PokemonType, Double> = emptyMap(),
+    val superEffectiveDamageMultiplier: Double = 1.0,
+    val physicalDamageMultiplier: Double = 1.0,
+    val specialDamageMultiplier: Double = 1.0,
+    val contactDamageMultiplier: Double = 1.0,
+    val soundDamageMultiplier: Double = 1.0,
+    val soundMoveImmunity: Boolean = false,
+    val bulletMoveImmunity: Boolean = false,
+    val powderMoveImmunity: Boolean = false,
+    val weatherDamageImmunity: Boolean = false,
+    val wonderGuard: Boolean = false
+)
+
+object DefensiveAbilityCatalog {
+    private val effects = mapOf(
+        "levitate" to AbilityEffect(immuneTo = setOf(PokemonType.GROUND)),
+        "flash-fire" to AbilityEffect(immuneTo = setOf(PokemonType.FIRE)),
+        "water-absorb" to AbilityEffect(immuneTo = setOf(PokemonType.WATER)),
+        "volt-absorb" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC)),
+        "motor-drive" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC)),
+        "lightning-rod" to AbilityEffect(immuneTo = setOf(PokemonType.ELECTRIC)),
+        "storm-drain" to AbilityEffect(immuneTo = setOf(PokemonType.WATER)),
+        "sap-sipper" to AbilityEffect(immuneTo = setOf(PokemonType.GRASS)),
+        "dry-skin" to AbilityEffect(
+            immuneTo = setOf(PokemonType.WATER),
+            typeDamageMultipliers = mapOf(PokemonType.FIRE to 1.25)
+        ),
+        "well-baked-body" to AbilityEffect(immuneTo = setOf(PokemonType.FIRE)),
+        "earth-eater" to AbilityEffect(immuneTo = setOf(PokemonType.GROUND)),
+        "thick-fat" to AbilityEffect(
+            typeDamageMultipliers = mapOf(PokemonType.FIRE to 0.5, PokemonType.ICE to 0.5)
+        ),
+        "heatproof" to AbilityEffect(typeDamageMultipliers = mapOf(PokemonType.FIRE to 0.5)),
+        "filter" to AbilityEffect(superEffectiveDamageMultiplier = 0.75),
+        "solid-rock" to AbilityEffect(superEffectiveDamageMultiplier = 0.75),
+        "prism-armor" to AbilityEffect(superEffectiveDamageMultiplier = 0.75),
+        "purifying-salt" to AbilityEffect(typeDamageMultipliers = mapOf(PokemonType.GHOST to 0.5)),
+        "fluffy" to AbilityEffect(
+            typeDamageMultipliers = mapOf(PokemonType.FIRE to 2.0),
+            contactDamageMultiplier = 0.5
+        ),
+        "fur-coat" to AbilityEffect(physicalDamageMultiplier = 0.5),
+        "ice-scales" to AbilityEffect(specialDamageMultiplier = 0.5),
+        "punk-rock" to AbilityEffect(soundDamageMultiplier = 0.5),
+        "soundproof" to AbilityEffect(soundMoveImmunity = true),
+        "bulletproof" to AbilityEffect(bulletMoveImmunity = true),
+        "overcoat" to AbilityEffect(powderMoveImmunity = true, weatherDamageImmunity = true),
+        "multiscale" to AbilityEffect(),
+        "shadow-shield" to AbilityEffect(),
+        "wonder-guard" to AbilityEffect(wonderGuard = true)
+    )
+
+    private val aliases = mapOf(
+        "levitación" to "levitate",
+        "absorbe fuego" to "flash-fire",
+        "absorbe agua" to "water-absorb",
+        "absorbe electricidad" to "volt-absorb",
+        "electromotor" to "motor-drive",
+        "pararrayos" to "lightning-rod",
+        "colector" to "storm-drain",
+        " herbívoro" to "sap-sipper",
+        "piel seca" to "dry-skin",
+        "cuerpo horneado" to "well-baked-body",
+        "tragatierra" to "earth-eater",
+        "sebo" to "thick-fat",
+        " filtro" to "filter",
+        "terrafirme" to "solid-rock",
+        "armadura prisma" to "prism-armor",
+        "sal purificadora" to "purifying-salt",
+        "peluche" to "fluffy",
+        "manto níveo" to "ice-scales",
+        "insonorizar" to "soundproof",
+        "antibalas" to "bulletproof",
+        "funda" to "overcoat",
+        "superguarda" to "wonder-guard"
+    )
+
+    fun effectFor(abilityIdOrName: String?): AbilityEffect {
+        if (abilityIdOrName.isNullOrBlank()) return AbilityEffect()
+        val key = abilityIdOrName.trim().lowercase()
+            .replace(" ", "-")
+            .replace("_", "-")
+        val canonical = aliases[abilityIdOrName.trim().lowercase()]
+            ?: aliases[key]
+            ?: key
+        return effects[canonical] ?: AbilityEffect()
+    }
+}
