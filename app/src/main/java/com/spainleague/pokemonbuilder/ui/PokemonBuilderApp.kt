@@ -61,6 +61,7 @@ import com.spainleague.pokemonbuilder.domain.defense.PokemonType
 import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
 import com.spainleague.pokemonbuilder.domain.team.RecommendationEngine
 import com.spainleague.pokemonbuilder.domain.team.ShowdownExporter
+import com.spainleague.pokemonbuilder.domain.team.ShowdownImporter
 import com.spainleague.pokemonbuilder.domain.team.ShowdownPokemonSet
 import com.spainleague.pokemonbuilder.domain.team.TeamLegalityValidator
 import com.spainleague.pokemonbuilder.domain.team.TeamMemberSelection
@@ -258,6 +259,9 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     var moveNumber by remember { mutableIntStateOf(1) }
     var showExportDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
+    var showImportDialog by remember { mutableStateOf(false) }
+    var importText by remember { mutableStateOf("") }
+    var importMessage by remember { mutableStateOf<String?>(null) }
     val clipboard = LocalClipboardManager.current
     var nameDraft by remember(teamWithSlots?.team?.id) {
         mutableStateOf(teamWithSlots?.team?.name.orEmpty())
@@ -393,6 +397,10 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             },
             modifier = Modifier.fillMaxWidth()
         ) { Text("Exportar a Showdown") }
+        OutlinedButton(
+            onClick = { importMessage = null; showImportDialog = true },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Importar desde Showdown") }
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -532,6 +540,130 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                 }
             }
         }
+    }
+
+    if (showImportDialog) {
+        AlertDialog(
+            onDismissRequest = { showImportDialog = false },
+            title = { Text("Importar equipo de Showdown") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Pega el equipo en formato Showdown. Se importan Pokémon, habilidad, objeto y movimientos; no se importan EV ni naturaleza.")
+                    OutlinedTextField(
+                        value = importText,
+                        onValueChange = { importText = it },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp, max = 420.dp),
+                        label = { Text("Equipo Showdown") }
+                    )
+                    importMessage?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val parsed = ShowdownImporter.parse(importText)
+                    if (parsed.isEmpty()) {
+                        importMessage = "No se han encontrado Pokémon en el texto."
+                    } else if (parsed.size > 6) {
+                        importMessage = "El equipo contiene ${parsed.size} Pokémon; el máximo es seis."
+                    } else {
+                        scope.launch {
+                            val allItems = catalog.observeItems().first()
+                            val allFormsForImport = catalog.observeForms("M-D", null, null).first()
+                            fun normalize(value: String): String = java.text.Normalizer
+                                .normalize(value, java.text.Normalizer.Form.NFD)
+                                .replace("\\p{Mn}+".toRegex(), "")
+                                .lowercase()
+                                .replace("[^a-z0-9]+".toRegex(), "")
+                            val importedSlots = mutableListOf<TeamSlotEntity>()
+                            val errors = mutableListOf<String>()
+                            parsed.forEach { set ->
+                                val exactForm = allFormsForImport.firstOrNull { form ->
+                                    normalize(form.nameEn) == normalize(set.headerName) ||
+                                        normalize(form.nameEs) == normalize(set.headerName) ||
+                                        normalize(form.formId) == normalize(set.headerName)
+                                }
+                                val nicknameMatch = Regex("^(.*?)\\s+\\((.+)\\)$").matchEntire(set.headerName)
+                                val speciesName = nicknameMatch?.groupValues?.get(2) ?: set.headerName
+                                val form = exactForm ?: allFormsForImport.firstOrNull { candidate ->
+                                    normalize(candidate.nameEn) == normalize(speciesName) ||
+                                        normalize(candidate.nameEs) == normalize(speciesName) ||
+                                        normalize(candidate.formId) == normalize(speciesName)
+                                }
+                                if (form == null) {
+                                    errors += "No se reconoce el Pokémon: ${set.headerName}"
+                                } else {
+                                    val abilities = catalog.observeAbilitiesForForm(form.formId).first()
+                                    val ability = set.abilityName?.let { requested ->
+                                        abilities.firstOrNull {
+                                            normalize(it.nameEn) == normalize(requested) ||
+                                                normalize(it.nameEs) == normalize(requested) ||
+                                                normalize(it.abilityId) == normalize(requested)
+                                        }
+                                    } ?: abilities.firstOrNull()
+                                    if (set.abilityName != null && ability == null) {
+                                        errors += "Habilidad no reconocida para ${form.nameEs}: ${set.abilityName}"
+                                    }
+                                    val item = set.itemName?.let { requested ->
+                                        allItems.firstOrNull {
+                                            normalize(it.nameEn) == normalize(requested) ||
+                                                normalize(it.nameEs) == normalize(requested) ||
+                                                normalize(it.itemId) == normalize(requested)
+                                        }
+                                    }
+                                    if (set.itemName != null && item == null) {
+                                        errors += "Objeto no reconocido: ${set.itemName}"
+                                    }
+                                    val availableMoves = catalog.observeMovesForForm(form.formId).first()
+                                    val selectedMoves = set.moves.mapNotNull { requested ->
+                                        availableMoves.firstOrNull {
+                                            normalize(it.nameEn) == normalize(requested) ||
+                                                normalize(it.nameEs) == normalize(requested) ||
+                                                normalize(it.moveId) == normalize(requested)
+                                        }?.moveId
+                                    }.take(4)
+                                    set.moves.filter { requested ->
+                                        availableMoves.none {
+                                            normalize(it.nameEn) == normalize(requested) ||
+                                                normalize(it.nameEs) == normalize(requested) ||
+                                                normalize(it.moveId) == normalize(requested)
+                                        }
+                                    }.forEach { errors += "Movimiento no reconocido para ${form.nameEs}: $it" }
+                                    val index = importedSlots.size
+                                    importedSlots += TeamSlotEntity(
+                                        teamId = teamId,
+                                        slotIndex = index,
+                                        formId = form.formId,
+                                        nickname = nicknameMatch?.groupValues?.get(1),
+                                        abilityId = ability?.abilityId,
+                                        itemId = item?.itemId,
+                                        move1Id = selectedMoves.getOrNull(0),
+                                        move2Id = selectedMoves.getOrNull(1),
+                                        move3Id = selectedMoves.getOrNull(2),
+                                        move4Id = selectedMoves.getOrNull(3)
+                                    )
+                                }
+                            }
+                            if (importedSlots.isNotEmpty()) {
+                                val completeSlots = (0 until 6).map { index ->
+                                    importedSlots.getOrNull(index)
+                                        ?: TeamSlotEntity(teamId = teamId, slotIndex = index)
+                                }
+                                dao.saveTeam(team.copy(updatedAtEpochMs = System.currentTimeMillis()), completeSlots)
+                            }
+                            if (errors.isEmpty()) {
+                                importText = ""
+                                showImportDialog = false
+                            } else {
+                                importMessage = errors.take(8).joinToString("\\n")
+                            }
+                        }
+                    }
+                }) { Text("Importar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showImportDialog = false }) { Text("Cancelar") }
+            }
+        )
     }
 
     if (showExportDialog) {
