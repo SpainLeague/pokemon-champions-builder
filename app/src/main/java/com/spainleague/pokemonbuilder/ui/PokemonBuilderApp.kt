@@ -127,6 +127,7 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val scope = rememberCoroutineScope()
     var showCreateDialog by remember { mutableStateOf(false) }
     var teamName by remember { mutableStateOf("") }
+    var teamToDelete by remember { mutableStateOf<TeamWithSlots?>(null) }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
@@ -156,11 +157,49 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text("Abrir constructor", style = MaterialTheme.typography.labelLarge)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = {
+                                    val now = System.currentTimeMillis()
+                                    scope.launch {
+                                        dao.saveTeam(
+                                            TeamEntity(
+                                                name = "${team.team.name} (copia)",
+                                                createdAtEpochMs = now,
+                                                updatedAtEpochMs = now,
+                                                regulationId = team.team.regulationId
+                                            ),
+                                            team.slots.sortedBy { it.slotIndex }.mapIndexed { index, slot ->
+                                                slot.copy(teamId = 0L, slotIndex = index)
+                                            }
+                                        )
+                                    }
+                                }) { Text("Duplicar") }
+                                TextButton(onClick = { teamToDelete = team }) {
+                                    Text("Eliminar")
+                                }
+                            }
                         }
                     }
                 }
             }
         }
+    }
+
+    teamToDelete?.let { deleting ->
+        AlertDialog(
+            onDismissRequest = { teamToDelete = null },
+            title = { Text("Eliminar equipo") },
+            text = { Text("¿Quieres eliminar «${deleting.team.name}»? Esta acción no se puede deshacer.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch { dao.deleteTeam(deleting.team.id) }
+                    teamToDelete = null
+                }) { Text("Eliminar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { teamToDelete = null }) { Text("Cancelar") }
+            }
+        )
     }
 
     if (showCreateDialog) {
@@ -211,6 +250,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     var search by remember { mutableStateOf("") }
     var selectingType by remember { mutableStateOf<String?>(null) }
+    var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
     var itemSlot by remember { mutableIntStateOf(-1) }
@@ -229,6 +269,14 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
         search = search.trim().takeIf { it.isNotEmpty() },
         type = selectingType
     ).collectAsState(initial = emptyList())
+    val sortedEligibleForms = remember(eligibleForms, sortMode) {
+        when (sortMode) {
+            "name" -> eligibleForms.sortedBy { it.nameEs }
+            "hp" -> eligibleForms.sortedByDescending { it.hp }
+            "speed" -> eligibleForms.sortedByDescending { it.speed }
+            else -> eligibleForms
+        }
+    }
     val formsById = allForms.associateBy { it.formId }
 
     fun persist(updatedTeam: TeamEntity, updatedSlots: List<TeamSlotEntity>) {
@@ -542,8 +590,18 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             )
                         }
                     }
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        item { Text("Ordenar:", modifier = Modifier.padding(vertical = 8.dp)) }
+                        items(listOf("dex" to "N.º", "name" to "Nombre", "hp" to "PS", "speed" to "Velocidad")) { option ->
+                            FilterChip(
+                                selected = sortMode == option.first,
+                                onClick = { sortMode = option.first },
+                                label = { Text(option.second) }
+                            )
+                        }
+                    }
                     LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                        items(eligibleForms, key = { it.formId }) { form ->
+                        items(sortedEligibleForms, key = { it.formId }) { form ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().clickable {
                                     val updated = slots.map { slot ->
@@ -894,11 +952,20 @@ private fun PokedexScreen(padding: PaddingValues) {
     val regulation by settings.activeRegulation.collectAsState(initial = "M-C")
     var search by remember { mutableStateOf("") }
     var selectedType by remember { mutableStateOf<String?>(null) }
+    var sortMode by remember { mutableStateOf("dex") }
     val forms by database.pokemonCatalogDao().observeForms(
         regulation = regulation,
         search = search.trim().takeIf { it.isNotEmpty() },
         type = selectedType
     ).collectAsState(initial = emptyList())
+    val sortedForms = remember(forms, sortMode) {
+        when (sortMode) {
+            "name" -> forms.sortedBy { it.nameEs }
+            "hp" -> forms.sortedByDescending { it.hp }
+            "speed" -> forms.sortedByDescending { it.speed }
+            else -> forms
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
@@ -937,6 +1004,16 @@ private fun PokedexScreen(padding: PaddingValues) {
                 )
             }
         }
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            item { Text("Ordenar:", modifier = Modifier.padding(vertical = 8.dp)) }
+            items(listOf("dex" to "N.º", "name" to "Nombre", "hp" to "PS", "speed" to "Velocidad")) { option ->
+                FilterChip(
+                    selected = sortMode == option.first,
+                    onClick = { sortMode = option.first },
+                    label = { Text(option.second) }
+                )
+            }
+        }
         Text(
             "Regulación de consulta: $regulation",
             style = MaterialTheme.typography.labelLarge,
@@ -953,7 +1030,7 @@ private fun PokedexScreen(padding: PaddingValues) {
             )
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(forms, key = { it.formId }) { form ->
+                items(sortedForms, key = { it.formId }) { form ->
                     Card(modifier = Modifier.fillMaxWidth().clickable { detailFormId = form.formId }) {
                         Row(
                             Modifier.padding(14.dp),
