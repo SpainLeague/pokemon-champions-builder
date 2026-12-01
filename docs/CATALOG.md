@@ -2,9 +2,9 @@
 
 ## Current import
 
-The first generated offline snapshot is now committed: **477 candidate form records, 217 abilities, 512 usable moves and 166 items**. These counts describe the source snapshot, not the number of unique legal team choices.
+The generated offline snapshot now contains: **486 candidate form records, 219 abilities, 512 usable moves and 168 items**. These counts describe the source snapshot, not the number of unique legal team choices.
 
-The app's catalog is generated locally during development by `tools/import_champions_catalog.py`.
+The app's catalog is generated locally during development by `tools/import_champions_catalog.py`. The importer appends the nine confirmed M-D forms reproducibly, preserving stable source IDs.
 The Android app will read the generated `app/src/main/assets/catalog/champions-catalog.json`; it will not call any catalog API at runtime.
 
 The first source snapshot is pinned to PokéPC Dataset commit `f2cd0720d69da414690f33db89685c283a5da4a3` (MIT). Its raw reference files and the complete MIT license text are retained under `app/src/main/assets/catalog/source/`.
@@ -15,7 +15,7 @@ Attribution: **PokéPC Dataset — https://github.com/pokepc/dataset (MIT)**. Th
 
 - The pinned source roster is an M-C snapshot containing 477 candidate form IDs. Its granularity differs from other community roster counts (for example, Pokéos currently reports 402 for M-D), so it is not automatically considered the final selectable pool.
 - The script imports only source-listed forms and preserves each form ID. Cosmetic and gender variants remain explicitly flagged by their source metadata in the generation process; they must be reconciled before they are exposed as separate team slots.
-- M-D is not complete in this source snapshot. Heatran, Mega Heatran, Dondozo and the three Tatsugiri forms plus their Mega forms are recorded as pending, not silently fabricated as complete Pokémon records.
+- The nine publicly confirmed M-D forms are now included as selectable records: Heatran, Mega Heatran, Dondozo, Tatsugiri Curly/Droopy/Stretchy and their three Mega forms. Their types and reference stats come from the pinned PokéPC source; Champions-specific learnsets are currently empty and explicitly unverified.
 - The official M-D announcement says 24 newly available Pokémon and four Mega Evolutions, and directs players to in-game Recruit → Recruit Pokémon → Roster Info for the full list.
 - No imported roster entry is marked as fully verified until it has been checked against the in-game roster and Champions-specific battle data.
 - The MIT license and upstream credits are preserved. MIT covers the source repository's licensed material; it does not grant rights to Pokémon trademarks, characters or other franchise IP. Keep the app private unless redistribution rights are reviewed.
