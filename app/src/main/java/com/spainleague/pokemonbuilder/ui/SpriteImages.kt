@@ -74,11 +74,13 @@ object SpriteUrlResolver {
     }
 
     fun itemUrls(context: Context, item: PokemonItemEntity): List<String> {
-        val stones = manifest(context).optJSONObject("megaStones") ?: JSONObject()
+        val root = manifest(context)
+        val regularItems = root.optJSONObject("items") ?: JSONObject()
+        val stones = root.optJSONObject("megaStones") ?: JSONObject()
         val keys = listOf(item.itemId, item.nameEn, item.nameEs)
         val mapped = keys.firstNotNullOfOrNull { key ->
-            val wanted = slug(key)
-            stones.optString(wanted).takeIf(String::isNotBlank)
+            regularItems.optString(key).takeIf(String::isNotBlank)
+                ?: stones.optString(slug(key)).takeIf(String::isNotBlank)
         }
         val itemSlug = slug(item.nameEn.ifBlank { item.itemId })
         val isMegaStone = itemSlug.endsWith("ite")
