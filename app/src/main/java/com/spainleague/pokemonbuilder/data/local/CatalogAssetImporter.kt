@@ -5,11 +5,10 @@ import androidx.room.withTransaction
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Imports the bundled catalog once. The app does not contact the data source at runtime. */
+/** Refreshes the bundled catalog idempotently. The app does not contact the data source at runtime. */
 object CatalogAssetImporter {
-    suspend fun importIfEmpty(context: Context, database: PokemonBuilderDatabase) {
+    suspend fun importCatalog(context: Context, database: PokemonBuilderDatabase) {
         val dao = database.pokemonCatalogDao()
-        if (dao.countForms() > 0) return
 
         val source = context.assets.open("catalog/champions-catalog.json")
             .bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -84,6 +83,11 @@ object CatalogAssetImporter {
         }
 
         database.withTransaction {
+            // Replace catalog relationships on every launch so new regulation data is picked up
+            // even when a previous app version already populated Room.
+            dao.clearFormAbilities()
+            dao.clearFormMoves()
+            dao.clearFormRegulations()
             dao.insertRegulations(
                 listOf(
                     RegulationEntity("M-A", "Regulación M-A", null, null),
