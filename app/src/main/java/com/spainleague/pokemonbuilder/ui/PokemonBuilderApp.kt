@@ -523,8 +523,8 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                 PokemonSprite(form, Modifier.width(54.dp).height(48.dp).padding(horizontal = 2.dp))
                             }
                         }
-                        Text("Débiles", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
-                        Text("Resisten", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
+                        Text("Debilidades", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
+                        Text("Resistencias", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
                     }
                     PokemonType.entries.forEach { attackType ->
                         Row(
