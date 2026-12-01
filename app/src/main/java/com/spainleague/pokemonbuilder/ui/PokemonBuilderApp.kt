@@ -770,7 +770,7 @@ private fun MovePickerDialog(
                     }
                 }
                 if (moves.isEmpty()) {
-                    item { Text("No hay movimientos importados para esta forma.") }
+                    item { Text("El catálogo aún no contiene movimientos verificados para esta forma.") }
                 }
             }
         },
@@ -1052,7 +1052,7 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                     }
                     item { Text("Movimientos disponibles", style = MaterialTheme.typography.titleMedium) }
                     if (moves.isEmpty()) {
-                        item { Text("No hay movimientos registrados para esta forma.") }
+                        item { Text("El catálogo aún no contiene movimientos verificados para esta forma.") }
                     } else {
                         items(moves, key = { it.moveId }) { move ->
                             Text(
