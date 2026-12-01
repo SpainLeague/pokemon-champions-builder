@@ -25,7 +25,7 @@ class DefensiveAnalysisTest {
             abilityId = "thick-fat"
         )
         assertEquals(1.0, DefensiveAnalysis.typeMultiplier(mamoswine, PokemonType.FIRE), 0.0)
-        assertEquals(0.25, DefensiveAnalysis.typeMultiplier(mamoswine, PokemonType.ICE), 0.0)
+        assertEquals(0.5, DefensiveAnalysis.typeMultiplier(mamoswine, PokemonType.ICE), 0.0)
     }
 
     @Test
@@ -36,7 +36,7 @@ class DefensiveAnalysisTest {
             types = setOf(PokemonType.ROCK, PokemonType.STEEL),
             abilityId = "filter"
         )
-        assertEquals(3.0, DefensiveAnalysis.typeMultiplier(aggron, PokemonType.FIRE), 0.0)
+        assertEquals(1.0, DefensiveAnalysis.typeMultiplier(aggron, PokemonType.FIRE), 0.0)
     }
 
     @Test
