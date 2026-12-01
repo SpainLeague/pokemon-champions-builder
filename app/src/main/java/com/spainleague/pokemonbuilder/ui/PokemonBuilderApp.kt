@@ -604,26 +604,29 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
                                     // Todo multiplicador superior a 1 es una debilidad (rojo).
                                     // ×0 usa azul para diferenciarlo visualmente de ×1 (—).
-                                    val isStrongWeakness = multiplier > 1.0
+                                    val isWeakness = multiplier > 1.0
+                                    val isStrongWeakness = multiplier >= 3.0
                                     val isQuarterResistance = multiplier == 0.25
                                     val cellColor = when {
                                         multiplier == 0.0 -> Color(0xFFDCE6F1)
-                                        isStrongWeakness -> Color(0xFFE11D48)
-                                        isQuarterResistance -> Color(0xFF16A34A)
+                                        isStrongWeakness -> Color(0xFFD94B61)
+                                        isWeakness -> Color(0xFFFFE0E0)
+                                        isQuarterResistance -> Color(0xFF278A4B)
                                         multiplier <= 0.5 -> Color(0xFFE2F2E5)
                                         else -> MaterialTheme.colorScheme.surfaceVariant
                                     }
                                     val labelColor = when {
                                         multiplier == 0.0 -> Color(0xFF27445F)
                                         isStrongWeakness || isQuarterResistance -> Color.White
+                                        isWeakness -> Color(0xFF9B1C1C)
                                         multiplier <= 0.5 -> Color(0xFF286B3B)
                                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                                     }
                                     Surface(
                                         modifier = Modifier.width(54.dp).padding(horizontal = 2.dp).then(
                                             when {
-                                                isStrongWeakness -> Modifier.border(2.dp, Color(0xFFFB7185), RoundedCornerShape(6.dp))
-                                                isQuarterResistance -> Modifier.border(2.dp, Color(0xFF4ADE80), RoundedCornerShape(6.dp))
+                                                isStrongWeakness -> Modifier.border(2.dp, Color(0xFFF0A0AD), RoundedCornerShape(6.dp))
+                                                isQuarterResistance -> Modifier.border(2.dp, Color(0xFF83C99B), RoundedCornerShape(6.dp))
                                                 else -> Modifier
                                             }
                                         ),
