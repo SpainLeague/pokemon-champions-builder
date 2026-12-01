@@ -61,9 +61,7 @@ object DefensiveAnalysis {
             DamageCategory.SPECIAL -> result *= ability.specialDamageMultiplier
             DamageCategory.STATUS -> return 0.0
         }
-        if (move.isContact && move.category == DamageCategory.PHYSICAL) {
-            result *= ability.contactDamageMultiplier
-        }
+        if (move.isContact) result *= ability.contactDamageMultiplier
         if (move.isSound) result *= ability.soundDamageMultiplier
 
         // Full-HP reductions depend on battle state and are only applied when requested.
