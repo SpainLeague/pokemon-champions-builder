@@ -886,6 +886,7 @@ private fun AdviceScreen(padding: PaddingValues) {
 
 @Composable
 private fun PokedexScreen(padding: PaddingValues) {
+    var detailFormId by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val database = remember { DatabaseProvider.get(context) }
     val settings = remember { RegulationSettingsRepository(context) }
@@ -953,7 +954,7 @@ private fun PokedexScreen(padding: PaddingValues) {
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(forms, key = { it.formId }) { form ->
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    Card(modifier = Modifier.fillMaxWidth().clickable { detailFormId = form.formId }) {
                         Row(
                             Modifier.padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -977,6 +978,95 @@ private fun PokedexScreen(padding: PaddingValues) {
             }
         }
     }
+
+    detailFormId?.let { formId ->
+        PokemonDetailDialog(
+            formId = formId,
+            onDismiss = { detailFormId = null }
+        )
+    }
+}
+
+@Composable
+private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val dao = remember { DatabaseProvider.get(context).pokemonCatalogDao() }
+    val form by remember(formId) { dao.observeForm(formId) }.collectAsState(initial = null)
+    val abilities by remember(formId) { dao.observeAbilitiesForForm(formId) }
+        .collectAsState(initial = emptyList())
+    val moves by remember(formId) { dao.observeMovesForForm(formId) }
+        .collectAsState(initial = emptyList())
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(form?.nameEs ?: "Ficha Pokémon") },
+        text = {
+            if (form == null) {
+                Text("Cargando ficha…")
+            } else {
+                LazyColumn(
+                    modifier = Modifier.heightIn(max = 520.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    item {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            PokemonSprite(form!!, Modifier.size(88.dp))
+                            Column {
+                                Text(
+                                    listOfNotNull(form!!.primaryType, form!!.secondaryType).joinToString(" / "),
+                                    style = MaterialTheme.typography.titleSmall
+                                )
+                                Text("Regulación inicial: ${form!!.introducedIn}")
+                                Text(if (form!!.isMega) "Megaevolución" else "Forma base / alternativa")
+                            }
+                        }
+                    }
+                    item { Text("Estadísticas base", style = MaterialTheme.typography.titleMedium) }
+                    item {
+                        Text(
+                            "PS ${form!!.hp} · Atq ${form!!.attack} · Def ${form!!.defense}\n" +
+                                "At. Esp. ${form!!.specialAttack} · Def. Esp. ${form!!.specialDefense} · Vel ${form!!.speed}"
+                        )
+                        Text(
+                            "Total: ${form!!.hp + form!!.attack + form!!.defense + form!!.specialAttack + form!!.specialDefense + form!!.speed}",
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                    item { Text("Habilidades", style = MaterialTheme.typography.titleMedium) }
+                    if (abilities.isEmpty()) {
+                        item { Text("No hay habilidades registradas para esta forma.") }
+                    } else {
+                        items(abilities, key = { it.abilityId }) { ability ->
+                            Column {
+                                Text(ability.nameEs, style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    ability.descriptionEs ?: ability.nameEn,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                    item { Text("Movimientos disponibles", style = MaterialTheme.typography.titleMedium) }
+                    if (moves.isEmpty()) {
+                        item { Text("No hay movimientos registrados para esta forma.") }
+                    } else {
+                        items(moves, key = { it.moveId }) { move ->
+                            Text(
+                                "${move.nameEs} · ${move.type} · ${move.category}" +
+                                    (move.power?.let { " · Potencia $it" } ?: ""),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } }
+    )
 }
 
 private fun parsePokemonType(value: String): PokemonType? = when (
