@@ -67,7 +67,7 @@ def main():
     es_pokemon = read_local("app/src/main/assets/catalog/source/es-es/pokemon-base.json")
     en_pokemon = read_local("app/src/main/assets/catalog/source/en-us/pokemon-base.json")
     es_forms = read_local("app/src/main/assets/catalog/source/es-es/pokemon.json")
-    en_forms = read_local("app/src/main/assets/catalog/source/en-us/pokemon.json")
+    en_forms = {}  # English base names are sufficient; form labels are translated separately in Spanish.
     es_moves = read_local("app/src/main/assets/catalog/source/es-es/moves.json")
     en_moves = read_local("app/src/main/assets/catalog/source/en-us/moves.json")
     es_abilities = read_local("app/src/main/assets/catalog/source/es-es/abilities.json")
