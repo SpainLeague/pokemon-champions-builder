@@ -121,6 +121,18 @@ class DefensiveAnalysisTest {
     }
 
     @Test
+    fun reportsConditionalDefensiveAbilityEffectsSeparatelyFromTypeChart() {
+        assertTrue(
+            DefensiveAbilityCatalog.defensiveNoteEsFor("watercompaction")
+                ?.contains("el golpe inicial sí causa daño") == true
+        )
+        assertTrue(
+            DefensiveAbilityCatalog.defensiveNoteEsFor("furcoat")
+                ?.contains("movimientos físicos") == true
+        )
+    }
+
+    @Test
     fun spanishAbilityNamesAreNormalized() {
         val profile = DefensiveProfile(
             formId = "chandelure",
