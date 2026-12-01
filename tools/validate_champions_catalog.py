@@ -47,9 +47,26 @@ def main() -> None:
         if row.get("movesStatus") != "unverified_champions_learnset":
             raise SystemExit(f"{form_id} must keep its learnset verification status explicit")
 
+    missing_mc_moves = [
+        row["formId"] for row in pokemon
+        if row.get("introducedIn") != "M-D" and not row.get("moves")
+    ]
+    if missing_mc_moves:
+        raise SystemExit(
+            "M-A/M-B/M-C forms must inherit Champions learnsets from their base species: "
+            + ", ".join(missing_mc_moves[:20])
+        )
+
     ability_ids = {row["abilityId"] for row in catalog["abilities"]}
+    missing_ability_refs = sorted({
+        ability for row in pokemon for ability in row.get("abilities", [])
+        if ability not in ability_ids
+    })
+    if missing_ability_refs:
+        raise SystemExit("Missing ability records: " + ", ".join(missing_ability_refs))
+
     item_ids = {row["itemId"] for row in catalog["items"]}
-    for ability_id in ("watercompaction", "premiumgrade"):
+    for ability_id in ("watercompaction", "megatatsugirientryboost", "waterveil", "commander", "stormdrain"):
         if ability_id not in ability_ids:
             raise SystemExit(f"Missing M-D ability: {ability_id}")
     for item_id in ("heatranite", "tatsugirinite"):
