@@ -6,7 +6,13 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-data class FormMoveTypeRow(\n    val formId: String,\n    val moveId: String,\n    val type: String,\n    val category: String\n)\n
+data class FormMoveTypeRow(
+    val formId: String,
+    val moveId: String,
+    val type: String,
+    val category: String
+)
+
 @Dao
 interface PokemonCatalogDao {
     @Query("SELECT COUNT(*) FROM pokemon_forms")
