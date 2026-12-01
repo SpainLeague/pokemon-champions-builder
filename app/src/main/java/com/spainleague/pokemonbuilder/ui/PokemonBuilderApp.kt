@@ -658,9 +658,9 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     val isQuarterResistance = multiplier == 0.25
                                     val cellColor = when {
                                         multiplier == 0.0 -> if (isDarkTheme) Color(0xFF263B4D) else Color(0xFFDCE6F1)
-                                        isStrongWeakness -> if (isDarkTheme) Color(0xFFB83E56) else Color(0xFFD94B61)
+                                        isStrongWeakness -> if (isDarkTheme) Color(0xFFC94A62) else Color(0xFFE05A6D)
                                         isWeakness -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
-                                        isQuarterResistance -> if (isDarkTheme) Color(0xFF24734A) else Color(0xFF278A4B)
+                                        isQuarterResistance -> if (isDarkTheme) Color(0xFF2F8655) else Color(0xFF329B57)
                                         multiplier <= 0.5 -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
                                         else -> MaterialTheme.colorScheme.surfaceVariant
                                     }
@@ -674,8 +674,8 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     Surface(
                                         modifier = Modifier.width(54.dp).padding(horizontal = 2.dp).then(
                                             when {
-                                                isStrongWeakness -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFFE78A9C) else Color(0xFFF0A0AD), RoundedCornerShape(6.dp))
-                                                isQuarterResistance -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFF66B88A) else Color(0xFF83C99B), RoundedCornerShape(6.dp))
+                                                isStrongWeakness -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFF5B0BB), RoundedCornerShape(6.dp))
+                                                isQuarterResistance -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF95D5AA), RoundedCornerShape(6.dp))
                                                 else -> Modifier
                                             }
                                         ),
@@ -706,11 +706,11 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
-                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFE78A9C) else Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
+                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
                                 ),
                                 color = when {
                                     teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
-                                    teamSummary.weakTo.size >= 3 -> if (isDarkTheme) Color(0xFFB83E56) else Color(0xFFE11D48)
+                                    teamSummary.weakTo.size >= 3 -> if (isDarkTheme) Color(0xFFC94A62) else Color(0xFFE11D48)
                                     else -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
                                 },
                                 shape = RoundedCornerShape(6.dp)
@@ -729,11 +729,11 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             }
                             Surface(
                                 modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp).then(
-                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF66B88A) else Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
+                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
                                 ),
                                 color = when {
                                     teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
-                                    teamSummary.resist.size >= 3 -> if (isDarkTheme) Color(0xFF24734A) else Color(0xFF16A34A)
+                                    teamSummary.resist.size >= 3 -> if (isDarkTheme) Color(0xFF2F8655) else Color(0xFF16A34A)
                                     else -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
                                 },
                                 shape = RoundedCornerShape(6.dp)
