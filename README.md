@@ -27,13 +27,15 @@ The `main` branch is intentionally not being changed during this development pha
 - Complete 18-type effectiveness chart.
 - Defensive analysis with type interactions and a first catalog of defensive ability effects, including immunities, damage reduction, move-category effects and redirection metadata.
 - Initial recommendation-ranking engine based on team weaknesses, defensive coverage and supplied move coverage.
+- Team validation for six slots, duplicate held items and regulation availability.
+- English Level 50 Showdown text exporter (domain logic; UI integration remains pending).
 - Cumulative regulation policy and the nine M-D form IDs explicitly discussed by the user.
 - Unit tests for key type/ability interactions.
 - GitHub Actions workflow for Android assembly and unit tests.
 
 ## Important status
 
-This is an active development foundation, **not yet a finished or installable release**. The full verified Champions roster, complete move/ability/item catalog, full team editor, recommendation UI, Pokédex UI, Showdown export, and final Android QA remain to be completed. The current M-D policy entries do not claim to represent all announced M-D additions.
+This is an active development foundation, **not yet a finished or installable release**. The full verified Champions roster, complete move/ability/item catalog, full team editor, recommendation UI, complete catalog import, Showdown export UI, and final Android QA remain to be completed. The current M-D policy entries do not claim to represent all announced M-D additions.
 
 See [regulation and catalog data policy](docs/REGULATIONS_AND_DATA.md) for sources and verification rules.
 
