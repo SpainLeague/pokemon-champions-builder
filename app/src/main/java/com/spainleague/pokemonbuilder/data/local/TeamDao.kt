@@ -30,6 +30,9 @@ interface TeamDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSlots(slots: List<TeamSlotEntity>)
 
+    @Query("SELECT * FROM team_slots")
+    suspend fun getAllSlots(): List<TeamSlotEntity>
+
     @Query("DELETE FROM team_slots WHERE teamId = :teamId")
     suspend fun deleteSlots(teamId: Long)
 
