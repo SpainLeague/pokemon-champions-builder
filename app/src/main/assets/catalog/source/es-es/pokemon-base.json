@@ -1,0 +1,7649 @@
+{
+  "bulbasaur": {
+    "name": "Bulbasaur",
+    "genus": "Pokémon Semilla"
+  },
+  "ivysaur": {
+    "name": "Ivysaur",
+    "genus": "Pokémon Semilla"
+  },
+  "venusaur": {
+    "name": "Venusaur",
+    "formName": "Macho",
+    "genus": "Pokémon Semilla"
+  },
+  "venusaur-f": {
+    "name": "Venusaur (Hembra)",
+    "speciesName": "Venusaur",
+    "formName": "Hembra",
+    "genus": "Pokémon Semilla"
+  },
+  "venusaur-mega": {
+    "name": "Mega Venusaur",
+    "speciesName": "Venusaur",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Semilla"
+  },
+  "venusaur-gmax": {
+    "name": "Venusaur (Forma Gigamax)",
+    "speciesName": "Venusaur",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Semilla"
+  },
+  "charmander": {
+    "name": "Charmander",
+    "genus": "Pokémon Lagartija"
+  },
+  "charmeleon": {
+    "name": "Charmeleon",
+    "genus": "Pokémon Llama"
+  },
+  "charizard": {
+    "name": "Charizard",
+    "genus": "Pokémon Llama"
+  },
+  "charizard-mega-x": {
+    "name": "Mega Charizard X",
+    "speciesName": "Charizard",
+    "formName": "Forma Mega X",
+    "genus": "Pokémon Llama"
+  },
+  "charizard-mega-y": {
+    "name": "Mega Charizard Y",
+    "speciesName": "Charizard",
+    "formName": "Forma Mega Y",
+    "genus": "Pokémon Llama"
+  },
+  "charizard-gmax": {
+    "name": "Charizard (Forma Gigamax)",
+    "speciesName": "Charizard",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Llama"
+  },
+  "squirtle": {
+    "name": "Squirtle",
+    "genus": "Pokémon Tortuguita"
+  },
+  "wartortle": {
+    "name": "Wartortle",
+    "genus": "Pokémon Tortuga"
+  },
+  "blastoise": {
+    "name": "Blastoise",
+    "genus": "Pokémon Armazón"
+  },
+  "blastoise-mega": {
+    "name": "Mega Blastoise",
+    "speciesName": "Blastoise",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Armazón"
+  },
+  "blastoise-gmax": {
+    "name": "Blastoise (Forma Gigamax)",
+    "speciesName": "Blastoise",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Armazón"
+  },
+  "caterpie": {
+    "name": "Caterpie",
+    "genus": "Pokémon Gusano"
+  },
+  "metapod": {
+    "name": "Metapod",
+    "genus": "Pokémon Capullo"
+  },
+  "butterfree": {
+    "name": "Butterfree",
+    "formName": "Macho",
+    "genus": "Pokémon Mariposa"
+  },
+  "butterfree-f": {
+    "name": "Butterfree (Hembra)",
+    "speciesName": "Butterfree",
+    "formName": "Hembra",
+    "genus": "Pokémon Mariposa"
+  },
+  "butterfree-gmax": {
+    "name": "Butterfree (Forma Gigamax)",
+    "speciesName": "Butterfree",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Mariposa"
+  },
+  "weedle": {
+    "name": "Weedle",
+    "genus": "Pokémon Oruga"
+  },
+  "kakuna": {
+    "name": "Kakuna",
+    "genus": "Pokémon Capullo"
+  },
+  "beedrill": {
+    "name": "Beedrill",
+    "genus": "Pokémon Abeja Veneno"
+  },
+  "beedrill-mega": {
+    "name": "Mega Beedrill",
+    "speciesName": "Beedrill",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Abeja Veneno"
+  },
+  "pidgey": {
+    "name": "Pidgey",
+    "genus": "Pokémon Pajarito"
+  },
+  "pidgeotto": {
+    "name": "Pidgeotto",
+    "genus": "Pokémon Pájaro"
+  },
+  "pidgeot": {
+    "name": "Pidgeot",
+    "genus": "Pokémon Pájaro"
+  },
+  "pidgeot-mega": {
+    "name": "Mega Pidgeot",
+    "speciesName": "Pidgeot",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Pájaro"
+  },
+  "rattata": {
+    "name": "Rattata",
+    "formName": "Macho",
+    "genus": "Pokémon Ratón"
+  },
+  "rattata-f": {
+    "name": "Rattata (Hembra)",
+    "speciesName": "Rattata",
+    "formName": "Hembra",
+    "genus": "Pokémon Ratón"
+  },
+  "rattata-alola": {
+    "name": "Rattata (Forma de Alola)",
+    "speciesName": "Rattata",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Ratón"
+  },
+  "raticate": {
+    "name": "Raticate",
+    "formName": "Macho",
+    "genus": "Pokémon Ratón"
+  },
+  "raticate-f": {
+    "name": "Raticate (Hembra)",
+    "speciesName": "Raticate",
+    "formName": "Hembra",
+    "genus": "Pokémon Ratón"
+  },
+  "raticate-alola": {
+    "name": "Raticate (Forma de Alola)",
+    "speciesName": "Raticate",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Ratón"
+  },
+  "spearow": {
+    "name": "Spearow",
+    "genus": "Pokémon Pajarito"
+  },
+  "fearow": {
+    "name": "Fearow",
+    "genus": "Pokémon Pico"
+  },
+  "ekans": {
+    "name": "Ekans",
+    "genus": "Pokémon Serpiente"
+  },
+  "arbok": {
+    "name": "Arbok",
+    "genus": "Pokémon Cobra"
+  },
+  "pikachu": {
+    "name": "Pikachu",
+    "formName": "Macho",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-f": {
+    "name": "Pikachu (Hembra)",
+    "speciesName": "Pikachu",
+    "formName": "Hembra",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-gmax": {
+    "name": "Pikachu (Forma Gigamax)",
+    "speciesName": "Pikachu",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-original": {
+    "name": "Pikachu (Gorra Original)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Original",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-hoenn": {
+    "name": "Pikachu (Gorra Hoenn)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Hoenn",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-sinnoh": {
+    "name": "Pikachu (Gorra Sinnoh)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Sinnoh",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-unova": {
+    "name": "Pikachu (Gorra Teselia)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Teselia",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-kalos": {
+    "name": "Pikachu (Gorra Kalos)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Kalos",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-alola": {
+    "name": "Pikachu (Gorra Alola)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Alola",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-partner": {
+    "name": "Pikachu (Gorra Compañero)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Compañero",
+    "genus": "Pokémon Ratón"
+  },
+  "pikachu-world": {
+    "name": "Pikachu (Gorra Trotamundos)",
+    "speciesName": "Pikachu",
+    "formName": "Gorra Trotamundos",
+    "genus": "Pokémon Ratón"
+  },
+  "raichu": {
+    "name": "Raichu",
+    "formName": "Macho",
+    "genus": "Pokémon Ratón"
+  },
+  "raichu-f": {
+    "name": "Raichu (Hembra)",
+    "speciesName": "Raichu",
+    "formName": "Hembra",
+    "genus": "Pokémon Ratón"
+  },
+  "raichu-alola": {
+    "name": "Raichu (Forma de Alola)",
+    "speciesName": "Raichu",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Ratón"
+  },
+  "raichu-mega-x": {
+    "name": "Mega Raichu X",
+    "speciesName": "Raichu",
+    "formName": "Forma Mega X",
+    "genus": "Pokémon Ratón"
+  },
+  "raichu-mega-y": {
+    "name": "Mega Raichu Y",
+    "speciesName": "Raichu",
+    "formName": "Forma Mega Y",
+    "genus": "Pokémon Ratón"
+  },
+  "sandshrew": {
+    "name": "Sandshrew",
+    "genus": "Pokémon Ratón"
+  },
+  "sandshrew-alola": {
+    "name": "Sandshrew (Forma de Alola)",
+    "speciesName": "Sandshrew",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Ratón"
+  },
+  "sandslash": {
+    "name": "Sandslash",
+    "genus": "Pokémon Ratón"
+  },
+  "sandslash-alola": {
+    "name": "Sandslash (Forma de Alola)",
+    "speciesName": "Sandslash",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Ratón"
+  },
+  "nidoranf": {
+    "name": "Nidoran♀",
+    "genus": "Pokémon Pin Veneno"
+  },
+  "nidorina": {
+    "name": "Nidorina",
+    "genus": "Pokémon Pin Veneno"
+  },
+  "nidoqueen": {
+    "name": "Nidoqueen",
+    "genus": "Pokémon Taladro"
+  },
+  "nidoranm": {
+    "name": "Nidoran♂",
+    "genus": "Pokémon Pin Veneno"
+  },
+  "nidorino": {
+    "name": "Nidorino",
+    "genus": "Pokémon Pin Veneno"
+  },
+  "nidoking": {
+    "name": "Nidoking",
+    "genus": "Pokémon Taladro"
+  },
+  "clefairy": {
+    "name": "Clefairy",
+    "genus": "Pokémon Hada"
+  },
+  "clefable": {
+    "name": "Clefable",
+    "genus": "Pokémon Hada"
+  },
+  "clefable-mega": {
+    "name": "Mega Clefable",
+    "speciesName": "Clefable",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Hada"
+  },
+  "vulpix": {
+    "name": "Vulpix",
+    "genus": "Pokémon Zorro"
+  },
+  "vulpix-alola": {
+    "name": "Vulpix (Forma de Alola)",
+    "speciesName": "Vulpix",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Zorro"
+  },
+  "ninetales": {
+    "name": "Ninetales",
+    "genus": "Pokémon Zorro"
+  },
+  "ninetales-alola": {
+    "name": "Ninetales (Forma de Alola)",
+    "speciesName": "Ninetales",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Zorro"
+  },
+  "jigglypuff": {
+    "name": "Jigglypuff",
+    "genus": "Pokémon Globo"
+  },
+  "wigglytuff": {
+    "name": "Wigglytuff",
+    "genus": "Pokémon Globo"
+  },
+  "zubat": {
+    "name": "Zubat",
+    "formName": "Macho",
+    "genus": "Pokémon Murciélago"
+  },
+  "zubat-f": {
+    "name": "Zubat (Hembra)",
+    "speciesName": "Zubat",
+    "formName": "Hembra",
+    "genus": "Pokémon Murciélago"
+  },
+  "golbat": {
+    "name": "Golbat",
+    "formName": "Macho",
+    "genus": "Pokémon Murciélago"
+  },
+  "golbat-f": {
+    "name": "Golbat (Hembra)",
+    "speciesName": "Golbat",
+    "formName": "Hembra",
+    "genus": "Pokémon Murciélago"
+  },
+  "oddish": {
+    "name": "Oddish",
+    "genus": "Pokémon Hierbajo"
+  },
+  "gloom": {
+    "name": "Gloom",
+    "formName": "Macho",
+    "genus": "Pokémon Hierbajo"
+  },
+  "gloom-f": {
+    "name": "Gloom (Hembra)",
+    "speciesName": "Gloom",
+    "formName": "Hembra",
+    "genus": "Pokémon Hierbajo"
+  },
+  "vileplume": {
+    "name": "Vileplume",
+    "formName": "Macho",
+    "genus": "Pokémon Flor"
+  },
+  "vileplume-f": {
+    "name": "Vileplume (Hembra)",
+    "speciesName": "Vileplume",
+    "formName": "Hembra",
+    "genus": "Pokémon Flor"
+  },
+  "paras": {
+    "name": "Paras",
+    "genus": "Pokémon Hongo"
+  },
+  "parasect": {
+    "name": "Parasect",
+    "genus": "Pokémon Hongo"
+  },
+  "venonat": {
+    "name": "Venonat",
+    "genus": "Pokémon Insecto"
+  },
+  "venomoth": {
+    "name": "Venomoth",
+    "genus": "Pokémon Polilla Ven."
+  },
+  "diglett": {
+    "name": "Diglett",
+    "genus": "Pokémon Topo"
+  },
+  "diglett-alola": {
+    "name": "Diglett (Forma de Alola)",
+    "speciesName": "Diglett",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Topo"
+  },
+  "dugtrio": {
+    "name": "Dugtrio",
+    "genus": "Pokémon Topo"
+  },
+  "dugtrio-alola": {
+    "name": "Dugtrio (Forma de Alola)",
+    "speciesName": "Dugtrio",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Topo"
+  },
+  "meowth": {
+    "name": "Meowth",
+    "genus": "Pokémon Gato Araña"
+  },
+  "meowth-alola": {
+    "name": "Meowth (Forma de Alola)",
+    "speciesName": "Meowth",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Gato Araña"
+  },
+  "meowth-galar": {
+    "name": "Meowth (Forma de Galar)",
+    "speciesName": "Meowth",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Gato Araña"
+  },
+  "meowth-gmax": {
+    "name": "Meowth (Forma Gigamax)",
+    "speciesName": "Meowth",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Gato Araña"
+  },
+  "persian": {
+    "name": "Persian",
+    "genus": "Pokémon Gato Fino"
+  },
+  "persian-alola": {
+    "name": "Persian (Forma de Alola)",
+    "speciesName": "Persian",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Gato Fino"
+  },
+  "psyduck": {
+    "name": "Psyduck",
+    "genus": "Pokémon Pato"
+  },
+  "golduck": {
+    "name": "Golduck",
+    "genus": "Pokémon Pato"
+  },
+  "mankey": {
+    "name": "Mankey",
+    "genus": "Pokémon Mono Cerdo"
+  },
+  "primeape": {
+    "name": "Primeape",
+    "genus": "Pokémon Mono Cerdo"
+  },
+  "growlithe": {
+    "name": "Growlithe",
+    "genus": "Pokémon Perrito"
+  },
+  "growlithe-hisui": {
+    "name": "Growlithe (Forma de Hisui)",
+    "speciesName": "Growlithe",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Perrito"
+  },
+  "arcanine": {
+    "name": "Arcanine",
+    "genus": "Pokémon Leyenda"
+  },
+  "arcanine-hisui": {
+    "name": "Arcanine (Forma de Hisui)",
+    "speciesName": "Arcanine",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Leyenda"
+  },
+  "poliwag": {
+    "name": "Poliwag",
+    "genus": "Pokémon Renacuajo"
+  },
+  "poliwhirl": {
+    "name": "Poliwhirl",
+    "genus": "Pokémon Renacuajo"
+  },
+  "poliwrath": {
+    "name": "Poliwrath",
+    "genus": "Pokémon Renacuajo"
+  },
+  "abra": {
+    "name": "Abra",
+    "genus": "Pokémon Psi"
+  },
+  "kadabra": {
+    "name": "Kadabra",
+    "formName": "Macho",
+    "genus": "Pokémon Psi"
+  },
+  "kadabra-f": {
+    "name": "Kadabra (Hembra)",
+    "speciesName": "Kadabra",
+    "formName": "Hembra",
+    "genus": "Pokémon Psi"
+  },
+  "alakazam": {
+    "name": "Alakazam",
+    "formName": "Macho",
+    "genus": "Pokémon Psi"
+  },
+  "alakazam-f": {
+    "name": "Alakazam (Hembra)",
+    "speciesName": "Alakazam",
+    "formName": "Hembra",
+    "genus": "Pokémon Psi"
+  },
+  "alakazam-mega": {
+    "name": "Mega Alakazam",
+    "speciesName": "Alakazam",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Psi"
+  },
+  "machop": {
+    "name": "Machop",
+    "genus": "Pokémon Superpoder"
+  },
+  "machoke": {
+    "name": "Machoke",
+    "genus": "Pokémon Superpoder"
+  },
+  "machamp": {
+    "name": "Machamp",
+    "genus": "Pokémon Superpoder"
+  },
+  "machamp-gmax": {
+    "name": "Machamp (Forma Gigamax)",
+    "speciesName": "Machamp",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Superpoder"
+  },
+  "bellsprout": {
+    "name": "Bellsprout",
+    "genus": "Pokémon Flor"
+  },
+  "weepinbell": {
+    "name": "Weepinbell",
+    "genus": "Pokémon Matamoscas"
+  },
+  "victreebel": {
+    "name": "Victreebel",
+    "genus": "Pokémon Matamoscas"
+  },
+  "victreebel-mega": {
+    "name": "Mega Victreebel",
+    "speciesName": "Victreebel",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Matamoscas"
+  },
+  "tentacool": {
+    "name": "Tentacool",
+    "genus": "Pokémon Medusa"
+  },
+  "tentacruel": {
+    "name": "Tentacruel",
+    "genus": "Pokémon Medusa"
+  },
+  "geodude": {
+    "name": "Geodude",
+    "genus": "Pokémon Roca"
+  },
+  "geodude-alola": {
+    "name": "Geodude (Forma de Alola)",
+    "speciesName": "Geodude",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Roca"
+  },
+  "graveler": {
+    "name": "Graveler",
+    "genus": "Pokémon Roca"
+  },
+  "graveler-alola": {
+    "name": "Graveler (Forma de Alola)",
+    "speciesName": "Graveler",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Roca"
+  },
+  "golem": {
+    "name": "Golem",
+    "genus": "Pokémon Megatón"
+  },
+  "golem-alola": {
+    "name": "Golem (Forma de Alola)",
+    "speciesName": "Golem",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Megatón"
+  },
+  "ponyta": {
+    "name": "Ponyta",
+    "genus": "Pokémon Caballo Fuego"
+  },
+  "ponyta-galar": {
+    "name": "Ponyta (Forma de Galar)",
+    "speciesName": "Ponyta",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Caballo Fuego"
+  },
+  "rapidash": {
+    "name": "Rapidash",
+    "genus": "Pokémon Caballo Fuego"
+  },
+  "rapidash-galar": {
+    "name": "Rapidash (Forma de Galar)",
+    "speciesName": "Rapidash",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Caballo Fuego"
+  },
+  "slowpoke": {
+    "name": "Slowpoke",
+    "genus": "Pokémon Atontado"
+  },
+  "slowpoke-galar": {
+    "name": "Slowpoke (Forma de Galar)",
+    "speciesName": "Slowpoke",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Atontado"
+  },
+  "slowbro": {
+    "name": "Slowbro",
+    "genus": "Pokémon Ermitaño"
+  },
+  "slowbro-mega": {
+    "name": "Mega Slowbro",
+    "speciesName": "Slowbro",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Ermitaño"
+  },
+  "slowbro-galar": {
+    "name": "Slowbro (Forma de Galar)",
+    "speciesName": "Slowbro",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Ermitaño"
+  },
+  "magnemite": {
+    "name": "Magnemite",
+    "genus": "Pokémon Imán"
+  },
+  "magneton": {
+    "name": "Magneton",
+    "genus": "Pokémon Imán"
+  },
+  "farfetchd": {
+    "name": "Farfetch’d",
+    "genus": "Pokémon Pato Salvaje"
+  },
+  "farfetchd-galar": {
+    "name": "Farfetch’d (Forma de Galar)",
+    "speciesName": "Farfetch’d",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Pato Salvaje"
+  },
+  "doduo": {
+    "name": "Doduo",
+    "formName": "Macho",
+    "genus": "Pokémon Ave Gemela"
+  },
+  "doduo-f": {
+    "name": "Doduo (Hembra)",
+    "speciesName": "Doduo",
+    "formName": "Hembra",
+    "genus": "Pokémon Ave Gemela"
+  },
+  "dodrio": {
+    "name": "Dodrio",
+    "formName": "Macho",
+    "genus": "Pokémon Ave Triple"
+  },
+  "dodrio-f": {
+    "name": "Dodrio (Hembra)",
+    "speciesName": "Dodrio",
+    "formName": "Hembra",
+    "genus": "Pokémon Ave Triple"
+  },
+  "seel": {
+    "name": "Seel",
+    "genus": "Pokémon León Marino"
+  },
+  "dewgong": {
+    "name": "Dewgong",
+    "genus": "Pokémon León Marino"
+  },
+  "grimer": {
+    "name": "Grimer",
+    "genus": "Pokémon Lodo"
+  },
+  "grimer-alola": {
+    "name": "Grimer (Forma de Alola)",
+    "speciesName": "Grimer",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Lodo"
+  },
+  "muk": {
+    "name": "Muk",
+    "genus": "Pokémon Lodo"
+  },
+  "muk-alola": {
+    "name": "Muk (Forma de Alola)",
+    "speciesName": "Muk",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Lodo"
+  },
+  "shellder": {
+    "name": "Shellder",
+    "genus": "Pokémon Bivalvo"
+  },
+  "cloyster": {
+    "name": "Cloyster",
+    "genus": "Pokémon Bivalvo"
+  },
+  "gastly": {
+    "name": "Gastly",
+    "genus": "Pokémon Gas"
+  },
+  "haunter": {
+    "name": "Haunter",
+    "genus": "Pokémon Gas"
+  },
+  "gengar": {
+    "name": "Gengar",
+    "genus": "Pokémon Sombra"
+  },
+  "gengar-mega": {
+    "name": "Mega Gengar",
+    "speciesName": "Gengar",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Sombra"
+  },
+  "gengar-gmax": {
+    "name": "Gengar (Forma Gigamax)",
+    "speciesName": "Gengar",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Sombra"
+  },
+  "onix": {
+    "name": "Onix",
+    "genus": "Pokémon Serpiente Roca"
+  },
+  "drowzee": {
+    "name": "Drowzee",
+    "genus": "Pokémon Hipnosis"
+  },
+  "hypno": {
+    "name": "Hypno",
+    "formName": "Macho",
+    "genus": "Pokémon Hipnosis"
+  },
+  "hypno-f": {
+    "name": "Hypno (Hembra)",
+    "speciesName": "Hypno",
+    "formName": "Hembra",
+    "genus": "Pokémon Hipnosis"
+  },
+  "krabby": {
+    "name": "Krabby",
+    "genus": "Pokémon Cangrejo"
+  },
+  "kingler": {
+    "name": "Kingler",
+    "genus": "Pokémon Tenaza"
+  },
+  "kingler-gmax": {
+    "name": "Kingler (Forma Gigamax)",
+    "speciesName": "Kingler",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Tenaza"
+  },
+  "voltorb": {
+    "name": "Voltorb",
+    "genus": "Pokémon Bola"
+  },
+  "voltorb-hisui": {
+    "name": "Voltorb (Forma de Hisui)",
+    "speciesName": "Voltorb",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Bola"
+  },
+  "electrode": {
+    "name": "Electrode",
+    "genus": "Pokémon Bola"
+  },
+  "electrode-hisui": {
+    "name": "Electrode (Forma de Hisui)",
+    "speciesName": "Electrode",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Bola"
+  },
+  "exeggcute": {
+    "name": "Exeggcute",
+    "genus": "Pokémon Huevo"
+  },
+  "exeggutor": {
+    "name": "Exeggutor",
+    "genus": "Pokémon Coco"
+  },
+  "exeggutor-alola": {
+    "name": "Exeggutor (Forma de Alola)",
+    "speciesName": "Exeggutor",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Coco"
+  },
+  "cubone": {
+    "name": "Cubone",
+    "genus": "Pokémon Solitario"
+  },
+  "marowak": {
+    "name": "Marowak",
+    "genus": "Pokémon Apilahueso"
+  },
+  "marowak-alola": {
+    "name": "Marowak (Forma de Alola)",
+    "speciesName": "Marowak",
+    "formName": "Forma de Alola",
+    "genus": "Pokémon Apilahueso"
+  },
+  "hitmonlee": {
+    "name": "Hitmonlee",
+    "genus": "Pokémon Patada"
+  },
+  "hitmonchan": {
+    "name": "Hitmonchan",
+    "genus": "Pokémon Puñetazo"
+  },
+  "lickitung": {
+    "name": "Lickitung",
+    "genus": "Pokémon Lametazo"
+  },
+  "koffing": {
+    "name": "Koffing",
+    "genus": "Pokémon Gas Venenoso"
+  },
+  "weezing": {
+    "name": "Weezing",
+    "genus": "Pokémon Gas Venenoso"
+  },
+  "weezing-galar": {
+    "name": "Weezing (Forma de Galar)",
+    "speciesName": "Weezing",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Gas Venenoso"
+  },
+  "rhyhorn": {
+    "name": "Rhyhorn",
+    "formName": "Macho",
+    "genus": "Pokémon Clavos"
+  },
+  "rhyhorn-f": {
+    "name": "Rhyhorn (Hembra)",
+    "speciesName": "Rhyhorn",
+    "formName": "Hembra",
+    "genus": "Pokémon Clavos"
+  },
+  "rhydon": {
+    "name": "Rhydon",
+    "formName": "Macho",
+    "genus": "Pokémon Taladro"
+  },
+  "rhydon-f": {
+    "name": "Rhydon (Hembra)",
+    "speciesName": "Rhydon",
+    "formName": "Hembra",
+    "genus": "Pokémon Taladro"
+  },
+  "chansey": {
+    "name": "Chansey",
+    "genus": "Pokémon Huevo"
+  },
+  "tangela": {
+    "name": "Tangela",
+    "genus": "Pokémon Enredadera"
+  },
+  "kangaskhan": {
+    "name": "Kangaskhan",
+    "genus": "Pokémon Maternal"
+  },
+  "kangaskhan-mega": {
+    "name": "Mega Kangaskhan",
+    "speciesName": "Kangaskhan",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Maternal"
+  },
+  "horsea": {
+    "name": "Horsea",
+    "genus": "Pokémon Dragón"
+  },
+  "seadra": {
+    "name": "Seadra",
+    "genus": "Pokémon Dragón"
+  },
+  "goldeen": {
+    "name": "Goldeen",
+    "formName": "Macho",
+    "genus": "Pokémon Pez Color"
+  },
+  "goldeen-f": {
+    "name": "Goldeen (Hembra)",
+    "speciesName": "Goldeen",
+    "formName": "Hembra",
+    "genus": "Pokémon Pez Color"
+  },
+  "seaking": {
+    "name": "Seaking",
+    "formName": "Macho",
+    "genus": "Pokémon Pez Color"
+  },
+  "seaking-f": {
+    "name": "Seaking (Hembra)",
+    "speciesName": "Seaking",
+    "formName": "Hembra",
+    "genus": "Pokémon Pez Color"
+  },
+  "staryu": {
+    "name": "Staryu",
+    "genus": "Pokémon Estrella"
+  },
+  "starmie": {
+    "name": "Starmie",
+    "genus": "Pokémon Misterioso"
+  },
+  "starmie-mega": {
+    "name": "Mega Starmie",
+    "speciesName": "Starmie",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Misterioso"
+  },
+  "mrmime": {
+    "name": "Mr. Mime",
+    "genus": "Pokémon Barrera"
+  },
+  "mrmime-galar": {
+    "name": "Mr. Mime (Forma de Galar)",
+    "speciesName": "Mr. Mime",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Barrera"
+  },
+  "scyther": {
+    "name": "Scyther",
+    "formName": "Macho",
+    "genus": "Pokémon Mantis"
+  },
+  "scyther-f": {
+    "name": "Scyther (Hembra)",
+    "speciesName": "Scyther",
+    "formName": "Hembra",
+    "genus": "Pokémon Mantis"
+  },
+  "jynx": {
+    "name": "Jynx",
+    "genus": "Pokémon Forma Humana"
+  },
+  "electabuzz": {
+    "name": "Electabuzz",
+    "genus": "Pokémon Eléctrico"
+  },
+  "magmar": {
+    "name": "Magmar",
+    "genus": "Pokémon Escupefuego"
+  },
+  "pinsir": {
+    "name": "Pinsir",
+    "genus": "Pokémon Escarabajo"
+  },
+  "pinsir-mega": {
+    "name": "Mega Pinsir",
+    "speciesName": "Pinsir",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Escarabajo"
+  },
+  "tauros": {
+    "name": "Tauros",
+    "genus": "Pokémon Toro Bravo"
+  },
+  "tauros-paldea": {
+    "name": "Tauros (Forma de Paldea (Variedad Combatiente))",
+    "speciesName": "Tauros",
+    "formName": "Forma de Paldea (Variedad Combatiente)",
+    "genus": "Pokémon Toro Bravo"
+  },
+  "tauros-paldea-fire": {
+    "name": "Tauros (Forma de Paldea (Variedad Ardiente))",
+    "speciesName": "Tauros",
+    "formName": "Forma de Paldea (Variedad Ardiente)",
+    "genus": "Pokémon Toro Bravo"
+  },
+  "tauros-paldea-water": {
+    "name": "Tauros (Forma de Paldea (Variedad Acuática))",
+    "speciesName": "Tauros",
+    "formName": "Forma de Paldea (Variedad Acuática)",
+    "genus": "Pokémon Toro Bravo"
+  },
+  "magikarp": {
+    "name": "Magikarp",
+    "formName": "Macho",
+    "genus": "Pokémon Pez"
+  },
+  "magikarp-f": {
+    "name": "Magikarp (Hembra)",
+    "speciesName": "Magikarp",
+    "formName": "Hembra",
+    "genus": "Pokémon Pez"
+  },
+  "gyarados": {
+    "name": "Gyarados",
+    "formName": "Macho",
+    "genus": "Pokémon Atrocidad"
+  },
+  "gyarados-f": {
+    "name": "Gyarados (Hembra)",
+    "speciesName": "Gyarados",
+    "formName": "Hembra",
+    "genus": "Pokémon Atrocidad"
+  },
+  "gyarados-mega": {
+    "name": "Mega Gyarados",
+    "speciesName": "Gyarados",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Atrocidad"
+  },
+  "lapras": {
+    "name": "Lapras",
+    "genus": "Pokémon Transporte"
+  },
+  "lapras-gmax": {
+    "name": "Lapras (Forma Gigamax)",
+    "speciesName": "Lapras",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Transporte"
+  },
+  "ditto": {
+    "name": "Ditto",
+    "genus": "Pokémon Transformación"
+  },
+  "eevee": {
+    "name": "Eevee",
+    "formName": "Macho",
+    "genus": "Pokémon Evolución"
+  },
+  "eevee-f": {
+    "name": "Eevee (Hembra)",
+    "speciesName": "Eevee",
+    "formName": "Hembra",
+    "genus": "Pokémon Evolución"
+  },
+  "eevee-gmax": {
+    "name": "Eevee (Forma Gigamax)",
+    "speciesName": "Eevee",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Evolución"
+  },
+  "vaporeon": {
+    "name": "Vaporeon",
+    "genus": "Pokémon Burbuja"
+  },
+  "jolteon": {
+    "name": "Jolteon",
+    "genus": "Pokémon Relámpago"
+  },
+  "flareon": {
+    "name": "Flareon",
+    "genus": "Pokémon Llama"
+  },
+  "porygon": {
+    "name": "Porygon",
+    "genus": "Pokémon Virtual"
+  },
+  "omanyte": {
+    "name": "Omanyte",
+    "genus": "Pokémon Espiral"
+  },
+  "omastar": {
+    "name": "Omastar",
+    "genus": "Pokémon Espiral"
+  },
+  "kabuto": {
+    "name": "Kabuto",
+    "genus": "Pokémon Armazón"
+  },
+  "kabutops": {
+    "name": "Kabutops",
+    "genus": "Pokémon Armazón"
+  },
+  "aerodactyl": {
+    "name": "Aerodactyl",
+    "genus": "Pokémon Fósil"
+  },
+  "aerodactyl-mega": {
+    "name": "Mega Aerodactyl",
+    "speciesName": "Aerodactyl",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Fósil"
+  },
+  "snorlax": {
+    "name": "Snorlax",
+    "genus": "Pokémon Dormir"
+  },
+  "snorlax-gmax": {
+    "name": "Snorlax (Forma Gigamax)",
+    "speciesName": "Snorlax",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Dormir"
+  },
+  "articuno": {
+    "name": "Articuno",
+    "genus": "Pokémon Congelar"
+  },
+  "articuno-galar": {
+    "name": "Articuno (Forma de Galar)",
+    "speciesName": "Articuno",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Congelar"
+  },
+  "zapdos": {
+    "name": "Zapdos",
+    "genus": "Pokémon Eléctrico"
+  },
+  "zapdos-galar": {
+    "name": "Zapdos (Forma de Galar)",
+    "speciesName": "Zapdos",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Eléctrico"
+  },
+  "moltres": {
+    "name": "Moltres",
+    "genus": "Pokémon Llama"
+  },
+  "moltres-galar": {
+    "name": "Moltres (Forma de Galar)",
+    "speciesName": "Moltres",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Llama"
+  },
+  "dratini": {
+    "name": "Dratini",
+    "genus": "Pokémon Dragón"
+  },
+  "dragonair": {
+    "name": "Dragonair",
+    "genus": "Pokémon Dragón"
+  },
+  "dragonite": {
+    "name": "Dragonite",
+    "genus": "Pokémon Dragón"
+  },
+  "dragonite-mega": {
+    "name": "Mega Dragonite",
+    "speciesName": "Dragonite",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Dragón"
+  },
+  "mewtwo": {
+    "name": "Mewtwo",
+    "genus": "Pokémon Genético"
+  },
+  "mewtwo-mega-x": {
+    "name": "Mega Mewtwo X",
+    "speciesName": "Mewtwo",
+    "formName": "Forma Mega X",
+    "genus": "Pokémon Genético"
+  },
+  "mewtwo-mega-y": {
+    "name": "Mega Mewtwo Y",
+    "speciesName": "Mewtwo",
+    "formName": "Forma Mega Y",
+    "genus": "Pokémon Genético"
+  },
+  "mew": {
+    "name": "Mew",
+    "genus": "Pokémon Nueva Especie"
+  },
+  "chikorita": {
+    "name": "Chikorita",
+    "genus": "Pokémon Hoja"
+  },
+  "bayleef": {
+    "name": "Bayleef",
+    "genus": "Pokémon Hoja"
+  },
+  "meganium": {
+    "name": "Meganium",
+    "formName": "Macho",
+    "genus": "Pokémon Hierba"
+  },
+  "meganium-f": {
+    "name": "Meganium (Hembra)",
+    "speciesName": "Meganium",
+    "formName": "Hembra",
+    "genus": "Pokémon Hierba"
+  },
+  "meganium-mega": {
+    "name": "Mega Meganium",
+    "speciesName": "Meganium",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Hierba"
+  },
+  "cyndaquil": {
+    "name": "Cyndaquil",
+    "genus": "Pokémon Ratón Fuego"
+  },
+  "quilava": {
+    "name": "Quilava",
+    "genus": "Pokémon Volcán"
+  },
+  "typhlosion": {
+    "name": "Typhlosion",
+    "genus": "Pokémon Volcán"
+  },
+  "typhlosion-hisui": {
+    "name": "Typhlosion (Forma de Hisui)",
+    "speciesName": "Typhlosion",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Volcán"
+  },
+  "totodile": {
+    "name": "Totodile",
+    "genus": "Pokémon Fauces"
+  },
+  "croconaw": {
+    "name": "Croconaw",
+    "genus": "Pokémon Fauces"
+  },
+  "feraligatr": {
+    "name": "Feraligatr",
+    "genus": "Pokémon Fauces"
+  },
+  "feraligatr-mega": {
+    "name": "Mega Feraligatr",
+    "speciesName": "Feraligatr",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Fauces"
+  },
+  "sentret": {
+    "name": "Sentret",
+    "genus": "Pokémon Explorador"
+  },
+  "furret": {
+    "name": "Furret",
+    "genus": "Pokémon Alargado"
+  },
+  "hoothoot": {
+    "name": "Hoothoot",
+    "genus": "Pokémon Búho"
+  },
+  "noctowl": {
+    "name": "Noctowl",
+    "genus": "Pokémon Búho"
+  },
+  "ledyba": {
+    "name": "Ledyba",
+    "formName": "Macho",
+    "genus": "Pokémon 5 Estrellas"
+  },
+  "ledyba-f": {
+    "name": "Ledyba (Hembra)",
+    "speciesName": "Ledyba",
+    "formName": "Hembra",
+    "genus": "Pokémon 5 Estrellas"
+  },
+  "ledian": {
+    "name": "Ledian",
+    "formName": "Macho",
+    "genus": "Pokémon 5 Estrellas"
+  },
+  "ledian-f": {
+    "name": "Ledian (Hembra)",
+    "speciesName": "Ledian",
+    "formName": "Hembra",
+    "genus": "Pokémon 5 Estrellas"
+  },
+  "spinarak": {
+    "name": "Spinarak",
+    "genus": "Pokémon Escupesoga"
+  },
+  "ariados": {
+    "name": "Ariados",
+    "genus": "Pokémon Pata Larga"
+  },
+  "crobat": {
+    "name": "Crobat",
+    "genus": "Pokémon Murciélago"
+  },
+  "chinchou": {
+    "name": "Chinchou",
+    "genus": "Pokémon Rape"
+  },
+  "lanturn": {
+    "name": "Lanturn",
+    "genus": "Pokémon Luz"
+  },
+  "pichu": {
+    "name": "Pichu",
+    "genus": "Pokémon Ratoncito"
+  },
+  "cleffa": {
+    "name": "Cleffa",
+    "genus": "Pokémon Estrella"
+  },
+  "igglybuff": {
+    "name": "Igglybuff",
+    "genus": "Pokémon Globo"
+  },
+  "togepi": {
+    "name": "Togepi",
+    "genus": "Pokémon Bolaclavos"
+  },
+  "togetic": {
+    "name": "Togetic",
+    "genus": "Pokémon Felicidad"
+  },
+  "natu": {
+    "name": "Natu",
+    "genus": "Pokémon Pajarito"
+  },
+  "xatu": {
+    "name": "Xatu",
+    "formName": "Macho",
+    "genus": "Pokémon Místico"
+  },
+  "xatu-f": {
+    "name": "Xatu (Hembra)",
+    "speciesName": "Xatu",
+    "formName": "Hembra",
+    "genus": "Pokémon Místico"
+  },
+  "mareep": {
+    "name": "Mareep",
+    "genus": "Pokémon Lana"
+  },
+  "flaaffy": {
+    "name": "Flaaffy",
+    "genus": "Pokémon Lana"
+  },
+  "ampharos": {
+    "name": "Ampharos",
+    "genus": "Pokémon Luz"
+  },
+  "ampharos-mega": {
+    "name": "Mega Ampharos",
+    "speciesName": "Ampharos",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Luz"
+  },
+  "bellossom": {
+    "name": "Bellossom",
+    "genus": "Pokémon Flor"
+  },
+  "marill": {
+    "name": "Marill",
+    "genus": "Pokémon Ratón Agua"
+  },
+  "azumarill": {
+    "name": "Azumarill",
+    "genus": "Pokémon Conejo Agua"
+  },
+  "sudowoodo": {
+    "name": "Sudowoodo",
+    "formName": "Macho",
+    "genus": "Pokémon Imitación"
+  },
+  "sudowoodo-f": {
+    "name": "Sudowoodo (Hembra)",
+    "speciesName": "Sudowoodo",
+    "formName": "Hembra",
+    "genus": "Pokémon Imitación"
+  },
+  "politoed": {
+    "name": "Politoed",
+    "formName": "Macho",
+    "genus": "Pokémon Rana"
+  },
+  "politoed-f": {
+    "name": "Politoed (Hembra)",
+    "speciesName": "Politoed",
+    "formName": "Hembra",
+    "genus": "Pokémon Rana"
+  },
+  "hoppip": {
+    "name": "Hoppip",
+    "genus": "Pokémon Algadón"
+  },
+  "skiploom": {
+    "name": "Skiploom",
+    "genus": "Pokémon Algadón"
+  },
+  "jumpluff": {
+    "name": "Jumpluff",
+    "genus": "Pokémon Algadón"
+  },
+  "aipom": {
+    "name": "Aipom",
+    "formName": "Macho",
+    "genus": "Pokémon Cola Larga"
+  },
+  "aipom-f": {
+    "name": "Aipom (Hembra)",
+    "speciesName": "Aipom",
+    "formName": "Hembra",
+    "genus": "Pokémon Cola Larga"
+  },
+  "sunkern": {
+    "name": "Sunkern",
+    "genus": "Pokémon Semilla"
+  },
+  "sunflora": {
+    "name": "Sunflora",
+    "genus": "Pokémon Sol"
+  },
+  "yanma": {
+    "name": "Yanma",
+    "genus": "Pokémon Ala Clara"
+  },
+  "wooper": {
+    "name": "Wooper",
+    "formName": "Macho",
+    "genus": "Pokémon Pez Agua"
+  },
+  "wooper-f": {
+    "name": "Wooper (Hembra)",
+    "speciesName": "Wooper",
+    "formName": "Hembra",
+    "genus": "Pokémon Pez Agua"
+  },
+  "wooper-paldea": {
+    "name": "Wooper (Forma de Paldea)",
+    "speciesName": "Wooper",
+    "formName": "Forma de Paldea",
+    "genus": "Pokémon Pez Agua"
+  },
+  "quagsire": {
+    "name": "Quagsire",
+    "formName": "Macho",
+    "genus": "Pokémon Pez Agua"
+  },
+  "quagsire-f": {
+    "name": "Quagsire (Hembra)",
+    "speciesName": "Quagsire",
+    "formName": "Hembra",
+    "genus": "Pokémon Pez Agua"
+  },
+  "espeon": {
+    "name": "Espeon",
+    "genus": "Pokémon Sol"
+  },
+  "umbreon": {
+    "name": "Umbreon",
+    "genus": "Pokémon Luz Lunar"
+  },
+  "murkrow": {
+    "name": "Murkrow",
+    "formName": "Macho",
+    "genus": "Pokémon Oscuridad"
+  },
+  "murkrow-f": {
+    "name": "Murkrow (Hembra)",
+    "speciesName": "Murkrow",
+    "formName": "Hembra",
+    "genus": "Pokémon Oscuridad"
+  },
+  "slowking": {
+    "name": "Slowking",
+    "genus": "Pokémon Regio"
+  },
+  "slowking-galar": {
+    "name": "Slowking (Forma de Galar)",
+    "speciesName": "Slowking",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Regio"
+  },
+  "misdreavus": {
+    "name": "Misdreavus",
+    "genus": "Pokémon Chirrido"
+  },
+  "unown": {
+    "name": "Unown",
+    "formName": "A",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-b": {
+    "name": "Unown (B)",
+    "speciesName": "Unown",
+    "formName": "B",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-c": {
+    "name": "Unown (C)",
+    "speciesName": "Unown",
+    "formName": "C",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-d": {
+    "name": "Unown (D)",
+    "speciesName": "Unown",
+    "formName": "D",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-e": {
+    "name": "Unown (E)",
+    "speciesName": "Unown",
+    "formName": "E",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-f": {
+    "name": "Unown (F)",
+    "speciesName": "Unown",
+    "formName": "F",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-g": {
+    "name": "Unown (G)",
+    "speciesName": "Unown",
+    "formName": "G",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-h": {
+    "name": "Unown (H)",
+    "speciesName": "Unown",
+    "formName": "H",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-i": {
+    "name": "Unown (I)",
+    "speciesName": "Unown",
+    "formName": "I",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-j": {
+    "name": "Unown (J)",
+    "speciesName": "Unown",
+    "formName": "J",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-k": {
+    "name": "Unown (K)",
+    "speciesName": "Unown",
+    "formName": "K",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-l": {
+    "name": "Unown (L)",
+    "speciesName": "Unown",
+    "formName": "L",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-m": {
+    "name": "Unown (M)",
+    "speciesName": "Unown",
+    "formName": "M",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-n": {
+    "name": "Unown (N)",
+    "speciesName": "Unown",
+    "formName": "N",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-o": {
+    "name": "Unown (O)",
+    "speciesName": "Unown",
+    "formName": "O",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-p": {
+    "name": "Unown (P)",
+    "speciesName": "Unown",
+    "formName": "P",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-q": {
+    "name": "Unown (Q)",
+    "speciesName": "Unown",
+    "formName": "Q",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-r": {
+    "name": "Unown (R)",
+    "speciesName": "Unown",
+    "formName": "R",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-s": {
+    "name": "Unown (S)",
+    "speciesName": "Unown",
+    "formName": "S",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-t": {
+    "name": "Unown (T)",
+    "speciesName": "Unown",
+    "formName": "T",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-u": {
+    "name": "Unown (U)",
+    "speciesName": "Unown",
+    "formName": "U",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-v": {
+    "name": "Unown (V)",
+    "speciesName": "Unown",
+    "formName": "V",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-w": {
+    "name": "Unown (W)",
+    "speciesName": "Unown",
+    "formName": "W",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-x": {
+    "name": "Unown (X)",
+    "speciesName": "Unown",
+    "formName": "X",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-y": {
+    "name": "Unown (Y)",
+    "speciesName": "Unown",
+    "formName": "Y",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-z": {
+    "name": "Unown (Z)",
+    "speciesName": "Unown",
+    "formName": "Z",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-exclamation": {
+    "name": "Unown (!)",
+    "speciesName": "Unown",
+    "formName": "!",
+    "genus": "Pokémon Símbolo"
+  },
+  "unown-question": {
+    "name": "Unown (?)",
+    "speciesName": "Unown",
+    "formName": "?",
+    "genus": "Pokémon Símbolo"
+  },
+  "wobbuffet": {
+    "name": "Wobbuffet",
+    "formName": "Macho",
+    "genus": "Pokémon Paciente"
+  },
+  "wobbuffet-f": {
+    "name": "Wobbuffet (Hembra)",
+    "speciesName": "Wobbuffet",
+    "formName": "Hembra",
+    "genus": "Pokémon Paciente"
+  },
+  "girafarig": {
+    "name": "Girafarig",
+    "formName": "Macho",
+    "genus": "Pokémon Gran Cuello"
+  },
+  "girafarig-f": {
+    "name": "Girafarig (Hembra)",
+    "speciesName": "Girafarig",
+    "formName": "Hembra",
+    "genus": "Pokémon Gran Cuello"
+  },
+  "pineco": {
+    "name": "Pineco",
+    "genus": "Pokémon Larva"
+  },
+  "forretress": {
+    "name": "Forretress",
+    "genus": "Pokémon Larva"
+  },
+  "dunsparce": {
+    "name": "Dunsparce",
+    "genus": "Pokémon Serpiente Tierra"
+  },
+  "gligar": {
+    "name": "Gligar",
+    "formName": "Macho",
+    "genus": "Pokémon Escorpiala"
+  },
+  "gligar-f": {
+    "name": "Gligar (Hembra)",
+    "speciesName": "Gligar",
+    "formName": "Hembra",
+    "genus": "Pokémon Escorpiala"
+  },
+  "steelix": {
+    "name": "Steelix",
+    "formName": "Macho",
+    "genus": "Pokémon Serpiente Férrea"
+  },
+  "steelix-f": {
+    "name": "Steelix (Hembra)",
+    "speciesName": "Steelix",
+    "formName": "Hembra",
+    "genus": "Pokémon Serpiente Férrea"
+  },
+  "steelix-mega": {
+    "name": "Mega Steelix",
+    "speciesName": "Steelix",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Serpiente Férrea"
+  },
+  "snubbull": {
+    "name": "Snubbull",
+    "genus": "Pokémon Hada"
+  },
+  "granbull": {
+    "name": "Granbull",
+    "genus": "Pokémon Hada"
+  },
+  "qwilfish": {
+    "name": "Qwilfish",
+    "genus": "Pokémon Globo"
+  },
+  "qwilfish-hisui": {
+    "name": "Qwilfish (Forma de Hisui)",
+    "speciesName": "Qwilfish",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Globo"
+  },
+  "scizor": {
+    "name": "Scizor",
+    "formName": "Macho",
+    "genus": "Pokémon Tenaza"
+  },
+  "scizor-f": {
+    "name": "Scizor (Hembra)",
+    "speciesName": "Scizor",
+    "formName": "Hembra",
+    "genus": "Pokémon Tenaza"
+  },
+  "scizor-mega": {
+    "name": "Mega Scizor",
+    "speciesName": "Scizor",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Tenaza"
+  },
+  "shuckle": {
+    "name": "Shuckle",
+    "genus": "Pokémon Moho"
+  },
+  "heracross": {
+    "name": "Heracross",
+    "formName": "Macho",
+    "genus": "Pokémon Cuerno"
+  },
+  "heracross-f": {
+    "name": "Heracross (Hembra)",
+    "speciesName": "Heracross",
+    "formName": "Hembra",
+    "genus": "Pokémon Cuerno"
+  },
+  "heracross-mega": {
+    "name": "Mega Heracross",
+    "speciesName": "Heracross",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cuerno"
+  },
+  "sneasel": {
+    "name": "Sneasel",
+    "formName": "Macho",
+    "genus": "Pokémon Garra Filo"
+  },
+  "sneasel-f": {
+    "name": "Sneasel (Hembra)",
+    "speciesName": "Sneasel",
+    "formName": "Hembra",
+    "genus": "Pokémon Garra Filo"
+  },
+  "sneasel-hisui": {
+    "name": "Sneasel (Forma de Hisui)",
+    "speciesName": "Sneasel",
+    "formName": "Macho",
+    "genus": "Pokémon Garra Filo"
+  },
+  "sneasel-hisui-f": {
+    "name": "Sneasel (Forma de Hisui, Hembra)",
+    "speciesName": "Sneasel",
+    "formName": "Hembra",
+    "genus": "Pokémon Garra Filo"
+  },
+  "teddiursa": {
+    "name": "Teddiursa",
+    "genus": "Pokémon Osito"
+  },
+  "ursaring": {
+    "name": "Ursaring",
+    "formName": "Macho",
+    "genus": "Pokémon Hibernante"
+  },
+  "ursaring-f": {
+    "name": "Ursaring (Hembra)",
+    "speciesName": "Ursaring",
+    "formName": "Hembra",
+    "genus": "Pokémon Hibernante"
+  },
+  "slugma": {
+    "name": "Slugma",
+    "genus": "Pokémon Lava"
+  },
+  "magcargo": {
+    "name": "Magcargo",
+    "genus": "Pokémon Lava"
+  },
+  "swinub": {
+    "name": "Swinub",
+    "genus": "Pokémon Cerdo"
+  },
+  "piloswine": {
+    "name": "Piloswine",
+    "formName": "Macho",
+    "genus": "Pokémon Puerco"
+  },
+  "piloswine-f": {
+    "name": "Piloswine (Hembra)",
+    "speciesName": "Piloswine",
+    "formName": "Hembra",
+    "genus": "Pokémon Puerco"
+  },
+  "corsola": {
+    "name": "Corsola",
+    "genus": "Pokémon Coral"
+  },
+  "corsola-galar": {
+    "name": "Corsola (Forma de Galar)",
+    "speciesName": "Corsola",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Coral"
+  },
+  "remoraid": {
+    "name": "Remoraid",
+    "genus": "Pokémon Reactor"
+  },
+  "octillery": {
+    "name": "Octillery",
+    "formName": "Macho",
+    "genus": "Pokémon Reactor"
+  },
+  "octillery-f": {
+    "name": "Octillery (Hembra)",
+    "speciesName": "Octillery",
+    "formName": "Hembra",
+    "genus": "Pokémon Reactor"
+  },
+  "delibird": {
+    "name": "Delibird",
+    "genus": "Pokémon Reparto"
+  },
+  "mantine": {
+    "name": "Mantine",
+    "genus": "Pokémon Milano"
+  },
+  "skarmory": {
+    "name": "Skarmory",
+    "genus": "Pokémon Coraza Ave"
+  },
+  "skarmory-mega": {
+    "name": "Mega Skarmory",
+    "speciesName": "Skarmory",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Coraza Ave"
+  },
+  "houndour": {
+    "name": "Houndour",
+    "genus": "Pokémon Siniestro"
+  },
+  "houndoom": {
+    "name": "Houndoom",
+    "formName": "Macho",
+    "genus": "Pokémon Siniestro"
+  },
+  "houndoom-f": {
+    "name": "Houndoom (Hembra)",
+    "speciesName": "Houndoom",
+    "formName": "Hembra",
+    "genus": "Pokémon Siniestro"
+  },
+  "houndoom-mega": {
+    "name": "Mega Houndoom",
+    "speciesName": "Houndoom",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Siniestro"
+  },
+  "kingdra": {
+    "name": "Kingdra",
+    "genus": "Pokémon Dragón"
+  },
+  "phanpy": {
+    "name": "Phanpy",
+    "genus": "Pokémon Narizotas"
+  },
+  "donphan": {
+    "name": "Donphan",
+    "formName": "Macho",
+    "genus": "Pokémon Coraza"
+  },
+  "donphan-f": {
+    "name": "Donphan (Hembra)",
+    "speciesName": "Donphan",
+    "formName": "Hembra",
+    "genus": "Pokémon Coraza"
+  },
+  "porygon2": {
+    "name": "Porygon2",
+    "genus": "Pokémon Virtual"
+  },
+  "stantler": {
+    "name": "Stantler",
+    "genus": "Pokémon Gran Cuerno"
+  },
+  "smeargle": {
+    "name": "Smeargle",
+    "genus": "Pokémon Pintor"
+  },
+  "tyrogue": {
+    "name": "Tyrogue",
+    "genus": "Pokémon Peleón"
+  },
+  "hitmontop": {
+    "name": "Hitmontop",
+    "genus": "Pokémon Boca Abajo"
+  },
+  "smoochum": {
+    "name": "Smoochum",
+    "genus": "Pokémon Beso"
+  },
+  "elekid": {
+    "name": "Elekid",
+    "genus": "Pokémon Eléctrico"
+  },
+  "magby": {
+    "name": "Magby",
+    "genus": "Pokémon Ascuas"
+  },
+  "miltank": {
+    "name": "Miltank",
+    "genus": "Pokémon Lechera"
+  },
+  "blissey": {
+    "name": "Blissey",
+    "genus": "Pokémon Felicidad"
+  },
+  "raikou": {
+    "name": "Raikou",
+    "genus": "Pokémon Trueno"
+  },
+  "entei": {
+    "name": "Entei",
+    "genus": "Pokémon Volcán"
+  },
+  "suicune": {
+    "name": "Suicune",
+    "genus": "Pokémon Aurora"
+  },
+  "larvitar": {
+    "name": "Larvitar",
+    "genus": "Pokémon Piel Roca"
+  },
+  "pupitar": {
+    "name": "Pupitar",
+    "genus": "Pokémon Caparazón"
+  },
+  "tyranitar": {
+    "name": "Tyranitar",
+    "genus": "Pokémon Coraza"
+  },
+  "tyranitar-mega": {
+    "name": "Mega Tyranitar",
+    "speciesName": "Tyranitar",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Coraza"
+  },
+  "lugia": {
+    "name": "Lugia",
+    "genus": "Pokémon Buceo"
+  },
+  "hooh": {
+    "name": "Ho-Oh",
+    "genus": "Pokémon Arcoíris"
+  },
+  "celebi": {
+    "name": "Celebi",
+    "genus": "Pokémon Viajetiempo"
+  },
+  "treecko": {
+    "name": "Treecko",
+    "genus": "Pokémon Geco Bosque"
+  },
+  "grovyle": {
+    "name": "Grovyle",
+    "genus": "Pokémon Geco Bosque"
+  },
+  "sceptile": {
+    "name": "Sceptile",
+    "genus": "Pokémon Monte"
+  },
+  "sceptile-mega": {
+    "name": "Mega Sceptile",
+    "speciesName": "Sceptile",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Monte"
+  },
+  "torchic": {
+    "name": "Torchic",
+    "formName": "Macho",
+    "genus": "Pokémon Polluelo"
+  },
+  "torchic-f": {
+    "name": "Torchic (Hembra)",
+    "speciesName": "Torchic",
+    "formName": "Hembra",
+    "genus": "Pokémon Polluelo"
+  },
+  "combusken": {
+    "name": "Combusken",
+    "formName": "Macho",
+    "genus": "Pokémon Ave Corral"
+  },
+  "combusken-f": {
+    "name": "Combusken (Hembra)",
+    "speciesName": "Combusken",
+    "formName": "Hembra",
+    "genus": "Pokémon Ave Corral"
+  },
+  "blaziken": {
+    "name": "Blaziken",
+    "formName": "Macho",
+    "genus": "Pokémon Llameante"
+  },
+  "blaziken-f": {
+    "name": "Blaziken (Hembra)",
+    "speciesName": "Blaziken",
+    "formName": "Hembra",
+    "genus": "Pokémon Llameante"
+  },
+  "blaziken-mega": {
+    "name": "Mega Blaziken",
+    "speciesName": "Blaziken",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Llameante"
+  },
+  "mudkip": {
+    "name": "Mudkip",
+    "genus": "Pokémon Pez Lodo"
+  },
+  "marshtomp": {
+    "name": "Marshtomp",
+    "genus": "Pokémon Pez Lodo"
+  },
+  "swampert": {
+    "name": "Swampert",
+    "genus": "Pokémon Pez Lodo"
+  },
+  "swampert-mega": {
+    "name": "Mega Swampert",
+    "speciesName": "Swampert",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Pez Lodo"
+  },
+  "poochyena": {
+    "name": "Poochyena",
+    "genus": "Pokémon Mordisco"
+  },
+  "mightyena": {
+    "name": "Mightyena",
+    "genus": "Pokémon Mordisco"
+  },
+  "zigzagoon": {
+    "name": "Zigzagoon",
+    "genus": "Pokémon Mapachito"
+  },
+  "zigzagoon-galar": {
+    "name": "Zigzagoon (Forma de Galar)",
+    "speciesName": "Zigzagoon",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Mapachito"
+  },
+  "linoone": {
+    "name": "Linoone",
+    "genus": "Pokémon Lanzado"
+  },
+  "linoone-galar": {
+    "name": "Linoone (Forma de Galar)",
+    "speciesName": "Linoone",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Lanzado"
+  },
+  "wurmple": {
+    "name": "Wurmple",
+    "genus": "Pokémon Gusano"
+  },
+  "silcoon": {
+    "name": "Silcoon",
+    "genus": "Pokémon Capullo"
+  },
+  "beautifly": {
+    "name": "Beautifly",
+    "formName": "Macho",
+    "genus": "Pokémon Mariposa"
+  },
+  "beautifly-f": {
+    "name": "Beautifly (Hembra)",
+    "speciesName": "Beautifly",
+    "formName": "Hembra",
+    "genus": "Pokémon Mariposa"
+  },
+  "cascoon": {
+    "name": "Cascoon",
+    "genus": "Pokémon Capullo"
+  },
+  "dustox": {
+    "name": "Dustox",
+    "formName": "Macho",
+    "genus": "Pokémon Polilla Ven."
+  },
+  "dustox-f": {
+    "name": "Dustox (Hembra)",
+    "speciesName": "Dustox",
+    "formName": "Hembra",
+    "genus": "Pokémon Polilla Ven."
+  },
+  "lotad": {
+    "name": "Lotad",
+    "genus": "Pokémon Lenteja Agua"
+  },
+  "lombre": {
+    "name": "Lombre",
+    "genus": "Pokémon Alegre"
+  },
+  "ludicolo": {
+    "name": "Ludicolo",
+    "formName": "Macho",
+    "genus": "Pokémon Optimista"
+  },
+  "ludicolo-f": {
+    "name": "Ludicolo (Hembra)",
+    "speciesName": "Ludicolo",
+    "formName": "Hembra",
+    "genus": "Pokémon Optimista"
+  },
+  "seedot": {
+    "name": "Seedot",
+    "genus": "Pokémon Bellota"
+  },
+  "nuzleaf": {
+    "name": "Nuzleaf",
+    "formName": "Macho",
+    "genus": "Pokémon Astuto"
+  },
+  "nuzleaf-f": {
+    "name": "Nuzleaf (Hembra)",
+    "speciesName": "Nuzleaf",
+    "formName": "Hembra",
+    "genus": "Pokémon Astuto"
+  },
+  "shiftry": {
+    "name": "Shiftry",
+    "formName": "Macho",
+    "genus": "Pokémon Malvado"
+  },
+  "shiftry-f": {
+    "name": "Shiftry (Hembra)",
+    "speciesName": "Shiftry",
+    "formName": "Hembra",
+    "genus": "Pokémon Malvado"
+  },
+  "taillow": {
+    "name": "Taillow",
+    "genus": "Pokémon Pequebuche"
+  },
+  "swellow": {
+    "name": "Swellow",
+    "genus": "Pokémon Buche"
+  },
+  "wingull": {
+    "name": "Wingull",
+    "genus": "Pokémon Gaviota"
+  },
+  "pelipper": {
+    "name": "Pelipper",
+    "genus": "Pokémon Ave Agua"
+  },
+  "ralts": {
+    "name": "Ralts",
+    "genus": "Pokémon Sensible"
+  },
+  "kirlia": {
+    "name": "Kirlia",
+    "genus": "Pokémon Sensorio"
+  },
+  "gardevoir": {
+    "name": "Gardevoir",
+    "genus": "Pokémon Envolvente"
+  },
+  "gardevoir-mega": {
+    "name": "Mega Gardevoir",
+    "speciesName": "Gardevoir",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Envolvente"
+  },
+  "surskit": {
+    "name": "Surskit",
+    "genus": "Pokémon Zapatero"
+  },
+  "masquerain": {
+    "name": "Masquerain",
+    "genus": "Pokémon Globocular"
+  },
+  "shroomish": {
+    "name": "Shroomish",
+    "genus": "Pokémon Hongo"
+  },
+  "breloom": {
+    "name": "Breloom",
+    "genus": "Pokémon Hongo"
+  },
+  "slakoth": {
+    "name": "Slakoth",
+    "genus": "Pokémon Gandul"
+  },
+  "vigoroth": {
+    "name": "Vigoroth",
+    "genus": "Pokémon Mono Feroz"
+  },
+  "slaking": {
+    "name": "Slaking",
+    "genus": "Pokémon Holgazán"
+  },
+  "nincada": {
+    "name": "Nincada",
+    "genus": "Pokémon Aprendiz"
+  },
+  "ninjask": {
+    "name": "Ninjask",
+    "genus": "Pokémon Ninja"
+  },
+  "shedinja": {
+    "name": "Shedinja",
+    "genus": "Pokémon Muda"
+  },
+  "whismur": {
+    "name": "Whismur",
+    "genus": "Pokémon Susurro"
+  },
+  "loudred": {
+    "name": "Loudred",
+    "genus": "Pokémon Chillón"
+  },
+  "exploud": {
+    "name": "Exploud",
+    "genus": "Pokémon Escandaloso"
+  },
+  "makuhita": {
+    "name": "Makuhita",
+    "genus": "Pokémon Valiente"
+  },
+  "hariyama": {
+    "name": "Hariyama",
+    "genus": "Pokémon Empuje"
+  },
+  "azurill": {
+    "name": "Azurill",
+    "genus": "Pokémon A Topos"
+  },
+  "nosepass": {
+    "name": "Nosepass",
+    "genus": "Pokémon Brújula"
+  },
+  "skitty": {
+    "name": "Skitty",
+    "genus": "Pokémon Gatito"
+  },
+  "delcatty": {
+    "name": "Delcatty",
+    "genus": "Pokémon Cursi"
+  },
+  "sableye": {
+    "name": "Sableye",
+    "genus": "Pokémon Oscuridad"
+  },
+  "sableye-mega": {
+    "name": "Mega Sableye",
+    "speciesName": "Sableye",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Oscuridad"
+  },
+  "mawile": {
+    "name": "Mawile",
+    "genus": "Pokémon Tramposo"
+  },
+  "mawile-mega": {
+    "name": "Mega Mawile",
+    "speciesName": "Mawile",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Tramposo"
+  },
+  "aron": {
+    "name": "Aron",
+    "genus": "Pokémon Coraza Férrea"
+  },
+  "lairon": {
+    "name": "Lairon",
+    "genus": "Pokémon Coraza Férrea"
+  },
+  "aggron": {
+    "name": "Aggron",
+    "genus": "Pokémon Coraza Férrea"
+  },
+  "aggron-mega": {
+    "name": "Mega Aggron",
+    "speciesName": "Aggron",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Coraza Férrea"
+  },
+  "meditite": {
+    "name": "Meditite",
+    "formName": "Macho",
+    "genus": "Pokémon Meditador"
+  },
+  "meditite-f": {
+    "name": "Meditite (Hembra)",
+    "speciesName": "Meditite",
+    "formName": "Hembra",
+    "genus": "Pokémon Meditador"
+  },
+  "medicham": {
+    "name": "Medicham",
+    "formName": "Macho",
+    "genus": "Pokémon Meditador"
+  },
+  "medicham-f": {
+    "name": "Medicham (Hembra)",
+    "speciesName": "Medicham",
+    "formName": "Hembra",
+    "genus": "Pokémon Meditador"
+  },
+  "medicham-mega": {
+    "name": "Mega Medicham",
+    "speciesName": "Medicham",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Meditador"
+  },
+  "electrike": {
+    "name": "Electrike",
+    "genus": "Pokémon Calambre"
+  },
+  "manectric": {
+    "name": "Manectric",
+    "genus": "Pokémon Descarga"
+  },
+  "manectric-mega": {
+    "name": "Mega Manectric",
+    "speciesName": "Manectric",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Descarga"
+  },
+  "plusle": {
+    "name": "Plusle",
+    "genus": "Pokémon Ánimo"
+  },
+  "minun": {
+    "name": "Minun",
+    "genus": "Pokémon Ánimo"
+  },
+  "volbeat": {
+    "name": "Volbeat",
+    "genus": "Pokémon Luciérnaga"
+  },
+  "illumise": {
+    "name": "Illumise",
+    "genus": "Pokémon Luciérnaga"
+  },
+  "roselia": {
+    "name": "Roselia",
+    "formName": "Macho",
+    "genus": "Pokémon Espina"
+  },
+  "roselia-f": {
+    "name": "Roselia (Hembra)",
+    "speciesName": "Roselia",
+    "formName": "Hembra",
+    "genus": "Pokémon Espina"
+  },
+  "gulpin": {
+    "name": "Gulpin",
+    "formName": "Macho",
+    "genus": "Pokémon Estómago"
+  },
+  "gulpin-f": {
+    "name": "Gulpin (Hembra)",
+    "speciesName": "Gulpin",
+    "formName": "Hembra",
+    "genus": "Pokémon Estómago"
+  },
+  "swalot": {
+    "name": "Swalot",
+    "formName": "Macho",
+    "genus": "Pokémon Bolsa Veneno"
+  },
+  "swalot-f": {
+    "name": "Swalot (Hembra)",
+    "speciesName": "Swalot",
+    "formName": "Hembra",
+    "genus": "Pokémon Bolsa Veneno"
+  },
+  "carvanha": {
+    "name": "Carvanha",
+    "genus": "Pokémon Feroz"
+  },
+  "sharpedo": {
+    "name": "Sharpedo",
+    "genus": "Pokémon Voraz"
+  },
+  "sharpedo-mega": {
+    "name": "Mega Sharpedo",
+    "speciesName": "Sharpedo",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Voraz"
+  },
+  "wailmer": {
+    "name": "Wailmer",
+    "genus": "Pokémon Ballenabola"
+  },
+  "wailord": {
+    "name": "Wailord",
+    "genus": "Pokémon Ballenaflot"
+  },
+  "numel": {
+    "name": "Numel",
+    "formName": "Macho",
+    "genus": "Pokémon Torpe"
+  },
+  "numel-f": {
+    "name": "Numel (Hembra)",
+    "speciesName": "Numel",
+    "formName": "Hembra",
+    "genus": "Pokémon Torpe"
+  },
+  "camerupt": {
+    "name": "Camerupt",
+    "formName": "Macho",
+    "genus": "Pokémon Erupción"
+  },
+  "camerupt-f": {
+    "name": "Camerupt (Hembra)",
+    "speciesName": "Camerupt",
+    "formName": "Hembra",
+    "genus": "Pokémon Erupción"
+  },
+  "camerupt-mega": {
+    "name": "Mega Camerupt",
+    "speciesName": "Camerupt",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Erupción"
+  },
+  "torkoal": {
+    "name": "Torkoal",
+    "genus": "Pokémon Carbón"
+  },
+  "spoink": {
+    "name": "Spoink",
+    "genus": "Pokémon Saltarín"
+  },
+  "grumpig": {
+    "name": "Grumpig",
+    "genus": "Pokémon Manipulador"
+  },
+  "spinda": {
+    "name": "Spinda",
+    "genus": "Pokémon Panda Topos"
+  },
+  "trapinch": {
+    "name": "Trapinch",
+    "genus": "Pokémon Hormiga León"
+  },
+  "vibrava": {
+    "name": "Vibrava",
+    "genus": "Pokémon Vibrante"
+  },
+  "flygon": {
+    "name": "Flygon",
+    "genus": "Pokémon Místico"
+  },
+  "cacnea": {
+    "name": "Cacnea",
+    "genus": "Pokémon Cactus"
+  },
+  "cacturne": {
+    "name": "Cacturne",
+    "formName": "Macho",
+    "genus": "Pokémon Espantajo"
+  },
+  "cacturne-f": {
+    "name": "Cacturne (Hembra)",
+    "speciesName": "Cacturne",
+    "formName": "Hembra",
+    "genus": "Pokémon Espantajo"
+  },
+  "swablu": {
+    "name": "Swablu",
+    "genus": "Pokémon Ave Algodón"
+  },
+  "altaria": {
+    "name": "Altaria",
+    "genus": "Pokémon Cantor"
+  },
+  "altaria-mega": {
+    "name": "Mega Altaria",
+    "speciesName": "Altaria",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cantor"
+  },
+  "zangoose": {
+    "name": "Zangoose",
+    "genus": "Pokémon Gato Hurón"
+  },
+  "seviper": {
+    "name": "Seviper",
+    "genus": "Pokémon Colmillos"
+  },
+  "lunatone": {
+    "name": "Lunatone",
+    "genus": "Pokémon Meteorito"
+  },
+  "solrock": {
+    "name": "Solrock",
+    "genus": "Pokémon Meteorito"
+  },
+  "barboach": {
+    "name": "Barboach",
+    "genus": "Pokémon Bigotudo"
+  },
+  "whiscash": {
+    "name": "Whiscash",
+    "genus": "Pokémon Bigotudo"
+  },
+  "corphish": {
+    "name": "Corphish",
+    "genus": "Pokémon Rufián"
+  },
+  "crawdaunt": {
+    "name": "Crawdaunt",
+    "genus": "Pokémon Granuja"
+  },
+  "baltoy": {
+    "name": "Baltoy",
+    "genus": "Pokémon Muñeca Barro"
+  },
+  "claydol": {
+    "name": "Claydol",
+    "genus": "Pokémon Muñeca Barro"
+  },
+  "lileep": {
+    "name": "Lileep",
+    "genus": "Pokémon Lirio de Mar"
+  },
+  "cradily": {
+    "name": "Cradily",
+    "genus": "Pokémon Percebe"
+  },
+  "anorith": {
+    "name": "Anorith",
+    "genus": "Pokémon Camarón"
+  },
+  "armaldo": {
+    "name": "Armaldo",
+    "genus": "Pokémon Armadura"
+  },
+  "feebas": {
+    "name": "Feebas",
+    "genus": "Pokémon Pez"
+  },
+  "milotic": {
+    "name": "Milotic",
+    "formName": "Macho",
+    "genus": "Pokémon Tierno"
+  },
+  "milotic-f": {
+    "name": "Milotic (Hembra)",
+    "speciesName": "Milotic",
+    "formName": "Hembra",
+    "genus": "Pokémon Tierno"
+  },
+  "castform": {
+    "name": "Castform",
+    "genus": "Pokémon Clima"
+  },
+  "castform-sunny": {
+    "name": "Castform (Forma Sol)",
+    "speciesName": "Castform",
+    "formName": "Forma Sol",
+    "genus": "Pokémon Clima"
+  },
+  "castform-rainy": {
+    "name": "Castform (Forma Lluvia)",
+    "speciesName": "Castform",
+    "formName": "Forma Lluvia",
+    "genus": "Pokémon Clima"
+  },
+  "castform-snowy": {
+    "name": "Castform (Forma Nieve)",
+    "speciesName": "Castform",
+    "formName": "Forma Nieve",
+    "genus": "Pokémon Clima"
+  },
+  "kecleon": {
+    "name": "Kecleon",
+    "genus": "Pokémon Camaleónico"
+  },
+  "shuppet": {
+    "name": "Shuppet",
+    "genus": "Pokémon Títere"
+  },
+  "banette": {
+    "name": "Banette",
+    "genus": "Pokémon Marioneta"
+  },
+  "banette-mega": {
+    "name": "Mega Banette",
+    "speciesName": "Banette",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Marioneta"
+  },
+  "duskull": {
+    "name": "Duskull",
+    "genus": "Pokémon Réquiem"
+  },
+  "dusclops": {
+    "name": "Dusclops",
+    "genus": "Pokémon Atrayente"
+  },
+  "tropius": {
+    "name": "Tropius",
+    "genus": "Pokémon Fruto"
+  },
+  "chimecho": {
+    "name": "Chimecho",
+    "genus": "Pokémon Sonido Aire"
+  },
+  "chimecho-mega": {
+    "name": "Mega Chimecho",
+    "speciesName": "Chimecho",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Sonido Aire"
+  },
+  "absol": {
+    "name": "Absol",
+    "genus": "Pokémon Catástrofe"
+  },
+  "absol-mega": {
+    "name": "Mega Absol",
+    "speciesName": "Absol",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Catástrofe"
+  },
+  "absol-mega-z": {
+    "name": "Mega Absol Z",
+    "speciesName": "Absol",
+    "formName": "Forma Mega Z",
+    "genus": "Pokémon Catástrofe"
+  },
+  "wynaut": {
+    "name": "Wynaut",
+    "genus": "Pokémon Radiante"
+  },
+  "snorunt": {
+    "name": "Snorunt",
+    "genus": "Pokémon Gorro Nieve"
+  },
+  "glalie": {
+    "name": "Glalie",
+    "genus": "Pokémon Cara"
+  },
+  "glalie-mega": {
+    "name": "Mega Glalie",
+    "speciesName": "Glalie",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cara"
+  },
+  "spheal": {
+    "name": "Spheal",
+    "genus": "Pokémon Aplauso"
+  },
+  "sealeo": {
+    "name": "Sealeo",
+    "genus": "Pokémon Rodabola"
+  },
+  "walrein": {
+    "name": "Walrein",
+    "genus": "Pokémon Rompehielo"
+  },
+  "clamperl": {
+    "name": "Clamperl",
+    "genus": "Pokémon Bivalvo"
+  },
+  "huntail": {
+    "name": "Huntail",
+    "genus": "Pokémon Abisal"
+  },
+  "gorebyss": {
+    "name": "Gorebyss",
+    "genus": "Pokémon Mar del Sur"
+  },
+  "relicanth": {
+    "name": "Relicanth",
+    "formName": "Macho",
+    "genus": "Pokémon Longevo"
+  },
+  "relicanth-f": {
+    "name": "Relicanth (Hembra)",
+    "speciesName": "Relicanth",
+    "formName": "Hembra",
+    "genus": "Pokémon Longevo"
+  },
+  "luvdisc": {
+    "name": "Luvdisc",
+    "genus": "Pokémon Cita"
+  },
+  "bagon": {
+    "name": "Bagon",
+    "genus": "Pokémon Cabeza Roca"
+  },
+  "shelgon": {
+    "name": "Shelgon",
+    "genus": "Pokémon Resistencia"
+  },
+  "salamence": {
+    "name": "Salamence",
+    "genus": "Pokémon Dragón"
+  },
+  "salamence-mega": {
+    "name": "Mega Salamence",
+    "speciesName": "Salamence",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Dragón"
+  },
+  "beldum": {
+    "name": "Beldum",
+    "genus": "Pokémon Bola Hierro"
+  },
+  "metang": {
+    "name": "Metang",
+    "genus": "Pokémon Garra Hierro"
+  },
+  "metagross": {
+    "name": "Metagross",
+    "genus": "Pokémon Pata Hierro"
+  },
+  "metagross-mega": {
+    "name": "Mega Metagross",
+    "speciesName": "Metagross",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Pata Hierro"
+  },
+  "regirock": {
+    "name": "Regirock",
+    "genus": "Pokémon Pico Roca"
+  },
+  "regice": {
+    "name": "Regice",
+    "genus": "Pokémon Iceberg"
+  },
+  "registeel": {
+    "name": "Registeel",
+    "genus": "Pokémon Hierro"
+  },
+  "latias": {
+    "name": "Latias",
+    "genus": "Pokémon Eón"
+  },
+  "latias-mega": {
+    "name": "Mega Latias",
+    "speciesName": "Latias",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Eón"
+  },
+  "latios": {
+    "name": "Latios",
+    "genus": "Pokémon Eón"
+  },
+  "latios-mega": {
+    "name": "Mega Latios",
+    "speciesName": "Latios",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Eón"
+  },
+  "kyogre": {
+    "name": "Kyogre",
+    "genus": "Pokémon Cuenca Mar"
+  },
+  "kyogre-primal": {
+    "name": "Kyogre (Regresión Primigenia)",
+    "speciesName": "Kyogre",
+    "formName": "Regresión Primigenia",
+    "genus": "Pokémon Cuenca Mar"
+  },
+  "groudon": {
+    "name": "Groudon",
+    "genus": "Pokémon Continente"
+  },
+  "groudon-primal": {
+    "name": "Groudon (Regresión Primigenia)",
+    "speciesName": "Groudon",
+    "formName": "Regresión Primigenia",
+    "genus": "Pokémon Continente"
+  },
+  "rayquaza": {
+    "name": "Rayquaza",
+    "genus": "Pokémon Cielo"
+  },
+  "rayquaza-mega": {
+    "name": "Mega Rayquaza",
+    "speciesName": "Rayquaza",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cielo"
+  },
+  "jirachi": {
+    "name": "Jirachi",
+    "genus": "Pokémon Deseo"
+  },
+  "deoxys": {
+    "name": "Deoxys",
+    "genus": "Pokémon ADN"
+  },
+  "deoxys-attack": {
+    "name": "Deoxys (Forma Ataque)",
+    "speciesName": "Deoxys",
+    "formName": "Forma Ataque",
+    "genus": "Pokémon ADN"
+  },
+  "deoxys-defense": {
+    "name": "Deoxys (Forma Defensa)",
+    "speciesName": "Deoxys",
+    "formName": "Forma Defensa",
+    "genus": "Pokémon ADN"
+  },
+  "deoxys-speed": {
+    "name": "Deoxys (Forma Velocidad)",
+    "speciesName": "Deoxys",
+    "formName": "Forma Velocidad",
+    "genus": "Pokémon ADN"
+  },
+  "turtwig": {
+    "name": "Turtwig",
+    "genus": "Pokémon Hojita"
+  },
+  "grotle": {
+    "name": "Grotle",
+    "genus": "Pokémon Arboleda"
+  },
+  "torterra": {
+    "name": "Torterra",
+    "genus": "Pokémon Continente"
+  },
+  "chimchar": {
+    "name": "Chimchar",
+    "genus": "Pokémon Chimpancé"
+  },
+  "monferno": {
+    "name": "Monferno",
+    "genus": "Pokémon Juguetón"
+  },
+  "infernape": {
+    "name": "Infernape",
+    "genus": "Pokémon Llama"
+  },
+  "piplup": {
+    "name": "Piplup",
+    "genus": "Pokémon Pingüino"
+  },
+  "prinplup": {
+    "name": "Prinplup",
+    "genus": "Pokémon Pingüino"
+  },
+  "empoleon": {
+    "name": "Empoleon",
+    "genus": "Pokémon Emperador"
+  },
+  "starly": {
+    "name": "Starly",
+    "formName": "Macho",
+    "genus": "Pokémon Estornino"
+  },
+  "starly-f": {
+    "name": "Starly (Hembra)",
+    "speciesName": "Starly",
+    "formName": "Hembra",
+    "genus": "Pokémon Estornino"
+  },
+  "staravia": {
+    "name": "Staravia",
+    "formName": "Macho",
+    "genus": "Pokémon Estornino"
+  },
+  "staravia-f": {
+    "name": "Staravia (Hembra)",
+    "speciesName": "Staravia",
+    "formName": "Hembra",
+    "genus": "Pokémon Estornino"
+  },
+  "staraptor": {
+    "name": "Staraptor",
+    "formName": "Macho",
+    "genus": "Pokémon Depredador"
+  },
+  "staraptor-f": {
+    "name": "Staraptor (Hembra)",
+    "speciesName": "Staraptor",
+    "formName": "Hembra",
+    "genus": "Pokémon Depredador"
+  },
+  "staraptor-mega": {
+    "name": "Mega Staraptor",
+    "speciesName": "Staraptor",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Depredador"
+  },
+  "bidoof": {
+    "name": "Bidoof",
+    "formName": "Macho",
+    "genus": "Pokémon Gran Ratón"
+  },
+  "bidoof-f": {
+    "name": "Bidoof (Hembra)",
+    "speciesName": "Bidoof",
+    "formName": "Hembra",
+    "genus": "Pokémon Gran Ratón"
+  },
+  "bibarel": {
+    "name": "Bibarel",
+    "formName": "Macho",
+    "genus": "Pokémon Castor"
+  },
+  "bibarel-f": {
+    "name": "Bibarel (Hembra)",
+    "speciesName": "Bibarel",
+    "formName": "Hembra",
+    "genus": "Pokémon Castor"
+  },
+  "kricketot": {
+    "name": "Kricketot",
+    "formName": "Macho",
+    "genus": "Pokémon Grillo"
+  },
+  "kricketot-f": {
+    "name": "Kricketot (Hembra)",
+    "speciesName": "Kricketot",
+    "formName": "Hembra",
+    "genus": "Pokémon Grillo"
+  },
+  "kricketune": {
+    "name": "Kricketune",
+    "formName": "Macho",
+    "genus": "Pokémon Grillo"
+  },
+  "kricketune-f": {
+    "name": "Kricketune (Hembra)",
+    "speciesName": "Kricketune",
+    "formName": "Hembra",
+    "genus": "Pokémon Grillo"
+  },
+  "shinx": {
+    "name": "Shinx",
+    "formName": "Macho",
+    "genus": "Pokémon Flash"
+  },
+  "shinx-f": {
+    "name": "Shinx (Hembra)",
+    "speciesName": "Shinx",
+    "formName": "Hembra",
+    "genus": "Pokémon Flash"
+  },
+  "luxio": {
+    "name": "Luxio",
+    "formName": "Macho",
+    "genus": "Pokémon Chispa"
+  },
+  "luxio-f": {
+    "name": "Luxio (Hembra)",
+    "speciesName": "Luxio",
+    "formName": "Hembra",
+    "genus": "Pokémon Chispa"
+  },
+  "luxray": {
+    "name": "Luxray",
+    "formName": "Macho",
+    "genus": "Pokémon Chispa Ojos"
+  },
+  "luxray-f": {
+    "name": "Luxray (Hembra)",
+    "speciesName": "Luxray",
+    "formName": "Hembra",
+    "genus": "Pokémon Chispa Ojos"
+  },
+  "budew": {
+    "name": "Budew",
+    "genus": "Pokémon Brote"
+  },
+  "roserade": {
+    "name": "Roserade",
+    "formName": "Macho",
+    "genus": "Pokémon Ramillete"
+  },
+  "roserade-f": {
+    "name": "Roserade (Hembra)",
+    "speciesName": "Roserade",
+    "formName": "Hembra",
+    "genus": "Pokémon Ramillete"
+  },
+  "cranidos": {
+    "name": "Cranidos",
+    "genus": "Pokémon Cabezazo"
+  },
+  "rampardos": {
+    "name": "Rampardos",
+    "genus": "Pokémon Cabezazo"
+  },
+  "shieldon": {
+    "name": "Shieldon",
+    "genus": "Pokémon Escudo"
+  },
+  "bastiodon": {
+    "name": "Bastiodon",
+    "genus": "Pokémon Escudo"
+  },
+  "burmy": {
+    "name": "Burmy",
+    "genus": "Pokémon Larva"
+  },
+  "burmy-sandy": {
+    "name": "Burmy (Tronco Arena)",
+    "speciesName": "Burmy",
+    "formName": "Tronco Arena",
+    "genus": "Pokémon Larva"
+  },
+  "burmy-trash": {
+    "name": "Burmy (Tronco Basura)",
+    "speciesName": "Burmy",
+    "formName": "Tronco Basura",
+    "genus": "Pokémon Larva"
+  },
+  "wormadam": {
+    "name": "Wormadam",
+    "genus": "Pokémon Larva"
+  },
+  "wormadam-sandy": {
+    "name": "Wormadam (Tronco Arena)",
+    "speciesName": "Wormadam",
+    "formName": "Tronco Arena",
+    "genus": "Pokémon Larva"
+  },
+  "wormadam-trash": {
+    "name": "Wormadam (Tronco Basura)",
+    "speciesName": "Wormadam",
+    "formName": "Tronco Basura",
+    "genus": "Pokémon Larva"
+  },
+  "mothim": {
+    "name": "Mothim",
+    "genus": "Pokémon Polilla"
+  },
+  "combee": {
+    "name": "Combee",
+    "formName": "Macho",
+    "genus": "Pokémon Abejita"
+  },
+  "combee-f": {
+    "name": "Combee (Hembra)",
+    "speciesName": "Combee",
+    "formName": "Hembra",
+    "genus": "Pokémon Abejita"
+  },
+  "vespiquen": {
+    "name": "Vespiquen",
+    "genus": "Pokémon Colmena"
+  },
+  "pachirisu": {
+    "name": "Pachirisu",
+    "formName": "Macho",
+    "genus": "Pokémon Ardillalec"
+  },
+  "pachirisu-f": {
+    "name": "Pachirisu (Hembra)",
+    "speciesName": "Pachirisu",
+    "formName": "Hembra",
+    "genus": "Pokémon Ardillalec"
+  },
+  "buizel": {
+    "name": "Buizel",
+    "formName": "Macho",
+    "genus": "Pokémon Nutria Mar."
+  },
+  "buizel-f": {
+    "name": "Buizel (Hembra)",
+    "speciesName": "Buizel",
+    "formName": "Hembra",
+    "genus": "Pokémon Nutria Mar."
+  },
+  "floatzel": {
+    "name": "Floatzel",
+    "formName": "Macho",
+    "genus": "Pokémon Nutria Mar."
+  },
+  "floatzel-f": {
+    "name": "Floatzel (Hembra)",
+    "speciesName": "Floatzel",
+    "formName": "Hembra",
+    "genus": "Pokémon Nutria Mar."
+  },
+  "cherubi": {
+    "name": "Cherubi",
+    "genus": "Pokémon Cereza"
+  },
+  "cherrim": {
+    "name": "Cherrim",
+    "genus": "Pokémon Floración"
+  },
+  "cherrim-sunshine": {
+    "name": "Cherrim (Forma Soleado)",
+    "speciesName": "Cherrim",
+    "formName": "Forma Soleado",
+    "genus": "Pokémon Floración"
+  },
+  "shellos": {
+    "name": "Shellos",
+    "genus": "Pokémon Babosa Marina"
+  },
+  "shellos-east": {
+    "name": "Shellos (Mar Este)",
+    "speciesName": "Shellos",
+    "formName": "Mar Este",
+    "genus": "Pokémon Babosa Marina"
+  },
+  "gastrodon": {
+    "name": "Gastrodon",
+    "genus": "Pokémon Babosa Marina"
+  },
+  "gastrodon-east": {
+    "name": "Gastrodon (Mar Este)",
+    "speciesName": "Gastrodon",
+    "formName": "Mar Este",
+    "genus": "Pokémon Babosa Marina"
+  },
+  "ambipom": {
+    "name": "Ambipom",
+    "formName": "Macho",
+    "genus": "Pokémon Cola Larga"
+  },
+  "ambipom-f": {
+    "name": "Ambipom (Hembra)",
+    "speciesName": "Ambipom",
+    "formName": "Hembra",
+    "genus": "Pokémon Cola Larga"
+  },
+  "drifloon": {
+    "name": "Drifloon",
+    "genus": "Pokémon Globo"
+  },
+  "drifblim": {
+    "name": "Drifblim",
+    "genus": "Pokémon Dirigible"
+  },
+  "buneary": {
+    "name": "Buneary",
+    "genus": "Pokémon Conejo"
+  },
+  "lopunny": {
+    "name": "Lopunny",
+    "genus": "Pokémon Conejo"
+  },
+  "lopunny-mega": {
+    "name": "Mega Lopunny",
+    "speciesName": "Lopunny",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Conejo"
+  },
+  "mismagius": {
+    "name": "Mismagius",
+    "genus": "Pokémon Mágico"
+  },
+  "honchkrow": {
+    "name": "Honchkrow",
+    "genus": "Pokémon Gran Jefe"
+  },
+  "glameow": {
+    "name": "Glameow",
+    "genus": "Pokémon Gastuto"
+  },
+  "purugly": {
+    "name": "Purugly",
+    "genus": "Pokémon Tigre Gato"
+  },
+  "chingling": {
+    "name": "Chingling",
+    "genus": "Pokémon Campana"
+  },
+  "stunky": {
+    "name": "Stunky",
+    "genus": "Pokémon Mofeta"
+  },
+  "skuntank": {
+    "name": "Skuntank",
+    "genus": "Pokémon Mofeta"
+  },
+  "bronzor": {
+    "name": "Bronzor",
+    "genus": "Pokémon Bronce"
+  },
+  "bronzong": {
+    "name": "Bronzong",
+    "genus": "Pokémon Campana Bronce"
+  },
+  "bonsly": {
+    "name": "Bonsly",
+    "genus": "Pokémon Bonsái"
+  },
+  "mimejr": {
+    "name": "Mime Jr.",
+    "genus": "Pokémon Mimo"
+  },
+  "happiny": {
+    "name": "Happiny",
+    "genus": "Pokémon Casita"
+  },
+  "chatot": {
+    "name": "Chatot",
+    "genus": "Pokémon Corchea"
+  },
+  "spiritomb": {
+    "name": "Spiritomb",
+    "genus": "Pokémon Prohibido"
+  },
+  "gible": {
+    "name": "Gible",
+    "formName": "Macho",
+    "genus": "Pokémon Terrascualo"
+  },
+  "gible-f": {
+    "name": "Gible (Hembra)",
+    "speciesName": "Gible",
+    "formName": "Hembra",
+    "genus": "Pokémon Terrascualo"
+  },
+  "gabite": {
+    "name": "Gabite",
+    "formName": "Macho",
+    "genus": "Pokémon Cueva"
+  },
+  "gabite-f": {
+    "name": "Gabite (Hembra)",
+    "speciesName": "Gabite",
+    "formName": "Hembra",
+    "genus": "Pokémon Cueva"
+  },
+  "garchomp": {
+    "name": "Garchomp",
+    "formName": "Macho",
+    "genus": "Pokémon Mach"
+  },
+  "garchomp-f": {
+    "name": "Garchomp (Hembra)",
+    "speciesName": "Garchomp",
+    "formName": "Hembra",
+    "genus": "Pokémon Mach"
+  },
+  "garchomp-mega": {
+    "name": "Mega Garchomp",
+    "speciesName": "Garchomp",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Mach"
+  },
+  "garchomp-mega-z": {
+    "name": "Mega Garchomp Z",
+    "speciesName": "Garchomp",
+    "formName": "Forma Mega Z",
+    "genus": "Pokémon Mach"
+  },
+  "munchlax": {
+    "name": "Munchlax",
+    "genus": "Pokémon Comilón"
+  },
+  "riolu": {
+    "name": "Riolu",
+    "genus": "Pokémon Emanación"
+  },
+  "lucario": {
+    "name": "Lucario",
+    "genus": "Pokémon Aura"
+  },
+  "lucario-mega": {
+    "name": "Mega Lucario",
+    "speciesName": "Lucario",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Aura"
+  },
+  "lucario-mega-z": {
+    "name": "Mega Lucario Z",
+    "speciesName": "Lucario",
+    "formName": "Forma Mega Z",
+    "genus": "Pokémon Aura"
+  },
+  "hippopotas": {
+    "name": "Hippopotas",
+    "formName": "Macho",
+    "genus": "Pokémon Hipo"
+  },
+  "hippopotas-f": {
+    "name": "Hippopotas (Hembra)",
+    "speciesName": "Hippopotas",
+    "formName": "Hembra",
+    "genus": "Pokémon Hipo"
+  },
+  "hippowdon": {
+    "name": "Hippowdon",
+    "formName": "Macho",
+    "genus": "Pokémon Peso Pesado"
+  },
+  "hippowdon-f": {
+    "name": "Hippowdon (Hembra)",
+    "speciesName": "Hippowdon",
+    "formName": "Hembra",
+    "genus": "Pokémon Peso Pesado"
+  },
+  "skorupi": {
+    "name": "Skorupi",
+    "genus": "Pokémon Escorpión"
+  },
+  "drapion": {
+    "name": "Drapion",
+    "genus": "Pokémon Escorpiogro"
+  },
+  "croagunk": {
+    "name": "Croagunk",
+    "formName": "Macho",
+    "genus": "Pokémon Boca Tóxica"
+  },
+  "croagunk-f": {
+    "name": "Croagunk (Hembra)",
+    "speciesName": "Croagunk",
+    "formName": "Hembra",
+    "genus": "Pokémon Boca Tóxica"
+  },
+  "toxicroak": {
+    "name": "Toxicroak",
+    "formName": "Macho",
+    "genus": "Pokémon Boca Tóxica"
+  },
+  "toxicroak-f": {
+    "name": "Toxicroak (Hembra)",
+    "speciesName": "Toxicroak",
+    "formName": "Hembra",
+    "genus": "Pokémon Boca Tóxica"
+  },
+  "carnivine": {
+    "name": "Carnivine",
+    "genus": "Pokémon Caza Bichos"
+  },
+  "finneon": {
+    "name": "Finneon",
+    "formName": "Macho",
+    "genus": "Pokémon Pez Ala"
+  },
+  "finneon-f": {
+    "name": "Finneon (Hembra)",
+    "speciesName": "Finneon",
+    "formName": "Hembra",
+    "genus": "Pokémon Pez Ala"
+  },
+  "lumineon": {
+    "name": "Lumineon",
+    "formName": "Macho",
+    "genus": "Pokémon Neón"
+  },
+  "lumineon-f": {
+    "name": "Lumineon (Hembra)",
+    "speciesName": "Lumineon",
+    "formName": "Hembra",
+    "genus": "Pokémon Neón"
+  },
+  "mantyke": {
+    "name": "Mantyke",
+    "genus": "Pokémon Milano"
+  },
+  "snover": {
+    "name": "Snover",
+    "formName": "Macho",
+    "genus": "Pokémon Árbol Nieve"
+  },
+  "snover-f": {
+    "name": "Snover (Hembra)",
+    "speciesName": "Snover",
+    "formName": "Hembra",
+    "genus": "Pokémon Árbol Nieve"
+  },
+  "abomasnow": {
+    "name": "Abomasnow",
+    "formName": "Macho",
+    "genus": "Pokémon Árbol Nieve"
+  },
+  "abomasnow-f": {
+    "name": "Abomasnow (Hembra)",
+    "speciesName": "Abomasnow",
+    "formName": "Hembra",
+    "genus": "Pokémon Árbol Nieve"
+  },
+  "abomasnow-mega": {
+    "name": "Mega Abomasnow",
+    "speciesName": "Abomasnow",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Árbol Nieve"
+  },
+  "weavile": {
+    "name": "Weavile",
+    "formName": "Macho",
+    "genus": "Pokémon Garra Filo"
+  },
+  "weavile-f": {
+    "name": "Weavile (Hembra)",
+    "speciesName": "Weavile",
+    "formName": "Hembra",
+    "genus": "Pokémon Garra Filo"
+  },
+  "magnezone": {
+    "name": "Magnezone",
+    "genus": "Pokémon Magnético"
+  },
+  "lickilicky": {
+    "name": "Lickilicky",
+    "genus": "Pokémon Lametazo"
+  },
+  "rhyperior": {
+    "name": "Rhyperior",
+    "formName": "Macho",
+    "genus": "Pokémon Taladro"
+  },
+  "rhyperior-f": {
+    "name": "Rhyperior (Hembra)",
+    "speciesName": "Rhyperior",
+    "formName": "Hembra",
+    "genus": "Pokémon Taladro"
+  },
+  "tangrowth": {
+    "name": "Tangrowth",
+    "formName": "Macho",
+    "genus": "Pokémon Enredadera"
+  },
+  "tangrowth-f": {
+    "name": "Tangrowth (Hembra)",
+    "speciesName": "Tangrowth",
+    "formName": "Hembra",
+    "genus": "Pokémon Enredadera"
+  },
+  "electivire": {
+    "name": "Electivire",
+    "genus": "Pokémon Rayo"
+  },
+  "magmortar": {
+    "name": "Magmortar",
+    "genus": "Pokémon Explosión"
+  },
+  "togekiss": {
+    "name": "Togekiss",
+    "genus": "Pokémon Festejo"
+  },
+  "yanmega": {
+    "name": "Yanmega",
+    "genus": "Pokémon Libélula"
+  },
+  "leafeon": {
+    "name": "Leafeon",
+    "genus": "Pokémon Verdor"
+  },
+  "glaceon": {
+    "name": "Glaceon",
+    "genus": "Pokémon Nieve Fresca"
+  },
+  "gliscor": {
+    "name": "Gliscor",
+    "genus": "Pokémon Colmicorpio"
+  },
+  "mamoswine": {
+    "name": "Mamoswine",
+    "formName": "Macho",
+    "genus": "Pokémon Doscolmillos"
+  },
+  "mamoswine-f": {
+    "name": "Mamoswine (Hembra)",
+    "speciesName": "Mamoswine",
+    "formName": "Hembra",
+    "genus": "Pokémon Doscolmillos"
+  },
+  "porygonz": {
+    "name": "Porygon-Z",
+    "genus": "Pokémon Virtual"
+  },
+  "gallade": {
+    "name": "Gallade",
+    "genus": "Pokémon Cuchilla"
+  },
+  "gallade-mega": {
+    "name": "Mega Gallade",
+    "speciesName": "Gallade",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cuchilla"
+  },
+  "probopass": {
+    "name": "Probopass",
+    "genus": "Pokémon Brújula"
+  },
+  "dusknoir": {
+    "name": "Dusknoir",
+    "genus": "Pokémon Grilletes"
+  },
+  "froslass": {
+    "name": "Froslass",
+    "genus": "Pokémon Tierra Fría"
+  },
+  "froslass-mega": {
+    "name": "Mega Froslass",
+    "speciesName": "Froslass",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Tierra Fría"
+  },
+  "rotom": {
+    "name": "Rotom",
+    "genus": "Pokémon Plasma"
+  },
+  "rotom-heat": {
+    "name": "Rotom Calor",
+    "speciesName": "Rotom",
+    "formName": "Rotom Calor",
+    "genus": "Pokémon Plasma"
+  },
+  "rotom-wash": {
+    "name": "Rotom Lavado",
+    "speciesName": "Rotom",
+    "formName": "Rotom Lavado",
+    "genus": "Pokémon Plasma"
+  },
+  "rotom-frost": {
+    "name": "Rotom Frío",
+    "speciesName": "Rotom",
+    "formName": "Rotom Frío",
+    "genus": "Pokémon Plasma"
+  },
+  "rotom-fan": {
+    "name": "Rotom Ventilador",
+    "speciesName": "Rotom",
+    "formName": "Rotom Ventilador",
+    "genus": "Pokémon Plasma"
+  },
+  "rotom-mow": {
+    "name": "Rotom Corte",
+    "speciesName": "Rotom",
+    "formName": "Rotom Corte",
+    "genus": "Pokémon Plasma"
+  },
+  "uxie": {
+    "name": "Uxie",
+    "genus": "Pokémon Sabiduría"
+  },
+  "mesprit": {
+    "name": "Mesprit",
+    "genus": "Pokémon Sensorio"
+  },
+  "azelf": {
+    "name": "Azelf",
+    "genus": "Pokémon Voluntad"
+  },
+  "dialga": {
+    "name": "Dialga",
+    "genus": "Pokémon Temporal"
+  },
+  "dialga-origin": {
+    "name": "Dialga (Forma Origen)",
+    "speciesName": "Dialga",
+    "formName": "Forma Origen",
+    "genus": "Pokémon Temporal"
+  },
+  "palkia": {
+    "name": "Palkia",
+    "genus": "Pokémon Espacial"
+  },
+  "palkia-origin": {
+    "name": "Palkia (Forma Origen)",
+    "speciesName": "Palkia",
+    "formName": "Forma Origen",
+    "genus": "Pokémon Espacial"
+  },
+  "heatran": {
+    "name": "Heatran",
+    "genus": "Pokémon Domo Lava"
+  },
+  "heatran-mega": {
+    "name": "Mega Heatran",
+    "speciesName": "Heatran",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Domo Lava"
+  },
+  "regigigas": {
+    "name": "Regigigas",
+    "genus": "Pokémon Colosal"
+  },
+  "giratina": {
+    "name": "Giratina",
+    "genus": "Pokémon Renegado"
+  },
+  "giratina-origin": {
+    "name": "Giratina (Forma Origen)",
+    "speciesName": "Giratina",
+    "formName": "Forma Origen",
+    "genus": "Pokémon Renegado"
+  },
+  "cresselia": {
+    "name": "Cresselia",
+    "genus": "Pokémon Lunar"
+  },
+  "phione": {
+    "name": "Phione",
+    "genus": "Pokémon Marino"
+  },
+  "manaphy": {
+    "name": "Manaphy",
+    "genus": "Pokémon Náutico"
+  },
+  "darkrai": {
+    "name": "Darkrai",
+    "genus": "Pokémon Oscuridad"
+  },
+  "darkrai-mega": {
+    "name": "Mega Darkrai",
+    "speciesName": "Darkrai",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Oscuridad"
+  },
+  "shaymin": {
+    "name": "Shaymin",
+    "genus": "Pokémon Gratitud"
+  },
+  "shaymin-sky": {
+    "name": "Shaymin (Forma Cielo)",
+    "speciesName": "Shaymin",
+    "formName": "Forma Cielo",
+    "genus": "Pokémon Gratitud"
+  },
+  "arceus": {
+    "name": "Arceus",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-fighting": {
+    "name": "Arceus (Tipo Lucha)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Lucha",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-flying": {
+    "name": "Arceus (Tipo Volador)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Volador",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-poison": {
+    "name": "Arceus (Tipo Veneno)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Veneno",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-ground": {
+    "name": "Arceus (Tipo Tierra)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Tierra",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-rock": {
+    "name": "Arceus (Tipo Roca)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Roca",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-bug": {
+    "name": "Arceus (Tipo Bicho)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Bicho",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-ghost": {
+    "name": "Arceus (Tipo Fantasma)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Fantasma",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-steel": {
+    "name": "Arceus (Tipo Acero)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Acero",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-fire": {
+    "name": "Arceus (Tipo Fuego)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Fuego",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-water": {
+    "name": "Arceus (Tipo Agua)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Agua",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-grass": {
+    "name": "Arceus (Tipo Planta)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Planta",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-electric": {
+    "name": "Arceus (Tipo Eléctrico)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Eléctrico",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-psychic": {
+    "name": "Arceus (Tipo Psíquico)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Psíquico",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-ice": {
+    "name": "Arceus (Tipo Hielo)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Hielo",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-dragon": {
+    "name": "Arceus (Tipo Dragón)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Dragón",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-dark": {
+    "name": "Arceus (Tipo Siniestro)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Siniestro",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-fairy": {
+    "name": "Arceus (Tipo Hada)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Hada",
+    "genus": "Pokémon Alfa"
+  },
+  "arceus-legendary": {
+    "name": "Arceus (Tipo Normal - Tabla Legendaria)",
+    "speciesName": "Arceus",
+    "formName": "Tipo Normal - Tabla Legendaria",
+    "genus": "Pokémon Alfa"
+  },
+  "victini": {
+    "name": "Victini",
+    "genus": "Pokémon Victoria"
+  },
+  "snivy": {
+    "name": "Snivy",
+    "genus": "Pokémon Serp. Hierba"
+  },
+  "servine": {
+    "name": "Servine",
+    "genus": "Pokémon Serp. Hierba"
+  },
+  "serperior": {
+    "name": "Serperior",
+    "genus": "Pokémon Realeza"
+  },
+  "tepig": {
+    "name": "Tepig",
+    "genus": "Pokémon Cerdo Fuego"
+  },
+  "pignite": {
+    "name": "Pignite",
+    "genus": "Pokémon Cerdo Fuego"
+  },
+  "emboar": {
+    "name": "Emboar",
+    "genus": "Pokémon Cerdo Ígneo"
+  },
+  "emboar-mega": {
+    "name": "Mega Emboar",
+    "speciesName": "Emboar",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cerdo Ígneo"
+  },
+  "oshawott": {
+    "name": "Oshawott",
+    "genus": "Pokémon Nutria"
+  },
+  "dewott": {
+    "name": "Dewott",
+    "genus": "Pokémon Superación"
+  },
+  "samurott": {
+    "name": "Samurott",
+    "genus": "Pokémon Majestuoso"
+  },
+  "samurott-hisui": {
+    "name": "Samurott (Forma de Hisui)",
+    "speciesName": "Samurott",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Majestuoso"
+  },
+  "patrat": {
+    "name": "Patrat",
+    "genus": "Pokémon Explorador"
+  },
+  "watchog": {
+    "name": "Watchog",
+    "genus": "Pokémon Alerta"
+  },
+  "lillipup": {
+    "name": "Lillipup",
+    "genus": "Pokémon Perrito"
+  },
+  "herdier": {
+    "name": "Herdier",
+    "genus": "Pokémon Leal"
+  },
+  "stoutland": {
+    "name": "Stoutland",
+    "genus": "Pokémon Magnánimo"
+  },
+  "purrloin": {
+    "name": "Purrloin",
+    "genus": "Pokémon Malicioso"
+  },
+  "liepard": {
+    "name": "Liepard",
+    "genus": "Pokémon Calculador"
+  },
+  "pansage": {
+    "name": "Pansage",
+    "genus": "Pokémon Mono Hierba"
+  },
+  "simisage": {
+    "name": "Simisage",
+    "genus": "Pokémon Mono Pincho"
+  },
+  "pansear": {
+    "name": "Pansear",
+    "genus": "Pokémon Ardiente"
+  },
+  "simisear": {
+    "name": "Simisear",
+    "genus": "Pokémon Lumbre"
+  },
+  "panpour": {
+    "name": "Panpour",
+    "genus": "Pokémon Salpicadura"
+  },
+  "simipour": {
+    "name": "Simipour",
+    "genus": "Pokémon Drenaje"
+  },
+  "munna": {
+    "name": "Munna",
+    "genus": "Pokémon Comesueños"
+  },
+  "musharna": {
+    "name": "Musharna",
+    "genus": "Pokémon Duermevela"
+  },
+  "pidove": {
+    "name": "Pidove",
+    "genus": "Pokémon Pichón"
+  },
+  "tranquill": {
+    "name": "Tranquill",
+    "genus": "Pokémon Torcaz"
+  },
+  "unfezant": {
+    "name": "Unfezant",
+    "formName": "Macho",
+    "genus": "Pokémon Altanero"
+  },
+  "unfezant-f": {
+    "name": "Unfezant (Hembra)",
+    "speciesName": "Unfezant",
+    "formName": "Hembra",
+    "genus": "Pokémon Altanero"
+  },
+  "blitzle": {
+    "name": "Blitzle",
+    "genus": "Pokémon Electrizado"
+  },
+  "zebstrika": {
+    "name": "Zebstrika",
+    "genus": "Pokémon Rayo"
+  },
+  "roggenrola": {
+    "name": "Roggenrola",
+    "genus": "Pokémon Manto"
+  },
+  "boldore": {
+    "name": "Boldore",
+    "genus": "Pokémon Mineral"
+  },
+  "gigalith": {
+    "name": "Gigalith",
+    "genus": "Pokémon Presurizado"
+  },
+  "woobat": {
+    "name": "Woobat",
+    "genus": "Pokémon Murciélago"
+  },
+  "swoobat": {
+    "name": "Swoobat",
+    "genus": "Pokémon Galante"
+  },
+  "drilbur": {
+    "name": "Drilbur",
+    "genus": "Pokémon Topo"
+  },
+  "excadrill": {
+    "name": "Excadrill",
+    "genus": "Pokémon Subterráneo"
+  },
+  "excadrill-mega": {
+    "name": "Mega Excadrill",
+    "speciesName": "Excadrill",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Subterráneo"
+  },
+  "audino": {
+    "name": "Audino",
+    "genus": "Pokémon Escucha"
+  },
+  "audino-mega": {
+    "name": "Mega Audino",
+    "speciesName": "Audino",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Escucha"
+  },
+  "timburr": {
+    "name": "Timburr",
+    "genus": "Pokémon Musculoso"
+  },
+  "gurdurr": {
+    "name": "Gurdurr",
+    "genus": "Pokémon Musculoso"
+  },
+  "conkeldurr": {
+    "name": "Conkeldurr",
+    "genus": "Pokémon Musculoso"
+  },
+  "tympole": {
+    "name": "Tympole",
+    "genus": "Pokémon Renacuajo"
+  },
+  "palpitoad": {
+    "name": "Palpitoad",
+    "genus": "Pokémon Vibrante"
+  },
+  "seismitoad": {
+    "name": "Seismitoad",
+    "genus": "Pokémon Vibrante"
+  },
+  "throh": {
+    "name": "Throh",
+    "genus": "Pokémon Judo"
+  },
+  "sawk": {
+    "name": "Sawk",
+    "genus": "Pokémon Kárate"
+  },
+  "sewaddle": {
+    "name": "Sewaddle",
+    "genus": "Pokémon Sastre"
+  },
+  "swadloon": {
+    "name": "Swadloon",
+    "genus": "Pokémon Arropado"
+  },
+  "leavanny": {
+    "name": "Leavanny",
+    "genus": "Pokémon Cuidador"
+  },
+  "venipede": {
+    "name": "Venipede",
+    "genus": "Pokémon Ciempiés"
+  },
+  "whirlipede": {
+    "name": "Whirlipede",
+    "genus": "Pokémon Pupaciempiés"
+  },
+  "scolipede": {
+    "name": "Scolipede",
+    "genus": "Pokémon Megaciempiés"
+  },
+  "scolipede-mega": {
+    "name": "Mega Scolipede",
+    "speciesName": "Scolipede",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Megaciempiés"
+  },
+  "cottonee": {
+    "name": "Cottonee",
+    "genus": "Pokémon Bolalgodón"
+  },
+  "whimsicott": {
+    "name": "Whimsicott",
+    "genus": "Pokémon Vuelalviento"
+  },
+  "petilil": {
+    "name": "Petilil",
+    "genus": "Pokémon Bulbo"
+  },
+  "lilligant": {
+    "name": "Lilligant",
+    "genus": "Pokémon Adornofloral"
+  },
+  "lilligant-hisui": {
+    "name": "Lilligant (Forma de Hisui)",
+    "speciesName": "Lilligant",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Adornofloral"
+  },
+  "basculin": {
+    "name": "Basculin",
+    "formName": "Forma Raya Roja",
+    "genus": "Pokémon Violento"
+  },
+  "basculin-blue-striped": {
+    "name": "Basculin (Forma Raya Azul)",
+    "speciesName": "Basculin",
+    "formName": "Forma Raya Azul",
+    "genus": "Pokémon Violento"
+  },
+  "basculin-white-striped": {
+    "name": "Basculin (Forma Raya Blanca)",
+    "speciesName": "Basculin",
+    "formName": "Forma Raya Blanca",
+    "genus": "Pokémon Violento"
+  },
+  "sandile": {
+    "name": "Sandile",
+    "genus": "Pokémon Desierdrilo"
+  },
+  "krokorok": {
+    "name": "Krokorok",
+    "genus": "Pokémon Desierdrilo"
+  },
+  "krookodile": {
+    "name": "Krookodile",
+    "genus": "Pokémon Amenazador"
+  },
+  "darumaka": {
+    "name": "Darumaka",
+    "genus": "Pokémon Daruma"
+  },
+  "darumaka-galar": {
+    "name": "Darumaka (Forma de Galar)",
+    "speciesName": "Darumaka",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Daruma"
+  },
+  "darmanitan": {
+    "name": "Darmanitan",
+    "genus": "Pokémon Candente"
+  },
+  "darmanitan-zen": {
+    "name": "Darmanitan (Modo Daruma)",
+    "speciesName": "Darmanitan",
+    "formName": "Modo Daruma",
+    "genus": "Pokémon Candente"
+  },
+  "darmanitan-galar": {
+    "name": "Darmanitan (Forma de Galar)",
+    "speciesName": "Darmanitan",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Candente"
+  },
+  "darmanitan-galar-zen": {
+    "name": "Darmanitan (Modo Daruma)",
+    "speciesName": "Darmanitan",
+    "formName": "Modo Daruma",
+    "genus": "Pokémon Candente"
+  },
+  "maractus": {
+    "name": "Maractus",
+    "genus": "Pokémon Cactus"
+  },
+  "dwebble": {
+    "name": "Dwebble",
+    "genus": "Pokémon Casapiedra"
+  },
+  "crustle": {
+    "name": "Crustle",
+    "genus": "Pokémon Casarroca"
+  },
+  "scraggy": {
+    "name": "Scraggy",
+    "genus": "Pokémon Mudapiel"
+  },
+  "scrafty": {
+    "name": "Scrafty",
+    "genus": "Pokémon Gamberro"
+  },
+  "scrafty-mega": {
+    "name": "Mega Scrafty",
+    "speciesName": "Scrafty",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Gamberro"
+  },
+  "sigilyph": {
+    "name": "Sigilyph",
+    "genus": "Pokémon Pseudopájaro"
+  },
+  "yamask": {
+    "name": "Yamask",
+    "genus": "Pokémon Espíritu"
+  },
+  "yamask-galar": {
+    "name": "Yamask (Forma de Galar)",
+    "speciesName": "Yamask",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Espíritu"
+  },
+  "cofagrigus": {
+    "name": "Cofagrigus",
+    "genus": "Pokémon Sepultura"
+  },
+  "tirtouga": {
+    "name": "Tirtouga",
+    "genus": "Pokémon Pretortuga"
+  },
+  "carracosta": {
+    "name": "Carracosta",
+    "genus": "Pokémon Pretortuga"
+  },
+  "archen": {
+    "name": "Archen",
+    "genus": "Pokémon Protopájaro"
+  },
+  "archeops": {
+    "name": "Archeops",
+    "genus": "Pokémon Protopájaro"
+  },
+  "trubbish": {
+    "name": "Trubbish",
+    "genus": "Pokémon Bolsa Basura"
+  },
+  "garbodor": {
+    "name": "Garbodor",
+    "genus": "Pokémon Vertedero"
+  },
+  "garbodor-gmax": {
+    "name": "Garbodor (Forma Gigamax)",
+    "speciesName": "Garbodor",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Vertedero"
+  },
+  "zorua": {
+    "name": "Zorua",
+    "genus": "Pokémon Zorro Pillo"
+  },
+  "zorua-hisui": {
+    "name": "Zorua (Forma de Hisui)",
+    "speciesName": "Zorua",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Zorro Pillo"
+  },
+  "zoroark": {
+    "name": "Zoroark",
+    "genus": "Pokémon Disfrazorro"
+  },
+  "zoroark-hisui": {
+    "name": "Zoroark (Forma de Hisui)",
+    "speciesName": "Zoroark",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Disfrazorro"
+  },
+  "minccino": {
+    "name": "Minccino",
+    "genus": "Pokémon Chinchilla"
+  },
+  "cinccino": {
+    "name": "Cinccino",
+    "genus": "Pokémon Estola"
+  },
+  "gothita": {
+    "name": "Gothita",
+    "genus": "Pokémon Inquisitivo"
+  },
+  "gothorita": {
+    "name": "Gothorita",
+    "genus": "Pokémon Manipulador"
+  },
+  "gothitelle": {
+    "name": "Gothitelle",
+    "genus": "Pokémon Astro"
+  },
+  "solosis": {
+    "name": "Solosis",
+    "genus": "Pokémon Célula"
+  },
+  "duosion": {
+    "name": "Duosion",
+    "genus": "Pokémon Mitosis"
+  },
+  "reuniclus": {
+    "name": "Reuniclus",
+    "genus": "Pokémon Ampliación"
+  },
+  "ducklett": {
+    "name": "Ducklett",
+    "genus": "Pokémon Ave Agua"
+  },
+  "swanna": {
+    "name": "Swanna",
+    "genus": "Pokémon Cisne"
+  },
+  "vanillite": {
+    "name": "Vanillite",
+    "genus": "Pokémon Nieve Fresca"
+  },
+  "vanillish": {
+    "name": "Vanillish",
+    "genus": "Pokémon Nieve Helada"
+  },
+  "vanilluxe": {
+    "name": "Vanilluxe",
+    "genus": "Pokémon Nieve Gélida"
+  },
+  "deerling": {
+    "name": "Deerling",
+    "genus": "Pokémon Estacional"
+  },
+  "deerling-summer": {
+    "name": "Deerling (Forma Verano)",
+    "speciesName": "Deerling",
+    "formName": "Forma Verano",
+    "genus": "Pokémon Estacional"
+  },
+  "deerling-autumn": {
+    "name": "Deerling (Forma Otoño)",
+    "speciesName": "Deerling",
+    "formName": "Forma Otoño",
+    "genus": "Pokémon Estacional"
+  },
+  "deerling-winter": {
+    "name": "Deerling (Forma Invierno)",
+    "speciesName": "Deerling",
+    "formName": "Forma Invierno",
+    "genus": "Pokémon Estacional"
+  },
+  "sawsbuck": {
+    "name": "Sawsbuck",
+    "genus": "Pokémon Estacional"
+  },
+  "sawsbuck-summer": {
+    "name": "Sawsbuck (Forma Verano)",
+    "speciesName": "Sawsbuck",
+    "formName": "Forma Verano",
+    "genus": "Pokémon Estacional"
+  },
+  "sawsbuck-autumn": {
+    "name": "Sawsbuck (Forma Otoño)",
+    "speciesName": "Sawsbuck",
+    "formName": "Forma Otoño",
+    "genus": "Pokémon Estacional"
+  },
+  "sawsbuck-winter": {
+    "name": "Sawsbuck (Forma Invierno)",
+    "speciesName": "Sawsbuck",
+    "formName": "Forma Invierno",
+    "genus": "Pokémon Estacional"
+  },
+  "emolga": {
+    "name": "Emolga",
+    "genus": "Pokémon Vuelardilla"
+  },
+  "karrablast": {
+    "name": "Karrablast",
+    "genus": "Pokémon Bocado"
+  },
+  "escavalier": {
+    "name": "Escavalier",
+    "genus": "Pokémon Soldado"
+  },
+  "foongus": {
+    "name": "Foongus",
+    "genus": "Pokémon Hongo"
+  },
+  "amoonguss": {
+    "name": "Amoonguss",
+    "genus": "Pokémon Hongo"
+  },
+  "frillish": {
+    "name": "Frillish",
+    "formName": "Macho",
+    "genus": "Pokémon Ingrávido"
+  },
+  "frillish-f": {
+    "name": "Frillish (Hembra)",
+    "speciesName": "Frillish",
+    "formName": "Hembra",
+    "genus": "Pokémon Ingrávido"
+  },
+  "jellicent": {
+    "name": "Jellicent",
+    "formName": "Macho",
+    "genus": "Pokémon Ingrávido"
+  },
+  "jellicent-f": {
+    "name": "Jellicent (Hembra)",
+    "speciesName": "Jellicent",
+    "formName": "Hembra",
+    "genus": "Pokémon Ingrávido"
+  },
+  "alomomola": {
+    "name": "Alomomola",
+    "genus": "Pokémon Socorrista"
+  },
+  "joltik": {
+    "name": "Joltik",
+    "genus": "Pokémon Lapa"
+  },
+  "galvantula": {
+    "name": "Galvantula",
+    "genus": "Pokémon Electroaraña"
+  },
+  "ferroseed": {
+    "name": "Ferroseed",
+    "genus": "Pokémon Fruto Espina"
+  },
+  "ferrothorn": {
+    "name": "Ferrothorn",
+    "genus": "Pokémon Bola Espina"
+  },
+  "klink": {
+    "name": "Klink",
+    "genus": "Pokémon Engranaje"
+  },
+  "klang": {
+    "name": "Klang",
+    "genus": "Pokémon Engranaje"
+  },
+  "klinklang": {
+    "name": "Klinklang",
+    "genus": "Pokémon Engranaje"
+  },
+  "tynamo": {
+    "name": "Tynamo",
+    "genus": "Pokémon Electropez"
+  },
+  "eelektrik": {
+    "name": "Eelektrik",
+    "genus": "Pokémon Electropez"
+  },
+  "eelektross": {
+    "name": "Eelektross",
+    "genus": "Pokémon Electropez"
+  },
+  "eelektross-mega": {
+    "name": "Mega Eelektross",
+    "speciesName": "Eelektross",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Electropez"
+  },
+  "elgyem": {
+    "name": "Elgyem",
+    "genus": "Pokémon Cerebro"
+  },
+  "beheeyem": {
+    "name": "Beheeyem",
+    "genus": "Pokémon Cerebro"
+  },
+  "litwick": {
+    "name": "Litwick",
+    "genus": "Pokémon Vela"
+  },
+  "lampent": {
+    "name": "Lampent",
+    "genus": "Pokémon Farolillo"
+  },
+  "chandelure": {
+    "name": "Chandelure",
+    "genus": "Pokémon Señuelo"
+  },
+  "chandelure-mega": {
+    "name": "Mega Chandelure",
+    "speciesName": "Chandelure",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Señuelo"
+  },
+  "axew": {
+    "name": "Axew",
+    "genus": "Pokémon Colmillo"
+  },
+  "fraxure": {
+    "name": "Fraxure",
+    "genus": "Pokémon Boca Hacha"
+  },
+  "haxorus": {
+    "name": "Haxorus",
+    "genus": "Pokémon Boca Hacha"
+  },
+  "cubchoo": {
+    "name": "Cubchoo",
+    "genus": "Pokémon Congelación"
+  },
+  "beartic": {
+    "name": "Beartic",
+    "genus": "Pokémon Glaciación"
+  },
+  "cryogonal": {
+    "name": "Cryogonal",
+    "genus": "Pokémon Cristal"
+  },
+  "shelmet": {
+    "name": "Shelmet",
+    "genus": "Pokémon Caracol"
+  },
+  "accelgor": {
+    "name": "Accelgor",
+    "genus": "Pokémon Sincaparazón"
+  },
+  "stunfisk": {
+    "name": "Stunfisk",
+    "genus": "Pokémon Trampa"
+  },
+  "stunfisk-galar": {
+    "name": "Stunfisk (Forma de Galar)",
+    "speciesName": "Stunfisk",
+    "formName": "Forma de Galar",
+    "genus": "Pokémon Trampa"
+  },
+  "mienfoo": {
+    "name": "Mienfoo",
+    "genus": "Pokémon Arte Marcial"
+  },
+  "mienshao": {
+    "name": "Mienshao",
+    "genus": "Pokémon Arte Marcial"
+  },
+  "druddigon": {
+    "name": "Druddigon",
+    "genus": "Pokémon Cueva"
+  },
+  "golett": {
+    "name": "Golett",
+    "genus": "Pokémon Autómata"
+  },
+  "golurk": {
+    "name": "Golurk",
+    "genus": "Pokémon Autómata"
+  },
+  "golurk-mega": {
+    "name": "Mega Golurk",
+    "speciesName": "Golurk",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Autómata"
+  },
+  "pawniard": {
+    "name": "Pawniard",
+    "genus": "Pokémon Tajo"
+  },
+  "bisharp": {
+    "name": "Bisharp",
+    "genus": "Pokémon Filo"
+  },
+  "bouffalant": {
+    "name": "Bouffalant",
+    "genus": "Pokémon Torocabezazo"
+  },
+  "rufflet": {
+    "name": "Rufflet",
+    "genus": "Pokémon Aguilucho"
+  },
+  "braviary": {
+    "name": "Braviary",
+    "genus": "Pokémon Aguerrido"
+  },
+  "braviary-hisui": {
+    "name": "Braviary (Forma de Hisui)",
+    "speciesName": "Braviary",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Aguerrido"
+  },
+  "vullaby": {
+    "name": "Vullaby",
+    "genus": "Pokémon Pañal"
+  },
+  "mandibuzz": {
+    "name": "Mandibuzz",
+    "genus": "Pokémon Buitre Hueso"
+  },
+  "heatmor": {
+    "name": "Heatmor",
+    "genus": "Pokémon Hormiguero"
+  },
+  "durant": {
+    "name": "Durant",
+    "genus": "Pokémon Hormigacero"
+  },
+  "deino": {
+    "name": "Deino",
+    "genus": "Pokémon Tosco"
+  },
+  "zweilous": {
+    "name": "Zweilous",
+    "genus": "Pokémon Violento"
+  },
+  "hydreigon": {
+    "name": "Hydreigon",
+    "genus": "Pokémon Voraz"
+  },
+  "larvesta": {
+    "name": "Larvesta",
+    "genus": "Pokémon Antorcha"
+  },
+  "volcarona": {
+    "name": "Volcarona",
+    "genus": "Pokémon Sol"
+  },
+  "cobalion": {
+    "name": "Cobalion",
+    "genus": "Pokémon Tesón Acero"
+  },
+  "terrakion": {
+    "name": "Terrakion",
+    "genus": "Pokémon Gruta"
+  },
+  "virizion": {
+    "name": "Virizion",
+    "genus": "Pokémon Prado"
+  },
+  "tornadus": {
+    "name": "Tornadus",
+    "formName": "Forma Avatar",
+    "genus": "Pokémon Torbellino"
+  },
+  "tornadus-therian": {
+    "name": "Tornadus (Forma Tótem)",
+    "speciesName": "Tornadus",
+    "formName": "Forma Tótem",
+    "genus": "Pokémon Torbellino"
+  },
+  "thundurus": {
+    "name": "Thundurus",
+    "formName": "Forma Avatar",
+    "genus": "Pokémon Centella"
+  },
+  "thundurus-therian": {
+    "name": "Thundurus (Forma Tótem)",
+    "speciesName": "Thundurus",
+    "formName": "Forma Tótem",
+    "genus": "Pokémon Centella"
+  },
+  "reshiram": {
+    "name": "Reshiram",
+    "genus": "Pokémon Blanco Veraz"
+  },
+  "zekrom": {
+    "name": "Zekrom",
+    "genus": "Pokémon Negro Puro"
+  },
+  "landorus": {
+    "name": "Landorus",
+    "formName": "Forma Avatar",
+    "genus": "Pokémon Fertilidad"
+  },
+  "landorus-therian": {
+    "name": "Landorus (Forma Tótem)",
+    "speciesName": "Landorus",
+    "formName": "Forma Tótem",
+    "genus": "Pokémon Fertilidad"
+  },
+  "kyurem": {
+    "name": "Kyurem",
+    "genus": "Pokémon Frontera"
+  },
+  "kyurem-white": {
+    "name": "Kyurem Blanco",
+    "speciesName": "Kyurem",
+    "formName": "Kyurem Blanco",
+    "genus": "Pokémon Frontera"
+  },
+  "kyurem-black": {
+    "name": "Kyurem Negro",
+    "speciesName": "Kyurem",
+    "formName": "Kyurem Negro",
+    "genus": "Pokémon Frontera"
+  },
+  "keldeo": {
+    "name": "Keldeo",
+    "genus": "Pokémon Potro"
+  },
+  "keldeo-resolute": {
+    "name": "Keldeo (Forma Brío)",
+    "speciesName": "Keldeo",
+    "formName": "Forma Brío",
+    "genus": "Pokémon Potro"
+  },
+  "meloetta": {
+    "name": "Meloetta",
+    "genus": "Pokémon Melodía"
+  },
+  "meloetta-pirouette": {
+    "name": "Meloetta (Forma Danza)",
+    "speciesName": "Meloetta",
+    "formName": "Forma Danza",
+    "genus": "Pokémon Melodía"
+  },
+  "genesect": {
+    "name": "Genesect",
+    "genus": "Pokémon Paleozoico"
+  },
+  "genesect-douse": {
+    "name": "Genesect (HidroROM)",
+    "speciesName": "Genesect",
+    "formName": "HidroROM",
+    "genus": "Pokémon Paleozoico"
+  },
+  "genesect-shock": {
+    "name": "Genesect (FulgoROM)",
+    "speciesName": "Genesect",
+    "formName": "FulgoROM",
+    "genus": "Pokémon Paleozoico"
+  },
+  "genesect-burn": {
+    "name": "Genesect (PiroROM)",
+    "speciesName": "Genesect",
+    "formName": "PiroROM",
+    "genus": "Pokémon Paleozoico"
+  },
+  "genesect-chill": {
+    "name": "Genesect (CrioROM)",
+    "speciesName": "Genesect",
+    "formName": "CrioROM",
+    "genus": "Pokémon Paleozoico"
+  },
+  "chespin": {
+    "name": "Chespin",
+    "genus": "Pokémon Erizo"
+  },
+  "quilladin": {
+    "name": "Quilladin",
+    "genus": "Pokémon Corazaespín"
+  },
+  "chesnaught": {
+    "name": "Chesnaught",
+    "genus": "Pokémon Corazaespín"
+  },
+  "chesnaught-mega": {
+    "name": "Mega Chesnaught",
+    "speciesName": "Chesnaught",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Corazaespín"
+  },
+  "fennekin": {
+    "name": "Fennekin",
+    "genus": "Pokémon Zorro"
+  },
+  "braixen": {
+    "name": "Braixen",
+    "genus": "Pokémon Zorro"
+  },
+  "delphox": {
+    "name": "Delphox",
+    "genus": "Pokémon Zorro"
+  },
+  "delphox-mega": {
+    "name": "Mega Delphox",
+    "speciesName": "Delphox",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Zorro"
+  },
+  "froakie": {
+    "name": "Froakie",
+    "genus": "Pokémon Burburrana"
+  },
+  "frogadier": {
+    "name": "Frogadier",
+    "genus": "Pokémon Burburrana"
+  },
+  "greninja": {
+    "name": "Greninja",
+    "genus": "Pokémon Ninja"
+  },
+  "greninja-ash": {
+    "name": "Greninja (Forma Ash)",
+    "speciesName": "Greninja",
+    "formName": "Forma Ash",
+    "genus": "Pokémon Ninja"
+  },
+  "greninja-mega": {
+    "name": "Mega Greninja",
+    "speciesName": "Greninja",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Ninja"
+  },
+  "bunnelby": {
+    "name": "Bunnelby",
+    "genus": "Pokémon Excavador"
+  },
+  "diggersby": {
+    "name": "Diggersby",
+    "genus": "Pokémon Excavador"
+  },
+  "fletchling": {
+    "name": "Fletchling",
+    "genus": "Pokémon Petirrojo"
+  },
+  "fletchinder": {
+    "name": "Fletchinder",
+    "genus": "Pokémon Lumbre"
+  },
+  "talonflame": {
+    "name": "Talonflame",
+    "genus": "Pokémon Flamígero"
+  },
+  "scatterbug": {
+    "name": "Scatterbug",
+    "genus": "Pokémon Tiraescamas"
+  },
+  "spewpa": {
+    "name": "Spewpa",
+    "genus": "Pokémon Tiraescamas"
+  },
+  "vivillon": {
+    "name": "Vivillon",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Polar",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-polar": {
+    "name": "Vivillon (Motivo Taiga)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Taiga",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-tundra": {
+    "name": "Vivillon (Motivo Tundra)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Tundra",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-continental": {
+    "name": "Vivillon (Motivo Continental)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Continental",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-garden": {
+    "name": "Vivillon (Motivo Vergel)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Vergel",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-elegant": {
+    "name": "Vivillon (Motivo Oriental)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Oriental",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-meadow": {
+    "name": "Vivillon (Motivo Floral)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Floral",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-modern": {
+    "name": "Vivillon (Motivo Moderno)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Moderno",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-marine": {
+    "name": "Vivillon (Motivo Marino)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Marino",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-archipelago": {
+    "name": "Vivillon (Motivo Isleño)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Isleño",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-high-plains": {
+    "name": "Vivillon (Motivo Estepa)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Estepa",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-sandstorm": {
+    "name": "Vivillon (Motivo Desierto)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Desierto",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-river": {
+    "name": "Vivillon (Motivo Oasis)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Oasis",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-monsoon": {
+    "name": "Vivillon (Motivo Monzón)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Monzón",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-savanna": {
+    "name": "Vivillon (Motivo Pantano)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Pantano",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-sun": {
+    "name": "Vivillon (Motivo Solar)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Solar",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-ocean": {
+    "name": "Vivillon (Motivo Océano)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Océano",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-jungle": {
+    "name": "Vivillon (Motivo Jungla)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Jungla",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-fancy": {
+    "name": "Vivillon (Motivo Fantasía)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Fantasía",
+    "genus": "Pokémon Escamaposa"
+  },
+  "vivillon-pokeball": {
+    "name": "Vivillon (Motivo Poké Ball)",
+    "speciesName": "Vivillon",
+    "formName": "Motivo Poké Ball",
+    "genus": "Pokémon Escamaposa"
+  },
+  "litleo": {
+    "name": "Litleo",
+    "genus": "Pokémon Leoncito"
+  },
+  "pyroar": {
+    "name": "Pyroar",
+    "formName": "Macho",
+    "genus": "Pokémon Regio"
+  },
+  "pyroar-f": {
+    "name": "Pyroar (Hembra)",
+    "speciesName": "Pyroar",
+    "formName": "Hembra",
+    "genus": "Pokémon Regio"
+  },
+  "pyroar-mega": {
+    "name": "Mega Pyroar",
+    "speciesName": "Pyroar",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Regio"
+  },
+  "flabebe": {
+    "name": "Flabébé",
+    "formName": "Flor Roja",
+    "genus": "Pokémon Monoflor"
+  },
+  "flabebe-yellow": {
+    "name": "Flabébé (Flor Amarilla)",
+    "speciesName": "Flabébé",
+    "formName": "Flor Amarilla",
+    "genus": "Pokémon Monoflor"
+  },
+  "flabebe-orange": {
+    "name": "Flabébé (Flor Naranja)",
+    "speciesName": "Flabébé",
+    "formName": "Flor Naranja",
+    "genus": "Pokémon Monoflor"
+  },
+  "flabebe-blue": {
+    "name": "Flabébé (Flor Azul)",
+    "speciesName": "Flabébé",
+    "formName": "Flor Azul",
+    "genus": "Pokémon Monoflor"
+  },
+  "flabebe-white": {
+    "name": "Flabébé (Flor Blanca)",
+    "speciesName": "Flabébé",
+    "formName": "Flor Blanca",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette": {
+    "name": "Floette",
+    "formName": "Flor Roja",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette-yellow": {
+    "name": "Floette (Flor Amarilla)",
+    "speciesName": "Floette",
+    "formName": "Flor Amarilla",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette-orange": {
+    "name": "Floette (Flor Naranja)",
+    "speciesName": "Floette",
+    "formName": "Flor Naranja",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette-blue": {
+    "name": "Floette (Flor Azul)",
+    "speciesName": "Floette",
+    "formName": "Flor Azul",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette-white": {
+    "name": "Floette (Flor Blanca)",
+    "speciesName": "Floette",
+    "formName": "Flor Blanca",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette-eternal": {
+    "name": "Floette (Flor Eterna)",
+    "speciesName": "Floette",
+    "formName": "Flor Eterna",
+    "genus": "Pokémon Monoflor"
+  },
+  "floette-eternal-mega": {
+    "name": "Mega Floette",
+    "speciesName": "Floette",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Monoflor"
+  },
+  "florges": {
+    "name": "Florges",
+    "formName": "Flor Roja",
+    "genus": "Pokémon Jardín"
+  },
+  "florges-yellow": {
+    "name": "Florges (Flor Amarilla)",
+    "speciesName": "Florges",
+    "formName": "Flor Amarilla",
+    "genus": "Pokémon Jardín"
+  },
+  "florges-orange": {
+    "name": "Florges (Flor Naranja)",
+    "speciesName": "Florges",
+    "formName": "Flor Naranja",
+    "genus": "Pokémon Jardín"
+  },
+  "florges-blue": {
+    "name": "Florges (Flor Azul)",
+    "speciesName": "Florges",
+    "formName": "Flor Azul",
+    "genus": "Pokémon Jardín"
+  },
+  "florges-white": {
+    "name": "Florges (Flor Blanca)",
+    "speciesName": "Florges",
+    "formName": "Flor Blanca",
+    "genus": "Pokémon Jardín"
+  },
+  "skiddo": {
+    "name": "Skiddo",
+    "genus": "Pokémon Montura"
+  },
+  "gogoat": {
+    "name": "Gogoat",
+    "genus": "Pokémon Montura"
+  },
+  "pancham": {
+    "name": "Pancham",
+    "genus": "Pokémon Juguetón"
+  },
+  "pangoro": {
+    "name": "Pangoro",
+    "genus": "Pokémon Rostro Fiero"
+  },
+  "furfrou": {
+    "name": "Furfrou",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-heart": {
+    "name": "Furfrou (Corte Corazón)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Corazón",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-star": {
+    "name": "Furfrou (Corte Estrella)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Estrella",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-diamond": {
+    "name": "Furfrou (Corte Rombo)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Rombo",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-debutante": {
+    "name": "Furfrou (Corte Señorita)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Señorita",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-matron": {
+    "name": "Furfrou (Corte Dama)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Dama",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-dandy": {
+    "name": "Furfrou (Corte Caballero)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Caballero",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-la-reine": {
+    "name": "Furfrou (Corte Aristocrático)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Aristocrático",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-kabuki": {
+    "name": "Furfrou (Corte Kabuki)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Kabuki",
+    "genus": "Pokémon Caniche"
+  },
+  "furfrou-pharaoh": {
+    "name": "Furfrou (Corte Faraónico)",
+    "speciesName": "Furfrou",
+    "formName": "Corte Faraónico",
+    "genus": "Pokémon Caniche"
+  },
+  "espurr": {
+    "name": "Espurr",
+    "genus": "Pokémon Moderación"
+  },
+  "meowstic": {
+    "name": "Meowstic",
+    "formName": "Macho",
+    "genus": "Pokémon Autocontrol"
+  },
+  "meowstic-f": {
+    "name": "Meowstic (Hembra)",
+    "speciesName": "Meowstic",
+    "formName": "Hembra",
+    "genus": "Pokémon Autocontrol"
+  },
+  "meowstic-mega": {
+    "name": "Mega Meowstic",
+    "speciesName": "Meowstic",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Autocontrol"
+  },
+  "honedge": {
+    "name": "Honedge",
+    "genus": "Pokémon Tizona"
+  },
+  "doublade": {
+    "name": "Doublade",
+    "genus": "Pokémon Tizona"
+  },
+  "aegislash": {
+    "name": "Aegislash",
+    "genus": "Pokémon Espada Real"
+  },
+  "aegislash-blade": {
+    "name": "Aegislash (Forma Filo)",
+    "speciesName": "Aegislash",
+    "formName": "Forma Filo",
+    "genus": "Pokémon Espada Real"
+  },
+  "spritzee": {
+    "name": "Spritzee",
+    "genus": "Pokémon Aroma"
+  },
+  "aromatisse": {
+    "name": "Aromatisse",
+    "genus": "Pokémon Fragancia"
+  },
+  "swirlix": {
+    "name": "Swirlix",
+    "genus": "Pokémon Chuchería"
+  },
+  "slurpuff": {
+    "name": "Slurpuff",
+    "genus": "Pokémon Nata"
+  },
+  "inkay": {
+    "name": "Inkay",
+    "genus": "Pokémon Rotación"
+  },
+  "malamar": {
+    "name": "Malamar",
+    "genus": "Pokémon Revolución"
+  },
+  "malamar-mega": {
+    "name": "Mega Malamar",
+    "speciesName": "Malamar",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Revolución"
+  },
+  "binacle": {
+    "name": "Binacle",
+    "genus": "Pokémon Dos Manos"
+  },
+  "barbaracle": {
+    "name": "Barbaracle",
+    "genus": "Pokémon Combinación"
+  },
+  "barbaracle-mega": {
+    "name": "Mega Barbaracle",
+    "speciesName": "Barbaracle",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Combinación"
+  },
+  "skrelp": {
+    "name": "Skrelp",
+    "genus": "Pokémon Pseudoalga"
+  },
+  "dragalge": {
+    "name": "Dragalge",
+    "genus": "Pokémon Pseudoalga"
+  },
+  "dragalge-mega": {
+    "name": "Mega Dragalge",
+    "speciesName": "Dragalge",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Pseudoalga"
+  },
+  "clauncher": {
+    "name": "Clauncher",
+    "genus": "Pokémon Proyectagua"
+  },
+  "clawitzer": {
+    "name": "Clawitzer",
+    "genus": "Pokémon Lanzachorro"
+  },
+  "helioptile": {
+    "name": "Helioptile",
+    "genus": "Pokémon Generador"
+  },
+  "heliolisk": {
+    "name": "Heliolisk",
+    "genus": "Pokémon Generador"
+  },
+  "tyrunt": {
+    "name": "Tyrunt",
+    "genus": "Pokémon Heredero"
+  },
+  "tyrantrum": {
+    "name": "Tyrantrum",
+    "genus": "Pokémon Tirano"
+  },
+  "amaura": {
+    "name": "Amaura",
+    "genus": "Pokémon Tundra"
+  },
+  "aurorus": {
+    "name": "Aurorus",
+    "genus": "Pokémon Tundra"
+  },
+  "sylveon": {
+    "name": "Sylveon",
+    "genus": "Pokémon Vínculo"
+  },
+  "hawlucha": {
+    "name": "Hawlucha",
+    "genus": "Pokémon Lucha Libre"
+  },
+  "hawlucha-mega": {
+    "name": "Mega Hawlucha",
+    "speciesName": "Hawlucha",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Lucha Libre"
+  },
+  "dedenne": {
+    "name": "Dedenne",
+    "genus": "Pokémon Antenas"
+  },
+  "carbink": {
+    "name": "Carbink",
+    "genus": "Pokémon Joya"
+  },
+  "goomy": {
+    "name": "Goomy",
+    "genus": "Pokémon Molusco"
+  },
+  "sliggoo": {
+    "name": "Sliggoo",
+    "genus": "Pokémon Molusco"
+  },
+  "sliggoo-hisui": {
+    "name": "Sliggoo (Forma de Hisui)",
+    "speciesName": "Sliggoo",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Molusco"
+  },
+  "goodra": {
+    "name": "Goodra",
+    "genus": "Pokémon Dragón"
+  },
+  "goodra-hisui": {
+    "name": "Goodra (Forma de Hisui)",
+    "speciesName": "Goodra",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Dragón"
+  },
+  "klefki": {
+    "name": "Klefki",
+    "genus": "Pokémon Llavero"
+  },
+  "phantump": {
+    "name": "Phantump",
+    "genus": "Pokémon Tocón"
+  },
+  "trevenant": {
+    "name": "Trevenant",
+    "genus": "Pokémon Árbol Viejo"
+  },
+  "pumpkaboo": {
+    "name": "Pumpkaboo",
+    "genus": "Pokémon Calabaza"
+  },
+  "pumpkaboo-small": {
+    "name": "Pumpkaboo (Tamaño Pequeño)",
+    "speciesName": "Pumpkaboo",
+    "formName": "Tamaño Pequeño",
+    "genus": "Pokémon Calabaza"
+  },
+  "pumpkaboo-large": {
+    "name": "Pumpkaboo (Tamaño Grande)",
+    "speciesName": "Pumpkaboo",
+    "formName": "Tamaño Grande",
+    "genus": "Pokémon Calabaza"
+  },
+  "pumpkaboo-super": {
+    "name": "Pumpkaboo (Tamaño Extragrande)",
+    "speciesName": "Pumpkaboo",
+    "formName": "Tamaño Extragrande",
+    "genus": "Pokémon Calabaza"
+  },
+  "gourgeist": {
+    "name": "Gourgeist",
+    "genus": "Pokémon Calabaza"
+  },
+  "gourgeist-small": {
+    "name": "Gourgeist (Tamaño Pequeño)",
+    "speciesName": "Gourgeist",
+    "formName": "Tamaño Pequeño",
+    "genus": "Pokémon Calabaza"
+  },
+  "gourgeist-large": {
+    "name": "Gourgeist (Tamaño Grande)",
+    "speciesName": "Gourgeist",
+    "formName": "Tamaño Grande",
+    "genus": "Pokémon Calabaza"
+  },
+  "gourgeist-super": {
+    "name": "Gourgeist (Tamaño Extragrande)",
+    "speciesName": "Gourgeist",
+    "formName": "Tamaño Extragrande",
+    "genus": "Pokémon Calabaza"
+  },
+  "bergmite": {
+    "name": "Bergmite",
+    "genus": "Pokémon Témpano"
+  },
+  "avalugg": {
+    "name": "Avalugg",
+    "genus": "Pokémon Iceberg"
+  },
+  "avalugg-hisui": {
+    "name": "Avalugg (Forma de Hisui)",
+    "speciesName": "Avalugg",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Iceberg"
+  },
+  "noibat": {
+    "name": "Noibat",
+    "genus": "Pokémon Onda Sónica"
+  },
+  "noivern": {
+    "name": "Noivern",
+    "genus": "Pokémon Onda Sónica"
+  },
+  "xerneas": {
+    "name": "Xerneas (Modo Relajado)",
+    "speciesName": "Xerneas",
+    "formName": "Modo Relajado",
+    "genus": "Pokémon Creación"
+  },
+  "xerneas-active": {
+    "name": "Xerneas (Modo Activo)",
+    "speciesName": "Xerneas",
+    "formName": "Modo Activo",
+    "genus": "Pokémon Creación"
+  },
+  "yveltal": {
+    "name": "Yveltal",
+    "genus": "Pokémon Destrucción"
+  },
+  "zygarde": {
+    "name": "Zygarde",
+    "genus": "Pokémon Equilibrio"
+  },
+  "zygarde-10": {
+    "name": "Zygarde (Forma 10%)",
+    "speciesName": "Zygarde",
+    "formName": "Forma 10%",
+    "genus": "Pokémon Equilibrio"
+  },
+  "zygarde-complete": {
+    "name": "Zygarde (Forma Completa)",
+    "speciesName": "Zygarde",
+    "formName": "Forma Completa",
+    "genus": "Pokémon Equilibrio"
+  },
+  "zygarde-complete-mega": {
+    "name": "Zygarde (Forma Completa)",
+    "speciesName": "Zygarde",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Equilibrio"
+  },
+  "diancie": {
+    "name": "Diancie",
+    "genus": "Pokémon Joya"
+  },
+  "diancie-mega": {
+    "name": "Mega Diancie",
+    "speciesName": "Diancie",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Joya"
+  },
+  "hoopa": {
+    "name": "Hoopa",
+    "genus": "Pokémon Travesura"
+  },
+  "hoopa-unbound": {
+    "name": "Hoopa Desatado",
+    "speciesName": "Hoopa",
+    "formName": "Hoopa Desatado",
+    "genus": "Pokémon Travesura"
+  },
+  "volcanion": {
+    "name": "Volcanion",
+    "genus": "Pokémon Vapor"
+  },
+  "rowlet": {
+    "name": "Rowlet",
+    "genus": "Pokémon Pluma Hoja"
+  },
+  "dartrix": {
+    "name": "Dartrix",
+    "genus": "Pokémon Pluma Filo"
+  },
+  "decidueye": {
+    "name": "Decidueye",
+    "genus": "Pokémon Pluma Flecha"
+  },
+  "decidueye-hisui": {
+    "name": "Decidueye (Forma de Hisui)",
+    "speciesName": "Decidueye",
+    "formName": "Forma de Hisui",
+    "genus": "Pokémon Pluma Flecha"
+  },
+  "litten": {
+    "name": "Litten",
+    "genus": "Pokémon Gato Fuego"
+  },
+  "torracat": {
+    "name": "Torracat",
+    "genus": "Pokémon Gato Fuego"
+  },
+  "incineroar": {
+    "name": "Incineroar",
+    "genus": "Pokémon Rudo"
+  },
+  "popplio": {
+    "name": "Popplio",
+    "genus": "Pokémon León Marino"
+  },
+  "brionne": {
+    "name": "Brionne",
+    "genus": "Pokémon Fama"
+  },
+  "primarina": {
+    "name": "Primarina",
+    "genus": "Pokémon Solista"
+  },
+  "pikipek": {
+    "name": "Pikipek",
+    "genus": "Pokémon Carpintero"
+  },
+  "trumbeak": {
+    "name": "Trumbeak",
+    "genus": "Pokémon Trompeta"
+  },
+  "toucannon": {
+    "name": "Toucannon",
+    "genus": "Pokémon Cañón"
+  },
+  "yungoos": {
+    "name": "Yungoos",
+    "genus": "Pokémon Patrulla"
+  },
+  "gumshoos": {
+    "name": "Gumshoos",
+    "genus": "Pokémon Vigilante"
+  },
+  "grubbin": {
+    "name": "Grubbin",
+    "genus": "Pokémon Pupa"
+  },
+  "charjabug": {
+    "name": "Charjabug",
+    "genus": "Pokémon Batería"
+  },
+  "vikavolt": {
+    "name": "Vikavolt",
+    "genus": "Pokémon Escarabajo"
+  },
+  "crabrawler": {
+    "name": "Crabrawler",
+    "genus": "Pokémon Púgil"
+  },
+  "crabominable": {
+    "name": "Crabominable",
+    "genus": "Pokémon Cangrejopelo"
+  },
+  "crabominable-mega": {
+    "name": "Mega Crabominable",
+    "speciesName": "Crabominable",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Cangrejopelo"
+  },
+  "oricorio": {
+    "name": "Oricorio",
+    "genus": "Pokémon Danza"
+  },
+  "oricorio-pom-pom": {
+    "name": "Oricorio (Estilo Animado)",
+    "speciesName": "Oricorio",
+    "formName": "Estilo Animado",
+    "genus": "Pokémon Danza"
+  },
+  "oricorio-pau": {
+    "name": "Oricorio (Estilo Plácido)",
+    "speciesName": "Oricorio",
+    "formName": "Estilo Plácido",
+    "genus": "Pokémon Danza"
+  },
+  "oricorio-sensu": {
+    "name": "Oricorio (Estilo Refinado)",
+    "speciesName": "Oricorio",
+    "formName": "Estilo Refinado",
+    "genus": "Pokémon Danza"
+  },
+  "cutiefly": {
+    "name": "Cutiefly",
+    "genus": "Pokémon Mosca Abeja"
+  },
+  "ribombee": {
+    "name": "Ribombee",
+    "genus": "Pokémon Mosca Abeja"
+  },
+  "rockruff": {
+    "name": "Rockruff",
+    "genus": "Pokémon Perrito"
+  },
+  "lycanroc": {
+    "name": "Lycanroc",
+    "genus": "Pokémon Lobo"
+  },
+  "lycanroc-midnight": {
+    "name": "Lycanroc (Forma Nocturna)",
+    "speciesName": "Lycanroc",
+    "formName": "Forma Nocturna",
+    "genus": "Pokémon Lobo"
+  },
+  "lycanroc-dusk": {
+    "name": "Lycanroc (Forma Crepuscular)",
+    "speciesName": "Lycanroc",
+    "formName": "Forma Crepuscular",
+    "genus": "Pokémon Lobo"
+  },
+  "wishiwashi": {
+    "name": "Wishiwashi",
+    "genus": "Pokémon Pececillo"
+  },
+  "wishiwashi-school": {
+    "name": "Wishiwashi (Forma Banco)",
+    "speciesName": "Wishiwashi",
+    "formName": "Forma Banco",
+    "genus": "Pokémon Pececillo"
+  },
+  "mareanie": {
+    "name": "Mareanie",
+    "genus": "Pokémon Estrellatroz"
+  },
+  "toxapex": {
+    "name": "Toxapex",
+    "genus": "Pokémon Estrellatroz"
+  },
+  "mudbray": {
+    "name": "Mudbray",
+    "genus": "Pokémon Asno"
+  },
+  "mudsdale": {
+    "name": "Mudsdale",
+    "genus": "Pokémon Caballo Tiro"
+  },
+  "dewpider": {
+    "name": "Dewpider",
+    "genus": "Pokémon Pompa"
+  },
+  "araquanid": {
+    "name": "Araquanid",
+    "genus": "Pokémon Pompa"
+  },
+  "fomantis": {
+    "name": "Fomantis",
+    "genus": "Pokémon Filo Hoja"
+  },
+  "lurantis": {
+    "name": "Lurantis",
+    "genus": "Pokémon Filo Flor"
+  },
+  "morelull": {
+    "name": "Morelull",
+    "genus": "Pokémon Luminiscente"
+  },
+  "shiinotic": {
+    "name": "Shiinotic",
+    "genus": "Pokémon Luminiscente"
+  },
+  "salandit": {
+    "name": "Salandit",
+    "genus": "Pokémon Lagartoxina"
+  },
+  "salazzle": {
+    "name": "Salazzle",
+    "genus": "Pokémon Lagartoxina"
+  },
+  "stufful": {
+    "name": "Stufful",
+    "genus": "Pokémon Rabieta"
+  },
+  "bewear": {
+    "name": "Bewear",
+    "genus": "Pokémon Brazo Fuerte"
+  },
+  "bounsweet": {
+    "name": "Bounsweet",
+    "genus": "Pokémon Fruto"
+  },
+  "steenee": {
+    "name": "Steenee",
+    "genus": "Pokémon Fruto"
+  },
+  "tsareena": {
+    "name": "Tsareena",
+    "genus": "Pokémon Fruto"
+  },
+  "comfey": {
+    "name": "Comfey",
+    "genus": "Pokémon Recogeflores"
+  },
+  "oranguru": {
+    "name": "Oranguru",
+    "genus": "Pokémon Sabio"
+  },
+  "passimian": {
+    "name": "Passimian",
+    "genus": "Pokémon Cooperación"
+  },
+  "wimpod": {
+    "name": "Wimpod",
+    "genus": "Pokémon Huidizo"
+  },
+  "golisopod": {
+    "name": "Golisopod",
+    "genus": "Pokémon Blindaje"
+  },
+  "golisopod-mega": {
+    "name": "Mega Golisopod",
+    "speciesName": "Golisopod",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Blindaje"
+  },
+  "sandygast": {
+    "name": "Sandygast",
+    "genus": "Pokémon Montearena"
+  },
+  "palossand": {
+    "name": "Palossand",
+    "genus": "Pokémon Castiarena"
+  },
+  "pyukumuku": {
+    "name": "Pyukumuku",
+    "genus": "Pokémon Pepino Mar"
+  },
+  "typenull": {
+    "name": "Código Cero",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally": {
+    "name": "Silvally",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-fighting": {
+    "name": "Silvally (Tipo: Lucha)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Lucha",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-flying": {
+    "name": "Silvally (Tipo: Volador)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Volador",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-poison": {
+    "name": "Silvally (Tipo: Veneno)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Veneno",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-ground": {
+    "name": "Silvally (Tipo: Tierra)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Tierra",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-rock": {
+    "name": "Silvally (Tipo: Roca)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Roca",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-bug": {
+    "name": "Silvally (Tipo: Bicho)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Bicho",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-ghost": {
+    "name": "Silvally (Tipo: Fantasma)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Fantasma",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-steel": {
+    "name": "Silvally (Tipo: Acero)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Acero",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-fire": {
+    "name": "Silvally (Tipo: Fuego)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Fuego",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-water": {
+    "name": "Silvally (Tipo: Agua)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Agua",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-grass": {
+    "name": "Silvally (Tipo: Planta)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Planta",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-electric": {
+    "name": "Silvally (Tipo: Eléctrico)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Eléctrico",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-psychic": {
+    "name": "Silvally (Tipo: Psíquico)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Psíquico",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-ice": {
+    "name": "Silvally (Tipo: Hielo)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Hielo",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-dragon": {
+    "name": "Silvally (Tipo: Dragón)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Dragón",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-dark": {
+    "name": "Silvally (Tipo: Siniestro)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Siniestro",
+    "genus": "Pokémon Multigénico"
+  },
+  "silvally-fairy": {
+    "name": "Silvally (Tipo: Hada)",
+    "speciesName": "Silvally",
+    "formName": "Tipo: Hada",
+    "genus": "Pokémon Multigénico"
+  },
+  "minior-red": {
+    "name": "Minior (Núcleo Rojo)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Rojo",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior-orange": {
+    "name": "Minior (Núcleo Naranja)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Naranja",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior-yellow": {
+    "name": "Minior (Núcleo Amarillo)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Amarillo",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior-green": {
+    "name": "Minior (Núcleo Verde)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Verde",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior-blue": {
+    "name": "Minior (Núcleo Azul)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Azul",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior-indigo": {
+    "name": "Minior (Núcleo Añil)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Añil",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior-violet": {
+    "name": "Minior (Núcleo Violeta)",
+    "speciesName": "Minior",
+    "formName": "Núcleo Violeta",
+    "genus": "Pokémon Meteoro"
+  },
+  "minior": {
+    "name": "Minior (Forma Meteorito)",
+    "speciesName": "Minior",
+    "formName": "Forma Meteorito",
+    "genus": "Pokémon Meteoro"
+  },
+  "komala": {
+    "name": "Komala",
+    "genus": "Pokémon Duermevela"
+  },
+  "turtonator": {
+    "name": "Turtonator",
+    "genus": "Pokémon Tortugabomba"
+  },
+  "togedemaru": {
+    "name": "Togedemaru",
+    "genus": "Pokémon Bolita"
+  },
+  "mimikyu": {
+    "name": "Mimikyu",
+    "genus": "Pokémon Disfraz"
+  },
+  "mimikyu-busted": {
+    "name": "Mimikyu (Forma Descubierta)",
+    "speciesName": "Mimikyu",
+    "formName": "Forma Descubierta",
+    "genus": "Pokémon Disfraz"
+  },
+  "bruxish": {
+    "name": "Bruxish",
+    "genus": "Pokémon Rechinante"
+  },
+  "drampa": {
+    "name": "Drampa",
+    "genus": "Pokémon Sosiego"
+  },
+  "drampa-mega": {
+    "name": "Mega Drampa",
+    "speciesName": "Drampa",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Sosiego"
+  },
+  "dhelmise": {
+    "name": "Dhelmise",
+    "genus": "Pokémon Alga Ancla"
+  },
+  "jangmoo": {
+    "name": "Jangmo-o",
+    "genus": "Pokémon Escamas"
+  },
+  "hakamoo": {
+    "name": "Hakamo-o",
+    "genus": "Pokémon Escamas"
+  },
+  "kommoo": {
+    "name": "Kommo-o",
+    "genus": "Pokémon Escamas"
+  },
+  "tapukoko": {
+    "name": "Tapu Koko",
+    "genus": "Pokémon Dios Nativo"
+  },
+  "tapulele": {
+    "name": "Tapu Lele",
+    "genus": "Pokémon Dios Nativo"
+  },
+  "tapubulu": {
+    "name": "Tapu Bulu",
+    "genus": "Pokémon Dios Nativo"
+  },
+  "tapufini": {
+    "name": "Tapu Fini",
+    "genus": "Pokémon Dios Nativo"
+  },
+  "cosmog": {
+    "name": "Cosmog",
+    "genus": "Pokémon Nebulosa"
+  },
+  "cosmoem": {
+    "name": "Cosmoem",
+    "genus": "Pokémon Protostrella"
+  },
+  "solgaleo": {
+    "name": "Solgaleo",
+    "genus": "Pokémon Corona Solar"
+  },
+  "lunala": {
+    "name": "Lunala",
+    "genus": "Pokémon Corona Lunar"
+  },
+  "nihilego": {
+    "name": "Nihilego",
+    "genus": "Pokémon Parásito"
+  },
+  "buzzwole": {
+    "name": "Buzzwole",
+    "genus": "Pokémon Hinchado"
+  },
+  "pheromosa": {
+    "name": "Pheromosa",
+    "genus": "Pokémon Elegancia"
+  },
+  "xurkitree": {
+    "name": "Xurkitree",
+    "genus": "Pokémon Luminaria"
+  },
+  "celesteela": {
+    "name": "Celesteela",
+    "genus": "Pokémon Lanzamiento"
+  },
+  "kartana": {
+    "name": "Kartana",
+    "genus": "Pokémon Desenvaine"
+  },
+  "guzzlord": {
+    "name": "Guzzlord",
+    "genus": "Pokémon Tragaldabas"
+  },
+  "necrozma": {
+    "name": "Necrozma",
+    "genus": "Pokémon Prisma"
+  },
+  "necrozma-dusk-mane": {
+    "name": "Necrozma (Melena Crepuscular)",
+    "speciesName": "Necrozma",
+    "formName": "Melena Crepuscular",
+    "genus": "Pokémon Prisma"
+  },
+  "necrozma-dawn-wings": {
+    "name": "Necrozma (Alas del Alba)",
+    "speciesName": "Necrozma",
+    "formName": "Alas del Alba",
+    "genus": "Pokémon Prisma"
+  },
+  "necrozma-ultra": {
+    "name": "Ultra-Necrozma",
+    "speciesName": "Necrozma",
+    "formName": "Ultra-Necrozma",
+    "genus": "Pokémon Prisma"
+  },
+  "magearna": {
+    "name": "Magearna",
+    "genus": "Pokémon Artificial"
+  },
+  "magearna-mega": {
+    "name": "Mega Magearna",
+    "speciesName": "Magearna",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Artificial"
+  },
+  "magearna-original": {
+    "name": "Magearna (Color Vetusto)",
+    "speciesName": "Magearna",
+    "formName": "Color Vetusto",
+    "genus": "Pokémon Artificial"
+  },
+  "magearna-original-mega": {
+    "name": "Mega Magearna (Color Vetusto)",
+    "speciesName": "Magearna",
+    "formName": "Color Vetusto Forma Mega",
+    "genus": "Pokémon Artificial"
+  },
+  "marshadow": {
+    "name": "Marshadow",
+    "genus": "Pokémon Morasombra"
+  },
+  "poipole": {
+    "name": "Poipole",
+    "genus": "Pokémon Pin Veneno"
+  },
+  "naganadel": {
+    "name": "Naganadel",
+    "genus": "Pokémon Pin Veneno"
+  },
+  "stakataka": {
+    "name": "Stakataka",
+    "genus": "Pokémon Muro"
+  },
+  "blacephalon": {
+    "name": "Blacephalon",
+    "genus": "Pokémon Pirotecnia"
+  },
+  "zeraora": {
+    "name": "Zeraora",
+    "genus": "Pokémon Fulgor"
+  },
+  "zeraora-mega": {
+    "name": "Mega Zeraora",
+    "speciesName": "Zeraora",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Fulgor"
+  },
+  "meltan": {
+    "name": "Meltan",
+    "genus": "Pokémon Tuerca"
+  },
+  "melmetal": {
+    "name": "Melmetal",
+    "genus": "Pokémon Tuerca"
+  },
+  "melmetal-gmax": {
+    "name": "Melmetal (Forma Gigamax)",
+    "speciesName": "Melmetal",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Tuerca"
+  },
+  "grookey": {
+    "name": "Grookey",
+    "genus": "Pokémon Chimpancé"
+  },
+  "thwackey": {
+    "name": "Thwackey",
+    "genus": "Pokémon Ritmo"
+  },
+  "rillaboom": {
+    "name": "Rillaboom",
+    "genus": "Pokémon Percusión"
+  },
+  "rillaboom-gmax": {
+    "name": "Rillaboom (Forma Gigamax)",
+    "speciesName": "Rillaboom",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Percusión"
+  },
+  "scorbunny": {
+    "name": "Scorbunny",
+    "genus": "Pokémon Conejo"
+  },
+  "raboot": {
+    "name": "Raboot",
+    "genus": "Pokémon Conejo"
+  },
+  "cinderace": {
+    "name": "Cinderace",
+    "genus": "Pokémon Delantero"
+  },
+  "cinderace-gmax": {
+    "name": "Cinderace (Forma Gigamax)",
+    "speciesName": "Cinderace",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Delantero"
+  },
+  "sobble": {
+    "name": "Sobble",
+    "genus": "Pokémon Acuartija"
+  },
+  "drizzile": {
+    "name": "Drizzile",
+    "genus": "Pokémon Acuartija"
+  },
+  "inteleon": {
+    "name": "Inteleon",
+    "genus": "Pokémon Agente"
+  },
+  "inteleon-gmax": {
+    "name": "Inteleon (Forma Gigamax)",
+    "speciesName": "Inteleon",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Agente"
+  },
+  "skwovet": {
+    "name": "Skwovet",
+    "genus": "Pokémon Abazón"
+  },
+  "greedent": {
+    "name": "Greedent",
+    "genus": "Pokémon Avaricia"
+  },
+  "rookidee": {
+    "name": "Rookidee",
+    "genus": "Pokémon Pajarito"
+  },
+  "corvisquire": {
+    "name": "Corvisquire",
+    "genus": "Pokémon Cuervo"
+  },
+  "corviknight": {
+    "name": "Corviknight",
+    "genus": "Pokémon Cuervo"
+  },
+  "corviknight-gmax": {
+    "name": "Corviknight (Forma Gigamax)",
+    "speciesName": "Corviknight",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Cuervo"
+  },
+  "blipbug": {
+    "name": "Blipbug",
+    "genus": "Pokémon Pupa"
+  },
+  "dottler": {
+    "name": "Dottler",
+    "genus": "Pokémon Radomo"
+  },
+  "orbeetle": {
+    "name": "Orbeetle",
+    "genus": "Pokémon Siete Puntos"
+  },
+  "orbeetle-gmax": {
+    "name": "Orbeetle (Forma Gigamax)",
+    "speciesName": "Orbeetle",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Siete Puntos"
+  },
+  "nickit": {
+    "name": "Nickit",
+    "genus": "Pokémon Zorro"
+  },
+  "thievul": {
+    "name": "Thievul",
+    "genus": "Pokémon Zorro"
+  },
+  "gossifleur": {
+    "name": "Gossifleur",
+    "genus": "Pokémon Adornofloral"
+  },
+  "eldegoss": {
+    "name": "Eldegoss",
+    "genus": "Pokémon Adornalgodón"
+  },
+  "wooloo": {
+    "name": "Wooloo",
+    "genus": "Pokémon Oveja"
+  },
+  "dubwool": {
+    "name": "Dubwool",
+    "genus": "Pokémon Oveja"
+  },
+  "chewtle": {
+    "name": "Chewtle",
+    "genus": "Pokémon Mordedura"
+  },
+  "drednaw": {
+    "name": "Drednaw",
+    "genus": "Pokémon Mordisco"
+  },
+  "drednaw-gmax": {
+    "name": "Drednaw (Forma Gigamax)",
+    "speciesName": "Drednaw",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Mordisco"
+  },
+  "yamper": {
+    "name": "Yamper",
+    "genus": "Pokémon Perrito"
+  },
+  "boltund": {
+    "name": "Boltund",
+    "genus": "Pokémon Perro"
+  },
+  "rolycoly": {
+    "name": "Rolycoly",
+    "genus": "Pokémon Carbón"
+  },
+  "carkol": {
+    "name": "Carkol",
+    "genus": "Pokémon Carbón"
+  },
+  "coalossal": {
+    "name": "Coalossal",
+    "genus": "Pokémon Carbón"
+  },
+  "coalossal-gmax": {
+    "name": "Coalossal (Forma Gigamax)",
+    "speciesName": "Coalossal",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Carbón"
+  },
+  "applin": {
+    "name": "Applin",
+    "genus": "Pokémon Manzanido"
+  },
+  "flapple": {
+    "name": "Flapple",
+    "genus": "Pokémon Manzanala"
+  },
+  "flapple-gmax": {
+    "name": "Flapple (Forma Gigamax)",
+    "speciesName": "Flapple",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Manzanala"
+  },
+  "appletun": {
+    "name": "Appletun",
+    "genus": "Pokémon Manzanéctar"
+  },
+  "appletun-gmax": {
+    "name": "Appletun (Forma Gigamax)",
+    "speciesName": "Appletun",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Manzanéctar"
+  },
+  "silicobra": {
+    "name": "Silicobra",
+    "genus": "Pokémon Serp. Arena"
+  },
+  "sandaconda": {
+    "name": "Sandaconda",
+    "genus": "Pokémon Serp. Arena"
+  },
+  "sandaconda-gmax": {
+    "name": "Sandaconda (Forma Gigamax)",
+    "speciesName": "Sandaconda",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Serp. Arena"
+  },
+  "cramorant": {
+    "name": "Cramorant",
+    "genus": "Pokémon Tragón"
+  },
+  "cramorant-gulping": {
+    "name": "Cramorant (Forma Tragatodo)",
+    "speciesName": "Cramorant",
+    "formName": "Forma Tragatodo",
+    "genus": "Pokémon Tragón"
+  },
+  "cramorant-gorging": {
+    "name": "Cramorant (Forma Engulletodo)",
+    "speciesName": "Cramorant",
+    "formName": "Forma Engulletodo",
+    "genus": "Pokémon Tragón"
+  },
+  "arrokuda": {
+    "name": "Arrokuda",
+    "genus": "Pokémon Arremetida"
+  },
+  "barraskewda": {
+    "name": "Barraskewda",
+    "genus": "Pokémon Ensarta"
+  },
+  "toxel": {
+    "name": "Toxel",
+    "genus": "Pokémon Retoño"
+  },
+  "toxtricity": {
+    "name": "Toxtricity",
+    "genus": "Pokémon Punki"
+  },
+  "toxtricity-low-key": {
+    "name": "Toxtricity (Forma Grave)",
+    "speciesName": "Toxtricity",
+    "formName": "Forma Grave",
+    "genus": "Pokémon Punki"
+  },
+  "toxtricity-gmax": {
+    "name": "Toxtricity (Forma Gigamax)",
+    "speciesName": "Toxtricity",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Punki"
+  },
+  "toxtricity-low-key-gmax": {
+    "name": "Toxtricity (Forma Gigamax)",
+    "speciesName": "Toxtricity",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Punki"
+  },
+  "sizzlipede": {
+    "name": "Sizzlipede",
+    "genus": "Pokémon Radiador"
+  },
+  "centiskorch": {
+    "name": "Centiskorch",
+    "genus": "Pokémon Radiador"
+  },
+  "centiskorch-gmax": {
+    "name": "Centiskorch (Forma Gigamax)",
+    "speciesName": "Centiskorch",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Radiador"
+  },
+  "clobbopus": {
+    "name": "Clobbopus",
+    "genus": "Pokémon Malcriado"
+  },
+  "grapploct": {
+    "name": "Grapploct",
+    "genus": "Pokémon Jiu-Jitsu"
+  },
+  "sinistea": {
+    "name": "Sinistea",
+    "genus": "Pokémon Té"
+  },
+  "sinistea-antique": {
+    "name": "Sinistea (Forma Genuina)",
+    "speciesName": "Sinistea",
+    "formName": "Forma Genuina",
+    "genus": "Pokémon Té"
+  },
+  "polteageist": {
+    "name": "Polteageist",
+    "genus": "Pokémon Té"
+  },
+  "polteageist-antique": {
+    "name": "Polteageist (Forma Genuina)",
+    "speciesName": "Polteageist",
+    "formName": "Forma Genuina",
+    "genus": "Pokémon Té"
+  },
+  "hatenna": {
+    "name": "Hatenna",
+    "genus": "Pokémon Calma"
+  },
+  "hattrem": {
+    "name": "Hattrem",
+    "genus": "Pokémon Serenidad"
+  },
+  "hatterene": {
+    "name": "Hatterene",
+    "genus": "Pokémon Silencio"
+  },
+  "hatterene-gmax": {
+    "name": "Hatterene (Forma Gigamax)",
+    "speciesName": "Hatterene",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Silencio"
+  },
+  "impidimp": {
+    "name": "Impidimp",
+    "genus": "Pokémon Astuto"
+  },
+  "morgrem": {
+    "name": "Morgrem",
+    "genus": "Pokémon Malicioso"
+  },
+  "grimmsnarl": {
+    "name": "Grimmsnarl",
+    "genus": "Pokémon Voluminoso"
+  },
+  "grimmsnarl-gmax": {
+    "name": "Grimmsnarl (Forma Gigamax)",
+    "speciesName": "Grimmsnarl",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Voluminoso"
+  },
+  "obstagoon": {
+    "name": "Obstagoon",
+    "genus": "Pokémon Bloqueador"
+  },
+  "perrserker": {
+    "name": "Perrserker",
+    "genus": "Pokémon Vikingo"
+  },
+  "cursola": {
+    "name": "Cursola",
+    "genus": "Pokémon Coral"
+  },
+  "sirfetchd": {
+    "name": "Sirfetch’d",
+    "genus": "Pokémon Pato Salvaje"
+  },
+  "mrrime": {
+    "name": "Mr. Rime",
+    "genus": "Pokémon Cómico"
+  },
+  "runerigus": {
+    "name": "Runerigus",
+    "genus": "Pokémon Resquemor"
+  },
+  "milcery": {
+    "name": "Milcery",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie": {
+    "name": "Alcremie",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-vanilla-cream-berry": {
+    "name": "Alcremie (Crema de Vainilla, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Vainilla, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-vanilla-cream-love": {
+    "name": "Alcremie (Crema de Vainilla, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Vainilla, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-vanilla-cream-star": {
+    "name": "Alcremie (Crema de Vainilla, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Vainilla, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-vanilla-cream-clover": {
+    "name": "Alcremie (Crema de Vainilla, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Vainilla, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-vanilla-cream-flower": {
+    "name": "Alcremie (Crema de Vainilla, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Vainilla, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-vanilla-cream-ribbon": {
+    "name": "Alcremie (Crema de Vainilla, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Vainilla, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-strawberry": {
+    "name": "Alcremie (Crema Rosa)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-berry": {
+    "name": "Alcremie (Crema Rosa, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-love": {
+    "name": "Alcremie (Crema Rosa, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-star": {
+    "name": "Alcremie (Crema Rosa, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-clover": {
+    "name": "Alcremie (Crema Rosa, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-flower": {
+    "name": "Alcremie (Crema Rosa, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-cream-ribbon": {
+    "name": "Alcremie (Crema Rosa, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Rosa, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-strawberry": {
+    "name": "Alcremie (Crema de Té)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-berry": {
+    "name": "Alcremie (Crema de Té, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-love": {
+    "name": "Alcremie (Crema de Té, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-star": {
+    "name": "Alcremie (Crema de Té, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-clover": {
+    "name": "Alcremie (Crema de Té, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-flower": {
+    "name": "Alcremie (Crema de Té, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-matcha-cream-ribbon": {
+    "name": "Alcremie (Crema de Té, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Té, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-strawberry": {
+    "name": "Alcremie (Crema de Menta)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-berry": {
+    "name": "Alcremie (Crema de Menta, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-love": {
+    "name": "Alcremie (Crema de Menta, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-star": {
+    "name": "Alcremie (Crema de Menta, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-clover": {
+    "name": "Alcremie (Crema de Menta, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-flower": {
+    "name": "Alcremie (Crema de Menta, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-mint-cream-ribbon": {
+    "name": "Alcremie (Crema de Menta, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Menta, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-strawberry": {
+    "name": "Alcremie (Crema de Limón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-berry": {
+    "name": "Alcremie (Crema de Limón, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-love": {
+    "name": "Alcremie (Crema de Limón, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-star": {
+    "name": "Alcremie (Crema de Limón, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-clover": {
+    "name": "Alcremie (Crema de Limón, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-flower": {
+    "name": "Alcremie (Crema de Limón, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-lemon-cream-ribbon": {
+    "name": "Alcremie (Crema de Limón, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Crema de Limón, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-strawberry": {
+    "name": "Alcremie (Crema Salada)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-berry": {
+    "name": "Alcremie (Crema Salada, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-love": {
+    "name": "Alcremie (Crema Salada, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-star": {
+    "name": "Alcremie (Crema Salada, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-clover": {
+    "name": "Alcremie (Crema Salada, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-flower": {
+    "name": "Alcremie (Crema Salada, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-salted-cream-ribbon": {
+    "name": "Alcremie (Crema Salada, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Crema Salada, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-strawberry": {
+    "name": "Alcremie (Mezcla Rosa)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-berry": {
+    "name": "Alcremie (Mezcla Rosa, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-love": {
+    "name": "Alcremie (Mezcla Rosa, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-star": {
+    "name": "Alcremie (Mezcla Rosa, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-clover": {
+    "name": "Alcremie (Mezcla Rosa, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-flower": {
+    "name": "Alcremie (Mezcla Rosa, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-ruby-swirl-ribbon": {
+    "name": "Alcremie (Mezcla Rosa, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Rosa, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-strawberry": {
+    "name": "Alcremie (Mezcla Caramelo)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-berry": {
+    "name": "Alcremie (Mezcla Caramelo, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-love": {
+    "name": "Alcremie (Mezcla Caramelo, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-star": {
+    "name": "Alcremie (Mezcla Caramelo, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-clover": {
+    "name": "Alcremie (Mezcla Caramelo, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-flower": {
+    "name": "Alcremie (Mezcla Caramelo, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-caramel-swirl-ribbon": {
+    "name": "Alcremie (Mezcla Caramelo, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Mezcla Caramelo, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-strawberry": {
+    "name": "Alcremie (Tres Sabores)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-berry": {
+    "name": "Alcremie (Tres Sabores, Confite Fruto)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores, Confite Fruto",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-love": {
+    "name": "Alcremie (Tres Sabores, Confite Corazón)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores, Confite Corazón",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-star": {
+    "name": "Alcremie (Tres Sabores, Confite Estrella)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores, Confite Estrella",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-clover": {
+    "name": "Alcremie (Tres Sabores, Confite Trébol)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores, Confite Trébol",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-flower": {
+    "name": "Alcremie (Tres Sabores, Confite Flor)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores, Confite Flor",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-rainbow-swirl-ribbon": {
+    "name": "Alcremie (Tres Sabores, Confite Lazo)",
+    "speciesName": "Alcremie",
+    "formName": "Tres Sabores, Confite Lazo",
+    "genus": "Pokémon Nata"
+  },
+  "alcremie-gmax": {
+    "name": "Alcremie (Forma Gigamax)",
+    "speciesName": "Alcremie",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Nata"
+  },
+  "falinks": {
+    "name": "Falinks",
+    "genus": "Pokémon Formación"
+  },
+  "falinks-mega": {
+    "name": "Mega Falinks",
+    "speciesName": "Falinks",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Formación"
+  },
+  "pincurchin": {
+    "name": "Pincurchin",
+    "genus": "Pokémon Erizo de Mar"
+  },
+  "snom": {
+    "name": "Snom",
+    "genus": "Pokémon Gusano"
+  },
+  "frosmoth": {
+    "name": "Frosmoth",
+    "genus": "Pokémon Polillahielo"
+  },
+  "stonjourner": {
+    "name": "Stonjourner",
+    "genus": "Pokémon Megalito"
+  },
+  "eiscue": {
+    "name": "Eiscue",
+    "genus": "Pokémon Pingüino"
+  },
+  "eiscue-noice": {
+    "name": "Eiscue (Cara Deshielo)",
+    "speciesName": "Eiscue",
+    "formName": "Cara Deshielo",
+    "genus": "Pokémon Pingüino"
+  },
+  "indeedee": {
+    "name": "Indeedee",
+    "formName": "Macho",
+    "genus": "Pokémon Sensorio"
+  },
+  "indeedee-f": {
+    "name": "Indeedee (Hembra)",
+    "speciesName": "Indeedee",
+    "formName": "Hembra",
+    "genus": "Pokémon Sensorio"
+  },
+  "morpeko": {
+    "name": "Morpeko",
+    "genus": "Pokémon Dos Caras"
+  },
+  "morpeko-hangry": {
+    "name": "Morpeko (Forma Voraz)",
+    "speciesName": "Morpeko",
+    "formName": "Forma Voraz",
+    "genus": "Pokémon Dos Caras"
+  },
+  "cufant": {
+    "name": "Cufant",
+    "genus": "Pokémon Broncefante"
+  },
+  "copperajah": {
+    "name": "Copperajah",
+    "genus": "Pokémon Broncefante"
+  },
+  "copperajah-gmax": {
+    "name": "Copperajah (Forma Gigamax)",
+    "speciesName": "Copperajah",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Broncefante"
+  },
+  "dracozolt": {
+    "name": "Dracozolt",
+    "genus": "Pokémon Fósil"
+  },
+  "arctozolt": {
+    "name": "Arctozolt",
+    "genus": "Pokémon Fósil"
+  },
+  "dracovish": {
+    "name": "Dracovish",
+    "genus": "Pokémon Fósil"
+  },
+  "arctovish": {
+    "name": "Arctovish",
+    "genus": "Pokémon Fósil"
+  },
+  "duraludon": {
+    "name": "Duraludon",
+    "genus": "Pokémon Aleación"
+  },
+  "duraludon-gmax": {
+    "name": "Duraludon (Forma Gigamax)",
+    "speciesName": "Duraludon",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Aleación"
+  },
+  "dreepy": {
+    "name": "Dreepy",
+    "genus": "Pokémon Resentido"
+  },
+  "drakloak": {
+    "name": "Drakloak",
+    "genus": "Pokémon Cuidador"
+  },
+  "dragapult": {
+    "name": "Dragapult",
+    "genus": "Pokémon Furtivo"
+  },
+  "zacian": {
+    "name": "Zacian",
+    "genus": "Pokémon Guerrero"
+  },
+  "zacian-crowned": {
+    "name": "Zacian (Espada Suprema)",
+    "speciesName": "Zacian",
+    "formName": "Espada Suprema",
+    "genus": "Pokémon Guerrero"
+  },
+  "zamazenta": {
+    "name": "Zamazenta",
+    "genus": "Pokémon Guerrero"
+  },
+  "zamazenta-crowned": {
+    "name": "Zamazenta (Escudo Supremo)",
+    "speciesName": "Zamazenta",
+    "formName": "Escudo Supremo",
+    "genus": "Pokémon Guerrero"
+  },
+  "eternatus": {
+    "name": "Eternatus",
+    "genus": "Pokémon Gigantesco"
+  },
+  "eternatus-eternamax": {
+    "name": "Eternatus (Dinamax Infinito)",
+    "speciesName": "Eternatus",
+    "formName": "Dinamax Infinito",
+    "genus": "Pokémon Gigantesco"
+  },
+  "kubfu": {
+    "name": "Kubfu",
+    "genus": "Pokémon Kung-fu"
+  },
+  "urshifu": {
+    "name": "Urshifu",
+    "genus": "Pokémon Kung-fu"
+  },
+  "urshifu-gmax": {
+    "name": "Urshifu (Forma Gigamax)",
+    "speciesName": "Urshifu",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Kung-fu"
+  },
+  "urshifu-rapid-strike": {
+    "name": "Urshifu (Estilo Fluido)",
+    "speciesName": "Urshifu",
+    "formName": "Estilo Fluido",
+    "genus": "Pokémon Kung-fu"
+  },
+  "urshifu-rapid-strike-gmax": {
+    "name": "Urshifu (Forma Gigamax)",
+    "speciesName": "Urshifu",
+    "formName": "Forma Gigamax",
+    "genus": "Pokémon Kung-fu"
+  },
+  "zarude": {
+    "name": "Zarude",
+    "genus": "Pokémon Simiestro"
+  },
+  "zarude-dada": {
+    "name": "Zarude (Papá)",
+    "speciesName": "Zarude",
+    "formName": "Papá",
+    "genus": "Pokémon Simiestro"
+  },
+  "regieleki": {
+    "name": "Regieleki",
+    "genus": "Pokémon Electrón"
+  },
+  "regidrago": {
+    "name": "Regidrago",
+    "genus": "Pokémon Dragosfera"
+  },
+  "glastrier": {
+    "name": "Glastrier",
+    "genus": "Pokémon Corcel Feroz"
+  },
+  "spectrier": {
+    "name": "Spectrier",
+    "genus": "Pokémon Corcel Veloz"
+  },
+  "calyrex": {
+    "name": "Calyrex",
+    "genus": "Pokémon Rey"
+  },
+  "calyrex-ice": {
+    "name": "Calyrex (Jinete Glacial)",
+    "speciesName": "Calyrex",
+    "formName": "Jinete Glacial",
+    "genus": "Pokémon Rey"
+  },
+  "calyrex-shadow": {
+    "name": "Calyrex (Jinete Espectral)",
+    "speciesName": "Calyrex",
+    "formName": "Jinete Espectral",
+    "genus": "Pokémon Rey"
+  },
+  "wyrdeer": {
+    "name": "Wyrdeer",
+    "genus": "Pokémon Gran Cuerno"
+  },
+  "kleavor": {
+    "name": "Kleavor",
+    "genus": "Pokémon Hacha"
+  },
+  "ursaluna": {
+    "name": "Ursaluna",
+    "genus": "Pokémon Turba"
+  },
+  "ursaluna-bloodmoon": {
+    "name": "Ursaluna (Luna Carmesí)",
+    "speciesName": "Ursaluna",
+    "formName": "Luna Carmesí",
+    "genus": "Pokémon Turba"
+  },
+  "basculegion": {
+    "name": "Basculegion",
+    "formName": "Macho",
+    "genus": "Pokémon Gran Pez"
+  },
+  "basculegion-f": {
+    "name": "Basculegion (Hembra)",
+    "speciesName": "Basculegion",
+    "formName": "Hembra",
+    "genus": "Pokémon Gran Pez"
+  },
+  "sneasler": {
+    "name": "Sneasler",
+    "genus": "Pokémon Escalada"
+  },
+  "overqwil": {
+    "name": "Overqwil",
+    "genus": "Pokémon Espinoso"
+  },
+  "enamorus": {
+    "name": "Enamorus",
+    "formName": "Forma Avatar",
+    "genus": "Pokémon Amorodio"
+  },
+  "enamorus-therian": {
+    "name": "Enamorus (Forma Tótem)",
+    "speciesName": "Enamorus",
+    "formName": "Forma Tótem",
+    "genus": "Pokémon Amorodio"
+  },
+  "sprigatito": {
+    "name": "Sprigatito",
+    "genus": "Pokémon Gato Planta"
+  },
+  "floragato": {
+    "name": "Floragato",
+    "genus": "Pokémon Gato Planta"
+  },
+  "meowscarada": {
+    "name": "Meowscarada",
+    "genus": "Pokémon Mago"
+  },
+  "fuecoco": {
+    "name": "Fuecoco",
+    "genus": "Pokémon Fuegodrilo"
+  },
+  "crocalor": {
+    "name": "Crocalor",
+    "genus": "Pokémon Fuegodrilo"
+  },
+  "skeledirge": {
+    "name": "Skeledirge",
+    "genus": "Pokémon Cantante"
+  },
+  "quaxly": {
+    "name": "Quaxly",
+    "genus": "Pokémon Patito"
+  },
+  "quaxwell": {
+    "name": "Quaxwell",
+    "genus": "Pokémon Disciplinado"
+  },
+  "quaquaval": {
+    "name": "Quaquaval",
+    "genus": "Pokémon Bailarín"
+  },
+  "lechonk": {
+    "name": "Lechonk",
+    "genus": "Pokémon Gorrino"
+  },
+  "oinkologne": {
+    "name": "Oinkologne",
+    "formName": "Macho",
+    "genus": "Pokémon Gorrino"
+  },
+  "oinkologne-f": {
+    "name": "Oinkologne (Hembra)",
+    "speciesName": "Oinkologne",
+    "formName": "Hembra",
+    "genus": "Pokémon Gorrino"
+  },
+  "tarountula": {
+    "name": "Tarountula",
+    "genus": "Pokémon Ovillo"
+  },
+  "spidops": {
+    "name": "Spidops",
+    "genus": "Pokémon Trampa"
+  },
+  "nymble": {
+    "name": "Nymble",
+    "genus": "Pokémon Saltamontes"
+  },
+  "lokix": {
+    "name": "Lokix",
+    "genus": "Pokémon Saltamontes"
+  },
+  "pawmi": {
+    "name": "Pawmi",
+    "genus": "Pokémon Ratón"
+  },
+  "pawmo": {
+    "name": "Pawmo",
+    "genus": "Pokémon Ratón"
+  },
+  "pawmot": {
+    "name": "Pawmot",
+    "genus": "Pokémon Palmada"
+  },
+  "tandemaus": {
+    "name": "Tandemaus",
+    "genus": "Pokémon Pareja"
+  },
+  "maushold": {
+    "name": "Maushold",
+    "formName": "Familia de Cuatro",
+    "genus": "Pokémon Familia"
+  },
+  "maushold-three": {
+    "name": "Maushold (Familia de Tres)",
+    "speciesName": "Maushold",
+    "formName": "Familia de Tres",
+    "genus": "Pokémon Familia"
+  },
+  "fidough": {
+    "name": "Fidough",
+    "genus": "Pokémon Perrito"
+  },
+  "dachsbun": {
+    "name": "Dachsbun",
+    "genus": "Pokémon Perro"
+  },
+  "smoliv": {
+    "name": "Smoliv",
+    "genus": "Pokémon Aceituna"
+  },
+  "dolliv": {
+    "name": "Dolliv",
+    "genus": "Pokémon Aceituna"
+  },
+  "arboliva": {
+    "name": "Arboliva",
+    "genus": "Pokémon Aceituna"
+  },
+  "squawkabilly": {
+    "name": "Squawkabilly",
+    "formName": "Plumaje Verde",
+    "genus": "Pokémon Loro"
+  },
+  "squawkabilly-blue": {
+    "name": "Squawkabilly (Plumaje Azul)",
+    "speciesName": "Squawkabilly",
+    "formName": "Plumaje Azul",
+    "genus": "Pokémon Loro"
+  },
+  "squawkabilly-yellow": {
+    "name": "Squawkabilly (Plumaje Amarillo)",
+    "speciesName": "Squawkabilly",
+    "formName": "Plumaje Amarillo",
+    "genus": "Pokémon Loro"
+  },
+  "squawkabilly-white": {
+    "name": "Squawkabilly (Plumaje Blanco)",
+    "speciesName": "Squawkabilly",
+    "formName": "Plumaje Blanco",
+    "genus": "Pokémon Loro"
+  },
+  "nacli": {
+    "name": "Nacli",
+    "genus": "Pokémon Halita"
+  },
+  "naclstack": {
+    "name": "Naclstack",
+    "genus": "Pokémon Halita"
+  },
+  "garganacl": {
+    "name": "Garganacl",
+    "genus": "Pokémon Halita"
+  },
+  "charcadet": {
+    "name": "Charcadet",
+    "genus": "Pokémon Piroescudero"
+  },
+  "armarouge": {
+    "name": "Armarouge",
+    "genus": "Pokémon Piroguerrero"
+  },
+  "ceruledge": {
+    "name": "Ceruledge",
+    "genus": "Pokémon Piroespada"
+  },
+  "tadbulb": {
+    "name": "Tadbulb",
+    "genus": "Pokémon Electrocuajo"
+  },
+  "bellibolt": {
+    "name": "Bellibolt",
+    "genus": "Pokémon Electrorrana"
+  },
+  "wattrel": {
+    "name": "Wattrel",
+    "genus": "Pokémon Paíño"
+  },
+  "kilowattrel": {
+    "name": "Kilowattrel",
+    "genus": "Pokémon Fregata"
+  },
+  "maschiff": {
+    "name": "Maschiff",
+    "genus": "Pokémon Bisoño"
+  },
+  "mabosstiff": {
+    "name": "Mabosstiff",
+    "genus": "Pokémon Jefazo"
+  },
+  "shroodle": {
+    "name": "Shroodle",
+    "genus": "Pokémon Ratón Veneno"
+  },
+  "grafaiai": {
+    "name": "Grafaiai",
+    "genus": "Pokémon Mono Veneno"
+  },
+  "bramblin": {
+    "name": "Bramblin",
+    "genus": "Pokémon Estepicursor"
+  },
+  "brambleghast": {
+    "name": "Brambleghast",
+    "genus": "Pokémon Estepicursor"
+  },
+  "toedscool": {
+    "name": "Toedscool",
+    "genus": "Pokémon Auricularia"
+  },
+  "toedscruel": {
+    "name": "Toedscruel",
+    "genus": "Pokémon Auricularia"
+  },
+  "klawf": {
+    "name": "Klawf",
+    "genus": "Pokémon Emboscada"
+  },
+  "capsakid": {
+    "name": "Capsakid",
+    "genus": "Pokémon Habanero"
+  },
+  "scovillain": {
+    "name": "Scovillain",
+    "genus": "Pokémon Habanero"
+  },
+  "scovillain-mega": {
+    "name": "Mega Scovillain",
+    "speciesName": "Scovillain",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Habanero"
+  },
+  "rellor": {
+    "name": "Rellor",
+    "genus": "Pokémon Pelotero"
+  },
+  "rabsca": {
+    "name": "Rabsca",
+    "genus": "Pokémon Pelotero"
+  },
+  "flittle": {
+    "name": "Flittle",
+    "genus": "Pokémon Volantes"
+  },
+  "espathra": {
+    "name": "Espathra",
+    "genus": "Pokémon Avestruz"
+  },
+  "tinkatink": {
+    "name": "Tinkatink",
+    "genus": "Pokémon Forja"
+  },
+  "tinkatuff": {
+    "name": "Tinkatuff",
+    "genus": "Pokémon Martillo"
+  },
+  "tinkaton": {
+    "name": "Tinkaton",
+    "genus": "Pokémon Martillo"
+  },
+  "wiglett": {
+    "name": "Wiglett",
+    "genus": "Pokémon Cóngrido"
+  },
+  "wugtrio": {
+    "name": "Wugtrio",
+    "genus": "Pokémon Cóngrido"
+  },
+  "bombirdier": {
+    "name": "Bombirdier",
+    "genus": "Pokémon Arrojador"
+  },
+  "finizen": {
+    "name": "Finizen",
+    "genus": "Pokémon Delfín"
+  },
+  "palafin": {
+    "name": "Palafin",
+    "formName": "Forma Ingenua",
+    "genus": "Pokémon Delfín"
+  },
+  "palafin-hero": {
+    "name": "Palafin (Forma Heroica)",
+    "speciesName": "Palafin",
+    "formName": "Forma Heroica",
+    "genus": "Pokémon Delfín"
+  },
+  "varoom": {
+    "name": "Varoom",
+    "genus": "Pokémon Monocilindro"
+  },
+  "revavroom": {
+    "name": "Revavroom",
+    "genus": "Pokémon Policilindro"
+  },
+  "cyclizar": {
+    "name": "Cyclizar",
+    "genus": "Pokémon Montura"
+  },
+  "orthworm": {
+    "name": "Orthworm",
+    "genus": "Pokémon Lombriz"
+  },
+  "glimmet": {
+    "name": "Glimmet",
+    "genus": "Pokémon Mineral"
+  },
+  "glimmora": {
+    "name": "Glimmora",
+    "genus": "Pokémon Mineral"
+  },
+  "glimmora-mega": {
+    "name": "Mega Glimmora",
+    "speciesName": "Glimmora",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Mineral"
+  },
+  "greavard": {
+    "name": "Greavard",
+    "genus": "Pokémon Can Fantasma"
+  },
+  "houndstone": {
+    "name": "Houndstone",
+    "genus": "Pokémon Can Fantasma"
+  },
+  "flamigo": {
+    "name": "Flamigo",
+    "genus": "Pokémon Sincronizado"
+  },
+  "cetoddle": {
+    "name": "Cetoddle",
+    "genus": "Pokémon Geoballena"
+  },
+  "cetitan": {
+    "name": "Cetitan",
+    "genus": "Pokémon Geoballena"
+  },
+  "veluza": {
+    "name": "Veluza",
+    "genus": "Pokémon Sueltalastre"
+  },
+  "dondozo": {
+    "name": "Dondozo",
+    "genus": "Pokémon Gran Siluro"
+  },
+  "tatsugiri": {
+    "name": "Tatsugiri",
+    "formName": "Forma Curvada",
+    "genus": "Pokémon Mimetismo"
+  },
+  "tatsugiri-mega": {
+    "name": "Mega Tatsugiri",
+    "speciesName": "Tatsugiri",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Mimetismo"
+  },
+  "tatsugiri-droopy": {
+    "name": "Tatsugiri (Forma Lánguida)",
+    "speciesName": "Tatsugiri",
+    "formName": "Forma Lánguida",
+    "genus": "Pokémon Mimetismo"
+  },
+  "tatsugiri-droopy-mega": {
+    "name": "Mega Tatsugiri (Droopy Form)",
+    "speciesName": "Tatsugiri",
+    "formName": "Forma Droopy Mega",
+    "genus": "Pokémon Mimetismo"
+  },
+  "tatsugiri-stretchy": {
+    "name": "Tatsugiri (Forma Recta)",
+    "speciesName": "Tatsugiri",
+    "formName": "Forma Recta",
+    "genus": "Pokémon Mimetismo"
+  },
+  "tatsugiri-stretchy-mega": {
+    "name": "Mega Tatsugiri (Stretchy Form)",
+    "speciesName": "Tatsugiri",
+    "formName": "Forma Stretchy Mega",
+    "genus": "Pokémon Mimetismo"
+  },
+  "annihilape": {
+    "name": "Annihilape",
+    "genus": "Pokémon Mono Furia"
+  },
+  "clodsire": {
+    "name": "Clodsire",
+    "genus": "Pokémon Pez Púas"
+  },
+  "farigiraf": {
+    "name": "Farigiraf",
+    "genus": "Pokémon Gran Cuello"
+  },
+  "dudunsparce": {
+    "name": "Dudunsparce",
+    "formName": "Forma Binodular",
+    "genus": "Pokémon Serpiente Tierra"
+  },
+  "dudunsparce-three-segment": {
+    "name": "Dudunsparce (Forma Trinodular)",
+    "speciesName": "Dudunsparce",
+    "formName": "Forma Trinodular",
+    "genus": "Pokémon Serpiente Tierra"
+  },
+  "kingambit": {
+    "name": "Kingambit",
+    "genus": "Pokémon Gran Espada"
+  },
+  "greattusk": {
+    "name": "Colmilargo",
+    "genus": "Pokémon Paradoja"
+  },
+  "screamtail": {
+    "name": "Colagrito",
+    "genus": "Pokémon Paradoja"
+  },
+  "brutebonnet": {
+    "name": "Furioseta",
+    "genus": "Pokémon Paradoja"
+  },
+  "fluttermane": {
+    "name": "Melenaleteo",
+    "genus": "Pokémon Paradoja"
+  },
+  "slitherwing": {
+    "name": "Reptalada",
+    "genus": "Pokémon Paradoja"
+  },
+  "sandyshocks": {
+    "name": "Pelarena",
+    "genus": "Pokémon Paradoja"
+  },
+  "irontreads": {
+    "name": "Ferrodada",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironbundle": {
+    "name": "Ferrosaco",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironhands": {
+    "name": "Ferropalmas",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironjugulis": {
+    "name": "Ferrocuello",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironmoth": {
+    "name": "Ferropolilla",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironthorns": {
+    "name": "Ferropúas",
+    "genus": "Pokémon Paradoja"
+  },
+  "frigibax": {
+    "name": "Frigibax",
+    "genus": "Pokémon Aleta Hielo"
+  },
+  "arctibax": {
+    "name": "Arctibax",
+    "genus": "Pokémon Aleta Hielo"
+  },
+  "baxcalibur": {
+    "name": "Baxcalibur",
+    "genus": "Pokémon Dragón Hielo"
+  },
+  "baxcalibur-mega": {
+    "name": "Mega Baxcalibur",
+    "speciesName": "Baxcalibur",
+    "formName": "Forma Mega",
+    "genus": "Pokémon Dragón Hielo"
+  },
+  "gimmighoul": {
+    "name": "Gimmighoul",
+    "formName": "Forma Cofre",
+    "genus": "Pokémon Cofre"
+  },
+  "gimmighoul-roaming": {
+    "name": "Gimmighoul (Forma Andante)",
+    "speciesName": "Gimmighoul",
+    "formName": "Forma Andante",
+    "genus": "Pokémon Cazatesoros"
+  },
+  "gholdengo": {
+    "name": "Gholdengo",
+    "genus": "Pokémon Tesoro"
+  },
+  "wochien": {
+    "name": "Wo-Chien",
+    "genus": "Pokémon Debacle"
+  },
+  "chienpao": {
+    "name": "Chien-Pao",
+    "genus": "Pokémon Debacle"
+  },
+  "tinglu": {
+    "name": "Ting-Lu",
+    "genus": "Pokémon Debacle"
+  },
+  "chiyu": {
+    "name": "Chi-Yu",
+    "genus": "Pokémon Debacle"
+  },
+  "roaringmoon": {
+    "name": "Bramaluna",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironvaliant": {
+    "name": "Ferropaladín",
+    "genus": "Pokémon Paradoja"
+  },
+  "koraidon": {
+    "name": "Koraidon",
+    "genus": "Pokémon Paradoja"
+  },
+  "miraidon": {
+    "name": "Miraidon",
+    "genus": "Pokémon Paradoja"
+  },
+  "walkingwake": {
+    "name": "Ondulagua",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironleaves": {
+    "name": "Ferroverdor",
+    "genus": "Pokémon Paradoja"
+  },
+  "dipplin": {
+    "name": "Dipplin",
+    "genus": "Pokémon Manzamelo"
+  },
+  "poltchageist": {
+    "name": "Poltchageist",
+    "formName": "Forma Fraudulenta",
+    "genus": "Pokémon Matcha"
+  },
+  "poltchageist-artisan": {
+    "name": "Poltchageist (Forma Opulenta)",
+    "speciesName": "Poltchageist",
+    "formName": "Forma Opulenta",
+    "genus": "Pokémon Matcha"
+  },
+  "sinistcha": {
+    "name": "Sinistcha",
+    "formName": "Forma Mediocre",
+    "genus": "Pokémon Matcha"
+  },
+  "sinistcha-masterpiece": {
+    "name": "Sinistcha (Forma Exquisita)",
+    "speciesName": "Sinistcha",
+    "formName": "Forma Exquisita",
+    "genus": "Pokémon Matcha"
+  },
+  "okidogi": {
+    "name": "Okidogi",
+    "genus": "Pokémon Esbirro"
+  },
+  "munkidori": {
+    "name": "Munkidori",
+    "genus": "Pokémon Esbirro"
+  },
+  "fezandipiti": {
+    "name": "Fezandipiti",
+    "genus": "Pokémon Esbirro"
+  },
+  "ogerpon": {
+    "name": "Ogerpon",
+    "formName": "Máscara Turquesa",
+    "genus": "Pokémon Máscara"
+  },
+  "ogerpon-wellspring": {
+    "name": "Ogerpon (Máscara Fuente)",
+    "speciesName": "Ogerpon",
+    "formName": "Máscara Fuente",
+    "genus": "Pokémon Máscara"
+  },
+  "ogerpon-hearthflame": {
+    "name": "Ogerpon (Máscara Horno)",
+    "speciesName": "Ogerpon",
+    "formName": "Máscara Horno",
+    "genus": "Pokémon Máscara"
+  },
+  "ogerpon-cornerstone": {
+    "name": "Ogerpon (Máscara Cimiento)",
+    "speciesName": "Ogerpon",
+    "formName": "Máscara Cimiento",
+    "genus": "Pokémon Máscara"
+  },
+  "archaludon": {
+    "name": "Archaludon",
+    "genus": "Pokémon Aleación"
+  },
+  "hydrapple": {
+    "name": "Hydrapple",
+    "genus": "Pokémon Manzanhidra"
+  },
+  "gougingfire": {
+    "name": "Flamariete",
+    "genus": "Pokémon Paradoja"
+  },
+  "ragingbolt": {
+    "name": "Electrofuria",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironboulder": {
+    "name": "Ferromole",
+    "genus": "Pokémon Paradoja"
+  },
+  "ironcrown": {
+    "name": "Ferrotesta",
+    "genus": "Pokémon Paradoja"
+  },
+  "terapagos": {
+    "name": "Terapagos",
+    "formName": "Forma normal",
+    "genus": "Pokémon Teracristal"
+  },
+  "terapagos-terastal": {
+    "name": "Terapagos (Forma teracristal)",
+    "speciesName": "Terapagos",
+    "formName": "Forma teracristal",
+    "genus": "Pokémon Teracristal"
+  },
+  "terapagos-stellar": {
+    "name": "Terapagos (Forma astral)",
+    "speciesName": "Terapagos",
+    "formName": "Forma astral",
+    "genus": "Pokémon Teracristal"
+  },
+  "pecharunt": {
+    "name": "Pecharunt",
+    "genus": "Pokémon Controlador"
+  }
+}
