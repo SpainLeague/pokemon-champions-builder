@@ -3,6 +3,7 @@ package com.spainleague.pokemonbuilder.ui
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -1604,6 +1605,76 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     }
 }
 
+
+@Composable
+private fun BaseStatsPanel(
+    hp: Int, attack: Int, defense: Int,
+    specialAttack: Int, specialDefense: Int, speed: Int
+) {
+    val stats = listOf(
+        "PS" to hp,
+        "Ataque" to attack,
+        "Defensa" to defense,
+        "At. Esp." to specialAttack,
+        "Def. Esp." to specialDefense,
+        "Velocidad" to speed
+    )
+    val total = stats.sumOf { it.second }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            stats.forEach { (label, value) ->
+                val color = baseStatColor(value)
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(label, modifier = Modifier.width(76.dp), style = MaterialTheme.typography.bodySmall)
+                    Text(value.toString(), modifier = Modifier.width(34.dp),
+                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Box(
+                        Modifier.weight(1f).height(9.dp)
+                            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(50))
+                    ) {
+                        Box(
+                            Modifier.fillMaxWidth(value.coerceIn(0, 255) / 255f).height(9.dp)
+                                .background(color, RoundedCornerShape(50))
+                        )
+                    }
+                }
+            }
+            androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("Total", style = MaterialTheme.typography.titleSmall)
+                Text(total.toString(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+private fun baseStatColor(value: Int): Color {
+    // De menor a mayor: rojo, naranja, amarillo, verde y turquesa.
+    val stops = listOf(
+        Color(0xFFE53935),
+        Color(0xFFFB8C00),
+        Color(0xFFFDD835),
+        Color(0xFF43A047),
+        Color(0xFF00BFA5)
+    )
+    val position = value.coerceIn(0, 255) / 255f * (stops.size - 1)
+    val index = position.toInt().coerceAtMost(stops.size - 2)
+    val fraction = position - index
+    val start = stops[index]
+    val end = stops[index + 1]
+    return Color(
+        red = start.red + (end.red - start.red) * fraction,
+        green = start.green + (end.green - start.green) * fraction,
+        blue = start.blue + (end.blue - start.blue) * fraction,
+        alpha = 1f
+    )
+}
+
 @Composable
 private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -1640,15 +1711,16 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
                             }
                         }
                     }
-                    item { Text("Estadísticas base", style = MaterialTheme.typography.titleMedium) }
                     item {
-                        Text(
-                            "PS ${form!!.hp} · Atq ${form!!.attack} · Def ${form!!.defense}\n" +
-                                "At. Esp. ${form!!.specialAttack} · Def. Esp. ${form!!.specialDefense} · Vel ${form!!.speed}"
-                        )
-                        Text(
-                            "Total: ${form!!.hp + form!!.attack + form!!.defense + form!!.specialAttack + form!!.specialDefense + form!!.speed}",
-                            style = MaterialTheme.typography.labelLarge
+                        Text("Estadísticas base", style = MaterialTheme.typography.titleMedium)
+                        Spacer(Modifier.height(4.dp))
+                        BaseStatsPanel(
+                            hp = form!!.hp,
+                            attack = form!!.attack,
+                            defense = form!!.defense,
+                            specialAttack = form!!.specialAttack,
+                            specialDefense = form!!.specialDefense,
+                            speed = form!!.speed
                         )
                     }
                     item { Text("Habilidades", style = MaterialTheme.typography.titleMedium) }
