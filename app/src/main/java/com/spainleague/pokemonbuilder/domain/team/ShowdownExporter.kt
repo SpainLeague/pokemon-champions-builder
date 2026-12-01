@@ -6,7 +6,6 @@ data class ShowdownPokemonSet(
     val itemEnglishName: String? = null,
     val abilityEnglishName: String,
     val natureEnglishName: String,
-    val level: Int = 50,
     val hpEv: Int = 0,
     val attackEv: Int = 0,
     val defenseEv: Int = 0,
