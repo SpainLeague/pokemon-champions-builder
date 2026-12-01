@@ -36,5 +36,6 @@ jobs:
             echo "Catalog is unchanged."
           else
             git commit -m "Generate offline Pokémon Champions catalog"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
