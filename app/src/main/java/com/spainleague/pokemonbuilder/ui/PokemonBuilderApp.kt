@@ -697,19 +697,40 @@ private fun AdviceScreen(padding: PaddingValues) {
     var selectedTeamId by remember { mutableLongStateOf(0L) }
     val selectedTeam = teams.firstOrNull { it.team.id == selectedTeamId } ?: teams.firstOrNull()
     val regulation = selectedTeam?.team?.regulationId ?: "M-C"
-    val forms by database.pokemonCatalogDao().observeForms("M-D", null, null)
-        .collectAsState(initial = emptyList())
+    val catalog = database.pokemonCatalogDao()
+    val forms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
+    val allFormAbilities by catalog.observeAllFormAbilities().collectAsState(initial = emptyList())
+    val formMoveTypes by catalog.observeAllFormMoveTypes().collectAsState(initial = emptyList())
     val byId = forms.associateBy { it.formId }
+    val moveTypesById = formMoveTypes.associate { it.moveId to parsePokemonType(it.type) }
+    val currentMoveIds = selectedTeam?.slots.orEmpty().flatMap { slot ->
+        listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
+    }
+    val currentCoverageMoveTypes = currentMoveIds.mapNotNull { moveTypesById[it] }.toSet()
     val currentProfiles = selectedTeam?.slots.orEmpty().mapNotNull { slot ->
         val form = slot.formId?.let { byId[it] } ?: return@mapNotNull null
         DefensiveProfile(form.formId, form.nameEs, formTypes(form), slot.abilityId)
     }
     val candidates = forms.filter { it.introducedIn <= regulation }.map { form ->
         RecommendationCandidate(
-            profile = DefensiveProfile(form.formId, form.nameEs, formTypes(form))
+            profile = DefensiveProfile(form.formId, form.nameEs, formTypes(form)),
+            learnableMoveTypes = formMoveTypes.asSequence()
+                .filter { it.formId == form.formId }
+                .mapNotNull { parsePokemonType(it.type) }
+                .toSet(),
+            availableAbilityIds = allFormAbilities.asSequence()
+                .filter { it.formId == form.formId }
+                .sortedBy { it.slot }
+                .map { it.abilityId }
+                .toList()
         )
     }
-    val recommendations = RecommendationEngine.rankCandidates(currentProfiles, candidates, limit = 3)
+    val recommendations = RecommendationEngine.rankCandidates(
+        currentProfiles,
+        candidates,
+        limit = 3,
+        currentCoverageMoveTypes = currentCoverageMoveTypes
+    )
 
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
@@ -755,6 +776,12 @@ private fun AdviceScreen(padding: PaddingValues) {
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     Text("Puntuación: ${recommendation.score}")
+                                    recommendation.candidate.profile.abilityId?.let { abilityId ->
+                                        Text(
+                                            "Habilidad considerada: ${abilityId.replace('-', ' ')}",
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
                                     recommendation.reasons.forEach { reason ->
                                         Text("• $reason", style = MaterialTheme.typography.bodySmall)
                                     }
@@ -844,6 +871,30 @@ private fun PokedexScreen(padding: PaddingValues) {
             }
         }
     }
+}
+
+private fun parsePokemonType(value: String): PokemonType? = when (
+    value.uppercase().replace("É", "E").replace("Á", "A").replace("Í", "I")
+) {
+    "NORMAL" -> PokemonType.NORMAL
+    "FUEGO", "FIRE" -> PokemonType.FIRE
+    "AGUA", "WATER" -> PokemonType.WATER
+    "ELECTRICO", "ELECTRIC" -> PokemonType.ELECTRIC
+    "PLANTA", "GRASS" -> PokemonType.GRASS
+    "HIELO", "ICE" -> PokemonType.ICE
+    "LUCHA", "FIGHTING" -> PokemonType.FIGHTING
+    "VENENO", "POISON" -> PokemonType.POISON
+    "TIERRA", "GROUND" -> PokemonType.GROUND
+    "VOLADOR", "FLYING" -> PokemonType.FLYING
+    "PSIQUICO", "PSYCHIC" -> PokemonType.PSYCHIC
+    "BICHO", "BUG" -> PokemonType.BUG
+    "ROCA", "ROCK" -> PokemonType.ROCK
+    "FANTASMA", "GHOST" -> PokemonType.GHOST
+    "DRAGON" -> PokemonType.DRAGON
+    "SINIESTRO", "DARK" -> PokemonType.DARK
+    "ACERO", "STEEL" -> PokemonType.STEEL
+    "HADA", "FAIRY" -> PokemonType.FAIRY
+    else -> null
 }
 
 private fun formTypes(form: PokemonFormEntity): Set<PokemonType> {
