@@ -12,11 +12,14 @@ import androidx.room.RoomDatabase
         PokemonMoveEntity::class,
         PokemonItemEntity::class,
         RegulationEntity::class,
-        FormRegulationEntity::class
+        FormRegulationEntity::class,
+        FormAbilityEntity::class,
+        FormMoveEntity::class
     ],
     version = 1,
     exportSchema = false
 )
 abstract class PokemonBuilderDatabase : RoomDatabase() {
     abstract fun teamDao(): TeamDao
+    abstract fun pokemonCatalogDao(): PokemonCatalogDao
 }
