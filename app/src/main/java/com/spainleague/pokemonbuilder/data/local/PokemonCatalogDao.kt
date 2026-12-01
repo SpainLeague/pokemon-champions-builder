@@ -1,11 +1,40 @@
 package com.spainleague.pokemonbuilder.data.local
 
 import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface PokemonCatalogDao {
+    @Query("SELECT COUNT(*) FROM pokemon_forms")
+    suspend fun countForms(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertForms(rows: List<PokemonFormEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAbilities(rows: List<PokemonAbilityEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMoves(rows: List<PokemonMoveEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertItems(rows: List<PokemonItemEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFormAbilities(rows: List<FormAbilityEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFormMoves(rows: List<FormMoveEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFormRegulations(rows: List<FormRegulationEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRegulations(rows: List<RegulationEntity>)
+
     @Query("""
         SELECT DISTINCT p.* FROM pokemon_forms p
         LEFT JOIN form_abilities fa ON fa.formId = p.formId
