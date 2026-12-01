@@ -131,7 +131,7 @@ object DefensiveAbilityCatalog {
         when (canonicalId(abilityIdOrName)) {
             "fur-coat" -> "Reduce a la mitad el daño de movimientos físicos."
             "ice-scales" -> "Reduce a la mitad el daño de movimientos especiales."
-            "fluffy" -> "Reduce a la mitad el daño de movimientos de contacto físicos; recibe el doble de daño de Fuego."
+            "fluffy" -> "Reduce a la mitad el daño de los movimientos de contacto y recibe el doble de daño de Fuego."
             "punk-rock" -> "Reduce a la mitad el daño de los movimientos de sonido."
             "soundproof" -> "Es inmune a los movimientos de sonido."
             "bulletproof" -> "Es inmune a los movimientos de proyectil."
