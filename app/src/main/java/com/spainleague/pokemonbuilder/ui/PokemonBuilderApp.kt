@@ -1,48 +1,49 @@
 package com.spainleague.pokemonbuilder.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
-import com.spainleague.pokemonbuilder.data.local.TeamEntity
-import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
-import com.spainleague.pokemonbuilder.data.local.RegulationSettingsRepository
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
+import com.spainleague.pokemonbuilder.data.local.RegulationSettingsRepository
+import com.spainleague.pokemonbuilder.data.local.TeamEntity
+import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
+import kotlinx.coroutines.launch
 
 private enum class MainTab(val label: String) {
     Teams("Equipos"),
@@ -90,8 +91,8 @@ private fun TeamsScreen(padding: PaddingValues) {
     val dao = remember { DatabaseProvider.get(context).teamDao() }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
-    var showCreateDialog by remember { mutableIntStateOf(0) }
-    var teamName by remember { androidx.compose.runtime.mutableStateOf("") }
+    var showCreateDialog by remember { mutableStateOf(false) }
+    var teamName by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
@@ -102,7 +103,7 @@ private fun TeamsScreen(padding: PaddingValues) {
             "Equipos guardados en este dispositivo.",
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Button(onClick = { showCreateDialog = 1 }, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = { showCreateDialog = true }, modifier = Modifier.fillMaxWidth()) {
             Text("Crear equipo")
         }
         if (teams.isEmpty()) {
@@ -125,9 +126,9 @@ private fun TeamsScreen(padding: PaddingValues) {
         }
     }
 
-    if (showCreateDialog == 1) {
+    if (showCreateDialog) {
         AlertDialog(
-            onDismissRequest = { showCreateDialog = 0 },
+            onDismissRequest = { showCreateDialog = false },
             title = { Text("Nuevo equipo") },
             text = {
                 OutlinedTextField(
@@ -150,12 +151,12 @@ private fun TeamsScreen(padding: PaddingValues) {
                             )
                         }
                         teamName = ""
-                        showCreateDialog = 0
+                        showCreateDialog = false
                     }
                 ) { Text("Crear") }
             },
             dismissButton = {
-                TextButton(onClick = { showCreateDialog = 0 }) { Text("Cancelar") }
+                TextButton(onClick = { showCreateDialog = false }) { Text("Cancelar") }
             }
         )
     }
@@ -165,18 +166,80 @@ private fun TeamsScreen(padding: PaddingValues) {
 private fun AdviceScreen(padding: PaddingValues) {
     PlaceholderScreen(
         title = "Recomendaciones",
-        message = "Análisis de debilidades, resistencias, habilidades defensivas y sinergias.",
+        message = "El motor inicial de sinergias ya contempla debilidades, resistencias, inmunidades y habilidades defensivas. La pantalla se conectará al catálogo y a tus equipos.",
         padding = padding
     )
 }
 
 @Composable
 private fun PokedexScreen(padding: PaddingValues) {
-    PlaceholderScreen(
-        title = "Pokédex",
-        message = "Consulta Pokémon, formas, tipos, estadísticas, habilidades y movimientos.",
-        padding = padding
-    )
+    val context = LocalContext.current
+    val database = remember { DatabaseProvider.get(context) }
+    val settings = remember { RegulationSettingsRepository(context) }
+    val scope = rememberCoroutineScope()
+    val regulation by settings.activeRegulation.collectAsState(initial = "M-C")
+    var search by remember { mutableStateOf("") }
+    val forms by database.pokemonCatalogDao().observeForms(
+        regulation = regulation,
+        search = search.trim().takeIf { it.isNotEmpty() },
+        type = null
+    ).collectAsState(initial = emptyList())
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Pokédex", style = MaterialTheme.typography.headlineMedium)
+        OutlinedTextField(
+            value = search,
+            onValueChange = { search = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Pokémon, habilidad o movimiento") },
+            singleLine = true
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("M-C", "M-D").forEach { option ->
+                FilterChip(
+                    selected = regulation == option,
+                    onClick = { scope.launch { settings.setActiveRegulation(option) } },
+                    label = { Text(option) }
+                )
+            }
+        }
+        Text(
+            "Regulación activa: $regulation",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (forms.isEmpty()) {
+            Text(
+                if (search.isBlank()) {
+                    "El catálogo verificado todavía no se ha importado. No se muestran Pokémon incompletos o inventados."
+                } else {
+                    "No hay coincidencias en los datos de catálogo cargados."
+                },
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(forms, key = { it.formId }) { form ->
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp)) {
+                            Text(form.nameEs, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                "PS ${form.hp} · Atq ${form.attack} · Def ${form.defense} · At. Esp. ${form.specialAttack} · Def. Esp. ${form.specialDefense} · Vel ${form.speed}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
