@@ -3,6 +3,7 @@ package com.spainleague.pokemonbuilder.ui
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -122,7 +123,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
 
     // Mantiene toda la interfaz dentro del área segura del sistema:
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
-    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         if (editingTeamId != 0L) {
             TeamEditorScreen(
                 teamId = editingTeamId,
