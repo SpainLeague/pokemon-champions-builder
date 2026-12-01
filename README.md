@@ -22,8 +22,10 @@ The `main` branch is intentionally not being changed during this development pha
 - Android app module and Compose entry point.
 - Bottom navigation for **Equipos**, **Consejos** and **Pokédex**.
 - Local Room database schema for teams, six team slots, Pokémon forms, abilities, moves, items and regulation metadata.
+- One-time Room import from the bundled catalog JSON; the app does not query an external catalog at runtime.
 - Team creation and local team listing.
-- Pokédex search by Pokémon name, ability or move, with M-C / M-D selector (the catalog data still needs importing).
+- Pokédex search by Pokémon name, ability or move, with M-C / M-D selector.
+- Offline catalog snapshot imported into the app assets: 477 candidate form records, 217 abilities, 512 usable moves and 166 items. The candidate roster is not yet a verified M-D legality list.
 - Complete 18-type effectiveness chart.
 - Defensive analysis with type interactions and a first catalog of defensive ability effects, including immunities, damage reduction, move-category effects and redirection metadata.
 - Initial recommendation-ranking engine based on team weaknesses, defensive coverage and supplied move coverage.
@@ -35,7 +37,7 @@ The `main` branch is intentionally not being changed during this development pha
 
 ## Important status
 
-This is an active development foundation, **not yet a finished or installable release**. The full verified Champions roster, complete move/ability/item catalog, full team editor, recommendation UI, complete catalog import, Showdown export UI, and final Android QA remain to be completed. The current M-D policy entries do not claim to represent all announced M-D additions.
+This is an active development foundation, **not yet a finished or installable release**. The verified Regulation M-D legality roster and final reconciliation of cosmetic/form duplicates remain pending. The full team editor, recommendation UI, Showdown export UI, and final Android QA also remain to be completed. The current M-D policy entries do not claim to represent all announced M-D additions.
 
 See [regulation and catalog data policy](docs/REGULATIONS_AND_DATA.md) for sources and verification rules.
 
