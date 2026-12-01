@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -39,12 +40,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
 import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
 import com.spainleague.pokemonbuilder.data.local.PokemonFormEntity
+import com.spainleague.pokemonbuilder.data.local.PokemonItemEntity
 import com.spainleague.pokemonbuilder.data.local.RegulationSettingsRepository
 import com.spainleague.pokemonbuilder.data.local.TeamEntity
 import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
@@ -54,6 +57,8 @@ import com.spainleague.pokemonbuilder.domain.defense.DefensiveProfile
 import com.spainleague.pokemonbuilder.domain.defense.PokemonType
 import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
 import com.spainleague.pokemonbuilder.domain.team.RecommendationEngine
+import com.spainleague.pokemonbuilder.ui.ItemSprite
+import com.spainleague.pokemonbuilder.ui.PokemonSprite
 import kotlinx.coroutines.launch
 
 private enum class MainTab(val label: String) {
@@ -292,6 +297,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             style = MaterialTheme.typography.titleMedium
                         )
                         if (form != null) {
+                            PokemonSprite(form, Modifier.size(64.dp))
                             Text(
                                 listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -381,8 +387,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                     )
                     LazyColumn(Modifier.heightIn(max = 420.dp)) {
                         items(eligibleForms, key = { it.formId }) { form ->
-                            Text(
-                                "${form.nameEs} · ${listOfNotNull(form.primaryType, form.secondaryType).joinToString("/")}",
+                            Row(
                                 modifier = Modifier.fillMaxWidth().clickable {
                                     val updated = slots.map { slot ->
                                         if (slot.slotIndex == selectingSlot) slot.copy(
@@ -397,8 +402,20 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     }
                                     persist(team, updated)
                                     selectingSlot = -1
-                                }.padding(vertical = 10.dp)
-                            )
+                                }.padding(vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                PokemonSprite(form, Modifier.size(48.dp))
+                                Column {
+                                    Text(form.nameEs, style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        listOfNotNull(form.primaryType, form.secondaryType).joinToString("/"),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
                         }
                     }
                     if (eligibleForms.isEmpty()) {
@@ -431,6 +448,54 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
         } else {
             abilitySlot = -1
         }
+    }
+
+    if (itemSlot >= 0) {
+        val slot = slots.firstOrNull { it.slotIndex == itemSlot }
+        if (slot != null) {
+            ItemPickerDialog(
+                selectedItemId = slot.itemId,
+                onDismiss = { itemSlot = -1 },
+                onSelect = { itemId ->
+                    val updated = slots.map {
+                        if (it.slotIndex == itemSlot) it.copy(itemId = itemId) else it
+                    }
+                    persist(team, updated)
+                    itemSlot = -1
+                }
+            )
+        } else itemSlot = -1
+    }
+
+    if (moveSlot >= 0) {
+        val slot = slots.firstOrNull { it.slotIndex == moveSlot }
+        val formId = slot?.formId
+        if (slot != null && formId != null) {
+            val selectedMoveId = when (moveNumber) {
+                1 -> slot.move1Id
+                2 -> slot.move2Id
+                3 -> slot.move3Id
+                else -> slot.move4Id
+            }
+            MovePickerDialog(
+                formId = formId,
+                selectedMoveId = selectedMoveId,
+                onDismiss = { moveSlot = -1 },
+                onSelect = { moveId ->
+                    val updated = slots.map { current ->
+                        if (current.slotIndex != moveSlot) current
+                        else when (moveNumber) {
+                            1 -> current.copy(move1Id = moveId)
+                            2 -> current.copy(move2Id = moveId)
+                            3 -> current.copy(move3Id = moveId)
+                            else -> current.copy(move4Id = moveId)
+                        }
+                    }
+                    persist(team, updated)
+                    moveSlot = -1
+                }
+            )
+        } else moveSlot = -1
     }
 }
 
@@ -493,14 +558,21 @@ private fun ItemPickerDialog(
                     TextButton(onClick = { onSelect(null) }) { Text("Sin objeto") }
                 }
                 items(availableItems, key = { it.itemId }) { item ->
-                    TextButton(
-                        onClick = { onSelect(item.itemId) },
-                        modifier = Modifier.fillMaxWidth()
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            (if (item.itemId == selectedItemId) "✓ " else "") +
-                                "${item.nameEs} (${item.nameEn})"
-                        )
+                        ItemSprite(item)
+                        TextButton(
+                            onClick = { onSelect(item.itemId) },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                (if (item.itemId == selectedItemId) "✓ " else "") +
+                                    "${item.nameEs} (${item.nameEn})"
+                            )
+                        }
                     }
                 }
                 if (availableItems.isEmpty()) {
@@ -601,15 +673,23 @@ private fun AdviceScreen(padding: PaddingValues) {
                 Text("Tres sugerencias principales", style = MaterialTheme.typography.titleLarge)
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(recommendations, key = { it.candidate.profile.formId }) { recommendation ->
+                        val recommendedForm = byId[recommendation.candidate.profile.formId]
                         Card(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(14.dp)) {
-                                Text(
-                                    recommendation.candidate.profile.displayName,
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Text("Puntuación: ${recommendation.score}")
-                                recommendation.reasons.forEach { reason ->
-                                    Text("• $reason", style = MaterialTheme.typography.bodySmall)
+                            Row(
+                                Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                recommendedForm?.let { PokemonSprite(it, Modifier.size(56.dp)) }
+                                Column {
+                                    Text(
+                                        recommendation.candidate.profile.displayName,
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text("Puntuación: ${recommendation.score}")
+                                    recommendation.reasons.forEach { reason ->
+                                        Text("• $reason", style = MaterialTheme.typography.bodySmall)
+                                    }
                                 }
                             }
                         }
@@ -673,16 +753,23 @@ private fun PokedexScreen(padding: PaddingValues) {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(forms, key = { it.formId }) { form ->
                     Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(14.dp)) {
-                            Text(form.nameEs, style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Text(
-                                "PS ${form.hp} · Atq ${form.attack} · Def ${form.defense} · At. Esp. ${form.specialAttack} · Def. Esp. ${form.specialDefense} · Vel ${form.speed}",
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                        Row(
+                            Modifier.padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            PokemonSprite(form, Modifier.size(64.dp))
+                            Column {
+                                Text(form.nameEs, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    listOfNotNull(form.primaryType, form.secondaryType).joinToString(" / "),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    "PS ${form.hp} · Atq ${form.attack} · Def ${form.defense} · At. Esp. ${form.specialAttack} · Def. Esp. ${form.specialDefense} · Vel ${form.speed}",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
                         }
                     }
                 }
