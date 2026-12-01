@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
+data class FormMoveTypeRow(\n    val formId: String,\n    val moveId: String,\n    val type: String,\n    val category: String\n)\n
 @Dao
 interface PokemonCatalogDao {
     @Query("SELECT COUNT(*) FROM pokemon_forms")
@@ -86,4 +87,15 @@ interface PokemonCatalogDao {
 
     @Query("SELECT * FROM pokemon_items ORDER BY nameEs")
     fun observeItems(): Flow<List<PokemonItemEntity>>
+
+    @Query("SELECT * FROM form_abilities")
+    fun observeAllFormAbilities(): Flow<List<FormAbilityEntity>>
+
+    @Query("""
+        SELECT fm.formId AS formId, fm.moveId AS moveId, m.type AS type, m.category AS category
+        FROM form_moves fm
+        INNER JOIN pokemon_moves m ON m.moveId = fm.moveId
+        WHERE lower(m.category) != 'status'
+    """)
+    fun observeAllFormMoveTypes(): Flow<List<FormMoveTypeRow>>
 }
