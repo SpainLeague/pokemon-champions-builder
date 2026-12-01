@@ -1,5 +1,7 @@
 package com.spainleague.pokemonbuilder.ui
 
+import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
@@ -100,7 +102,17 @@ private enum class MainTab(val label: String) {
 fun PokemonBuilderApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
     var editingTeamId by remember { mutableLongStateOf(0L) }
+    var showExitDialog by remember { mutableStateOf(false) }
+    val activity = LocalContext.current as? Activity
     val tabs = MainTab.entries
+
+    BackHandler(enabled = !showExitDialog) {
+        when {
+            editingTeamId != 0L -> editingTeamId = 0L
+            selectedTab != 0 -> selectedTab = 0
+            else -> showExitDialog = true
+        }
+    }
 
     // Mantiene toda la interfaz dentro del área segura del sistema:
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
@@ -140,6 +152,25 @@ fun PokemonBuilderApp() {
         }
             }
         }
+    }
+
+    if (showExitDialog) {
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = { Text("Salir") },
+            text = { Text("¿Quieres salir de la aplicación?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showExitDialog = false
+                        activity?.finish()
+                    }
+                ) { Text("Salir") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitDialog = false }) { Text("Cancelar") }
+            }
+        )
     }
 }
 
