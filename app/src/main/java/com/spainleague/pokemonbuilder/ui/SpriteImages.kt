@@ -83,7 +83,7 @@ object SpriteUrlResolver {
                 ?: stones.optString(slug(key)).takeIf(String::isNotBlank)
         }
         val itemSlug = slug(item.nameEn.ifBlank { item.itemId })
-        val isMegaStone = itemSlug.endsWith("ite")
+        val isMegaStone = item.itemId != "eviolite" && itemSlug.endsWith("ite")
         val primary = mapped ?: if (isMegaStone) {
             "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$itemSlug.png"
         } else {
