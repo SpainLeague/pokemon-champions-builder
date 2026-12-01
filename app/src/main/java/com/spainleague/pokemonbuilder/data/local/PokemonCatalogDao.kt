@@ -38,4 +38,23 @@ interface PokemonCatalogDao {
 
     @Query("SELECT * FROM pokemon_forms WHERE formId = :formId LIMIT 1")
     fun observeForm(formId: String): Flow<PokemonFormEntity?>
+
+    @Query("""
+        SELECT a.* FROM pokemon_abilities a
+        INNER JOIN form_abilities fa ON fa.abilityId = a.abilityId
+        WHERE fa.formId = :formId
+        ORDER BY fa.slot
+    """)
+    fun observeAbilitiesForForm(formId: String): Flow<List<PokemonAbilityEntity>>
+
+    @Query("""
+        SELECT m.* FROM pokemon_moves m
+        INNER JOIN form_moves fm ON fm.moveId = m.moveId
+        WHERE fm.formId = :formId
+        ORDER BY m.nameEs
+    """)
+    fun observeMovesForForm(formId: String): Flow<List<PokemonMoveEntity>>
+
+    @Query("SELECT * FROM pokemon_items ORDER BY nameEs")
+    fun observeItems(): Flow<List<PokemonItemEntity>>
 }
