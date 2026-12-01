@@ -14,11 +14,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
@@ -348,7 +350,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     )
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(20.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         TextButton(onClick = onBack) { Text("← Volver a equipos") }
@@ -439,11 +441,8 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
         }
 
         Text("Plantilla", style = MaterialTheme.typography.titleLarge)
-        LazyColumn(
-            modifier = Modifier.weight(1f, fill = true),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(6) { index ->
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            (0..5).forEach { index ->
                 val slot = slots.firstOrNull { it.slotIndex == index }
                     ?: TeamSlotEntity(teamId = teamId, slotIndex = index)
                 val form = slot.formId?.let { formsById[it] }
@@ -543,12 +542,9 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Ataque", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
                         profiles.forEach { profile ->
-                            Text(
-                                profile.displayName,
-                                modifier = Modifier.width(58.dp).padding(horizontal = 2.dp),
-                                style = MaterialTheme.typography.labelSmall,
-                                maxLines = 2
-                            )
+                            formsById[profile.formId]?.let { form ->
+                                PokemonSprite(form, Modifier.width(54.dp).height(48.dp).padding(horizontal = 2.dp))
+                            }
                         }
                     }
                     PokemonType.entries.forEach { attackType ->
@@ -563,14 +559,20 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             )
                             profiles.forEach { profile ->
                                 val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
+                                // Se replica la escala de la web: ×2/×½ suaves y ×4/×¼ intensos.
+                                // ×1 se representa con una raya y ×0 conserva el estilo neutro.
                                 val cellColor = when (multiplier) {
-                                    4.0 -> Color(0xFFFFD6D6)
-                                    0.25 -> Color(0xFFD8F3DC)
+                                    4.0 -> Color(0xFFFFB8B8)
+                                    2.0 -> Color(0xFFFFE0E0)
+                                    0.25 -> Color(0xFFB7E4C7)
+                                    0.5 -> Color(0xFFE2F2E5)
                                     else -> MaterialTheme.colorScheme.surfaceVariant
                                 }
                                 val labelColor = when (multiplier) {
-                                    4.0 -> Color(0xFF9B1C1C)
-                                    0.25 -> Color(0xFF176B36)
+                                    4.0 -> Color(0xFF8F1010)
+                                    2.0 -> Color(0xFF9B1C1C)
+                                    0.25 -> Color(0xFF145C2E)
+                                    0.5 -> Color(0xFF286B3B)
                                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                                 }
                                 Surface(
@@ -583,7 +585,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                             0.0 -> "×0"
                                             0.25 -> "×¼"
                                             0.5 -> "×½"
-                                            1.0 -> "×1"
+                                            1.0 -> "—"
                                             2.0 -> "×2"
                                             4.0 -> "×4"
                                             else -> "×${multiplier}"
@@ -600,7 +602,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                 }
             }
             Text(
-                "×4: debilidad extrema · ×¼: resistencia extrema · ×0: inmunidad.",
+                "×2: rojo suave · ×4: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: neutro.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
