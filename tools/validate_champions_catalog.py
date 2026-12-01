@@ -10,6 +10,8 @@ CATALOG = ROOT / "app/src/main/assets/catalog/champions-catalog.json"
 SPRITES = ROOT / "app/src/main/assets/sprites/sprite-manifest.json"
 
 EXPECTED_MC_FORM_ADDITIONS = {"absol-mega-z", "garchomp-mega-z", "lucario-mega-z"}
+NONSELECTABLE_IDS = {"aegislash-blade", "mimikyu-busted", "morpeko-hangry", "palafin-hero",
+                     "polteageist-antique", "maushold-three", "sinistcha-masterpiece"}
 
 EXPECTED_MD = {
     "heatran",
@@ -34,6 +36,15 @@ def main() -> None:
         raise SystemExit("Duplicate Pokémon formId in catalog")
 
     by_id = {row["formId"]: row for row in pokemon}
+    if len(pokemon) != 354:
+        raise SystemExit(f"Expected 354 selectable forms (264 M-C roster rows + 81 M-C Megas + 9 M-D entries), found {len(pokemon)}")
+    if any(form_id in by_id for form_id in NONSELECTABLE_IDS):
+        raise SystemExit("Battle-only or non-selectable form found in the app catalog")
+    if any(row["formId"].endswith("-f") and row["formId"] not in {"meowstic-f", "indeedee-f", "basculegion-f"} for row in pokemon):
+        raise SystemExit("Cosmetic gender variant found in selectable catalog")
+    for prefix in ("vivillon-", "furfrou-", "alcremie-", "florges-", "castform-"):
+        if any(row["formId"].startswith(prefix) for row in pokemon):
+            raise SystemExit(f"Cosmetic or battle-only form found: {prefix}")
     missing = EXPECTED_MD - set(by_id)
     if missing:
         raise SystemExit(f"Missing confirmed M-D forms: {sorted(missing)}")
@@ -43,6 +54,10 @@ def main() -> None:
             raise SystemExit(f"Missing M-C Mega form: {form_id}")
         if by_id[form_id].get("introducedIn") != "M-C":
             raise SystemExit(f"{form_id} must be introduced in M-C")
+
+    mc_forms = [row for row in pokemon if row.get("introducedIn") == "M-C"]
+    if len(mc_forms) != 35:
+        raise SystemExit(f"Expected 35 M-C forms (29 selectable roster entries + 6 Mega forms), found {len(mc_forms)}")
 
     for form_id in EXPECTED_MD:
         row = by_id[form_id]
