@@ -15,13 +15,16 @@ private val LightColors = lightColorScheme(
 private val DarkColors = darkColorScheme(
     primary = Color(0xFFA9C7FF),
     secondary = Color(0xFFB8C8E1),
-    tertiary = Color(0xFFD0BCFF)
+    tertiary = Color(0xFFD0BCFF),
+    background = Color(0xFF101318),
+    surface = Color(0xFF191E25),
+    surfaceVariant = Color(0xFF303640)
 )
 
 @Composable
-fun PokemonBuilderTheme(content: @Composable () -> Unit) {
+fun PokemonBuilderTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = LightColors,
+        colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = androidx.compose.material3.Typography(),
         content = content
     )
