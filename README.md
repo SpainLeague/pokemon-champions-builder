@@ -28,7 +28,7 @@ The `main` branch is intentionally not being changed during this development pha
 - In-editor validation for six-member limit, duplicate held items and regulation availability.
 - Team defensive coverage view showing weaknesses, resistances, immunities and redirection.
 - Pokédex search by Pokémon name, ability or move, with M-C / M-D selector.
-- Offline catalog snapshot imported into the app assets: 477 candidate form records, 217 abilities, 512 usable moves and 166 items. The candidate roster is not yet a verified M-D legality list.
+- Offline catalog snapshot imported into the app assets: 486 candidate form records, 219 abilities, 512 usable moves and 168 items, including the nine publicly confirmed M-D forms. The candidate roster is not yet a verified M-D legality list.
 - Complete 18-type effectiveness chart.
 - Defensive analysis with type interactions and a first catalog of defensive ability effects, including immunities, damage reduction, move-category effects and redirection metadata.
 - Initial recommendation screen with three ranked candidates, ability variants, defensive coverage and learnable move-type coverage.
@@ -36,13 +36,13 @@ The `main` branch is intentionally not being changed during this development pha
 - Sprite resolver reusing the tournament sprite manifest for known Pokémon and Mega Stones, with remote fallbacks.
 - Team validation for six slots, duplicate held items and regulation availability.
 - English Level 50 Showdown export integrated into the team editor; no EV editor, EV optimizer or nature selector is included.
-- Cumulative regulation policy and the nine M-D form IDs explicitly discussed by the user.
+- Cumulative regulation policy and nine selectable confirmed M-D forms: Heatran, Mega Heatran, Dondozo, three Tatsugiri forms and their three Mega forms.
 - Unit tests for key type/ability interactions.
 - GitHub Actions workflow for Android assembly and unit tests.
 
 ## Important status
 
-This is an active development foundation, **not yet a finished or installable release**. The verified Regulation M-D legality roster and final reconciliation of cosmetic/form duplicates remain pending. Defensive and recommendation scoring are first-pass implementations and need battle-by-battle validation. Sprite URLs are remote, so sprites require connectivity. The app still needs end-to-end testing on a physical Android device and a release build. The current M-D policy entries do not claim to represent all announced M-D additions. The official announcement confirms 24 newly added Pokémon and four Mega Evolutions but directs players to the in-game roster for the complete list; unverified entries are deliberately not fabricated.
+This is an active development build, **not yet a finished release**. The nine publicly confirmed M-D forms are now in the bundled catalog; the full M-D roster and Champions-specific learnsets for these additions still require verification. Defensive and recommendation scoring are first-pass implementations and need battle-by-battle validation. Sprite URLs are remote, so sprites require connectivity. The app still needs end-to-end testing on a physical Android device and a release build. The current M-D policy entries do not claim to represent all announced M-D additions. The official announcement confirms 24 newly added Pokémon and four Mega Evolutions but directs players to the in-game roster for the complete list; unverified entries are deliberately not fabricated.
 
 See [regulation and catalog data policy](docs/REGULATIONS_AND_DATA.md) for sources and verification rules.
 
