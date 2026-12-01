@@ -56,6 +56,7 @@ import com.spainleague.pokemonbuilder.data.local.TeamEntity
 import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
 import com.spainleague.pokemonbuilder.data.local.TeamWithSlots
 import com.spainleague.pokemonbuilder.domain.defense.DefensiveAnalysis
+import com.spainleague.pokemonbuilder.domain.defense.DefensiveAbilityCatalog
 import com.spainleague.pokemonbuilder.domain.defense.DefensiveProfile
 import com.spainleague.pokemonbuilder.domain.defense.PokemonType
 import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
@@ -504,6 +505,16 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
         }
 
         if (profiles.isNotEmpty()) {
+            val abilityNotes = profiles.mapNotNull { profile ->
+                DefensiveAbilityCatalog.defensiveNoteEsFor(profile.abilityId)
+                    ?.let { "${profile.displayName}: $it" }
+            }
+            if (abilityNotes.isNotEmpty()) {
+                Text("Efectos defensivos adicionales", style = MaterialTheme.typography.titleMedium)
+                abilityNotes.forEach { note ->
+                    Text("• $note", style = MaterialTheme.typography.bodySmall)
+                }
+            }
             Text("Cobertura defensiva", style = MaterialTheme.typography.titleMedium)
             Text(
                 if (uncovered.isEmpty()) "No se detectan debilidades de tipo."
@@ -593,13 +604,15 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                     errors += "No se reconoce el Pokémon: ${set.headerName}"
                                 } else {
                                     val abilities = catalog.observeAbilitiesForForm(form.formId).first()
-                                    val ability = set.abilityName?.let { requested ->
-                                        abilities.firstOrNull {
-                                            normalize(it.nameEn) == normalize(requested) ||
-                                                normalize(it.nameEs) == normalize(requested) ||
-                                                normalize(it.abilityId) == normalize(requested)
+                                    val ability = if (set.abilityName != null) {
+                                        abilities.firstOrNull { requested ->
+                                            normalize(requested.nameEn) == normalize(set.abilityName) ||
+                                                normalize(requested.nameEs) == normalize(set.abilityName) ||
+                                                normalize(requested.abilityId) == normalize(set.abilityName)
                                         }
-                                    } ?: abilities.firstOrNull()
+                                    } else {
+                                        abilities.firstOrNull()
+                                    }
                                     if (set.abilityName != null && ability == null) {
                                         errors += "Habilidad no reconocida para ${form.nameEs}: ${set.abilityName}"
                                     }
@@ -633,7 +646,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                         teamId = teamId,
                                         slotIndex = index,
                                         formId = form.formId,
-                                        nickname = nicknameMatch?.groupValues?.get(1),
+                                        nickname = if (exactForm == null) nicknameMatch?.groupValues?.get(1) else null,
                                         abilityId = ability?.abilityId,
                                         itemId = item?.itemId,
                                         move1Id = selectedMoves.getOrNull(0),
