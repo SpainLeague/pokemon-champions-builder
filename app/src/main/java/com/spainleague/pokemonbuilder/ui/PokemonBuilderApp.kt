@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
@@ -99,15 +101,17 @@ fun PokemonBuilderApp() {
     var editingTeamId by remember { mutableLongStateOf(0L) }
     val tabs = MainTab.entries
 
-    if (editingTeamId != 0L) {
-        TeamEditorScreen(
-            teamId = editingTeamId,
-            onBack = { editingTeamId = 0L }
-        )
-        return
-    }
-
-    Scaffold(
+    // Mantiene toda la interfaz dentro del área segura del sistema:
+    // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
+    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+        if (editingTeamId != 0L) {
+            TeamEditorScreen(
+                teamId = editingTeamId,
+                onBack = { editingTeamId = 0L }
+            )
+        } else {
+            Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             NavigationBar {
                 tabs.forEachIndexed { index, tab ->
@@ -132,6 +136,8 @@ fun PokemonBuilderApp() {
             MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it })
             MainTab.Advice -> AdviceScreen(padding)
             MainTab.Pokedex -> PokedexScreen(padding)
+        }
+            }
         }
     }
 }
