@@ -79,6 +79,7 @@ import com.spainleague.pokemonbuilder.domain.defense.DefensiveAbilityCatalog
 import com.spainleague.pokemonbuilder.domain.defense.DefensiveProfile
 import com.spainleague.pokemonbuilder.domain.defense.PokemonType
 import com.spainleague.pokemonbuilder.domain.team.RecommendationCandidate
+import com.spainleague.pokemonbuilder.domain.team.TeamReplacementRecommendation
 import com.spainleague.pokemonbuilder.domain.team.RecommendationEngine
 import com.spainleague.pokemonbuilder.domain.team.ShowdownExporter
 import com.spainleague.pokemonbuilder.domain.team.ShowdownImporter
@@ -1113,6 +1114,7 @@ private fun AdviceScreen(padding: PaddingValues) {
     var selectedTeamId by remember { mutableLongStateOf(0L) }
     var addedPokemonMessage by remember { mutableStateOf<String?>(null) }
     var showFullTeamDialog by remember { mutableStateOf(false) }
+    var pendingReplacement by remember { mutableStateOf<TeamReplacementRecommendation?>(null) }
     val selectedTeam = teams.firstOrNull { it.team.id == selectedTeamId } ?: teams.firstOrNull()
     val regulation = selectedTeam?.team?.regulationId ?: "M-C"
     val catalog = database.pokemonCatalogDao()
@@ -1125,6 +1127,13 @@ private fun AdviceScreen(padding: PaddingValues) {
     }
     val moveTypesById = formMoveTypes.associate { it.moveId to parsePokemonType(it.type) }
     val currentCoverageMoveTypes = currentMoveIds.mapNotNull { moveTypesById[it] }.toSet()
+    val currentCoverageMoveTypesByMember = selectedTeam?.slots.orEmpty()
+        .filter { it.formId != null }
+        .associate { slot ->
+            slot.formId!! to listOfNotNull(
+                slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id
+            ).mapNotNull { moveTypesById[it] }.toSet()
+        }
     val currentProfiles = selectedTeam?.slots.orEmpty().mapNotNull { slot ->
         val form = slot.formId?.let { byId[it] } ?: return@mapNotNull null
         DefensiveProfile(form.formId, form.nameEs, formTypes(form), slot.abilityId)
@@ -1150,6 +1159,12 @@ private fun AdviceScreen(padding: PaddingValues) {
         currentCoverageMoveTypes = currentCoverageMoveTypes
     )
     val teamIsFull = selectedTeam?.slots?.none { it.formId == null } ?: true
+    val replacementRecommendations = RecommendationEngine.rankReplacements(
+        currentTeam = currentProfiles,
+        candidates = candidates,
+        currentCoverageMoveTypesByMember = currentCoverageMoveTypesByMember,
+        limit = 3
+    )
 
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
@@ -1187,90 +1202,147 @@ private fun AdviceScreen(padding: PaddingValues) {
             } else if (forms.isEmpty()) {
                 Text("El catálogo todavía no está importado; no se pueden calcular candidatos.")
             } else {
-                Text("Tres sugerencias principales", style = MaterialTheme.typography.titleLarge)
                 if (teamIsFull) {
+                    Text("Cambios recomendados", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "El equipo está completo. Libera un puesto desde el editor para añadir una recomendación.",
+                        "El equipo está completo. Estas propuestas sustituyen un Pokémon por otro sin modificar nada hasta que confirmes el cambio.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall
                     )
+                    if (replacementRecommendations.isEmpty()) {
+                        Text("No se han encontrado sustituciones que mejoren la cobertura actual del equipo.")
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.weight(1f, fill = true),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            items(
+                                replacementRecommendations,
+                                key = { "${it.replaced.formId}-${it.candidate.profile.formId}" }
+                            ) { recommendation ->
+                                val outgoingForm = byId[recommendation.replaced.formId]
+                                val incomingForm = byId[recommendation.candidate.profile.formId]
+                                Card(Modifier.fillMaxWidth()) {
+                                    Column(
+                                        Modifier.padding(14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                        ) {
+                                            outgoingForm?.let { PokemonSprite(it, Modifier.size(48.dp)) }
+                                            Column(Modifier.weight(1f)) {
+                                                Text(
+                                                    "Sale: ${recommendation.replaced.displayName}",
+                                                    style = MaterialTheme.typography.bodyMedium
+                                                )
+                                                Text(
+                                                    "Entra: ${recommendation.candidate.profile.displayName}",
+                                                    style = MaterialTheme.typography.titleMedium
+                                                )
+                                                Text("Mejora estimada: +${recommendation.score}")
+                                            }
+                                            incomingForm?.let { PokemonSprite(it, Modifier.size(48.dp)) }
+                                        }
+                                        recommendation.candidate.profile.abilityId?.let { abilityId ->
+                                            Text(
+                                                "Habilidad: ${abilityId.replace('-', ' ')}",
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                        }
+                                        recommendation.reasons.forEach { reason ->
+                                            Text("• $reason", style = MaterialTheme.typography.bodySmall)
+                                        }
+                                        OutlinedButton(
+                                            onClick = { pendingReplacement = recommendation },
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Text("Proponer sustitución")
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 } else {
+                    Text("Tres sugerencias principales", style = MaterialTheme.typography.titleLarge)
                     Text(
                         "Pulsa «Añadir al equipo» para colocar el Pokémon recomendado en el primer puesto libre.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall
                     )
-                }
-                LazyColumn(
-                    modifier = Modifier.weight(1f, fill = true),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(recommendations, key = { it.candidate.profile.formId }) { recommendation ->
-                        val recommendedForm = byId[recommendation.candidate.profile.formId]
-                        Card(Modifier.fillMaxWidth()) {
-                            Column(
-                                Modifier.padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    LazyColumn(
+                        modifier = Modifier.weight(1f, fill = true),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(recommendations, key = { it.candidate.profile.formId }) { recommendation ->
+                            val recommendedForm = byId[recommendation.candidate.profile.formId]
+                            Card(Modifier.fillMaxWidth()) {
+                                Column(
+                                    Modifier.padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    recommendedForm?.let { PokemonSprite(it, Modifier.size(56.dp)) }
-                                    Column(Modifier.weight(1f)) {
-                                        Text(
-                                            recommendation.candidate.profile.displayName,
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
-                                        Text("Puntuación: ${recommendation.score}")
-                                        recommendation.candidate.profile.abilityId?.let { abilityId ->
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        recommendedForm?.let { PokemonSprite(it, Modifier.size(56.dp)) }
+                                        Column(Modifier.weight(1f)) {
                                             Text(
-                                                "Habilidad considerada: ${abilityId.replace('-', ' ')}",
-                                                style = MaterialTheme.typography.bodySmall
+                                                recommendation.candidate.profile.displayName,
+                                                style = MaterialTheme.typography.titleMedium
                                             )
+                                            Text("Puntuación: ${recommendation.score}")
+                                            recommendation.candidate.profile.abilityId?.let { abilityId ->
+                                                Text(
+                                                    "Habilidad considerada: ${abilityId.replace('-', ' ')}",
+                                                    style = MaterialTheme.typography.bodySmall
+                                                )
+                                            }
                                         }
                                     }
-                                }
-                                recommendation.reasons.forEach { reason ->
-                                    Text("• $reason", style = MaterialTheme.typography.bodySmall)
-                                }
-                                Button(
-                                    onClick = {
-                                        val targetTeamId = selectedTeam?.team?.id ?: return@Button
-                                        val formId = recommendation.candidate.profile.formId
-                                        val abilityId = recommendation.candidate.profile.abilityId
-                                        scope.launch {
-                                            val latestTeam = teamDao.observeTeam(targetTeamId).first()
-                                            if (latestTeam == null) return@launch
-                                            val freeSlot = latestTeam.slots.firstOrNull { it.formId == null }
-                                            if (freeSlot == null) {
-                                                showFullTeamDialog = true
-                                                return@launch
+                                    recommendation.reasons.forEach { reason ->
+                                        Text("• $reason", style = MaterialTheme.typography.bodySmall)
+                                    }
+                                    Button(
+                                        onClick = {
+                                            val targetTeamId = selectedTeam?.team?.id ?: return@Button
+                                            val formId = recommendation.candidate.profile.formId
+                                            val abilityId = recommendation.candidate.profile.abilityId
+                                            scope.launch {
+                                                val latestTeam = teamDao.observeTeam(targetTeamId).first()
+                                                if (latestTeam == null) return@launch
+                                                val freeSlot = latestTeam.slots.firstOrNull { it.formId == null }
+                                                if (freeSlot == null) {
+                                                    showFullTeamDialog = true
+                                                    return@launch
+                                                }
+                                                val updatedSlots = latestTeam.slots.map { slot ->
+                                                    if (slot.slotIndex == freeSlot.slotIndex) {
+                                                        slot.copy(
+                                                            formId = formId,
+                                                            abilityId = abilityId,
+                                                            itemId = MegaStoneResolver.itemIdFor(formId),
+                                                            move1Id = null,
+                                                            move2Id = null,
+                                                            move3Id = null,
+                                                            move4Id = null
+                                                        )
+                                                    } else slot
+                                                }
+                                                teamDao.saveTeam(
+                                                    latestTeam.team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                                    updatedSlots
+                                                )
+                                                addedPokemonMessage = "${recommendation.candidate.profile.displayName} añadido a ${latestTeam.team.name}."
                                             }
-                                            val updatedSlots = latestTeam.slots.map { slot ->
-                                                if (slot.slotIndex == freeSlot.slotIndex) {
-                                                    slot.copy(
-                                                        formId = formId,
-                                                        abilityId = abilityId,
-                                                        itemId = MegaStoneResolver.itemIdFor(formId),
-                                                        move1Id = null,
-                                                        move2Id = null,
-                                                        move3Id = null,
-                                                        move4Id = null
-                                                    )
-                                                } else slot
-                                            }
-                                            teamDao.saveTeam(
-                                                latestTeam.team.copy(updatedAtEpochMs = System.currentTimeMillis()),
-                                                updatedSlots
-                                            )
-                                            addedPokemonMessage = "${recommendation.candidate.profile.displayName} añadido a ${latestTeam.team.name}."
-                                        }
-                                    },
-                                    enabled = !teamIsFull,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text(if (teamIsFull) "Equipo completo" else "Añadir al equipo")
+                                        },
+                                        enabled = !teamIsFull,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text("Añadir al equipo")
+                                    }
                                 }
                             }
                         }
@@ -1278,6 +1350,70 @@ private fun AdviceScreen(padding: PaddingValues) {
                 }
             }
         }
+    }
+
+
+    pendingReplacement?.let { replacement ->
+        AlertDialog(
+            onDismissRequest = { pendingReplacement = null },
+            title = { Text("Confirmar sustitución") },
+            text = {
+                Text(
+                    "¿Quieres sustituir a ${replacement.replaced.displayName} por ${replacement.candidate.profile.displayName}? " +
+                        "Se conservará el puesto, pero tendrás que configurar de nuevo sus movimientos, naturaleza y EVs."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val targetTeamId = selectedTeam?.team?.id
+                        if (targetTeamId != null) {
+                            scope.launch {
+                                val latestTeam = teamDao.observeTeam(targetTeamId).first()
+                                val targetSlot = latestTeam?.slots?.firstOrNull {
+                                    it.formId == replacement.replaced.formId
+                                }
+                                if (latestTeam != null && targetSlot != null) {
+                                    val newFormId = replacement.candidate.profile.formId
+                                    val updatedSlots = latestTeam.slots.map { slot ->
+                                        if (slot.slotIndex == targetSlot.slotIndex) {
+                                            slot.copy(
+                                                formId = newFormId,
+                                                nickname = null,
+                                                abilityId = replacement.candidate.profile.abilityId,
+                                                itemId = MegaStoneResolver.itemIdFor(newFormId),
+                                                natureId = null,
+                                                move1Id = null,
+                                                move2Id = null,
+                                                move3Id = null,
+                                                move4Id = null,
+                                                evHp = 0,
+                                                evAtk = 0,
+                                                evDef = 0,
+                                                evSpA = 0,
+                                                evSpD = 0,
+                                                evSpe = 0
+                                            )
+                                        } else slot
+                                    }
+                                    teamDao.saveTeam(
+                                        latestTeam.team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                        updatedSlots
+                                    )
+                                    addedPokemonMessage = "${replacement.replaced.displayName} sustituido por ${replacement.candidate.profile.displayName}."
+                                } else {
+                                    addedPokemonMessage = "No se ha podido aplicar el cambio: el equipo ha cambiado."
+                                }
+                            }
+                        }
+                        pendingReplacement = null
+                    }
+                ) { Text("Sustituir") }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingReplacement = null }) { Text("Cancelar") }
+            }
+        )
     }
 
     if (showFullTeamDialog) {
