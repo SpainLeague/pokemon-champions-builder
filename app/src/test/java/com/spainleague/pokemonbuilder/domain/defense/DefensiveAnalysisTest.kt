@@ -137,6 +137,15 @@ class DefensiveAnalysisTest {
     }
 
     @Test
+    fun identifiesDefensiveAbilitiesForAutomaticSelection() {
+        assertTrue(DefensiveAbilityCatalog.isDefensive("filter"))
+        assertTrue(DefensiveAbilityCatalog.isDefensive("Filter"))
+        assertTrue(DefensiveAbilityCatalog.isDefensive("sturdy"))
+        assertTrue(!DefensiveAbilityCatalog.isDefensive("blaze"))
+        assertTrue(!DefensiveAbilityCatalog.isDefensive(null))
+    }
+
+    @Test
     fun spanishAbilityNamesAreNormalized() {
         val profile = DefensiveProfile(
             formId = "chandelure",
