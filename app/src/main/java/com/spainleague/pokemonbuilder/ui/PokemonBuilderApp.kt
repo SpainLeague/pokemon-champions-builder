@@ -480,7 +480,7 @@ private fun ItemPickerDialog(
     onSelect: (String?) -> Unit
 ) {
     val context = LocalContext.current
-    val items by remember {
+    val availableItems by remember {
         DatabaseProvider.get(context).pokemonCatalogDao().observeItems()
     }.collectAsState(initial = emptyList())
 
@@ -492,7 +492,7 @@ private fun ItemPickerDialog(
                 item {
                     TextButton(onClick = { onSelect(null) }) { Text("Sin objeto") }
                 }
-                items(items, key = { it.itemId }) { item ->
+                items(availableItems, key = { it.itemId }) { item ->
                     TextButton(
                         onClick = { onSelect(item.itemId) },
                         modifier = Modifier.fillMaxWidth()
@@ -503,7 +503,7 @@ private fun ItemPickerDialog(
                         )
                     }
                 }
-                if (items.isEmpty()) {
+                if (availableItems.isEmpty()) {
                     item { Text("El catálogo de objetos aún no está importado.") }
                 }
             }
