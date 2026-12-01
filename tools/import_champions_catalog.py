@@ -28,6 +28,8 @@ MC_NEW = {
     "toxtricity", "grapploct", "perrserker", "sirfetchd", "pincurchin",
     "indeedee", "pawmot", "arboliva", "squawkabilly", "mabosstiff", "baxcalibur",
 }
+# These Z Mega forms were added in M-C even though their base species were already legal.
+MC_FORM_ADDITIONS = {"absol-mega-z", "garchomp-mega-z", "lucario-mega-z"}
 
 MD_FORM_OVERRIDES = {
     "heatran": {"nameEs": "Heatran", "nameEn": "Heatran", "formLabelEs": None,
@@ -61,8 +63,10 @@ def read_local(path: str):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 def intro_for(form_id: str) -> str:
-    # Form IDs are matched by species prefix so regional and Mega forms inherit
-    # their species' first regulation unless an official form-specific rule says otherwise.
+    # Form-specific Mega releases override the base species' earlier introduction.
+    if form_id in MC_FORM_ADDITIONS:
+        return "M-C"
+    # Regional and ordinary Mega forms inherit their species' first regulation.
     if any(form_id == name or form_id.startswith(name + "-") for name in MC_NEW):
         return "M-C"
     if any(form_id == name or form_id.startswith(name + "-") for name in MB_NEW):
