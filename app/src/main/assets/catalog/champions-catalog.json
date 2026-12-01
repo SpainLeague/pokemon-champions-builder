@@ -31370,463 +31370,463 @@
   "abilities": [
     {
       "abilityId": "stench",
-      "nameEs": "Stench",
+      "nameEs": "Hedor",
       "nameEn": "Stench",
       "descriptionEs": null
     },
     {
       "abilityId": "drizzle",
-      "nameEs": "Drizzle",
+      "nameEs": "Llovizna",
       "nameEn": "Drizzle",
       "descriptionEs": null
     },
     {
       "abilityId": "speedboost",
-      "nameEs": "Speed Boost",
+      "nameEs": "Impulso",
       "nameEn": "Speed Boost",
       "descriptionEs": null
     },
     {
       "abilityId": "battlearmor",
-      "nameEs": "Battle Armor",
+      "nameEs": "Armadura Batalla",
       "nameEn": "Battle Armor",
       "descriptionEs": null
     },
     {
       "abilityId": "sturdy",
-      "nameEs": "Sturdy",
+      "nameEs": "Robustez",
       "nameEn": "Sturdy",
       "descriptionEs": null
     },
     {
       "abilityId": "damp",
-      "nameEs": "Damp",
+      "nameEs": "Humedad",
       "nameEn": "Damp",
       "descriptionEs": null
     },
     {
       "abilityId": "limber",
-      "nameEs": "Limber",
+      "nameEs": "Flexibilidad",
       "nameEn": "Limber",
       "descriptionEs": null
     },
     {
       "abilityId": "sandveil",
-      "nameEs": "Sand Veil",
+      "nameEs": "Velo Arena",
       "nameEn": "Sand Veil",
       "descriptionEs": null
     },
     {
       "abilityId": "static",
-      "nameEs": "Static",
+      "nameEs": "Electricidad Estática",
       "nameEn": "Static",
       "descriptionEs": null
     },
     {
       "abilityId": "voltabsorb",
-      "nameEs": "Volt Absorb",
+      "nameEs": "Absorbe Electricidad",
       "nameEn": "Volt Absorb",
       "descriptionEs": null
     },
     {
       "abilityId": "waterabsorb",
-      "nameEs": "Water Absorb",
+      "nameEs": "Absorbe Agua",
       "nameEn": "Water Absorb",
       "descriptionEs": null
     },
     {
       "abilityId": "oblivious",
-      "nameEs": "Oblivious",
+      "nameEs": "Despiste",
       "nameEn": "Oblivious",
       "descriptionEs": null
     },
     {
       "abilityId": "cloudnine",
-      "nameEs": "Cloud Nine",
+      "nameEs": "Aclimatación",
       "nameEn": "Cloud Nine",
       "descriptionEs": null
     },
     {
       "abilityId": "compoundeyes",
-      "nameEs": "Compound Eyes",
+      "nameEs": "Ojo Compuesto",
       "nameEn": "Compound Eyes",
       "descriptionEs": null
     },
     {
       "abilityId": "insomnia",
-      "nameEs": "Insomnia",
+      "nameEs": "Insomnio",
       "nameEn": "Insomnia",
       "descriptionEs": null
     },
     {
       "abilityId": "immunity",
-      "nameEs": "Immunity",
+      "nameEs": "Inmunidad",
       "nameEn": "Immunity",
       "descriptionEs": null
     },
     {
       "abilityId": "flashfire",
-      "nameEs": "Flash Fire",
+      "nameEs": "Absorbe Fuego",
       "nameEn": "Flash Fire",
       "descriptionEs": null
     },
     {
       "abilityId": "shielddust",
-      "nameEs": "Shield Dust",
+      "nameEs": "Polvo Escudo",
       "nameEn": "Shield Dust",
       "descriptionEs": null
     },
     {
       "abilityId": "owntempo",
-      "nameEs": "Own Tempo",
+      "nameEs": "Ritmo Propio",
       "nameEn": "Own Tempo",
       "descriptionEs": null
     },
     {
       "abilityId": "suctioncups",
-      "nameEs": "Suction Cups",
+      "nameEs": "Ventosas",
       "nameEn": "Suction Cups",
       "descriptionEs": null
     },
     {
       "abilityId": "intimidate",
-      "nameEs": "Intimidate",
+      "nameEs": "Intimidación",
       "nameEn": "Intimidate",
       "descriptionEs": null
     },
     {
       "abilityId": "shadowtag",
-      "nameEs": "Shadow Tag",
+      "nameEs": "Sombra Trampa",
       "nameEn": "Shadow Tag",
       "descriptionEs": null
     },
     {
       "abilityId": "roughskin",
-      "nameEs": "Rough Skin",
+      "nameEs": "Piel Tosca",
       "nameEn": "Rough Skin",
       "descriptionEs": null
     },
     {
       "abilityId": "levitate",
-      "nameEs": "Levitate",
+      "nameEs": "Levitación",
       "nameEn": "Levitate",
       "descriptionEs": null
     },
     {
       "abilityId": "effectspore",
-      "nameEs": "Effect Spore",
+      "nameEs": "Efecto Espora",
       "nameEn": "Effect Spore",
       "descriptionEs": null
     },
     {
       "abilityId": "synchronize",
-      "nameEs": "Synchronize",
+      "nameEs": "Sincronía",
       "nameEn": "Synchronize",
       "descriptionEs": null
     },
     {
       "abilityId": "clearbody",
-      "nameEs": "Clear Body",
+      "nameEs": "Cuerpo Puro",
       "nameEn": "Clear Body",
       "descriptionEs": null
     },
     {
       "abilityId": "naturalcure",
-      "nameEs": "Natural Cure",
+      "nameEs": "Cura Natural",
       "nameEn": "Natural Cure",
       "descriptionEs": null
     },
     {
       "abilityId": "lightningrod",
-      "nameEs": "Lightning Rod",
+      "nameEs": "Pararrayos",
       "nameEn": "Lightning Rod",
       "descriptionEs": null
     },
     {
       "abilityId": "swiftswim",
-      "nameEs": "Swift Swim",
+      "nameEs": "Nado Rápido",
       "nameEn": "Swift Swim",
       "descriptionEs": null
     },
     {
       "abilityId": "chlorophyll",
-      "nameEs": "Chlorophyll",
+      "nameEs": "Clorofila",
       "nameEn": "Chlorophyll",
       "descriptionEs": null
     },
     {
       "abilityId": "illuminate",
-      "nameEs": "Illuminate",
+      "nameEs": "Iluminación",
       "nameEn": "Illuminate",
       "descriptionEs": null
     },
     {
       "abilityId": "trace",
-      "nameEs": "Trace",
+      "nameEs": "Calco",
       "nameEn": "Trace",
       "descriptionEs": null
     },
     {
       "abilityId": "hugepower",
-      "nameEs": "Huge Power",
+      "nameEs": "Potencia",
       "nameEn": "Huge Power",
       "descriptionEs": null
     },
     {
       "abilityId": "poisonpoint",
-      "nameEs": "Poison Point",
+      "nameEs": "Punto Tóxico",
       "nameEn": "Poison Point",
       "descriptionEs": null
     },
     {
       "abilityId": "innerfocus",
-      "nameEs": "Inner Focus",
+      "nameEs": "Fuerza Mental",
       "nameEn": "Inner Focus",
       "descriptionEs": null
     },
     {
       "abilityId": "magmaarmor",
-      "nameEs": "Magma Armor",
+      "nameEs": "Escudo Magma",
       "nameEn": "Magma Armor",
       "descriptionEs": null
     },
     {
       "abilityId": "soundproof",
-      "nameEs": "Soundproof",
+      "nameEs": "Insonorizar",
       "nameEn": "Soundproof",
       "descriptionEs": null
     },
     {
       "abilityId": "raindish",
-      "nameEs": "Rain Dish",
+      "nameEs": "Cura Lluvia",
       "nameEn": "Rain Dish",
       "descriptionEs": null
     },
     {
       "abilityId": "sandstream",
-      "nameEs": "Sand Stream",
+      "nameEs": "Chorro Arena",
       "nameEn": "Sand Stream",
       "descriptionEs": null
     },
     {
       "abilityId": "pressure",
-      "nameEs": "Pressure",
+      "nameEs": "Presión",
       "nameEn": "Pressure",
       "descriptionEs": null
     },
     {
       "abilityId": "thickfat",
-      "nameEs": "Thick Fat",
+      "nameEs": "Sebo",
       "nameEn": "Thick Fat",
       "descriptionEs": null
     },
     {
       "abilityId": "earlybird",
-      "nameEs": "Early Bird",
+      "nameEs": "Madrugar",
       "nameEn": "Early Bird",
       "descriptionEs": null
     },
     {
       "abilityId": "flamebody",
-      "nameEs": "Flame Body",
+      "nameEs": "Cuerpo Llama",
       "nameEn": "Flame Body",
       "descriptionEs": null
     },
     {
       "abilityId": "runaway",
-      "nameEs": "Run Away",
+      "nameEs": "Fuga",
       "nameEn": "Run Away",
       "descriptionEs": null
     },
     {
       "abilityId": "keeneye",
-      "nameEs": "Keen Eye",
+      "nameEs": "Vista Lince",
       "nameEn": "Keen Eye",
       "descriptionEs": null
     },
     {
       "abilityId": "hypercutter",
-      "nameEs": "Hyper Cutter",
+      "nameEs": "Corte Fuerte",
       "nameEn": "Hyper Cutter",
       "descriptionEs": null
     },
     {
       "abilityId": "pickup",
-      "nameEs": "Pickup",
+      "nameEs": "Recogida",
       "nameEn": "Pickup",
       "descriptionEs": null
     },
     {
       "abilityId": "hustle",
-      "nameEs": "Hustle",
+      "nameEs": "Entusiasmo",
       "nameEn": "Hustle",
       "descriptionEs": null
     },
     {
       "abilityId": "cutecharm",
-      "nameEs": "Cute Charm",
+      "nameEs": "Gran Encanto",
       "nameEn": "Cute Charm",
       "descriptionEs": null
     },
     {
       "abilityId": "plus",
-      "nameEs": "Plus",
+      "nameEs": "Más",
       "nameEn": "Plus",
       "descriptionEs": null
     },
     {
       "abilityId": "minus",
-      "nameEs": "Minus",
+      "nameEs": "Menos",
       "nameEn": "Minus",
       "descriptionEs": null
     },
     {
       "abilityId": "forecast",
-      "nameEs": "Forecast",
+      "nameEs": "Predicción",
       "nameEn": "Forecast",
       "descriptionEs": null
     },
     {
       "abilityId": "stickyhold",
-      "nameEs": "Sticky Hold",
+      "nameEs": "Viscosidad",
       "nameEn": "Sticky Hold",
       "descriptionEs": null
     },
     {
       "abilityId": "shedskin",
-      "nameEs": "Shed Skin",
+      "nameEs": "Mudar",
       "nameEn": "Shed Skin",
       "descriptionEs": null
     },
     {
       "abilityId": "guts",
-      "nameEs": "Guts",
+      "nameEs": "Agallas",
       "nameEn": "Guts",
       "descriptionEs": null
     },
     {
       "abilityId": "marvelscale",
-      "nameEs": "Marvel Scale",
+      "nameEs": "Escama Especial",
       "nameEn": "Marvel Scale",
       "descriptionEs": null
     },
     {
       "abilityId": "liquidooze",
-      "nameEs": "Liquid Ooze",
+      "nameEs": "Lodo Líquido",
       "nameEn": "Liquid Ooze",
       "descriptionEs": null
     },
     {
       "abilityId": "overgrow",
-      "nameEs": "Overgrow",
+      "nameEs": "Espesura",
       "nameEn": "Overgrow",
       "descriptionEs": null
     },
     {
       "abilityId": "blaze",
-      "nameEs": "Blaze",
+      "nameEs": "Mar Llamas",
       "nameEn": "Blaze",
       "descriptionEs": null
     },
     {
       "abilityId": "torrent",
-      "nameEs": "Torrent",
+      "nameEs": "Torrente",
       "nameEn": "Torrent",
       "descriptionEs": null
     },
     {
       "abilityId": "swarm",
-      "nameEs": "Swarm",
+      "nameEs": "Enjambre",
       "nameEn": "Swarm",
       "descriptionEs": null
     },
     {
       "abilityId": "rockhead",
-      "nameEs": "Rock Head",
+      "nameEs": "Cabeza Roca",
       "nameEn": "Rock Head",
       "descriptionEs": null
     },
     {
       "abilityId": "drought",
-      "nameEs": "Drought",
+      "nameEs": "Sequía",
       "nameEn": "Drought",
       "descriptionEs": null
     },
     {
       "abilityId": "vitalspirit",
-      "nameEs": "Vital Spirit",
+      "nameEs": "Espíritu Vital",
       "nameEn": "Vital Spirit",
       "descriptionEs": null
     },
     {
       "abilityId": "whitesmoke",
-      "nameEs": "White Smoke",
+      "nameEs": "Humo Blanco",
       "nameEn": "White Smoke",
       "descriptionEs": null
     },
     {
       "abilityId": "purepower",
-      "nameEs": "Pure Power",
+      "nameEs": "Energía Pura",
       "nameEn": "Pure Power",
       "descriptionEs": null
     },
     {
       "abilityId": "shellarmor",
-      "nameEs": "Shell Armor",
+      "nameEs": "Caparazón",
       "nameEn": "Shell Armor",
       "descriptionEs": null
     },
     {
       "abilityId": "tangledfeet",
-      "nameEs": "Tangled Feet",
+      "nameEs": "Tumbos",
       "nameEn": "Tangled Feet",
       "descriptionEs": null
     },
     {
       "abilityId": "motordrive",
-      "nameEs": "Motor Drive",
+      "nameEs": "Electromotor",
       "nameEn": "Motor Drive",
       "descriptionEs": null
     },
     {
       "abilityId": "rivalry",
-      "nameEs": "Rivalry",
+      "nameEs": "Rivalidad",
       "nameEn": "Rivalry",
       "descriptionEs": null
     },
     {
       "abilityId": "steadfast",
-      "nameEs": "Steadfast",
+      "nameEs": "Impasible",
       "nameEn": "Steadfast",
       "descriptionEs": null
     },
     {
       "abilityId": "snowcloak",
-      "nameEs": "Snow Cloak",
+      "nameEs": "Manto Níveo",
       "nameEn": "Snow Cloak",
       "descriptionEs": null
     },
     {
       "abilityId": "gluttony",
-      "nameEs": "Gluttony",
+      "nameEs": "Gula",
       "nameEn": "Gluttony",
       "descriptionEs": null
     },
     {
       "abilityId": "angerpoint",
-      "nameEs": "Anger Point",
+      "nameEs": "Irascible",
       "nameEn": "Anger Point",
       "descriptionEs": null
     },
     {
       "abilityId": "unburden",
-      "nameEs": "Unburden",
+      "nameEs": "Liviano",
       "nameEn": "Unburden",
       "descriptionEs": null
     },
     {
       "abilityId": "heatproof",
-      "nameEs": "Heatproof",
+      "nameEs": "Ignífugo",
       "nameEn": "Heatproof",
       "descriptionEs": null
     },
@@ -31838,631 +31838,631 @@
     },
     {
       "abilityId": "dryskin",
-      "nameEs": "Dry Skin",
+      "nameEs": "Piel Seca",
       "nameEn": "Dry Skin",
       "descriptionEs": null
     },
     {
       "abilityId": "ironfist",
-      "nameEs": "Iron Fist",
+      "nameEs": "Puño Férreo",
       "nameEn": "Iron Fist",
       "descriptionEs": null
     },
     {
       "abilityId": "poisonheal",
-      "nameEs": "Poison Heal",
+      "nameEs": "Antídoto",
       "nameEn": "Poison Heal",
       "descriptionEs": null
     },
     {
       "abilityId": "adaptability",
-      "nameEs": "Adaptability",
+      "nameEs": "Adaptable",
       "nameEn": "Adaptability",
       "descriptionEs": null
     },
     {
       "abilityId": "skilllink",
-      "nameEs": "Skill Link",
+      "nameEs": "Encadenado",
       "nameEn": "Skill Link",
       "descriptionEs": null
     },
     {
       "abilityId": "hydration",
-      "nameEs": "Hydration",
+      "nameEs": "Hidratación",
       "nameEn": "Hydration",
       "descriptionEs": null
     },
     {
       "abilityId": "solarpower",
-      "nameEs": "Solar Power",
+      "nameEs": "Poder Solar",
       "nameEn": "Solar Power",
       "descriptionEs": null
     },
     {
       "abilityId": "quickfeet",
-      "nameEs": "Quick Feet",
+      "nameEs": "Pies Rápidos",
       "nameEn": "Quick Feet",
       "descriptionEs": null
     },
     {
       "abilityId": "sniper",
-      "nameEs": "Sniper",
+      "nameEs": "Francotirador",
       "nameEn": "Sniper",
       "descriptionEs": null
     },
     {
       "abilityId": "magicguard",
-      "nameEs": "Magic Guard",
+      "nameEs": "Muro Mágico",
       "nameEn": "Magic Guard",
       "descriptionEs": null
     },
     {
       "abilityId": "noguard",
-      "nameEs": "No Guard",
+      "nameEs": "Indefenso",
       "nameEn": "No Guard",
       "descriptionEs": null
     },
     {
       "abilityId": "stall",
-      "nameEs": "Stall",
+      "nameEs": "Rezagado",
       "nameEn": "Stall",
       "descriptionEs": null
     },
     {
       "abilityId": "technician",
-      "nameEs": "Technician",
+      "nameEs": "Experto",
       "nameEn": "Technician",
       "descriptionEs": null
     },
     {
       "abilityId": "leafguard",
-      "nameEs": "Leaf Guard",
+      "nameEs": "Defensa Hoja",
       "nameEn": "Leaf Guard",
       "descriptionEs": null
     },
     {
       "abilityId": "klutz",
-      "nameEs": "Klutz",
+      "nameEs": "Zoquete",
       "nameEn": "Klutz",
       "descriptionEs": null
     },
     {
       "abilityId": "moldbreaker",
-      "nameEs": "Mold Breaker",
+      "nameEs": "Rompemoldes",
       "nameEn": "Mold Breaker",
       "descriptionEs": null
     },
     {
       "abilityId": "superluck",
-      "nameEs": "Super Luck",
+      "nameEs": "Afortunado",
       "nameEn": "Super Luck",
       "descriptionEs": null
     },
     {
       "abilityId": "aftermath",
-      "nameEs": "Aftermath",
+      "nameEs": "Detonación",
       "nameEn": "Aftermath",
       "descriptionEs": null
     },
     {
       "abilityId": "anticipation",
-      "nameEs": "Anticipation",
+      "nameEs": "Anticipación",
       "nameEn": "Anticipation",
       "descriptionEs": null
     },
     {
       "abilityId": "forewarn",
-      "nameEs": "Forewarn",
+      "nameEs": "Alerta",
       "nameEn": "Forewarn",
       "descriptionEs": null
     },
     {
       "abilityId": "unaware",
-      "nameEs": "Unaware",
+      "nameEs": "Ignorante",
       "nameEn": "Unaware",
       "descriptionEs": null
     },
     {
       "abilityId": "filter",
-      "nameEs": "Filter",
+      "nameEs": "Filtro",
       "nameEn": "Filter",
       "descriptionEs": null
     },
     {
       "abilityId": "scrappy",
-      "nameEs": "Scrappy",
+      "nameEs": "Intrépido",
       "nameEn": "Scrappy",
       "descriptionEs": null
     },
     {
       "abilityId": "icebody",
-      "nameEs": "Ice Body",
+      "nameEs": "Gélido",
       "nameEn": "Ice Body",
       "descriptionEs": null
     },
     {
       "abilityId": "solidrock",
-      "nameEs": "Solid Rock",
+      "nameEs": "Roca Sólida",
       "nameEn": "Solid Rock",
       "descriptionEs": null
     },
     {
       "abilityId": "snowwarning",
-      "nameEs": "Snow Warning",
+      "nameEs": "Nevada",
       "nameEn": "Snow Warning",
       "descriptionEs": null
     },
     {
       "abilityId": "frisk",
-      "nameEs": "Frisk",
+      "nameEs": "Cacheo",
       "nameEn": "Frisk",
       "descriptionEs": null
     },
     {
       "abilityId": "reckless",
-      "nameEs": "Reckless",
+      "nameEs": "Audaz",
       "nameEn": "Reckless",
       "descriptionEs": null
     },
     {
       "abilityId": "pickpocket",
-      "nameEs": "Pickpocket",
+      "nameEs": "Hurto",
       "nameEn": "Pickpocket",
       "descriptionEs": null
     },
     {
       "abilityId": "sheerforce",
-      "nameEs": "Sheer Force",
+      "nameEs": "Potencia Bruta",
       "nameEn": "Sheer Force",
       "descriptionEs": null
     },
     {
       "abilityId": "contrary",
-      "nameEs": "Contrary",
+      "nameEs": "Respondón",
       "nameEn": "Contrary",
       "descriptionEs": null
     },
     {
       "abilityId": "unnerve",
-      "nameEs": "Unnerve",
+      "nameEs": "Nerviosismo",
       "nameEn": "Unnerve",
       "descriptionEs": null
     },
     {
       "abilityId": "defiant",
-      "nameEs": "Defiant",
+      "nameEs": "Competitivo",
       "nameEn": "Defiant",
       "descriptionEs": null
     },
     {
       "abilityId": "cursedbody",
-      "nameEs": "Cursed Body",
+      "nameEs": "Cuerpo Maldito",
       "nameEn": "Cursed Body",
       "descriptionEs": null
     },
     {
       "abilityId": "healer",
-      "nameEs": "Healer",
+      "nameEs": "Alma Cura",
       "nameEn": "Healer",
       "descriptionEs": null
     },
     {
       "abilityId": "friendguard",
-      "nameEs": "Friend Guard",
+      "nameEs": "Compiescolta",
       "nameEn": "Friend Guard",
       "descriptionEs": null
     },
     {
       "abilityId": "weakarmor",
-      "nameEs": "Weak Armor",
+      "nameEs": "Armadura Frágil",
       "nameEn": "Weak Armor",
       "descriptionEs": null
     },
     {
       "abilityId": "heavymetal",
-      "nameEs": "Heavy Metal",
+      "nameEs": "Metal Pesado",
       "nameEn": "Heavy Metal",
       "descriptionEs": null
     },
     {
       "abilityId": "lightmetal",
-      "nameEs": "Light Metal",
+      "nameEs": "Metal Liviano",
       "nameEn": "Light Metal",
       "descriptionEs": null
     },
     {
       "abilityId": "multiscale",
-      "nameEs": "Multiscale",
+      "nameEs": "Multiescamas",
       "nameEn": "Multiscale",
       "descriptionEs": null
     },
     {
       "abilityId": "harvest",
-      "nameEs": "Harvest",
+      "nameEs": "Cosecha",
       "nameEn": "Harvest",
       "descriptionEs": null
     },
     {
       "abilityId": "telepathy",
-      "nameEs": "Telepathy",
+      "nameEs": "Telepatía",
       "nameEn": "Telepathy",
       "descriptionEs": null
     },
     {
       "abilityId": "moody",
-      "nameEs": "Moody",
+      "nameEs": "Veleta",
       "nameEn": "Moody",
       "descriptionEs": null
     },
     {
       "abilityId": "overcoat",
-      "nameEs": "Overcoat",
+      "nameEs": "Funda",
       "nameEn": "Overcoat",
       "descriptionEs": null
     },
     {
       "abilityId": "poisontouch",
-      "nameEs": "Poison Touch",
+      "nameEs": "Toque Tóxico",
       "nameEn": "Poison Touch",
       "descriptionEs": null
     },
     {
       "abilityId": "regenerator",
-      "nameEs": "Regenerator",
+      "nameEs": "Regeneración",
       "nameEn": "Regenerator",
       "descriptionEs": null
     },
     {
       "abilityId": "bigpecks",
-      "nameEs": "Big Pecks",
+      "nameEs": "Sacapecho",
       "nameEn": "Big Pecks",
       "descriptionEs": null
     },
     {
       "abilityId": "sandrush",
-      "nameEs": "Sand Rush",
+      "nameEs": "Ímpetu Arena",
       "nameEn": "Sand Rush",
       "descriptionEs": null
     },
     {
       "abilityId": "analytic",
-      "nameEs": "Analytic",
+      "nameEs": "Cálculo Final",
       "nameEn": "Analytic",
       "descriptionEs": null
     },
     {
       "abilityId": "illusion",
-      "nameEs": "Illusion",
+      "nameEs": "Ilusión",
       "nameEn": "Illusion",
       "descriptionEs": null
     },
     {
       "abilityId": "imposter",
-      "nameEs": "Imposter",
+      "nameEs": "Impostor",
       "nameEn": "Imposter",
       "descriptionEs": null
     },
     {
       "abilityId": "infiltrator",
-      "nameEs": "Infiltrator",
+      "nameEs": "Allanamiento",
       "nameEn": "Infiltrator",
       "descriptionEs": null
     },
     {
       "abilityId": "mummy",
-      "nameEs": "Mummy",
+      "nameEs": "Momia",
       "nameEn": "Mummy",
       "descriptionEs": null
     },
     {
       "abilityId": "moxie",
-      "nameEs": "Moxie",
+      "nameEs": "Autoestima",
       "nameEn": "Moxie",
       "descriptionEs": null
     },
     {
       "abilityId": "justified",
-      "nameEs": "Justified",
+      "nameEs": "Justiciero",
       "nameEn": "Justified",
       "descriptionEs": null
     },
     {
       "abilityId": "rattled",
-      "nameEs": "Rattled",
+      "nameEs": "Cobardía",
       "nameEn": "Rattled",
       "descriptionEs": null
     },
     {
       "abilityId": "magicbounce",
-      "nameEs": "Magic Bounce",
+      "nameEs": "Espejo Mágico",
       "nameEn": "Magic Bounce",
       "descriptionEs": null
     },
     {
       "abilityId": "sapsipper",
-      "nameEs": "Sap Sipper",
+      "nameEs": "Herbívoro",
       "nameEn": "Sap Sipper",
       "descriptionEs": null
     },
     {
       "abilityId": "prankster",
-      "nameEs": "Prankster",
+      "nameEs": "Bromista",
       "nameEn": "Prankster",
       "descriptionEs": null
     },
     {
       "abilityId": "sandforce",
-      "nameEs": "Sand Force",
+      "nameEs": "Poder Arena",
       "nameEn": "Sand Force",
       "descriptionEs": null
     },
     {
       "abilityId": "aromaveil",
-      "nameEs": "Aroma Veil",
+      "nameEs": "Velo Aroma",
       "nameEn": "Aroma Veil",
       "descriptionEs": null
     },
     {
       "abilityId": "flowerveil",
-      "nameEs": "Flower Veil",
+      "nameEs": "Velo Flor",
       "nameEn": "Flower Veil",
       "descriptionEs": null
     },
     {
       "abilityId": "cheekpouch",
-      "nameEs": "Cheek Pouch",
+      "nameEs": "Carrillo",
       "nameEn": "Cheek Pouch",
       "descriptionEs": null
     },
     {
       "abilityId": "protean",
-      "nameEs": "Protean",
+      "nameEs": "Mutatipo",
       "nameEn": "Protean",
       "descriptionEs": null
     },
     {
       "abilityId": "furcoat",
-      "nameEs": "Fur Coat",
+      "nameEs": "Pelaje Recio",
       "nameEn": "Fur Coat",
       "descriptionEs": null
     },
     {
       "abilityId": "magician",
-      "nameEs": "Magician",
+      "nameEs": "Prestidigitador",
       "nameEn": "Magician",
       "descriptionEs": null
     },
     {
       "abilityId": "bulletproof",
-      "nameEs": "Bulletproof",
+      "nameEs": "Antibalas",
       "nameEn": "Bulletproof",
       "descriptionEs": null
     },
     {
       "abilityId": "competitive",
-      "nameEs": "Competitive",
+      "nameEs": "Tenacidad",
       "nameEn": "Competitive",
       "descriptionEs": null
     },
     {
       "abilityId": "strongjaw",
-      "nameEs": "Strong Jaw",
+      "nameEs": "Mandíbula Fuerte",
       "nameEn": "Strong Jaw",
       "descriptionEs": null
     },
     {
       "abilityId": "refrigerate",
-      "nameEs": "Refrigerate",
+      "nameEs": "Piel Helada",
       "nameEn": "Refrigerate",
       "descriptionEs": null
     },
     {
       "abilityId": "sweetveil",
-      "nameEs": "Sweet Veil",
+      "nameEs": "Velo Dulce",
       "nameEn": "Sweet Veil",
       "descriptionEs": null
     },
     {
       "abilityId": "stancechange",
-      "nameEs": "Stance Change",
+      "nameEs": "Cambio Táctico",
       "nameEn": "Stance Change",
       "descriptionEs": null
     },
     {
       "abilityId": "galewings",
-      "nameEs": "Gale Wings",
+      "nameEs": "Alas Vendaval",
       "nameEn": "Gale Wings",
       "descriptionEs": null
     },
     {
       "abilityId": "megalauncher",
-      "nameEs": "Mega Launcher",
+      "nameEs": "Megadisparador",
       "nameEn": "Mega Launcher",
       "descriptionEs": null
     },
     {
       "abilityId": "grasspelt",
-      "nameEs": "Grass Pelt",
+      "nameEs": "Manto Frondoso",
       "nameEn": "Grass Pelt",
       "descriptionEs": null
     },
     {
       "abilityId": "symbiosis",
-      "nameEs": "Symbiosis",
+      "nameEs": "Simbiosis",
       "nameEn": "Symbiosis",
       "descriptionEs": null
     },
     {
       "abilityId": "toughclaws",
-      "nameEs": "Tough Claws",
+      "nameEs": "Garra Dura",
       "nameEn": "Tough Claws",
       "descriptionEs": null
     },
     {
       "abilityId": "pixilate",
-      "nameEs": "Pixilate",
+      "nameEs": "Piel Feérica",
       "nameEn": "Pixilate",
       "descriptionEs": null
     },
     {
       "abilityId": "gooey",
-      "nameEs": "Gooey",
+      "nameEs": "Baba",
       "nameEn": "Gooey",
       "descriptionEs": null
     },
     {
       "abilityId": "aerilate",
-      "nameEs": "Aerilate",
+      "nameEs": "Piel Celeste",
       "nameEn": "Aerilate",
       "descriptionEs": null
     },
     {
       "abilityId": "parentalbond",
-      "nameEs": "Parental Bond",
+      "nameEs": "Amor Filial",
       "nameEn": "Parental Bond",
       "descriptionEs": null
     },
     {
       "abilityId": "fairyaura",
-      "nameEs": "Fairy Aura",
+      "nameEs": "Aura Feérica",
       "nameEn": "Fairy Aura",
       "descriptionEs": null
     },
     {
       "abilityId": "stamina",
-      "nameEs": "Stamina",
+      "nameEs": "Firmeza",
       "nameEn": "Stamina",
       "descriptionEs": null
     },
     {
       "abilityId": "emergencyexit",
-      "nameEs": "Emergency Exit",
+      "nameEs": "Retirada",
       "nameEn": "Emergency Exit",
       "descriptionEs": null
     },
     {
       "abilityId": "merciless",
-      "nameEs": "Merciless",
+      "nameEs": "Ensañamiento",
       "nameEn": "Merciless",
       "descriptionEs": null
     },
     {
       "abilityId": "stakeout",
-      "nameEs": "Stakeout",
+      "nameEs": "Vigilante",
       "nameEn": "Stakeout",
       "descriptionEs": null
     },
     {
       "abilityId": "waterbubble",
-      "nameEs": "Water Bubble",
+      "nameEs": "Pompa",
       "nameEn": "Water Bubble",
       "descriptionEs": null
     },
     {
       "abilityId": "berserk",
-      "nameEs": "Berserk",
+      "nameEs": "Cólera",
       "nameEn": "Berserk",
       "descriptionEs": null
     },
     {
       "abilityId": "slushrush",
-      "nameEs": "Slush Rush",
+      "nameEs": "Quitanieves",
       "nameEn": "Slush Rush",
       "descriptionEs": null
     },
     {
       "abilityId": "longreach",
-      "nameEs": "Long Reach",
+      "nameEs": "Remoto",
       "nameEn": "Long Reach",
       "descriptionEs": null
     },
     {
       "abilityId": "liquidvoice",
-      "nameEs": "Liquid Voice",
+      "nameEs": "Voz Fluida",
       "nameEn": "Liquid Voice",
       "descriptionEs": null
     },
     {
       "abilityId": "surgesurfer",
-      "nameEs": "Surge Surfer",
+      "nameEs": "Cola Surf",
       "nameEn": "Surge Surfer",
       "descriptionEs": null
     },
     {
       "abilityId": "disguise",
-      "nameEs": "Disguise",
+      "nameEs": "Disfraz",
       "nameEn": "Disguise",
       "descriptionEs": null
     },
     {
       "abilityId": "corrosion",
-      "nameEs": "Corrosion",
+      "nameEs": "Corrosión",
       "nameEn": "Corrosion",
       "descriptionEs": null
     },
     {
       "abilityId": "queenlymajesty",
-      "nameEs": "Queenly Majesty",
+      "nameEs": "Regia Presencia",
       "nameEn": "Queenly Majesty",
       "descriptionEs": null
     },
     {
       "abilityId": "innardsout",
-      "nameEs": "Innards Out",
+      "nameEs": "Revés",
       "nameEn": "Innards Out",
       "descriptionEs": null
     },
     {
       "abilityId": "fluffy",
-      "nameEs": "Fluffy",
+      "nameEs": "Peluche",
       "nameEn": "Fluffy",
       "descriptionEs": null
     },
     {
       "abilityId": "tanglinghair",
-      "nameEs": "Tangling Hair",
+      "nameEs": "Rizos Rebeldes",
       "nameEn": "Tangling Hair",
       "descriptionEs": null
     },
     {
       "abilityId": "receiver",
-      "nameEs": "Receiver",
+      "nameEs": "Receptor",
       "nameEn": "Receiver",
       "descriptionEs": null
     },
     {
       "abilityId": "electricsurge",
-      "nameEs": "Electric Surge",
+      "nameEs": "Electrogénesis",
       "nameEn": "Electric Surge",
       "descriptionEs": null
     },
     {
       "abilityId": "psychicsurge",
-      "nameEs": "Psychic Surge",
+      "nameEs": "Psicogénesis",
       "nameEn": "Psychic Surge",
       "descriptionEs": null
     },
     {
       "abilityId": "grassysurge",
-      "nameEs": "Grassy Surge",
+      "nameEs": "Herbogénesis",
       "nameEn": "Grassy Surge",
       "descriptionEs": null
     },
     {
       "abilityId": "libero",
-      "nameEs": "Libero",
+      "nameEs": "Líbero",
       "nameEn": "Libero",
       "descriptionEs": null
     },
     {
       "abilityId": "mirrorarmor",
-      "nameEs": "Mirror Armor",
+      "nameEs": "Coraza Reflejo",
       "nameEn": "Mirror Armor",
       "descriptionEs": null
     },
     {
       "abilityId": "stalwart",
-      "nameEs": "Stalwart",
+      "nameEs": "Acérrimo",
       "nameEn": "Stalwart",
       "descriptionEs": null
     },
@@ -32474,199 +32474,199 @@
     },
     {
       "abilityId": "sandspit",
-      "nameEs": "Sand Spit",
+      "nameEs": "Expulsarena",
       "nameEn": "Sand Spit",
       "descriptionEs": null
     },
     {
       "abilityId": "ripen",
-      "nameEs": "Ripen",
+      "nameEs": "Maduración",
       "nameEn": "Ripen",
       "descriptionEs": null
     },
     {
       "abilityId": "mimicry",
-      "nameEs": "Mimicry",
+      "nameEs": "Mimetismo",
       "nameEn": "Mimicry",
       "descriptionEs": null
     },
     {
       "abilityId": "screencleaner",
-      "nameEs": "Screen Cleaner",
+      "nameEs": "Antibarrera",
       "nameEn": "Screen Cleaner",
       "descriptionEs": null
     },
     {
       "abilityId": "steelyspirit",
-      "nameEs": "Steely Spirit",
+      "nameEs": "Alma Acerada",
       "nameEn": "Steely Spirit",
       "descriptionEs": null
     },
     {
       "abilityId": "wanderingspirit",
-      "nameEs": "Wandering Spirit",
+      "nameEs": "Alma Errante",
       "nameEn": "Wandering Spirit",
       "descriptionEs": null
     },
     {
       "abilityId": "hungerswitch",
-      "nameEs": "Hunger Switch",
+      "nameEs": "Mutapetito",
       "nameEn": "Hunger Switch",
       "descriptionEs": null
     },
     {
       "abilityId": "quickdraw",
-      "nameEs": "Quick Draw",
+      "nameEs": "Mano Rápida",
       "nameEn": "Quick Draw",
       "descriptionEs": null
     },
     {
       "abilityId": "unseenfist",
-      "nameEs": "Unseen Fist",
+      "nameEs": "Puño Invisible",
       "nameEn": "Unseen Fist",
       "descriptionEs": null
     },
     {
       "abilityId": "curiousmedicine",
-      "nameEs": "Curious Medicine",
+      "nameEs": "Medicina Extraña",
       "nameEn": "Curious Medicine",
       "descriptionEs": null
     },
     {
       "abilityId": "seedsower",
-      "nameEs": "Seed Sower",
+      "nameEs": "Disemillar",
       "nameEn": "Seed Sower",
       "descriptionEs": null
     },
     {
       "abilityId": "thermalexchange",
-      "nameEs": "Thermal Exchange",
+      "nameEs": "Termoconversión",
       "nameEn": "Thermal Exchange",
       "descriptionEs": null
     },
     {
       "abilityId": "purifyingsalt",
-      "nameEs": "Purifying Salt",
+      "nameEs": "Sal Purificadora",
       "nameEn": "Purifying Salt",
       "descriptionEs": null
     },
     {
       "abilityId": "guarddog",
-      "nameEs": "Guard Dog",
+      "nameEs": "Perro Guardián",
       "nameEn": "Guard Dog",
       "descriptionEs": null
     },
     {
       "abilityId": "zerotohero",
-      "nameEs": "Zero to Hero",
+      "nameEs": "Cambio Heroico",
       "nameEn": "Zero to Hero",
       "descriptionEs": null
     },
     {
       "abilityId": "electromorphosis",
-      "nameEs": "Electromorphosis",
+      "nameEs": "Dinamo",
       "nameEn": "Electromorphosis",
       "descriptionEs": null
     },
     {
       "abilityId": "goodasgold",
-      "nameEs": "Good as Gold",
+      "nameEs": "Cuerpo Áureo",
       "nameEn": "Good as Gold",
       "descriptionEs": null
     },
     {
       "abilityId": "opportunist",
-      "nameEs": "Opportunist",
+      "nameEs": "Oportunista",
       "nameEn": "Opportunist",
       "descriptionEs": null
     },
     {
       "abilityId": "cudchew",
-      "nameEs": "Cud Chew",
+      "nameEs": "Rumia",
       "nameEn": "Cud Chew",
       "descriptionEs": null
     },
     {
       "abilityId": "sharpness",
-      "nameEs": "Sharpness",
+      "nameEs": "Cortante",
       "nameEn": "Sharpness",
       "descriptionEs": null
     },
     {
       "abilityId": "supremeoverlord",
-      "nameEs": "Supreme Overlord",
+      "nameEs": "General Supremo",
       "nameEn": "Supreme Overlord",
       "descriptionEs": null
     },
     {
       "abilityId": "toxicdebris",
-      "nameEs": "Toxic Debris",
+      "nameEs": "Capa Tóxica",
       "nameEn": "Toxic Debris",
       "descriptionEs": null
     },
     {
       "abilityId": "armortail",
-      "nameEs": "Armor Tail",
+      "nameEs": "Cola Armadura",
       "nameEn": "Armor Tail",
       "descriptionEs": null
     },
     {
       "abilityId": "eartheater",
-      "nameEs": "Earth Eater",
+      "nameEs": "Geofagia",
       "nameEn": "Earth Eater",
       "descriptionEs": null
     },
     {
       "abilityId": "hospitality",
-      "nameEs": "Hospitality",
+      "nameEs": "Hospitalidad",
       "nameEn": "Hospitality",
       "descriptionEs": null
     },
     {
       "abilityId": "supersweetsyrup",
-      "nameEs": "Supersweet Syrup",
+      "nameEs": "Néctar Dulce",
       "nameEn": "Supersweet Syrup",
       "descriptionEs": null
     },
     {
       "abilityId": "piercingdrill",
-      "nameEs": "Piercing Drill",
+      "nameEs": "Turbotaladro",
       "nameEn": "Piercing Drill",
       "descriptionEs": null
     },
     {
       "abilityId": "dragonize",
-      "nameEs": "Dragonize",
+      "nameEs": "Piel Dragontina",
       "nameEn": "Dragonize",
       "descriptionEs": null
     },
     {
       "abilityId": "megasol",
-      "nameEs": "Mega Sol",
+      "nameEs": "Megasolar",
       "nameEn": "Mega Sol",
       "descriptionEs": null
     },
     {
       "abilityId": "spicyspray",
-      "nameEs": "Spicy Spray",
+      "nameEs": "Salpicante",
       "nameEn": "Spicy Spray",
       "descriptionEs": null
     },
     {
       "abilityId": "eelevate",
-      "nameEs": "Eelevate",
+      "nameEs": "Impulso Anguila",
       "nameEn": "Eelevate",
       "descriptionEs": null
     },
     {
       "abilityId": "firemane",
-      "nameEs": "Fire Mane",
+      "nameEs": "Crin de Fuego",
       "nameEn": "Fire Mane",
       "descriptionEs": null
     },
     {
       "abilityId": "auraguard",
-      "nameEs": "Aura Guard",
+      "nameEs": "Guardia Áurica",
       "nameEn": "Aura Guard",
       "descriptionEs": null
     },
@@ -32704,7 +32704,7 @@
   "moves": [
     {
       "moveId": "pound",
-      "nameEs": "Pound",
+      "nameEs": "Destructor",
       "nameEn": "Pound",
       "type": "normal",
       "category": "physical",
@@ -32714,7 +32714,7 @@
     },
     {
       "moveId": "firepunch",
-      "nameEs": "Fire Punch",
+      "nameEs": "Puño Fuego",
       "nameEn": "Fire Punch",
       "type": "fire",
       "category": "physical",
@@ -32724,7 +32724,7 @@
     },
     {
       "moveId": "icepunch",
-      "nameEs": "Ice Punch",
+      "nameEs": "Puño Hielo",
       "nameEn": "Ice Punch",
       "type": "ice",
       "category": "physical",
@@ -32734,7 +32734,7 @@
     },
     {
       "moveId": "thunderpunch",
-      "nameEs": "Thunder Punch",
+      "nameEs": "Puño Trueno",
       "nameEn": "Thunder Punch",
       "type": "electric",
       "category": "physical",
@@ -32744,7 +32744,7 @@
     },
     {
       "moveId": "guillotine",
-      "nameEs": "Guillotine",
+      "nameEs": "Guillotina",
       "nameEn": "Guillotine",
       "type": "normal",
       "category": "physical",
@@ -32754,7 +32754,7 @@
     },
     {
       "moveId": "swordsdance",
-      "nameEs": "Swords Dance",
+      "nameEs": "Danza Espada",
       "nameEn": "Swords Dance",
       "type": "normal",
       "category": "status",
@@ -32764,7 +32764,7 @@
     },
     {
       "moveId": "whirlwind",
-      "nameEs": "Whirlwind",
+      "nameEs": "Remolino",
       "nameEn": "Whirlwind",
       "type": "normal",
       "category": "status",
@@ -32774,7 +32774,7 @@
     },
     {
       "moveId": "fly",
-      "nameEs": "Fly",
+      "nameEs": "Vuelo",
       "nameEn": "Fly",
       "type": "flying",
       "category": "physical",
@@ -32784,7 +32784,7 @@
     },
     {
       "moveId": "bind",
-      "nameEs": "Bind",
+      "nameEs": "Atadura",
       "nameEn": "Bind",
       "type": "normal",
       "category": "physical",
@@ -32794,7 +32794,7 @@
     },
     {
       "moveId": "megakick",
-      "nameEs": "Mega Kick",
+      "nameEs": "Megapatada",
       "nameEn": "Mega Kick",
       "type": "normal",
       "category": "physical",
@@ -32804,7 +32804,7 @@
     },
     {
       "moveId": "horndrill",
-      "nameEs": "Horn Drill",
+      "nameEs": "Perforador",
       "nameEn": "Horn Drill",
       "type": "normal",
       "category": "physical",
@@ -32814,7 +32814,7 @@
     },
     {
       "moveId": "bodyslam",
-      "nameEs": "Body Slam",
+      "nameEs": "Golpe Cuerpo",
       "nameEn": "Body Slam",
       "type": "normal",
       "category": "physical",
@@ -32824,7 +32824,7 @@
     },
     {
       "moveId": "wrap",
-      "nameEs": "Wrap",
+      "nameEs": "Constricción",
       "nameEn": "Wrap",
       "type": "normal",
       "category": "physical",
@@ -32834,7 +32834,7 @@
     },
     {
       "moveId": "thrash",
-      "nameEs": "Thrash",
+      "nameEs": "Saña",
       "nameEn": "Thrash",
       "type": "normal",
       "category": "physical",
@@ -32844,7 +32844,7 @@
     },
     {
       "moveId": "doubleedge",
-      "nameEs": "Double-Edge",
+      "nameEs": "Doble Filo",
       "nameEn": "Double-Edge",
       "type": "normal",
       "category": "physical",
@@ -32854,7 +32854,7 @@
     },
     {
       "moveId": "pinmissile",
-      "nameEs": "Pin Missile",
+      "nameEs": "Pin Misil",
       "nameEn": "Pin Missile",
       "type": "bug",
       "category": "physical",
@@ -32864,7 +32864,7 @@
     },
     {
       "moveId": "bite",
-      "nameEs": "Bite",
+      "nameEs": "Mordisco",
       "nameEn": "Bite",
       "type": "dark",
       "category": "physical",
@@ -32874,7 +32874,7 @@
     },
     {
       "moveId": "roar",
-      "nameEs": "Roar",
+      "nameEs": "Rugido",
       "nameEn": "Roar",
       "type": "normal",
       "category": "status",
@@ -32884,7 +32884,7 @@
     },
     {
       "moveId": "sing",
-      "nameEs": "Sing",
+      "nameEs": "Canto",
       "nameEn": "Sing",
       "type": "normal",
       "category": "status",
@@ -32894,7 +32894,7 @@
     },
     {
       "moveId": "disable",
-      "nameEs": "Disable",
+      "nameEs": "Anulación",
       "nameEn": "Disable",
       "type": "normal",
       "category": "status",
@@ -32904,7 +32904,7 @@
     },
     {
       "moveId": "flamethrower",
-      "nameEs": "Flamethrower",
+      "nameEs": "Lanzallamas",
       "nameEn": "Flamethrower",
       "type": "fire",
       "category": "special",
@@ -32914,7 +32914,7 @@
     },
     {
       "moveId": "hydropump",
-      "nameEs": "Hydro Pump",
+      "nameEs": "Hidrobomba",
       "nameEn": "Hydro Pump",
       "type": "water",
       "category": "special",
@@ -32934,7 +32934,7 @@
     },
     {
       "moveId": "icebeam",
-      "nameEs": "Ice Beam",
+      "nameEs": "Rayo Hielo",
       "nameEn": "Ice Beam",
       "type": "ice",
       "category": "special",
@@ -32944,7 +32944,7 @@
     },
     {
       "moveId": "blizzard",
-      "nameEs": "Blizzard",
+      "nameEs": "Ventisca",
       "nameEn": "Blizzard",
       "type": "ice",
       "category": "special",
@@ -32954,7 +32954,7 @@
     },
     {
       "moveId": "hyperbeam",
-      "nameEs": "Hyper Beam",
+      "nameEs": "Hiperrayo",
       "nameEn": "Hyper Beam",
       "type": "normal",
       "category": "special",
@@ -32964,7 +32964,7 @@
     },
     {
       "moveId": "drillpeck",
-      "nameEs": "Drill Peck",
+      "nameEs": "Pico Taladro",
       "nameEn": "Drill Peck",
       "type": "flying",
       "category": "physical",
@@ -32974,7 +32974,7 @@
     },
     {
       "moveId": "lowkick",
-      "nameEs": "Low Kick",
+      "nameEs": "Patada Baja",
       "nameEn": "Low Kick",
       "type": "fighting",
       "category": "physical",
@@ -32984,7 +32984,7 @@
     },
     {
       "moveId": "counter",
-      "nameEs": "Counter",
+      "nameEs": "Contraataque",
       "nameEn": "Counter",
       "type": "fighting",
       "category": "physical",
@@ -32994,7 +32994,7 @@
     },
     {
       "moveId": "seismictoss",
-      "nameEs": "Seismic Toss",
+      "nameEs": "Sísmico",
       "nameEn": "Seismic Toss",
       "type": "fighting",
       "category": "physical",
@@ -33004,7 +33004,7 @@
     },
     {
       "moveId": "leechseed",
-      "nameEs": "Leech Seed",
+      "nameEs": "Drenadoras",
       "nameEn": "Leech Seed",
       "type": "grass",
       "category": "status",
@@ -33014,7 +33014,7 @@
     },
     {
       "moveId": "growth",
-      "nameEs": "Growth",
+      "nameEs": "Desarrollo",
       "nameEn": "Growth",
       "type": "normal",
       "category": "status",
@@ -33024,7 +33024,7 @@
     },
     {
       "moveId": "solarbeam",
-      "nameEs": "Solar Beam",
+      "nameEs": "Rayo Solar",
       "nameEn": "Solar Beam",
       "type": "grass",
       "category": "special",
@@ -33034,7 +33034,7 @@
     },
     {
       "moveId": "poisonpowder",
-      "nameEs": "Poison Powder",
+      "nameEs": "Polvo Veneno",
       "nameEn": "Poison Powder",
       "type": "poison",
       "category": "status",
@@ -33044,7 +33044,7 @@
     },
     {
       "moveId": "stunspore",
-      "nameEs": "Stun Spore",
+      "nameEs": "Paralizador",
       "nameEn": "Stun Spore",
       "type": "grass",
       "category": "status",
@@ -33054,7 +33054,7 @@
     },
     {
       "moveId": "sleeppowder",
-      "nameEs": "Sleep Powder",
+      "nameEs": "Somnífero",
       "nameEn": "Sleep Powder",
       "type": "grass",
       "category": "status",
@@ -33064,7 +33064,7 @@
     },
     {
       "moveId": "petaldance",
-      "nameEs": "Petal Dance",
+      "nameEs": "Danza Pétalo",
       "nameEn": "Petal Dance",
       "type": "grass",
       "category": "special",
@@ -33074,7 +33074,7 @@
     },
     {
       "moveId": "stringshot",
-      "nameEs": "String Shot",
+      "nameEs": "Disparo Demora",
       "nameEn": "String Shot",
       "type": "bug",
       "category": "status",
@@ -33084,7 +33084,7 @@
     },
     {
       "moveId": "firespin",
-      "nameEs": "Fire Spin",
+      "nameEs": "Giro Fuego",
       "nameEn": "Fire Spin",
       "type": "fire",
       "category": "special",
@@ -33094,7 +33094,7 @@
     },
     {
       "moveId": "thunderbolt",
-      "nameEs": "Thunderbolt",
+      "nameEs": "Rayo",
       "nameEn": "Thunderbolt",
       "type": "electric",
       "category": "special",
@@ -33104,7 +33104,7 @@
     },
     {
       "moveId": "thunderwave",
-      "nameEs": "Thunder Wave",
+      "nameEs": "Onda Trueno",
       "nameEn": "Thunder Wave",
       "type": "electric",
       "category": "status",
@@ -33114,7 +33114,7 @@
     },
     {
       "moveId": "thunder",
-      "nameEs": "Thunder",
+      "nameEs": "Trueno",
       "nameEn": "Thunder",
       "type": "electric",
       "category": "special",
@@ -33124,7 +33124,7 @@
     },
     {
       "moveId": "earthquake",
-      "nameEs": "Earthquake",
+      "nameEs": "Terremoto",
       "nameEn": "Earthquake",
       "type": "ground",
       "category": "physical",
@@ -33134,7 +33134,7 @@
     },
     {
       "moveId": "fissure",
-      "nameEs": "Fissure",
+      "nameEs": "Fisura",
       "nameEn": "Fissure",
       "type": "ground",
       "category": "physical",
@@ -33144,7 +33144,7 @@
     },
     {
       "moveId": "dig",
-      "nameEs": "Dig",
+      "nameEs": "Excavar",
       "nameEn": "Dig",
       "type": "ground",
       "category": "physical",
@@ -33154,7 +33154,7 @@
     },
     {
       "moveId": "toxic",
-      "nameEs": "Toxic",
+      "nameEs": "Tóxico",
       "nameEn": "Toxic",
       "type": "poison",
       "category": "status",
@@ -33164,7 +33164,7 @@
     },
     {
       "moveId": "psychic",
-      "nameEs": "Psychic",
+      "nameEs": "Psíquico",
       "nameEn": "Psychic",
       "type": "psychic",
       "category": "special",
@@ -33174,7 +33174,7 @@
     },
     {
       "moveId": "hypnosis",
-      "nameEs": "Hypnosis",
+      "nameEs": "Hipnosis",
       "nameEn": "Hypnosis",
       "type": "psychic",
       "category": "status",
@@ -33184,7 +33184,7 @@
     },
     {
       "moveId": "agility",
-      "nameEs": "Agility",
+      "nameEs": "Agilidad",
       "nameEn": "Agility",
       "type": "psychic",
       "category": "status",
@@ -33194,7 +33194,7 @@
     },
     {
       "moveId": "quickattack",
-      "nameEs": "Quick Attack",
+      "nameEs": "Ataque Rápido",
       "nameEn": "Quick Attack",
       "type": "normal",
       "category": "physical",
@@ -33204,7 +33204,7 @@
     },
     {
       "moveId": "nightshade",
-      "nameEs": "Night Shade",
+      "nameEs": "Tinieblas",
       "nameEn": "Night Shade",
       "type": "ghost",
       "category": "special",
@@ -33214,7 +33214,7 @@
     },
     {
       "moveId": "screech",
-      "nameEs": "Screech",
+      "nameEs": "Chirrido",
       "nameEn": "Screech",
       "type": "normal",
       "category": "status",
@@ -33224,7 +33224,7 @@
     },
     {
       "moveId": "doubleteam",
-      "nameEs": "Double Team",
+      "nameEs": "Doble Equipo",
       "nameEn": "Double Team",
       "type": "normal",
       "category": "status",
@@ -33234,7 +33234,7 @@
     },
     {
       "moveId": "recover",
-      "nameEs": "Recover",
+      "nameEs": "Recuperación",
       "nameEn": "Recover",
       "type": "normal",
       "category": "status",
@@ -33244,7 +33244,7 @@
     },
     {
       "moveId": "minimize",
-      "nameEs": "Minimize",
+      "nameEs": "Reducción",
       "nameEn": "Minimize",
       "type": "normal",
       "category": "status",
@@ -33254,7 +33254,7 @@
     },
     {
       "moveId": "confuseray",
-      "nameEs": "Confuse Ray",
+      "nameEs": "Rayo Confuso",
       "nameEn": "Confuse Ray",
       "type": "ghost",
       "category": "status",
@@ -33264,7 +33264,7 @@
     },
     {
       "moveId": "lightscreen",
-      "nameEs": "Light Screen",
+      "nameEs": "Pantalla de Luz",
       "nameEn": "Light Screen",
       "type": "psychic",
       "category": "status",
@@ -33274,7 +33274,7 @@
     },
     {
       "moveId": "haze",
-      "nameEs": "Haze",
+      "nameEs": "Niebla",
       "nameEn": "Haze",
       "type": "ice",
       "category": "status",
@@ -33284,7 +33284,7 @@
     },
     {
       "moveId": "reflect",
-      "nameEs": "Reflect",
+      "nameEs": "Reflejo",
       "nameEn": "Reflect",
       "type": "psychic",
       "category": "status",
@@ -33294,7 +33294,7 @@
     },
     {
       "moveId": "focusenergy",
-      "nameEs": "Focus Energy",
+      "nameEs": "Foco Energía",
       "nameEn": "Focus Energy",
       "type": "normal",
       "category": "status",
@@ -33304,7 +33304,7 @@
     },
     {
       "moveId": "selfdestruct",
-      "nameEs": "Self-Destruct",
+      "nameEs": "Autodestrucción",
       "nameEn": "Self-Destruct",
       "type": "normal",
       "category": "physical",
@@ -33314,7 +33314,7 @@
     },
     {
       "moveId": "fireblast",
-      "nameEs": "Fire Blast",
+      "nameEs": "Llamarada",
       "nameEn": "Fire Blast",
       "type": "fire",
       "category": "special",
@@ -33324,7 +33324,7 @@
     },
     {
       "moveId": "waterfall",
-      "nameEs": "Waterfall",
+      "nameEs": "Cascada",
       "nameEn": "Waterfall",
       "type": "water",
       "category": "physical",
@@ -33344,7 +33344,7 @@
     },
     {
       "moveId": "highjumpkick",
-      "nameEs": "High Jump Kick",
+      "nameEs": "Patada Salto Alta",
       "nameEn": "High Jump Kick",
       "type": "fighting",
       "category": "physical",
@@ -33354,7 +33354,7 @@
     },
     {
       "moveId": "glare",
-      "nameEs": "Glare",
+      "nameEs": "Deslumbrar",
       "nameEn": "Glare",
       "type": "normal",
       "category": "status",
@@ -33364,7 +33364,7 @@
     },
     {
       "moveId": "leechlife",
-      "nameEs": "Leech Life",
+      "nameEs": "Chupavidas",
       "nameEn": "Leech Life",
       "type": "bug",
       "category": "physical",
@@ -33374,7 +33374,7 @@
     },
     {
       "moveId": "skyattack",
-      "nameEs": "Sky Attack",
+      "nameEs": "Ataque Aéreo",
       "nameEn": "Sky Attack",
       "type": "flying",
       "category": "physical",
@@ -33384,7 +33384,7 @@
     },
     {
       "moveId": "transform",
-      "nameEs": "Transform",
+      "nameEs": "Transformación",
       "nameEn": "Transform",
       "type": "normal",
       "category": "status",
@@ -33394,7 +33394,7 @@
     },
     {
       "moveId": "acidarmor",
-      "nameEs": "Acid Armor",
+      "nameEs": "Armadura Ácida",
       "nameEn": "Acid Armor",
       "type": "poison",
       "category": "status",
@@ -33404,7 +33404,7 @@
     },
     {
       "moveId": "crabhammer",
-      "nameEs": "Crabhammer",
+      "nameEs": "Martillazo",
       "nameEn": "Crabhammer",
       "type": "water",
       "category": "physical",
@@ -33414,7 +33414,7 @@
     },
     {
       "moveId": "explosion",
-      "nameEs": "Explosion",
+      "nameEs": "Explosión",
       "nameEn": "Explosion",
       "type": "normal",
       "category": "physical",
@@ -33424,7 +33424,7 @@
     },
     {
       "moveId": "rest",
-      "nameEs": "Rest",
+      "nameEs": "Descanso",
       "nameEn": "Rest",
       "type": "psychic",
       "category": "status",
@@ -33434,7 +33434,7 @@
     },
     {
       "moveId": "rockslide",
-      "nameEs": "Rock Slide",
+      "nameEs": "Avalancha",
       "nameEn": "Rock Slide",
       "type": "rock",
       "category": "physical",
@@ -33444,7 +33444,7 @@
     },
     {
       "moveId": "triattack",
-      "nameEs": "Tri Attack",
+      "nameEs": "Triataque",
       "nameEn": "Tri Attack",
       "type": "normal",
       "category": "special",
@@ -33454,7 +33454,7 @@
     },
     {
       "moveId": "superfang",
-      "nameEs": "Super Fang",
+      "nameEs": "Superdiente",
       "nameEn": "Super Fang",
       "type": "normal",
       "category": "physical",
@@ -33464,7 +33464,7 @@
     },
     {
       "moveId": "slash",
-      "nameEs": "Slash",
+      "nameEs": "Cuchillada",
       "nameEn": "Slash",
       "type": "normal",
       "category": "physical",
@@ -33474,7 +33474,7 @@
     },
     {
       "moveId": "substitute",
-      "nameEs": "Substitute",
+      "nameEs": "Sustituto",
       "nameEn": "Substitute",
       "type": "normal",
       "category": "status",
@@ -33484,7 +33484,7 @@
     },
     {
       "moveId": "struggle",
-      "nameEs": "Struggle",
+      "nameEs": "Forcejeo",
       "nameEn": "Struggle",
       "type": "normal",
       "category": "physical",
@@ -33494,7 +33494,7 @@
     },
     {
       "moveId": "thief",
-      "nameEs": "Thief",
+      "nameEs": "Ladrón",
       "nameEn": "Thief",
       "type": "dark",
       "category": "physical",
@@ -33504,7 +33504,7 @@
     },
     {
       "moveId": "snore",
-      "nameEs": "Snore",
+      "nameEs": "Ronquido",
       "nameEn": "Snore",
       "type": "normal",
       "category": "special",
@@ -33514,7 +33514,7 @@
     },
     {
       "moveId": "curse",
-      "nameEs": "Curse",
+      "nameEs": "Maldición",
       "nameEn": "Curse",
       "type": "ghost",
       "category": "status",
@@ -33524,7 +33524,7 @@
     },
     {
       "moveId": "flail",
-      "nameEs": "Flail",
+      "nameEs": "Azote",
       "nameEn": "Flail",
       "type": "normal",
       "category": "physical",
@@ -33534,7 +33534,7 @@
     },
     {
       "moveId": "cottonspore",
-      "nameEs": "Cotton Spore",
+      "nameEs": "Esporagodón",
       "nameEn": "Cotton Spore",
       "type": "grass",
       "category": "status",
@@ -33544,7 +33544,7 @@
     },
     {
       "moveId": "reversal",
-      "nameEs": "Reversal",
+      "nameEs": "Inversión",
       "nameEn": "Reversal",
       "type": "fighting",
       "category": "physical",
@@ -33554,7 +33554,7 @@
     },
     {
       "moveId": "spite",
-      "nameEs": "Spite",
+      "nameEs": "Rencor",
       "nameEn": "Spite",
       "type": "ghost",
       "category": "status",
@@ -33564,7 +33564,7 @@
     },
     {
       "moveId": "protect",
-      "nameEs": "Protect",
+      "nameEs": "Protección",
       "nameEn": "Protect",
       "type": "normal",
       "category": "status",
@@ -33574,7 +33574,7 @@
     },
     {
       "moveId": "machpunch",
-      "nameEs": "Mach Punch",
+      "nameEs": "Ultrapuño",
       "nameEn": "Mach Punch",
       "type": "fighting",
       "category": "physical",
@@ -33584,7 +33584,7 @@
     },
     {
       "moveId": "scaryface",
-      "nameEs": "Scary Face",
+      "nameEs": "Cara Susto",
       "nameEn": "Scary Face",
       "type": "normal",
       "category": "status",
@@ -33594,7 +33594,7 @@
     },
     {
       "moveId": "sweetkiss",
-      "nameEs": "Sweet Kiss",
+      "nameEs": "Beso Dulce",
       "nameEn": "Sweet Kiss",
       "type": "fairy",
       "category": "status",
@@ -33604,7 +33604,7 @@
     },
     {
       "moveId": "bellydrum",
-      "nameEs": "Belly Drum",
+      "nameEs": "Tambor",
       "nameEn": "Belly Drum",
       "type": "normal",
       "category": "status",
@@ -33614,7 +33614,7 @@
     },
     {
       "moveId": "sludgebomb",
-      "nameEs": "Sludge Bomb",
+      "nameEs": "Bomba Lodo",
       "nameEn": "Sludge Bomb",
       "type": "poison",
       "category": "special",
@@ -33624,7 +33624,7 @@
     },
     {
       "moveId": "mudslap",
-      "nameEs": "Mud-Slap",
+      "nameEs": "Bofetón Lodo",
       "nameEn": "Mud-Slap",
       "type": "ground",
       "category": "special",
@@ -33634,7 +33634,7 @@
     },
     {
       "moveId": "spikes",
-      "nameEs": "Spikes",
+      "nameEs": "Púas",
       "nameEn": "Spikes",
       "type": "ground",
       "category": "status",
@@ -33644,7 +33644,7 @@
     },
     {
       "moveId": "zapcannon",
-      "nameEs": "Zap Cannon",
+      "nameEs": "Electrocañón",
       "nameEn": "Zap Cannon",
       "type": "electric",
       "category": "special",
@@ -33654,7 +33654,7 @@
     },
     {
       "moveId": "destinybond",
-      "nameEs": "Destiny Bond",
+      "nameEs": "Mismo Destino",
       "nameEn": "Destiny Bond",
       "type": "ghost",
       "category": "status",
@@ -33664,7 +33664,7 @@
     },
     {
       "moveId": "perishsong",
-      "nameEs": "Perish Song",
+      "nameEs": "Canto Mortal",
       "nameEn": "Perish Song",
       "type": "normal",
       "category": "status",
@@ -33674,7 +33674,7 @@
     },
     {
       "moveId": "icywind",
-      "nameEs": "Icy Wind",
+      "nameEs": "Viento Hielo",
       "nameEn": "Icy Wind",
       "type": "ice",
       "category": "special",
@@ -33684,7 +33684,7 @@
     },
     {
       "moveId": "detect",
-      "nameEs": "Detect",
+      "nameEs": "Detección",
       "nameEn": "Detect",
       "type": "fighting",
       "category": "status",
@@ -33694,7 +33694,7 @@
     },
     {
       "moveId": "bonerush",
-      "nameEs": "Bone Rush",
+      "nameEs": "Ataque Óseo",
       "nameEn": "Bone Rush",
       "type": "ground",
       "category": "physical",
@@ -33704,7 +33704,7 @@
     },
     {
       "moveId": "lockon",
-      "nameEs": "Lock-On",
+      "nameEs": "Fijar Blanco",
       "nameEn": "Lock-On",
       "type": "normal",
       "category": "status",
@@ -33714,7 +33714,7 @@
     },
     {
       "moveId": "outrage",
-      "nameEs": "Outrage",
+      "nameEs": "Enfado",
       "nameEn": "Outrage",
       "type": "dragon",
       "category": "physical",
@@ -33724,7 +33724,7 @@
     },
     {
       "moveId": "sandstorm",
-      "nameEs": "Sandstorm",
+      "nameEs": "Tormenta de Arena",
       "nameEn": "Sandstorm",
       "type": "rock",
       "category": "status",
@@ -33734,7 +33734,7 @@
     },
     {
       "moveId": "gigadrain",
-      "nameEs": "Giga Drain",
+      "nameEs": "Gigadrenado",
       "nameEn": "Giga Drain",
       "type": "grass",
       "category": "special",
@@ -33744,7 +33744,7 @@
     },
     {
       "moveId": "endure",
-      "nameEs": "Endure",
+      "nameEs": "Aguante",
       "nameEn": "Endure",
       "type": "normal",
       "category": "status",
@@ -33754,7 +33754,7 @@
     },
     {
       "moveId": "charm",
-      "nameEs": "Charm",
+      "nameEs": "Encanto",
       "nameEn": "Charm",
       "type": "fairy",
       "category": "status",
@@ -33764,7 +33764,7 @@
     },
     {
       "moveId": "swagger",
-      "nameEs": "Swagger",
+      "nameEs": "Fanfarronear",
       "nameEn": "Swagger",
       "type": "normal",
       "category": "status",
@@ -33774,7 +33774,7 @@
     },
     {
       "moveId": "milkdrink",
-      "nameEs": "Milk Drink",
+      "nameEs": "Batido",
       "nameEn": "Milk Drink",
       "type": "normal",
       "category": "status",
@@ -33784,7 +33784,7 @@
     },
     {
       "moveId": "steelwing",
-      "nameEs": "Steel Wing",
+      "nameEs": "Ala de Acero",
       "nameEn": "Steel Wing",
       "type": "steel",
       "category": "physical",
@@ -33794,7 +33794,7 @@
     },
     {
       "moveId": "meanlook",
-      "nameEs": "Mean Look",
+      "nameEs": "Mal de Ojo",
       "nameEn": "Mean Look",
       "type": "normal",
       "category": "status",
@@ -33804,7 +33804,7 @@
     },
     {
       "moveId": "attract",
-      "nameEs": "Attract",
+      "nameEs": "Atracción",
       "nameEn": "Attract",
       "type": "normal",
       "category": "status",
@@ -33814,7 +33814,7 @@
     },
     {
       "moveId": "sleeptalk",
-      "nameEs": "Sleep Talk",
+      "nameEs": "Sonámbulo",
       "nameEn": "Sleep Talk",
       "type": "normal",
       "category": "status",
@@ -33824,7 +33824,7 @@
     },
     {
       "moveId": "healbell",
-      "nameEs": "Heal Bell",
+      "nameEs": "Cascabel Cura",
       "nameEn": "Heal Bell",
       "type": "normal",
       "category": "status",
@@ -33834,7 +33834,7 @@
     },
     {
       "moveId": "safeguard",
-      "nameEs": "Safeguard",
+      "nameEs": "Velo Sagrado",
       "nameEn": "Safeguard",
       "type": "normal",
       "category": "status",
@@ -33844,7 +33844,7 @@
     },
     {
       "moveId": "painsplit",
-      "nameEs": "Pain Split",
+      "nameEs": "Divide Dolor",
       "nameEn": "Pain Split",
       "type": "normal",
       "category": "status",
@@ -33854,7 +33854,7 @@
     },
     {
       "moveId": "dynamicpunch",
-      "nameEs": "Dynamic Punch",
+      "nameEs": "Puño Dinámico",
       "nameEn": "Dynamic Punch",
       "type": "fighting",
       "category": "physical",
@@ -33864,7 +33864,7 @@
     },
     {
       "moveId": "megahorn",
-      "nameEs": "Megahorn",
+      "nameEs": "Megacuerno",
       "nameEn": "Megahorn",
       "type": "bug",
       "category": "physical",
@@ -33874,7 +33874,7 @@
     },
     {
       "moveId": "batonpass",
-      "nameEs": "Baton Pass",
+      "nameEs": "Relevo",
       "nameEn": "Baton Pass",
       "type": "normal",
       "category": "status",
@@ -33884,7 +33884,7 @@
     },
     {
       "moveId": "encore",
-      "nameEs": "Encore",
+      "nameEs": "Otra Vez",
       "nameEn": "Encore",
       "type": "normal",
       "category": "status",
@@ -33894,7 +33894,7 @@
     },
     {
       "moveId": "rapidspin",
-      "nameEs": "Rapid Spin",
+      "nameEs": "Giro Rápido",
       "nameEn": "Rapid Spin",
       "type": "normal",
       "category": "physical",
@@ -33904,7 +33904,7 @@
     },
     {
       "moveId": "sweetscent",
-      "nameEs": "Sweet Scent",
+      "nameEs": "Dulce Aroma",
       "nameEn": "Sweet Scent",
       "type": "normal",
       "category": "status",
@@ -33914,7 +33914,7 @@
     },
     {
       "moveId": "irontail",
-      "nameEs": "Iron Tail",
+      "nameEs": "Cola Férrea",
       "nameEn": "Iron Tail",
       "type": "steel",
       "category": "physical",
@@ -33924,7 +33924,7 @@
     },
     {
       "moveId": "morningsun",
-      "nameEs": "Morning Sun",
+      "nameEs": "Sol Matinal",
       "nameEn": "Morning Sun",
       "type": "normal",
       "category": "status",
@@ -33934,7 +33934,7 @@
     },
     {
       "moveId": "synthesis",
-      "nameEs": "Synthesis",
+      "nameEs": "Fotosíntesis",
       "nameEn": "Synthesis",
       "type": "grass",
       "category": "status",
@@ -33944,7 +33944,7 @@
     },
     {
       "moveId": "moonlight",
-      "nameEs": "Moonlight",
+      "nameEs": "Luz Lunar",
       "nameEn": "Moonlight",
       "type": "fairy",
       "category": "status",
@@ -33954,7 +33954,7 @@
     },
     {
       "moveId": "crosschop",
-      "nameEs": "Cross Chop",
+      "nameEs": "Tajo Cruzado",
       "nameEn": "Cross Chop",
       "type": "fighting",
       "category": "physical",
@@ -33964,7 +33964,7 @@
     },
     {
       "moveId": "raindance",
-      "nameEs": "Rain Dance",
+      "nameEs": "Danza Lluvia",
       "nameEn": "Rain Dance",
       "type": "water",
       "category": "status",
@@ -33974,7 +33974,7 @@
     },
     {
       "moveId": "sunnyday",
-      "nameEs": "Sunny Day",
+      "nameEs": "Día Soleado",
       "nameEn": "Sunny Day",
       "type": "fire",
       "category": "status",
@@ -33984,7 +33984,7 @@
     },
     {
       "moveId": "crunch",
-      "nameEs": "Crunch",
+      "nameEs": "Triturar",
       "nameEn": "Crunch",
       "type": "dark",
       "category": "physical",
@@ -33994,7 +33994,7 @@
     },
     {
       "moveId": "mirrorcoat",
-      "nameEs": "Mirror Coat",
+      "nameEs": "Manto Espejo",
       "nameEn": "Mirror Coat",
       "type": "psychic",
       "category": "special",
@@ -34004,7 +34004,7 @@
     },
     {
       "moveId": "psychup",
-      "nameEs": "Psych Up",
+      "nameEs": "Autosugestión",
       "nameEn": "Psych Up",
       "type": "normal",
       "category": "status",
@@ -34014,7 +34014,7 @@
     },
     {
       "moveId": "extremespeed",
-      "nameEs": "Extreme Speed",
+      "nameEs": "Velocidad Extrema",
       "nameEn": "Extreme Speed",
       "type": "normal",
       "category": "physical",
@@ -34024,7 +34024,7 @@
     },
     {
       "moveId": "ancientpower",
-      "nameEs": "Ancient Power",
+      "nameEs": "Poder Pasado",
       "nameEn": "Ancient Power",
       "type": "rock",
       "category": "special",
@@ -34034,7 +34034,7 @@
     },
     {
       "moveId": "shadowball",
-      "nameEs": "Shadow Ball",
+      "nameEs": "Bola Sombra",
       "nameEn": "Shadow Ball",
       "type": "ghost",
       "category": "special",
@@ -34044,7 +34044,7 @@
     },
     {
       "moveId": "futuresight",
-      "nameEs": "Future Sight",
+      "nameEs": "Premonición",
       "nameEn": "Future Sight",
       "type": "psychic",
       "category": "special",
@@ -34054,7 +34054,7 @@
     },
     {
       "moveId": "whirlpool",
-      "nameEs": "Whirlpool",
+      "nameEs": "Torbellino",
       "nameEn": "Whirlpool",
       "type": "water",
       "category": "special",
@@ -34064,7 +34064,7 @@
     },
     {
       "moveId": "beatup",
-      "nameEs": "Beat Up",
+      "nameEs": "Paliza",
       "nameEn": "Beat Up",
       "type": "dark",
       "category": "physical",
@@ -34074,7 +34074,7 @@
     },
     {
       "moveId": "fakeout",
-      "nameEs": "Fake Out",
+      "nameEs": "Sorpresa",
       "nameEn": "Fake Out",
       "type": "normal",
       "category": "physical",
@@ -34084,7 +34084,7 @@
     },
     {
       "moveId": "uproar",
-      "nameEs": "Uproar",
+      "nameEs": "Alboroto",
       "nameEn": "Uproar",
       "type": "normal",
       "category": "special",
@@ -34094,7 +34094,7 @@
     },
     {
       "moveId": "stockpile",
-      "nameEs": "Stockpile",
+      "nameEs": "Reserva",
       "nameEn": "Stockpile",
       "type": "normal",
       "category": "status",
@@ -34104,7 +34104,7 @@
     },
     {
       "moveId": "spitup",
-      "nameEs": "Spit Up",
+      "nameEs": "Escupir",
       "nameEn": "Spit Up",
       "type": "normal",
       "category": "special",
@@ -34114,7 +34114,7 @@
     },
     {
       "moveId": "swallow",
-      "nameEs": "Swallow",
+      "nameEs": "Tragar",
       "nameEn": "Swallow",
       "type": "normal",
       "category": "status",
@@ -34124,7 +34124,7 @@
     },
     {
       "moveId": "heatwave",
-      "nameEs": "Heat Wave",
+      "nameEs": "Onda Ígnea",
       "nameEn": "Heat Wave",
       "type": "fire",
       "category": "special",
@@ -34134,7 +34134,7 @@
     },
     {
       "moveId": "torment",
-      "nameEs": "Torment",
+      "nameEs": "Tormento",
       "nameEn": "Torment",
       "type": "dark",
       "category": "status",
@@ -34144,7 +34144,7 @@
     },
     {
       "moveId": "flatter",
-      "nameEs": "Flatter",
+      "nameEs": "Camelo",
       "nameEn": "Flatter",
       "type": "dark",
       "category": "status",
@@ -34154,7 +34154,7 @@
     },
     {
       "moveId": "willowisp",
-      "nameEs": "Will-O-Wisp",
+      "nameEs": "Fuego Fatuo",
       "nameEn": "Will-O-Wisp",
       "type": "fire",
       "category": "status",
@@ -34164,7 +34164,7 @@
     },
     {
       "moveId": "memento",
-      "nameEs": "Memento",
+      "nameEs": "Legado",
       "nameEn": "Memento",
       "type": "dark",
       "category": "status",
@@ -34174,7 +34174,7 @@
     },
     {
       "moveId": "facade",
-      "nameEs": "Facade",
+      "nameEs": "Fachada",
       "nameEn": "Facade",
       "type": "normal",
       "category": "physical",
@@ -34184,7 +34184,7 @@
     },
     {
       "moveId": "focuspunch",
-      "nameEs": "Focus Punch",
+      "nameEs": "Puño Certero",
       "nameEn": "Focus Punch",
       "type": "fighting",
       "category": "physical",
@@ -34194,7 +34194,7 @@
     },
     {
       "moveId": "followme",
-      "nameEs": "Follow Me",
+      "nameEs": "Señuelo",
       "nameEn": "Follow Me",
       "type": "normal",
       "category": "status",
@@ -34204,7 +34204,7 @@
     },
     {
       "moveId": "charge",
-      "nameEs": "Charge",
+      "nameEs": "Carga",
       "nameEn": "Charge",
       "type": "electric",
       "category": "status",
@@ -34214,7 +34214,7 @@
     },
     {
       "moveId": "taunt",
-      "nameEs": "Taunt",
+      "nameEs": "Mofa",
       "nameEn": "Taunt",
       "type": "dark",
       "category": "status",
@@ -34224,7 +34224,7 @@
     },
     {
       "moveId": "helpinghand",
-      "nameEs": "Helping Hand",
+      "nameEs": "Refuerzo",
       "nameEn": "Helping Hand",
       "type": "normal",
       "category": "status",
@@ -34234,7 +34234,7 @@
     },
     {
       "moveId": "trick",
-      "nameEs": "Trick",
+      "nameEs": "Truco",
       "nameEn": "Trick",
       "type": "psychic",
       "category": "status",
@@ -34244,7 +34244,7 @@
     },
     {
       "moveId": "roleplay",
-      "nameEs": "Role Play",
+      "nameEs": "Imitación",
       "nameEn": "Role Play",
       "type": "psychic",
       "category": "status",
@@ -34254,7 +34254,7 @@
     },
     {
       "moveId": "wish",
-      "nameEs": "Wish",
+      "nameEs": "Deseo",
       "nameEn": "Wish",
       "type": "normal",
       "category": "status",
@@ -34264,7 +34264,7 @@
     },
     {
       "moveId": "ingrain",
-      "nameEs": "Ingrain",
+      "nameEs": "Arraigo",
       "nameEn": "Ingrain",
       "type": "grass",
       "category": "status",
@@ -34274,7 +34274,7 @@
     },
     {
       "moveId": "superpower",
-      "nameEs": "Superpower",
+      "nameEs": "Fuerza Bruta",
       "nameEn": "Superpower",
       "type": "fighting",
       "category": "physical",
@@ -34284,7 +34284,7 @@
     },
     {
       "moveId": "recycle",
-      "nameEs": "Recycle",
+      "nameEs": "Reciclaje",
       "nameEn": "Recycle",
       "type": "normal",
       "category": "status",
@@ -34294,7 +34294,7 @@
     },
     {
       "moveId": "brickbreak",
-      "nameEs": "Brick Break",
+      "nameEs": "Demolición",
       "nameEn": "Brick Break",
       "type": "fighting",
       "category": "physical",
@@ -34304,7 +34304,7 @@
     },
     {
       "moveId": "yawn",
-      "nameEs": "Yawn",
+      "nameEs": "Bostezo",
       "nameEn": "Yawn",
       "type": "normal",
       "category": "status",
@@ -34314,7 +34314,7 @@
     },
     {
       "moveId": "knockoff",
-      "nameEs": "Knock Off",
+      "nameEs": "Desarme",
       "nameEn": "Knock Off",
       "type": "dark",
       "category": "physical",
@@ -34324,7 +34324,7 @@
     },
     {
       "moveId": "endeavor",
-      "nameEs": "Endeavor",
+      "nameEs": "Esfuerzo",
       "nameEn": "Endeavor",
       "type": "normal",
       "category": "physical",
@@ -34334,7 +34334,7 @@
     },
     {
       "moveId": "eruption",
-      "nameEs": "Eruption",
+      "nameEs": "Estallido",
       "nameEn": "Eruption",
       "type": "fire",
       "category": "special",
@@ -34344,7 +34344,7 @@
     },
     {
       "moveId": "skillswap",
-      "nameEs": "Skill Swap",
+      "nameEs": "Intercambio",
       "nameEn": "Skill Swap",
       "type": "psychic",
       "category": "status",
@@ -34354,7 +34354,7 @@
     },
     {
       "moveId": "imprison",
-      "nameEs": "Imprison",
+      "nameEs": "Sellar",
       "nameEn": "Imprison",
       "type": "psychic",
       "category": "status",
@@ -34364,7 +34364,7 @@
     },
     {
       "moveId": "dive",
-      "nameEs": "Dive",
+      "nameEs": "Buceo",
       "nameEn": "Dive",
       "type": "water",
       "category": "physical",
@@ -34374,7 +34374,7 @@
     },
     {
       "moveId": "featherdance",
-      "nameEs": "Feather Dance",
+      "nameEs": "Danza Pluma",
       "nameEn": "Feather Dance",
       "type": "flying",
       "category": "status",
@@ -34384,7 +34384,7 @@
     },
     {
       "moveId": "teeterdance",
-      "nameEs": "Teeter Dance",
+      "nameEs": "Danza Caos",
       "nameEn": "Teeter Dance",
       "type": "normal",
       "category": "status",
@@ -34394,7 +34394,7 @@
     },
     {
       "moveId": "blazekick",
-      "nameEs": "Blaze Kick",
+      "nameEs": "Patada Ígnea",
       "nameEn": "Blaze Kick",
       "type": "fire",
       "category": "physical",
@@ -34404,7 +34404,7 @@
     },
     {
       "moveId": "slackoff",
-      "nameEs": "Slack Off",
+      "nameEs": "Relajo",
       "nameEn": "Slack Off",
       "type": "normal",
       "category": "status",
@@ -34414,7 +34414,7 @@
     },
     {
       "moveId": "hypervoice",
-      "nameEs": "Hyper Voice",
+      "nameEs": "Vozarrón",
       "nameEn": "Hyper Voice",
       "type": "normal",
       "category": "special",
@@ -34424,7 +34424,7 @@
     },
     {
       "moveId": "poisonfang",
-      "nameEs": "Poison Fang",
+      "nameEs": "Colmillo Veneno",
       "nameEn": "Poison Fang",
       "type": "poison",
       "category": "physical",
@@ -34434,7 +34434,7 @@
     },
     {
       "moveId": "crushclaw",
-      "nameEs": "Crush Claw",
+      "nameEs": "Garra Brutal",
       "nameEn": "Crush Claw",
       "type": "normal",
       "category": "physical",
@@ -34444,7 +34444,7 @@
     },
     {
       "moveId": "blastburn",
-      "nameEs": "Blast Burn",
+      "nameEs": "Anillo Ígneo",
       "nameEn": "Blast Burn",
       "type": "fire",
       "category": "special",
@@ -34454,7 +34454,7 @@
     },
     {
       "moveId": "hydrocannon",
-      "nameEs": "Hydro Cannon",
+      "nameEs": "Hidrocañón",
       "nameEn": "Hydro Cannon",
       "type": "water",
       "category": "special",
@@ -34464,7 +34464,7 @@
     },
     {
       "moveId": "meteormash",
-      "nameEs": "Meteor Mash",
+      "nameEs": "Puño Meteoro",
       "nameEn": "Meteor Mash",
       "type": "steel",
       "category": "physical",
@@ -34474,7 +34474,7 @@
     },
     {
       "moveId": "weatherball",
-      "nameEs": "Weather Ball",
+      "nameEs": "Meteorobola",
       "nameEn": "Weather Ball",
       "type": "normal",
       "category": "special",
@@ -34484,7 +34484,7 @@
     },
     {
       "moveId": "faketears",
-      "nameEs": "Fake Tears",
+      "nameEs": "Llanto Falso",
       "nameEn": "Fake Tears",
       "type": "dark",
       "category": "status",
@@ -34494,7 +34494,7 @@
     },
     {
       "moveId": "aircutter",
-      "nameEs": "Air Cutter",
+      "nameEs": "Aire Afilado",
       "nameEn": "Air Cutter",
       "type": "flying",
       "category": "special",
@@ -34504,7 +34504,7 @@
     },
     {
       "moveId": "overheat",
-      "nameEs": "Overheat",
+      "nameEs": "Sofoco",
       "nameEn": "Overheat",
       "type": "fire",
       "category": "special",
@@ -34514,7 +34514,7 @@
     },
     {
       "moveId": "rocktomb",
-      "nameEs": "Rock Tomb",
+      "nameEs": "Tumba Rocas",
       "nameEn": "Rock Tomb",
       "type": "rock",
       "category": "physical",
@@ -34524,7 +34524,7 @@
     },
     {
       "moveId": "metalsound",
-      "nameEs": "Metal Sound",
+      "nameEs": "Eco Metálico",
       "nameEn": "Metal Sound",
       "type": "steel",
       "category": "status",
@@ -34534,7 +34534,7 @@
     },
     {
       "moveId": "tickle",
-      "nameEs": "Tickle",
+      "nameEs": "Cosquillas",
       "nameEn": "Tickle",
       "type": "normal",
       "category": "status",
@@ -34544,7 +34544,7 @@
     },
     {
       "moveId": "cosmicpower",
-      "nameEs": "Cosmic Power",
+      "nameEs": "Masa Cósmica",
       "nameEn": "Cosmic Power",
       "type": "psychic",
       "category": "status",
@@ -34554,7 +34554,7 @@
     },
     {
       "moveId": "waterspout",
-      "nameEs": "Water Spout",
+      "nameEs": "Salpicar",
       "nameEn": "Water Spout",
       "type": "water",
       "category": "special",
@@ -34564,7 +34564,7 @@
     },
     {
       "moveId": "shadowpunch",
-      "nameEs": "Shadow Punch",
+      "nameEs": "Puño Sombra",
       "nameEn": "Shadow Punch",
       "type": "ghost",
       "category": "physical",
@@ -34574,7 +34574,7 @@
     },
     {
       "moveId": "extrasensory",
-      "nameEs": "Extrasensory",
+      "nameEs": "Paranormal",
       "nameEn": "Extrasensory",
       "type": "psychic",
       "category": "special",
@@ -34584,7 +34584,7 @@
     },
     {
       "moveId": "sandtomb",
-      "nameEs": "Sand Tomb",
+      "nameEs": "Bucle Arena",
       "nameEn": "Sand Tomb",
       "type": "ground",
       "category": "physical",
@@ -34594,7 +34594,7 @@
     },
     {
       "moveId": "sheercold",
-      "nameEs": "Sheer Cold",
+      "nameEs": "Frío Polar",
       "nameEn": "Sheer Cold",
       "type": "ice",
       "category": "special",
@@ -34604,7 +34604,7 @@
     },
     {
       "moveId": "muddywater",
-      "nameEs": "Muddy Water",
+      "nameEs": "Agua Lodosa",
       "nameEn": "Muddy Water",
       "type": "water",
       "category": "special",
@@ -34614,7 +34614,7 @@
     },
     {
       "moveId": "bulletseed",
-      "nameEs": "Bullet Seed",
+      "nameEs": "Semilladora",
       "nameEn": "Bullet Seed",
       "type": "grass",
       "category": "physical",
@@ -34624,7 +34624,7 @@
     },
     {
       "moveId": "aerialace",
-      "nameEs": "Aerial Ace",
+      "nameEs": "Golpe Aéreo",
       "nameEn": "Aerial Ace",
       "type": "flying",
       "category": "physical",
@@ -34634,7 +34634,7 @@
     },
     {
       "moveId": "iciclespear",
-      "nameEs": "Icicle Spear",
+      "nameEs": "Carámbano",
       "nameEn": "Icicle Spear",
       "type": "ice",
       "category": "physical",
@@ -34644,7 +34644,7 @@
     },
     {
       "moveId": "irondefense",
-      "nameEs": "Iron Defense",
+      "nameEs": "Defensa Férrea",
       "nameEn": "Iron Defense",
       "type": "steel",
       "category": "status",
@@ -34654,7 +34654,7 @@
     },
     {
       "moveId": "block",
-      "nameEs": "Block",
+      "nameEs": "Bloqueo",
       "nameEn": "Block",
       "type": "normal",
       "category": "status",
@@ -34664,7 +34664,7 @@
     },
     {
       "moveId": "howl",
-      "nameEs": "Howl",
+      "nameEs": "Aullido",
       "nameEn": "Howl",
       "type": "normal",
       "category": "status",
@@ -34674,7 +34674,7 @@
     },
     {
       "moveId": "dragonclaw",
-      "nameEs": "Dragon Claw",
+      "nameEs": "Garra Dragón",
       "nameEn": "Dragon Claw",
       "type": "dragon",
       "category": "physical",
@@ -34684,7 +34684,7 @@
     },
     {
       "moveId": "frenzyplant",
-      "nameEs": "Frenzy Plant",
+      "nameEs": "Planta Feroz",
       "nameEn": "Frenzy Plant",
       "type": "grass",
       "category": "special",
@@ -34694,7 +34694,7 @@
     },
     {
       "moveId": "bulkup",
-      "nameEs": "Bulk Up",
+      "nameEs": "Corpulencia",
       "nameEn": "Bulk Up",
       "type": "fighting",
       "category": "status",
@@ -34704,7 +34704,7 @@
     },
     {
       "moveId": "bounce",
-      "nameEs": "Bounce",
+      "nameEs": "Bote",
       "nameEn": "Bounce",
       "type": "flying",
       "category": "physical",
@@ -34714,7 +34714,7 @@
     },
     {
       "moveId": "mudshot",
-      "nameEs": "Mud Shot",
+      "nameEs": "Disparo Lodo",
       "nameEn": "Mud Shot",
       "type": "ground",
       "category": "special",
@@ -34724,7 +34724,7 @@
     },
     {
       "moveId": "covet",
-      "nameEs": "Covet",
+      "nameEs": "Antojo",
       "nameEn": "Covet",
       "type": "normal",
       "category": "physical",
@@ -34734,7 +34734,7 @@
     },
     {
       "moveId": "volttackle",
-      "nameEs": "Volt Tackle",
+      "nameEs": "Placaje Eléctrico",
       "nameEn": "Volt Tackle",
       "type": "electric",
       "category": "physical",
@@ -34744,7 +34744,7 @@
     },
     {
       "moveId": "calmmind",
-      "nameEs": "Calm Mind",
+      "nameEs": "Paz Mental",
       "nameEn": "Calm Mind",
       "type": "psychic",
       "category": "status",
@@ -34754,7 +34754,7 @@
     },
     {
       "moveId": "leafblade",
-      "nameEs": "Leaf Blade",
+      "nameEs": "Hoja Aguda",
       "nameEn": "Leaf Blade",
       "type": "grass",
       "category": "physical",
@@ -34764,7 +34764,7 @@
     },
     {
       "moveId": "dragondance",
-      "nameEs": "Dragon Dance",
+      "nameEs": "Danza Dragón",
       "nameEn": "Dragon Dance",
       "type": "dragon",
       "category": "status",
@@ -34774,7 +34774,7 @@
     },
     {
       "moveId": "rockblast",
-      "nameEs": "Rock Blast",
+      "nameEs": "Pedrada",
       "nameEn": "Rock Blast",
       "type": "rock",
       "category": "physical",
@@ -34784,7 +34784,7 @@
     },
     {
       "moveId": "waterpulse",
-      "nameEs": "Water Pulse",
+      "nameEs": "Hidropulso",
       "nameEn": "Water Pulse",
       "type": "water",
       "category": "special",
@@ -34794,7 +34794,7 @@
     },
     {
       "moveId": "roost",
-      "nameEs": "Roost",
+      "nameEs": "Respiro",
       "nameEn": "Roost",
       "type": "flying",
       "category": "status",
@@ -34804,7 +34804,7 @@
     },
     {
       "moveId": "gravity",
-      "nameEs": "Gravity",
+      "nameEs": "Gravedad",
       "nameEn": "Gravity",
       "type": "psychic",
       "category": "status",
@@ -34814,7 +34814,7 @@
     },
     {
       "moveId": "hammerarm",
-      "nameEs": "Hammer Arm",
+      "nameEs": "Machada",
       "nameEn": "Hammer Arm",
       "type": "fighting",
       "category": "physical",
@@ -34824,7 +34824,7 @@
     },
     {
       "moveId": "gyroball",
-      "nameEs": "Gyro Ball",
+      "nameEs": "Giro Bola",
       "nameEn": "Gyro Ball",
       "type": "steel",
       "category": "physical",
@@ -34834,7 +34834,7 @@
     },
     {
       "moveId": "healingwish",
-      "nameEs": "Healing Wish",
+      "nameEs": "Deseo Cura",
       "nameEn": "Healing Wish",
       "type": "psychic",
       "category": "status",
@@ -34844,7 +34844,7 @@
     },
     {
       "moveId": "feint",
-      "nameEs": "Feint",
+      "nameEs": "Amago",
       "nameEn": "Feint",
       "type": "normal",
       "category": "physical",
@@ -34854,7 +34854,7 @@
     },
     {
       "moveId": "pluck",
-      "nameEs": "Pluck",
+      "nameEs": "Picoteo",
       "nameEn": "Pluck",
       "type": "flying",
       "category": "physical",
@@ -34864,7 +34864,7 @@
     },
     {
       "moveId": "tailwind",
-      "nameEs": "Tailwind",
+      "nameEs": "Viento Afín",
       "nameEn": "Tailwind",
       "type": "flying",
       "category": "status",
@@ -34874,7 +34874,7 @@
     },
     {
       "moveId": "acupressure",
-      "nameEs": "Acupressure",
+      "nameEs": "Acupresión",
       "nameEn": "Acupressure",
       "type": "normal",
       "category": "status",
@@ -34884,7 +34884,7 @@
     },
     {
       "moveId": "metalburst",
-      "nameEs": "Metal Burst",
+      "nameEs": "Represión Metal",
       "nameEn": "Metal Burst",
       "type": "steel",
       "category": "physical",
@@ -34894,7 +34894,7 @@
     },
     {
       "moveId": "uturn",
-      "nameEs": "U-turn",
+      "nameEs": "Ida y Vuelta",
       "nameEn": "U-turn",
       "type": "bug",
       "category": "physical",
@@ -34904,7 +34904,7 @@
     },
     {
       "moveId": "closecombat",
-      "nameEs": "Close Combat",
+      "nameEs": "A Bocajarro",
       "nameEn": "Close Combat",
       "type": "fighting",
       "category": "physical",
@@ -34914,7 +34914,7 @@
     },
     {
       "moveId": "payback",
-      "nameEs": "Payback",
+      "nameEs": "Vendetta",
       "nameEn": "Payback",
       "type": "dark",
       "category": "physical",
@@ -34924,7 +34924,7 @@
     },
     {
       "moveId": "assurance",
-      "nameEs": "Assurance",
+      "nameEs": "Buena Baza",
       "nameEn": "Assurance",
       "type": "dark",
       "category": "physical",
@@ -34934,7 +34934,7 @@
     },
     {
       "moveId": "fling",
-      "nameEs": "Fling",
+      "nameEs": "Lanzamiento",
       "nameEn": "Fling",
       "type": "dark",
       "category": "physical",
@@ -34944,7 +34944,7 @@
     },
     {
       "moveId": "powertrick",
-      "nameEs": "Power Trick",
+      "nameEs": "Truco Fuerza",
       "nameEn": "Power Trick",
       "type": "psychic",
       "category": "status",
@@ -34954,7 +34954,7 @@
     },
     {
       "moveId": "gastroacid",
-      "nameEs": "Gastro Acid",
+      "nameEs": "Bilis",
       "nameEn": "Gastro Acid",
       "type": "poison",
       "category": "status",
@@ -34964,7 +34964,7 @@
     },
     {
       "moveId": "copycat",
-      "nameEs": "Copycat",
+      "nameEs": "Copión",
       "nameEn": "Copycat",
       "type": "normal",
       "category": "status",
@@ -34974,7 +34974,7 @@
     },
     {
       "moveId": "powerswap",
-      "nameEs": "Power Swap",
+      "nameEs": "Cambiafuerza",
       "nameEn": "Power Swap",
       "type": "psychic",
       "category": "status",
@@ -34984,7 +34984,7 @@
     },
     {
       "moveId": "guardswap",
-      "nameEs": "Guard Swap",
+      "nameEs": "Cambiadefensa",
       "nameEn": "Guard Swap",
       "type": "psychic",
       "category": "status",
@@ -34994,7 +34994,7 @@
     },
     {
       "moveId": "lastresort",
-      "nameEs": "Last Resort",
+      "nameEs": "Última Baza",
       "nameEn": "Last Resort",
       "type": "normal",
       "category": "physical",
@@ -35004,7 +35004,7 @@
     },
     {
       "moveId": "worryseed",
-      "nameEs": "Worry Seed",
+      "nameEs": "Abatidoras",
       "nameEn": "Worry Seed",
       "type": "grass",
       "category": "status",
@@ -35014,7 +35014,7 @@
     },
     {
       "moveId": "suckerpunch",
-      "nameEs": "Sucker Punch",
+      "nameEs": "Golpe Bajo",
       "nameEn": "Sucker Punch",
       "type": "dark",
       "category": "physical",
@@ -35024,7 +35024,7 @@
     },
     {
       "moveId": "toxicspikes",
-      "nameEs": "Toxic Spikes",
+      "nameEs": "Púas Tóxicas",
       "nameEn": "Toxic Spikes",
       "type": "poison",
       "category": "status",
@@ -35034,7 +35034,7 @@
     },
     {
       "moveId": "aquaring",
-      "nameEs": "Aqua Ring",
+      "nameEs": "Acua Aro",
       "nameEn": "Aqua Ring",
       "type": "water",
       "category": "status",
@@ -35044,7 +35044,7 @@
     },
     {
       "moveId": "magnetrise",
-      "nameEs": "Magnet Rise",
+      "nameEs": "Levitón",
       "nameEn": "Magnet Rise",
       "type": "electric",
       "category": "status",
@@ -35054,7 +35054,7 @@
     },
     {
       "moveId": "flareblitz",
-      "nameEs": "Flare Blitz",
+      "nameEs": "Envite Ígneo",
       "nameEn": "Flare Blitz",
       "type": "fire",
       "category": "physical",
@@ -35064,7 +35064,7 @@
     },
     {
       "moveId": "aurasphere",
-      "nameEs": "Aura Sphere",
+      "nameEs": "Esfera Aural",
       "nameEn": "Aura Sphere",
       "type": "fighting",
       "category": "special",
@@ -35074,7 +35074,7 @@
     },
     {
       "moveId": "rockpolish",
-      "nameEs": "Rock Polish",
+      "nameEs": "Pulimento",
       "nameEn": "Rock Polish",
       "type": "rock",
       "category": "status",
@@ -35084,7 +35084,7 @@
     },
     {
       "moveId": "poisonjab",
-      "nameEs": "Poison Jab",
+      "nameEs": "Puya Nociva",
       "nameEn": "Poison Jab",
       "type": "poison",
       "category": "physical",
@@ -35094,7 +35094,7 @@
     },
     {
       "moveId": "darkpulse",
-      "nameEs": "Dark Pulse",
+      "nameEs": "Pulso Umbrío",
       "nameEn": "Dark Pulse",
       "type": "dark",
       "category": "special",
@@ -35104,7 +35104,7 @@
     },
     {
       "moveId": "nightslash",
-      "nameEs": "Night Slash",
+      "nameEs": "Tajo Umbrío",
       "nameEn": "Night Slash",
       "type": "dark",
       "category": "physical",
@@ -35114,7 +35114,7 @@
     },
     {
       "moveId": "aquatail",
-      "nameEs": "Aqua Tail",
+      "nameEs": "Acua Cola",
       "nameEn": "Aqua Tail",
       "type": "water",
       "category": "physical",
@@ -35124,7 +35124,7 @@
     },
     {
       "moveId": "seedbomb",
-      "nameEs": "Seed Bomb",
+      "nameEs": "Bomba Germen",
       "nameEn": "Seed Bomb",
       "type": "grass",
       "category": "physical",
@@ -35134,7 +35134,7 @@
     },
     {
       "moveId": "airslash",
-      "nameEs": "Air Slash",
+      "nameEs": "Tajo Aéreo",
       "nameEn": "Air Slash",
       "type": "flying",
       "category": "special",
@@ -35144,7 +35144,7 @@
     },
     {
       "moveId": "xscissor",
-      "nameEs": "X-Scissor",
+      "nameEs": "Tijera X",
       "nameEn": "X-Scissor",
       "type": "bug",
       "category": "physical",
@@ -35154,7 +35154,7 @@
     },
     {
       "moveId": "bugbuzz",
-      "nameEs": "Bug Buzz",
+      "nameEs": "Zumbido",
       "nameEn": "Bug Buzz",
       "type": "bug",
       "category": "special",
@@ -35164,7 +35164,7 @@
     },
     {
       "moveId": "dragonpulse",
-      "nameEs": "Dragon Pulse",
+      "nameEs": "Pulso Dragón",
       "nameEn": "Dragon Pulse",
       "type": "dragon",
       "category": "special",
@@ -35174,7 +35174,7 @@
     },
     {
       "moveId": "dragonrush",
-      "nameEs": "Dragon Rush",
+      "nameEs": "Carga Dragón",
       "nameEn": "Dragon Rush",
       "type": "dragon",
       "category": "physical",
@@ -35184,7 +35184,7 @@
     },
     {
       "moveId": "powergem",
-      "nameEs": "Power Gem",
+      "nameEs": "Joya de Luz",
       "nameEn": "Power Gem",
       "type": "rock",
       "category": "special",
@@ -35194,7 +35194,7 @@
     },
     {
       "moveId": "drainpunch",
-      "nameEs": "Drain Punch",
+      "nameEs": "Puño Drenaje",
       "nameEn": "Drain Punch",
       "type": "fighting",
       "category": "physical",
@@ -35204,7 +35204,7 @@
     },
     {
       "moveId": "vacuumwave",
-      "nameEs": "Vacuum Wave",
+      "nameEs": "Onda Vacío",
       "nameEn": "Vacuum Wave",
       "type": "fighting",
       "category": "special",
@@ -35214,7 +35214,7 @@
     },
     {
       "moveId": "focusblast",
-      "nameEs": "Focus Blast",
+      "nameEs": "Onda Certera",
       "nameEn": "Focus Blast",
       "type": "fighting",
       "category": "special",
@@ -35224,7 +35224,7 @@
     },
     {
       "moveId": "energyball",
-      "nameEs": "Energy Ball",
+      "nameEs": "Energibola",
       "nameEn": "Energy Ball",
       "type": "grass",
       "category": "special",
@@ -35234,7 +35234,7 @@
     },
     {
       "moveId": "bravebird",
-      "nameEs": "Brave Bird",
+      "nameEs": "Pájaro Osado",
       "nameEn": "Brave Bird",
       "type": "flying",
       "category": "physical",
@@ -35244,7 +35244,7 @@
     },
     {
       "moveId": "earthpower",
-      "nameEs": "Earth Power",
+      "nameEs": "Tierra Viva",
       "nameEn": "Earth Power",
       "type": "ground",
       "category": "special",
@@ -35254,7 +35254,7 @@
     },
     {
       "moveId": "switcheroo",
-      "nameEs": "Switcheroo",
+      "nameEs": "Trapicheo",
       "nameEn": "Switcheroo",
       "type": "dark",
       "category": "status",
@@ -35264,7 +35264,7 @@
     },
     {
       "moveId": "gigaimpact",
-      "nameEs": "Giga Impact",
+      "nameEs": "Gigaimpacto",
       "nameEn": "Giga Impact",
       "type": "normal",
       "category": "physical",
@@ -35274,7 +35274,7 @@
     },
     {
       "moveId": "nastyplot",
-      "nameEs": "Nasty Plot",
+      "nameEs": "Maquinación",
       "nameEn": "Nasty Plot",
       "type": "dark",
       "category": "status",
@@ -35284,7 +35284,7 @@
     },
     {
       "moveId": "bulletpunch",
-      "nameEs": "Bullet Punch",
+      "nameEs": "Puño Bala",
       "nameEn": "Bullet Punch",
       "type": "steel",
       "category": "physical",
@@ -35294,7 +35294,7 @@
     },
     {
       "moveId": "avalanche",
-      "nameEs": "Avalanche",
+      "nameEs": "Alud",
       "nameEn": "Avalanche",
       "type": "ice",
       "category": "physical",
@@ -35304,7 +35304,7 @@
     },
     {
       "moveId": "iceshard",
-      "nameEs": "Ice Shard",
+      "nameEs": "Esquirla Helada",
       "nameEn": "Ice Shard",
       "type": "ice",
       "category": "physical",
@@ -35314,7 +35314,7 @@
     },
     {
       "moveId": "shadowclaw",
-      "nameEs": "Shadow Claw",
+      "nameEs": "Garra Umbría",
       "nameEn": "Shadow Claw",
       "type": "ghost",
       "category": "physical",
@@ -35324,7 +35324,7 @@
     },
     {
       "moveId": "thunderfang",
-      "nameEs": "Thunder Fang",
+      "nameEs": "Colmillo Rayo",
       "nameEn": "Thunder Fang",
       "type": "electric",
       "category": "physical",
@@ -35334,7 +35334,7 @@
     },
     {
       "moveId": "icefang",
-      "nameEs": "Ice Fang",
+      "nameEs": "Colmillo Hielo",
       "nameEn": "Ice Fang",
       "type": "ice",
       "category": "physical",
@@ -35344,7 +35344,7 @@
     },
     {
       "moveId": "firefang",
-      "nameEs": "Fire Fang",
+      "nameEs": "Colmillo Ígneo",
       "nameEn": "Fire Fang",
       "type": "fire",
       "category": "physical",
@@ -35354,7 +35354,7 @@
     },
     {
       "moveId": "shadowsneak",
-      "nameEs": "Shadow Sneak",
+      "nameEs": "Sombra Vil",
       "nameEn": "Shadow Sneak",
       "type": "ghost",
       "category": "physical",
@@ -35364,7 +35364,7 @@
     },
     {
       "moveId": "psychocut",
-      "nameEs": "Psycho Cut",
+      "nameEs": "Psicocorte",
       "nameEn": "Psycho Cut",
       "type": "psychic",
       "category": "physical",
@@ -35374,7 +35374,7 @@
     },
     {
       "moveId": "zenheadbutt",
-      "nameEs": "Zen Headbutt",
+      "nameEs": "Cabezazo Zen",
       "nameEn": "Zen Headbutt",
       "type": "psychic",
       "category": "physical",
@@ -35384,7 +35384,7 @@
     },
     {
       "moveId": "flashcannon",
-      "nameEs": "Flash Cannon",
+      "nameEs": "Cañón Resplandor",
       "nameEn": "Flash Cannon",
       "type": "steel",
       "category": "special",
@@ -35394,7 +35394,7 @@
     },
     {
       "moveId": "defog",
-      "nameEs": "Defog",
+      "nameEs": "Despejar",
       "nameEn": "Defog",
       "type": "flying",
       "category": "status",
@@ -35404,7 +35404,7 @@
     },
     {
       "moveId": "trickroom",
-      "nameEs": "Trick Room",
+      "nameEs": "Espacio Raro",
       "nameEn": "Trick Room",
       "type": "psychic",
       "category": "status",
@@ -35414,7 +35414,7 @@
     },
     {
       "moveId": "dracometeor",
-      "nameEs": "Draco Meteor",
+      "nameEs": "Cometa Draco",
       "nameEn": "Draco Meteor",
       "type": "dragon",
       "category": "special",
@@ -35424,7 +35424,7 @@
     },
     {
       "moveId": "discharge",
-      "nameEs": "Discharge",
+      "nameEs": "Chispazo",
       "nameEn": "Discharge",
       "type": "electric",
       "category": "special",
@@ -35434,7 +35434,7 @@
     },
     {
       "moveId": "lavaplume",
-      "nameEs": "Lava Plume",
+      "nameEs": "Humareda",
       "nameEn": "Lava Plume",
       "type": "fire",
       "category": "special",
@@ -35444,7 +35444,7 @@
     },
     {
       "moveId": "leafstorm",
-      "nameEs": "Leaf Storm",
+      "nameEs": "Lluevehojas",
       "nameEn": "Leaf Storm",
       "type": "grass",
       "category": "special",
@@ -35454,7 +35454,7 @@
     },
     {
       "moveId": "powerwhip",
-      "nameEs": "Power Whip",
+      "nameEs": "Latigazo",
       "nameEn": "Power Whip",
       "type": "grass",
       "category": "physical",
@@ -35464,7 +35464,7 @@
     },
     {
       "moveId": "rockwrecker",
-      "nameEs": "Rock Wrecker",
+      "nameEs": "Romperrocas",
       "nameEn": "Rock Wrecker",
       "type": "rock",
       "category": "physical",
@@ -35474,7 +35474,7 @@
     },
     {
       "moveId": "crosspoison",
-      "nameEs": "Cross Poison",
+      "nameEs": "Veneno X",
       "nameEn": "Cross Poison",
       "type": "poison",
       "category": "physical",
@@ -35484,7 +35484,7 @@
     },
     {
       "moveId": "gunkshot",
-      "nameEs": "Gunk Shot",
+      "nameEs": "Lanzamugre",
       "nameEn": "Gunk Shot",
       "type": "poison",
       "category": "physical",
@@ -35494,7 +35494,7 @@
     },
     {
       "moveId": "ironhead",
-      "nameEs": "Iron Head",
+      "nameEs": "Cabeza de Hierro",
       "nameEn": "Iron Head",
       "type": "steel",
       "category": "physical",
@@ -35504,7 +35504,7 @@
     },
     {
       "moveId": "stoneedge",
-      "nameEs": "Stone Edge",
+      "nameEs": "Roca Afilada",
       "nameEn": "Stone Edge",
       "type": "rock",
       "category": "physical",
@@ -35514,7 +35514,7 @@
     },
     {
       "moveId": "stealthrock",
-      "nameEs": "Stealth Rock",
+      "nameEs": "Trampa Rocas",
       "nameEn": "Stealth Rock",
       "type": "rock",
       "category": "status",
@@ -35524,7 +35524,7 @@
     },
     {
       "moveId": "grassknot",
-      "nameEs": "Grass Knot",
+      "nameEs": "Hierba Lazo",
       "nameEn": "Grass Knot",
       "type": "grass",
       "category": "special",
@@ -35534,7 +35534,7 @@
     },
     {
       "moveId": "bugbite",
-      "nameEs": "Bug Bite",
+      "nameEs": "Picadura",
       "nameEn": "Bug Bite",
       "type": "bug",
       "category": "physical",
@@ -35544,7 +35544,7 @@
     },
     {
       "moveId": "chargebeam",
-      "nameEs": "Charge Beam",
+      "nameEs": "Rayo Carga",
       "nameEn": "Charge Beam",
       "type": "electric",
       "category": "special",
@@ -35554,7 +35554,7 @@
     },
     {
       "moveId": "woodhammer",
-      "nameEs": "Wood Hammer",
+      "nameEs": "Mazazo",
       "nameEn": "Wood Hammer",
       "type": "grass",
       "category": "physical",
@@ -35564,7 +35564,7 @@
     },
     {
       "moveId": "aquajet",
-      "nameEs": "Aqua Jet",
+      "nameEs": "Acua Jet",
       "nameEn": "Aqua Jet",
       "type": "water",
       "category": "physical",
@@ -35574,7 +35574,7 @@
     },
     {
       "moveId": "headsmash",
-      "nameEs": "Head Smash",
+      "nameEs": "Testarazo",
       "nameEn": "Head Smash",
       "type": "rock",
       "category": "physical",
@@ -35584,7 +35584,7 @@
     },
     {
       "moveId": "doublehit",
-      "nameEs": "Double Hit",
+      "nameEs": "Doble Golpe",
       "nameEn": "Double Hit",
       "type": "normal",
       "category": "physical",
@@ -35594,7 +35594,7 @@
     },
     {
       "moveId": "wideguard",
-      "nameEs": "Wide Guard",
+      "nameEs": "Vasta Guardia",
       "nameEn": "Wide Guard",
       "type": "rock",
       "category": "status",
@@ -35604,7 +35604,7 @@
     },
     {
       "moveId": "guardsplit",
-      "nameEs": "Guard Split",
+      "nameEs": "Isoguardia",
       "nameEn": "Guard Split",
       "type": "psychic",
       "category": "status",
@@ -35614,7 +35614,7 @@
     },
     {
       "moveId": "powersplit",
-      "nameEs": "Power Split",
+      "nameEs": "Isofuerza",
       "nameEn": "Power Split",
       "type": "psychic",
       "category": "status",
@@ -35624,7 +35624,7 @@
     },
     {
       "moveId": "wonderroom",
-      "nameEs": "Wonder Room",
+      "nameEs": "Zona Extraña",
       "nameEn": "Wonder Room",
       "type": "psychic",
       "category": "status",
@@ -35634,7 +35634,7 @@
     },
     {
       "moveId": "psyshock",
-      "nameEs": "Psyshock",
+      "nameEs": "Psicocarga",
       "nameEn": "Psyshock",
       "type": "psychic",
       "category": "special",
@@ -35644,7 +35644,7 @@
     },
     {
       "moveId": "venoshock",
-      "nameEs": "Venoshock",
+      "nameEs": "Carga Tóxica",
       "nameEn": "Venoshock",
       "type": "poison",
       "category": "special",
@@ -35654,7 +35654,7 @@
     },
     {
       "moveId": "ragepowder",
-      "nameEs": "Rage Powder",
+      "nameEs": "Polvo Ira",
       "nameEn": "Rage Powder",
       "type": "bug",
       "category": "status",
@@ -35664,7 +35664,7 @@
     },
     {
       "moveId": "magicroom",
-      "nameEs": "Magic Room",
+      "nameEs": "Zona Mágica",
       "nameEn": "Magic Room",
       "type": "psychic",
       "category": "status",
@@ -35674,7 +35674,7 @@
     },
     {
       "moveId": "smackdown",
-      "nameEs": "Smack Down",
+      "nameEs": "Antiaéreo",
       "nameEn": "Smack Down",
       "type": "rock",
       "category": "physical",
@@ -35684,7 +35684,7 @@
     },
     {
       "moveId": "stormthrow",
-      "nameEs": "Storm Throw",
+      "nameEs": "Llave Corsé",
       "nameEn": "Storm Throw",
       "type": "fighting",
       "category": "physical",
@@ -35694,7 +35694,7 @@
     },
     {
       "moveId": "sludgewave",
-      "nameEs": "Sludge Wave",
+      "nameEs": "Onda Tóxica",
       "nameEn": "Sludge Wave",
       "type": "poison",
       "category": "special",
@@ -35704,7 +35704,7 @@
     },
     {
       "moveId": "quiverdance",
-      "nameEs": "Quiver Dance",
+      "nameEs": "Danza Aleteo",
       "nameEn": "Quiver Dance",
       "type": "bug",
       "category": "status",
@@ -35714,7 +35714,7 @@
     },
     {
       "moveId": "heavyslam",
-      "nameEs": "Heavy Slam",
+      "nameEs": "Cuerpo Pesado",
       "nameEn": "Heavy Slam",
       "type": "steel",
       "category": "physical",
@@ -35724,7 +35724,7 @@
     },
     {
       "moveId": "electroball",
-      "nameEs": "Electro Ball",
+      "nameEs": "Bola Voltio",
       "nameEn": "Electro Ball",
       "type": "electric",
       "category": "special",
@@ -35734,7 +35734,7 @@
     },
     {
       "moveId": "soak",
-      "nameEs": "Soak",
+      "nameEs": "Empapar",
       "nameEn": "Soak",
       "type": "water",
       "category": "status",
@@ -35744,7 +35744,7 @@
     },
     {
       "moveId": "flamecharge",
-      "nameEs": "Flame Charge",
+      "nameEs": "Nitrocarga",
       "nameEn": "Flame Charge",
       "type": "fire",
       "category": "physical",
@@ -35754,7 +35754,7 @@
     },
     {
       "moveId": "coil",
-      "nameEs": "Coil",
+      "nameEs": "Enrosque",
       "nameEn": "Coil",
       "type": "poison",
       "category": "status",
@@ -35764,7 +35764,7 @@
     },
     {
       "moveId": "lowsweep",
-      "nameEs": "Low Sweep",
+      "nameEs": "Puntapié",
       "nameEn": "Low Sweep",
       "type": "fighting",
       "category": "physical",
@@ -35774,7 +35774,7 @@
     },
     {
       "moveId": "acidspray",
-      "nameEs": "Acid Spray",
+      "nameEs": "Bomba Ácida",
       "nameEn": "Acid Spray",
       "type": "poison",
       "category": "special",
@@ -35784,7 +35784,7 @@
     },
     {
       "moveId": "foulplay",
-      "nameEs": "Foul Play",
+      "nameEs": "Juego Sucio",
       "nameEn": "Foul Play",
       "type": "dark",
       "category": "physical",
@@ -35794,7 +35794,7 @@
     },
     {
       "moveId": "simplebeam",
-      "nameEs": "Simple Beam",
+      "nameEs": "Onda Simple",
       "nameEn": "Simple Beam",
       "type": "normal",
       "category": "status",
@@ -35804,7 +35804,7 @@
     },
     {
       "moveId": "entrainment",
-      "nameEs": "Entrainment",
+      "nameEs": "Danza Amiga",
       "nameEn": "Entrainment",
       "type": "normal",
       "category": "status",
@@ -35814,7 +35814,7 @@
     },
     {
       "moveId": "afteryou",
-      "nameEs": "After You",
+      "nameEs": "Cede Paso",
       "nameEn": "After You",
       "type": "normal",
       "category": "status",
@@ -35824,7 +35824,7 @@
     },
     {
       "moveId": "round",
-      "nameEs": "Round",
+      "nameEs": "Canon",
       "nameEn": "Round",
       "type": "normal",
       "category": "special",
@@ -35834,7 +35834,7 @@
     },
     {
       "moveId": "clearsmog",
-      "nameEs": "Clear Smog",
+      "nameEs": "Niebla Clara",
       "nameEn": "Clear Smog",
       "type": "poison",
       "category": "special",
@@ -35844,7 +35844,7 @@
     },
     {
       "moveId": "storedpower",
-      "nameEs": "Stored Power",
+      "nameEs": "Poder Reserva",
       "nameEn": "Stored Power",
       "type": "psychic",
       "category": "special",
@@ -35854,7 +35854,7 @@
     },
     {
       "moveId": "quickguard",
-      "nameEs": "Quick Guard",
+      "nameEs": "Anticipo",
       "nameEn": "Quick Guard",
       "type": "fighting",
       "category": "status",
@@ -35864,7 +35864,7 @@
     },
     {
       "moveId": "allyswitch",
-      "nameEs": "Ally Switch",
+      "nameEs": "Cambio de Banda",
       "nameEn": "Ally Switch",
       "type": "psychic",
       "category": "status",
@@ -35874,7 +35874,7 @@
     },
     {
       "moveId": "scald",
-      "nameEs": "Scald",
+      "nameEs": "Escaldar",
       "nameEn": "Scald",
       "type": "water",
       "category": "special",
@@ -35884,7 +35884,7 @@
     },
     {
       "moveId": "shellsmash",
-      "nameEs": "Shell Smash",
+      "nameEs": "Rompecoraza",
       "nameEn": "Shell Smash",
       "type": "normal",
       "category": "status",
@@ -35894,7 +35894,7 @@
     },
     {
       "moveId": "healpulse",
-      "nameEs": "Heal Pulse",
+      "nameEs": "Pulso Cura",
       "nameEn": "Heal Pulse",
       "type": "psychic",
       "category": "status",
@@ -35904,7 +35904,7 @@
     },
     {
       "moveId": "hex",
-      "nameEs": "Hex",
+      "nameEs": "Infortunio",
       "nameEn": "Hex",
       "type": "ghost",
       "category": "special",
@@ -35914,7 +35914,7 @@
     },
     {
       "moveId": "shiftgear",
-      "nameEs": "Shift Gear",
+      "nameEs": "Cambio de Marcha",
       "nameEn": "Shift Gear",
       "type": "steel",
       "category": "status",
@@ -35924,7 +35924,7 @@
     },
     {
       "moveId": "circlethrow",
-      "nameEs": "Circle Throw",
+      "nameEs": "Llave Giro",
       "nameEn": "Circle Throw",
       "type": "fighting",
       "category": "physical",
@@ -35934,7 +35934,7 @@
     },
     {
       "moveId": "quash",
-      "nameEs": "Quash",
+      "nameEs": "Último Lugar",
       "nameEn": "Quash",
       "type": "dark",
       "category": "status",
@@ -35944,7 +35944,7 @@
     },
     {
       "moveId": "acrobatics",
-      "nameEs": "Acrobatics",
+      "nameEs": "Acróbata",
       "nameEn": "Acrobatics",
       "type": "flying",
       "category": "physical",
@@ -35954,7 +35954,7 @@
     },
     {
       "moveId": "reflecttype",
-      "nameEs": "Reflect Type",
+      "nameEs": "Clonatipo",
       "nameEn": "Reflect Type",
       "type": "normal",
       "category": "status",
@@ -35964,7 +35964,7 @@
     },
     {
       "moveId": "finalgambit",
-      "nameEs": "Final Gambit",
+      "nameEs": "Sacrificio",
       "nameEn": "Final Gambit",
       "type": "fighting",
       "category": "special",
@@ -35974,7 +35974,7 @@
     },
     {
       "moveId": "inferno",
-      "nameEs": "Inferno",
+      "nameEs": "Infierno",
       "nameEn": "Inferno",
       "type": "fire",
       "category": "special",
@@ -35984,7 +35984,7 @@
     },
     {
       "moveId": "voltswitch",
-      "nameEs": "Volt Switch",
+      "nameEs": "Voltiocambio",
       "nameEn": "Volt Switch",
       "type": "electric",
       "category": "special",
@@ -35994,7 +35994,7 @@
     },
     {
       "moveId": "strugglebug",
-      "nameEs": "Struggle Bug",
+      "nameEs": "Estoicismo",
       "nameEn": "Struggle Bug",
       "type": "bug",
       "category": "special",
@@ -36004,7 +36004,7 @@
     },
     {
       "moveId": "bulldoze",
-      "nameEs": "Bulldoze",
+      "nameEs": "Terratemblor",
       "nameEn": "Bulldoze",
       "type": "ground",
       "category": "physical",
@@ -36014,7 +36014,7 @@
     },
     {
       "moveId": "frostbreath",
-      "nameEs": "Frost Breath",
+      "nameEs": "Vaho Gélido",
       "nameEn": "Frost Breath",
       "type": "ice",
       "category": "special",
@@ -36024,7 +36024,7 @@
     },
     {
       "moveId": "dragontail",
-      "nameEs": "Dragon Tail",
+      "nameEs": "Cola Dragón",
       "nameEn": "Dragon Tail",
       "type": "dragon",
       "category": "physical",
@@ -36034,7 +36034,7 @@
     },
     {
       "moveId": "electroweb",
-      "nameEs": "Electroweb",
+      "nameEs": "Electrotela",
       "nameEn": "Electroweb",
       "type": "electric",
       "category": "special",
@@ -36044,7 +36044,7 @@
     },
     {
       "moveId": "wildcharge",
-      "nameEs": "Wild Charge",
+      "nameEs": "Voltio Cruel",
       "nameEn": "Wild Charge",
       "type": "electric",
       "category": "physical",
@@ -36054,7 +36054,7 @@
     },
     {
       "moveId": "drillrun",
-      "nameEs": "Drill Run",
+      "nameEs": "Taladradora",
       "nameEn": "Drill Run",
       "type": "ground",
       "category": "physical",
@@ -36064,7 +36064,7 @@
     },
     {
       "moveId": "hornleech",
-      "nameEs": "Horn Leech",
+      "nameEs": "Asta Drenaje",
       "nameEn": "Horn Leech",
       "type": "grass",
       "category": "physical",
@@ -36074,7 +36074,7 @@
     },
     {
       "moveId": "sacredsword",
-      "nameEs": "Sacred Sword",
+      "nameEs": "Espada Santa",
       "nameEn": "Sacred Sword",
       "type": "fighting",
       "category": "physical",
@@ -36084,7 +36084,7 @@
     },
     {
       "moveId": "razorshell",
-      "nameEs": "Razor Shell",
+      "nameEs": "Concha Filo",
       "nameEn": "Razor Shell",
       "type": "water",
       "category": "physical",
@@ -36094,7 +36094,7 @@
     },
     {
       "moveId": "heatcrash",
-      "nameEs": "Heat Crash",
+      "nameEs": "Golpe Calor",
       "nameEn": "Heat Crash",
       "type": "fire",
       "category": "physical",
@@ -36104,7 +36104,7 @@
     },
     {
       "moveId": "cottonguard",
-      "nameEs": "Cotton Guard",
+      "nameEs": "Rizo Algodón",
       "nameEn": "Cotton Guard",
       "type": "grass",
       "category": "status",
@@ -36114,7 +36114,7 @@
     },
     {
       "moveId": "nightdaze",
-      "nameEs": "Night Daze",
+      "nameEs": "Pulso Noche",
       "nameEn": "Night Daze",
       "type": "dark",
       "category": "special",
@@ -36124,7 +36124,7 @@
     },
     {
       "moveId": "tailslap",
-      "nameEs": "Tail Slap",
+      "nameEs": "Plumerazo",
       "nameEn": "Tail Slap",
       "type": "normal",
       "category": "physical",
@@ -36134,7 +36134,7 @@
     },
     {
       "moveId": "hurricane",
-      "nameEs": "Hurricane",
+      "nameEs": "Vendaval",
       "nameEn": "Hurricane",
       "type": "flying",
       "category": "special",
@@ -36144,7 +36144,7 @@
     },
     {
       "moveId": "fierydance",
-      "nameEs": "Fiery Dance",
+      "nameEs": "Danza Llama",
       "nameEn": "Fiery Dance",
       "type": "fire",
       "category": "special",
@@ -36154,7 +36154,7 @@
     },
     {
       "moveId": "snarl",
-      "nameEs": "Snarl",
+      "nameEs": "Alarido",
       "nameEn": "Snarl",
       "type": "dark",
       "category": "special",
@@ -36164,7 +36164,7 @@
     },
     {
       "moveId": "iciclecrash",
-      "nameEs": "Icicle Crash",
+      "nameEs": "Chuzos",
       "nameEn": "Icicle Crash",
       "type": "ice",
       "category": "physical",
@@ -36174,7 +36174,7 @@
     },
     {
       "moveId": "flyingpress",
-      "nameEs": "Flying Press",
+      "nameEs": "Plancha Voladora",
       "nameEn": "Flying Press",
       "type": "fighting",
       "category": "physical",
@@ -36184,7 +36184,7 @@
     },
     {
       "moveId": "belch",
-      "nameEs": "Belch",
+      "nameEs": "Eructo",
       "nameEn": "Belch",
       "type": "poison",
       "category": "special",
@@ -36194,7 +36194,7 @@
     },
     {
       "moveId": "stickyweb",
-      "nameEs": "Sticky Web",
+      "nameEs": "Red Viscosa",
       "nameEn": "Sticky Web",
       "type": "bug",
       "category": "status",
@@ -36204,7 +36204,7 @@
     },
     {
       "moveId": "fellstinger",
-      "nameEs": "Fell Stinger",
+      "nameEs": "Aguijón Letal",
       "nameEn": "Fell Stinger",
       "type": "bug",
       "category": "physical",
@@ -36214,7 +36214,7 @@
     },
     {
       "moveId": "phantomforce",
-      "nameEs": "Phantom Force",
+      "nameEs": "Golpe Fantasma",
       "nameEn": "Phantom Force",
       "type": "ghost",
       "category": "physical",
@@ -36224,7 +36224,7 @@
     },
     {
       "moveId": "trickortreat",
-      "nameEs": "Trick-or-Treat",
+      "nameEs": "Halloween",
       "nameEn": "Trick-or-Treat",
       "type": "ghost",
       "category": "status",
@@ -36234,7 +36234,7 @@
     },
     {
       "moveId": "nobleroar",
-      "nameEs": "Noble Roar",
+      "nameEs": "Rugido de Guerra",
       "nameEn": "Noble Roar",
       "type": "normal",
       "category": "status",
@@ -36244,7 +36244,7 @@
     },
     {
       "moveId": "paraboliccharge",
-      "nameEs": "Parabolic Charge",
+      "nameEs": "Carga Parábola",
       "nameEn": "Parabolic Charge",
       "type": "electric",
       "category": "special",
@@ -36254,7 +36254,7 @@
     },
     {
       "moveId": "forestscurse",
-      "nameEs": "Forest's Curse",
+      "nameEs": "Condena Silvana",
       "nameEn": "Forest's Curse",
       "type": "grass",
       "category": "status",
@@ -36264,7 +36264,7 @@
     },
     {
       "moveId": "petalblizzard",
-      "nameEs": "Petal Blizzard",
+      "nameEs": "Tormenta Floral",
       "nameEn": "Petal Blizzard",
       "type": "grass",
       "category": "physical",
@@ -36274,7 +36274,7 @@
     },
     {
       "moveId": "freezedry",
-      "nameEs": "Freeze-Dry",
+      "nameEs": "Liofilización",
       "nameEn": "Freeze-Dry",
       "type": "ice",
       "category": "special",
@@ -36284,7 +36284,7 @@
     },
     {
       "moveId": "partingshot",
-      "nameEs": "Parting Shot",
+      "nameEs": "Última Palabra",
       "nameEn": "Parting Shot",
       "type": "dark",
       "category": "status",
@@ -36294,7 +36294,7 @@
     },
     {
       "moveId": "topsyturvy",
-      "nameEs": "Topsy-Turvy",
+      "nameEs": "Reversión",
       "nameEn": "Topsy-Turvy",
       "type": "dark",
       "category": "status",
@@ -36304,7 +36304,7 @@
     },
     {
       "moveId": "drainingkiss",
-      "nameEs": "Draining Kiss",
+      "nameEs": "Beso Drenaje",
       "nameEn": "Draining Kiss",
       "type": "fairy",
       "category": "special",
@@ -36314,7 +36314,7 @@
     },
     {
       "moveId": "grassyterrain",
-      "nameEs": "Grassy Terrain",
+      "nameEs": "Campo de Hierba",
       "nameEn": "Grassy Terrain",
       "type": "grass",
       "category": "status",
@@ -36324,7 +36324,7 @@
     },
     {
       "moveId": "mistyterrain",
-      "nameEs": "Misty Terrain",
+      "nameEs": "Campo de Niebla",
       "nameEn": "Misty Terrain",
       "type": "fairy",
       "category": "status",
@@ -36334,7 +36334,7 @@
     },
     {
       "moveId": "electrify",
-      "nameEs": "Electrify",
+      "nameEs": "Electrificación",
       "nameEn": "Electrify",
       "type": "electric",
       "category": "status",
@@ -36344,7 +36344,7 @@
     },
     {
       "moveId": "playrough",
-      "nameEs": "Play Rough",
+      "nameEs": "Carantoña",
       "nameEn": "Play Rough",
       "type": "fairy",
       "category": "physical",
@@ -36354,7 +36354,7 @@
     },
     {
       "moveId": "moonblast",
-      "nameEs": "Moonblast",
+      "nameEs": "Fuerza Lunar",
       "nameEn": "Moonblast",
       "type": "fairy",
       "category": "special",
@@ -36364,7 +36364,7 @@
     },
     {
       "moveId": "boomburst",
-      "nameEs": "Boomburst",
+      "nameEs": "Estruendo",
       "nameEn": "Boomburst",
       "type": "normal",
       "category": "special",
@@ -36374,7 +36374,7 @@
     },
     {
       "moveId": "fairylock",
-      "nameEs": "Fairy Lock",
+      "nameEs": "Cerrojo Feérico",
       "nameEn": "Fairy Lock",
       "type": "fairy",
       "category": "status",
@@ -36384,7 +36384,7 @@
     },
     {
       "moveId": "kingsshield",
-      "nameEs": "King's Shield",
+      "nameEs": "Escudo Real",
       "nameEn": "King's Shield",
       "type": "steel",
       "category": "status",
@@ -36394,7 +36394,7 @@
     },
     {
       "moveId": "watershuriken",
-      "nameEs": "Water Shuriken",
+      "nameEs": "Shuriken de Agua",
       "nameEn": "Water Shuriken",
       "type": "water",
       "category": "special",
@@ -36404,7 +36404,7 @@
     },
     {
       "moveId": "mysticalfire",
-      "nameEs": "Mystical Fire",
+      "nameEs": "Llama Embrujada",
       "nameEn": "Mystical Fire",
       "type": "fire",
       "category": "special",
@@ -36414,7 +36414,7 @@
     },
     {
       "moveId": "spikyshield",
-      "nameEs": "Spiky Shield",
+      "nameEs": "Barrera Espinosa",
       "nameEn": "Spiky Shield",
       "type": "grass",
       "category": "status",
@@ -36424,7 +36424,7 @@
     },
     {
       "moveId": "aromaticmist",
-      "nameEs": "Aromatic Mist",
+      "nameEs": "Niebla Aromática",
       "nameEn": "Aromatic Mist",
       "type": "fairy",
       "category": "status",
@@ -36434,7 +36434,7 @@
     },
     {
       "moveId": "eerieimpulse",
-      "nameEs": "Eerie Impulse",
+      "nameEs": "Onda Anómala",
       "nameEn": "Eerie Impulse",
       "type": "electric",
       "category": "status",
@@ -36444,7 +36444,7 @@
     },
     {
       "moveId": "magneticflux",
-      "nameEs": "Magnetic Flux",
+      "nameEs": "Aura Magnética",
       "nameEn": "Magnetic Flux",
       "type": "electric",
       "category": "status",
@@ -36454,7 +36454,7 @@
     },
     {
       "moveId": "electricterrain",
-      "nameEs": "Electric Terrain",
+      "nameEs": "Campo Eléctrico",
       "nameEn": "Electric Terrain",
       "type": "electric",
       "category": "status",
@@ -36464,7 +36464,7 @@
     },
     {
       "moveId": "dazzlinggleam",
-      "nameEs": "Dazzling Gleam",
+      "nameEs": "Brillo Mágico",
       "nameEn": "Dazzling Gleam",
       "type": "fairy",
       "category": "special",
@@ -36474,7 +36474,7 @@
     },
     {
       "moveId": "babydolleyes",
-      "nameEs": "Baby-Doll Eyes",
+      "nameEs": "Ojitos Tiernos",
       "nameEn": "Baby-Doll Eyes",
       "type": "fairy",
       "category": "status",
@@ -36484,7 +36484,7 @@
     },
     {
       "moveId": "nuzzle",
-      "nameEs": "Nuzzle",
+      "nameEs": "Moflete Estático",
       "nameEn": "Nuzzle",
       "type": "electric",
       "category": "physical",
@@ -36494,7 +36494,7 @@
     },
     {
       "moveId": "infestation",
-      "nameEs": "Infestation",
+      "nameEs": "Acoso",
       "nameEn": "Infestation",
       "type": "bug",
       "category": "special",
@@ -36504,7 +36504,7 @@
     },
     {
       "moveId": "lightofruin",
-      "nameEs": "Light of Ruin",
+      "nameEs": "Luz Aniquiladora",
       "nameEn": "Light of Ruin",
       "type": "fairy",
       "category": "special",
@@ -36514,7 +36514,7 @@
     },
     {
       "moveId": "firstimpression",
-      "nameEs": "First Impression",
+      "nameEs": "Escaramuza",
       "nameEn": "First Impression",
       "type": "bug",
       "category": "physical",
@@ -36524,7 +36524,7 @@
     },
     {
       "moveId": "banefulbunker",
-      "nameEs": "Baneful Bunker",
+      "nameEs": "Búnker",
       "nameEn": "Baneful Bunker",
       "type": "poison",
       "category": "status",
@@ -36534,7 +36534,7 @@
     },
     {
       "moveId": "spiritshackle",
-      "nameEs": "Spirit Shackle",
+      "nameEs": "Puntada Sombría",
       "nameEn": "Spirit Shackle",
       "type": "ghost",
       "category": "physical",
@@ -36544,7 +36544,7 @@
     },
     {
       "moveId": "darkestlariat",
-      "nameEs": "Darkest Lariat",
+      "nameEs": "Lariat Oscuro",
       "nameEn": "Darkest Lariat",
       "type": "dark",
       "category": "physical",
@@ -36554,7 +36554,7 @@
     },
     {
       "moveId": "sparklingaria",
-      "nameEs": "Sparkling Aria",
+      "nameEs": "Aria Burbuja",
       "nameEn": "Sparkling Aria",
       "type": "water",
       "category": "special",
@@ -36564,7 +36564,7 @@
     },
     {
       "moveId": "icehammer",
-      "nameEs": "Ice Hammer",
+      "nameEs": "Martillo Hielo",
       "nameEn": "Ice Hammer",
       "type": "ice",
       "category": "physical",
@@ -36574,7 +36574,7 @@
     },
     {
       "moveId": "highhorsepower",
-      "nameEs": "High Horsepower",
+      "nameEs": "Fuerza Equina",
       "nameEn": "High Horsepower",
       "type": "ground",
       "category": "physical",
@@ -36584,7 +36584,7 @@
     },
     {
       "moveId": "strengthsap",
-      "nameEs": "Strength Sap",
+      "nameEs": "Absorbefuerza",
       "nameEn": "Strength Sap",
       "type": "grass",
       "category": "status",
@@ -36594,7 +36594,7 @@
     },
     {
       "moveId": "solarblade",
-      "nameEs": "Solar Blade",
+      "nameEs": "Cuchilla Solar",
       "nameEn": "Solar Blade",
       "type": "grass",
       "category": "physical",
@@ -36604,7 +36604,7 @@
     },
     {
       "moveId": "toxicthread",
-      "nameEs": "Toxic Thread",
+      "nameEs": "Hilo Venenoso",
       "nameEn": "Toxic Thread",
       "type": "poison",
       "category": "status",
@@ -36614,7 +36614,7 @@
     },
     {
       "moveId": "throatchop",
-      "nameEs": "Throat Chop",
+      "nameEs": "Golpe Mordaza",
       "nameEn": "Throat Chop",
       "type": "dark",
       "category": "physical",
@@ -36624,7 +36624,7 @@
     },
     {
       "moveId": "pollenpuff",
-      "nameEs": "Pollen Puff",
+      "nameEs": "Bola de Polen",
       "nameEn": "Pollen Puff",
       "type": "bug",
       "category": "special",
@@ -36634,7 +36634,7 @@
     },
     {
       "moveId": "psychicterrain",
-      "nameEs": "Psychic Terrain",
+      "nameEs": "Campo Psíquico",
       "nameEn": "Psychic Terrain",
       "type": "psychic",
       "category": "status",
@@ -36644,7 +36644,7 @@
     },
     {
       "moveId": "lunge",
-      "nameEs": "Lunge",
+      "nameEs": "Plancha",
       "nameEn": "Lunge",
       "type": "bug",
       "category": "physical",
@@ -36654,7 +36654,7 @@
     },
     {
       "moveId": "firelash",
-      "nameEs": "Fire Lash",
+      "nameEs": "Látigo Ígneo",
       "nameEn": "Fire Lash",
       "type": "fire",
       "category": "physical",
@@ -36664,7 +36664,7 @@
     },
     {
       "moveId": "powertrip",
-      "nameEs": "Power Trip",
+      "nameEs": "Chulería",
       "nameEn": "Power Trip",
       "type": "dark",
       "category": "physical",
@@ -36674,7 +36674,7 @@
     },
     {
       "moveId": "burnup",
-      "nameEs": "Burn Up",
+      "nameEs": "Llama Final",
       "nameEn": "Burn Up",
       "type": "fire",
       "category": "special",
@@ -36684,7 +36684,7 @@
     },
     {
       "moveId": "speedswap",
-      "nameEs": "Speed Swap",
+      "nameEs": "Cambiavelocidad",
       "nameEn": "Speed Swap",
       "type": "psychic",
       "category": "status",
@@ -36694,7 +36694,7 @@
     },
     {
       "moveId": "smartstrike",
-      "nameEs": "Smart Strike",
+      "nameEs": "Cuerno Certero",
       "nameEn": "Smart Strike",
       "type": "steel",
       "category": "physical",
@@ -36704,7 +36704,7 @@
     },
     {
       "moveId": "tropkick",
-      "nameEs": "Trop Kick",
+      "nameEs": "Patada Tropical",
       "nameEn": "Trop Kick",
       "type": "grass",
       "category": "physical",
@@ -36714,7 +36714,7 @@
     },
     {
       "moveId": "instruct",
-      "nameEs": "Instruct",
+      "nameEs": "Mandato",
       "nameEn": "Instruct",
       "type": "psychic",
       "category": "status",
@@ -36724,7 +36724,7 @@
     },
     {
       "moveId": "beakblast",
-      "nameEs": "Beak Blast",
+      "nameEs": "Pico Cañón",
       "nameEn": "Beak Blast",
       "type": "flying",
       "category": "physical",
@@ -36734,7 +36734,7 @@
     },
     {
       "moveId": "clangingscales",
-      "nameEs": "Clanging Scales",
+      "nameEs": "Fragor Escamas",
       "nameEn": "Clanging Scales",
       "type": "dragon",
       "category": "special",
@@ -36744,7 +36744,7 @@
     },
     {
       "moveId": "brutalswing",
-      "nameEs": "Brutal Swing",
+      "nameEs": "Giro Vil",
       "nameEn": "Brutal Swing",
       "type": "dark",
       "category": "physical",
@@ -36754,7 +36754,7 @@
     },
     {
       "moveId": "auroraveil",
-      "nameEs": "Aurora Veil",
+      "nameEs": "Velo Aurora",
       "nameEn": "Aurora Veil",
       "type": "ice",
       "category": "status",
@@ -36764,7 +36764,7 @@
     },
     {
       "moveId": "psychicfangs",
-      "nameEs": "Psychic Fangs",
+      "nameEs": "Psicocolmillo",
       "nameEn": "Psychic Fangs",
       "type": "psychic",
       "category": "physical",
@@ -36774,7 +36774,7 @@
     },
     {
       "moveId": "stompingtantrum",
-      "nameEs": "Stomping Tantrum",
+      "nameEs": "Pataleta",
       "nameEn": "Stomping Tantrum",
       "type": "ground",
       "category": "physical",
@@ -36784,7 +36784,7 @@
     },
     {
       "moveId": "accelerock",
-      "nameEs": "Accelerock",
+      "nameEs": "Roca Veloz",
       "nameEn": "Accelerock",
       "type": "rock",
       "category": "physical",
@@ -36794,7 +36794,7 @@
     },
     {
       "moveId": "liquidation",
-      "nameEs": "Liquidation",
+      "nameEs": "Hidroariete",
       "nameEn": "Liquidation",
       "type": "water",
       "category": "physical",
@@ -36804,7 +36804,7 @@
     },
     {
       "moveId": "tearfullook",
-      "nameEs": "Tearful Look",
+      "nameEs": "Ojos Llorosos",
       "nameEn": "Tearful Look",
       "type": "normal",
       "category": "status",
@@ -36814,7 +36814,7 @@
     },
     {
       "moveId": "zingzap",
-      "nameEs": "Zing Zap",
+      "nameEs": "Electropunzada",
       "nameEn": "Zing Zap",
       "type": "electric",
       "category": "physical",
@@ -36824,7 +36824,7 @@
     },
     {
       "moveId": "snipeshot",
-      "nameEs": "Snipe Shot",
+      "nameEs": "Disparo Certero",
       "nameEn": "Snipe Shot",
       "type": "water",
       "category": "special",
@@ -36834,7 +36834,7 @@
     },
     {
       "moveId": "jawlock",
-      "nameEs": "Jaw Lock",
+      "nameEs": "Presa Maxilar",
       "nameEn": "Jaw Lock",
       "type": "dark",
       "category": "physical",
@@ -36844,7 +36844,7 @@
     },
     {
       "moveId": "stuffcheeks",
-      "nameEs": "Stuff Cheeks",
+      "nameEs": "Atiborramiento",
       "nameEn": "Stuff Cheeks",
       "type": "normal",
       "category": "status",
@@ -36854,7 +36854,7 @@
     },
     {
       "moveId": "noretreat",
-      "nameEs": "No Retreat",
+      "nameEs": "Bastión Final",
       "nameEn": "No Retreat",
       "type": "fighting",
       "category": "status",
@@ -36864,7 +36864,7 @@
     },
     {
       "moveId": "magicpowder",
-      "nameEs": "Magic Powder",
+      "nameEs": "Polvo Mágico",
       "nameEn": "Magic Powder",
       "type": "psychic",
       "category": "status",
@@ -36874,7 +36874,7 @@
     },
     {
       "moveId": "dragondarts",
-      "nameEs": "Dragon Darts",
+      "nameEs": "Dracoflechas",
       "nameEn": "Dragon Darts",
       "type": "dragon",
       "category": "physical",
@@ -36884,7 +36884,7 @@
     },
     {
       "moveId": "teatime",
-      "nameEs": "Teatime",
+      "nameEs": "Hora del Té",
       "nameEn": "Teatime",
       "type": "normal",
       "category": "status",
@@ -36894,7 +36894,7 @@
     },
     {
       "moveId": "octolock",
-      "nameEs": "Octolock",
+      "nameEs": "Octopresa",
       "nameEn": "Octolock",
       "type": "fighting",
       "category": "status",
@@ -36904,7 +36904,7 @@
     },
     {
       "moveId": "courtchange",
-      "nameEs": "Court Change",
+      "nameEs": "Cambio de Cancha",
       "nameEn": "Court Change",
       "type": "normal",
       "category": "status",
@@ -36914,7 +36914,7 @@
     },
     {
       "moveId": "clangoroussoul",
-      "nameEs": "Clangorous Soul",
+      "nameEs": "Estruendo Escama",
       "nameEn": "Clangorous Soul",
       "type": "dragon",
       "category": "status",
@@ -36924,7 +36924,7 @@
     },
     {
       "moveId": "bodypress",
-      "nameEs": "Body Press",
+      "nameEs": "Plancha Corporal",
       "nameEn": "Body Press",
       "type": "fighting",
       "category": "physical",
@@ -36934,7 +36934,7 @@
     },
     {
       "moveId": "decorate",
-      "nameEs": "Decorate",
+      "nameEs": "Decoración",
       "nameEn": "Decorate",
       "type": "fairy",
       "category": "status",
@@ -36944,7 +36944,7 @@
     },
     {
       "moveId": "drumbeating",
-      "nameEs": "Drum Beating",
+      "nameEs": "Batería Asalto",
       "nameEn": "Drum Beating",
       "type": "grass",
       "category": "physical",
@@ -36954,7 +36954,7 @@
     },
     {
       "moveId": "snaptrap",
-      "nameEs": "Snap Trap",
+      "nameEs": "Cepo",
       "nameEn": "Snap Trap",
       "type": "grass",
       "category": "physical",
@@ -36964,7 +36964,7 @@
     },
     {
       "moveId": "pyroball",
-      "nameEs": "Pyro Ball",
+      "nameEs": "Balón Ígneo",
       "nameEn": "Pyro Ball",
       "type": "fire",
       "category": "physical",
@@ -36974,7 +36974,7 @@
     },
     {
       "moveId": "aurawheel",
-      "nameEs": "Aura Wheel",
+      "nameEs": "Rueda Aural",
       "nameEn": "Aura Wheel",
       "type": "electric",
       "category": "physical",
@@ -36984,7 +36984,7 @@
     },
     {
       "moveId": "breakingswipe",
-      "nameEs": "Breaking Swipe",
+      "nameEs": "Vasto Impacto",
       "nameEn": "Breaking Swipe",
       "type": "dragon",
       "category": "physical",
@@ -36994,7 +36994,7 @@
     },
     {
       "moveId": "overdrive",
-      "nameEs": "Overdrive",
+      "nameEs": "Amplificador",
       "nameEn": "Overdrive",
       "type": "electric",
       "category": "special",
@@ -37004,7 +37004,7 @@
     },
     {
       "moveId": "appleacid",
-      "nameEs": "Apple Acid",
+      "nameEs": "Ácido Málico",
       "nameEn": "Apple Acid",
       "type": "grass",
       "category": "special",
@@ -37014,7 +37014,7 @@
     },
     {
       "moveId": "gravapple",
-      "nameEs": "Grav Apple",
+      "nameEs": "Fuerza G",
       "nameEn": "Grav Apple",
       "type": "grass",
       "category": "physical",
@@ -37024,7 +37024,7 @@
     },
     {
       "moveId": "spiritbreak",
-      "nameEs": "Spirit Break",
+      "nameEs": "Choque Anímico",
       "nameEn": "Spirit Break",
       "type": "fairy",
       "category": "physical",
@@ -37034,7 +37034,7 @@
     },
     {
       "moveId": "lifedew",
-      "nameEs": "Life Dew",
+      "nameEs": "Gota Vital",
       "nameEn": "Life Dew",
       "type": "water",
       "category": "status",
@@ -37044,7 +37044,7 @@
     },
     {
       "moveId": "meteorassault",
-      "nameEs": "Meteor Assault",
+      "nameEs": "Asalto Estelar",
       "nameEn": "Meteor Assault",
       "type": "fighting",
       "category": "physical",
@@ -37054,7 +37054,7 @@
     },
     {
       "moveId": "steelbeam",
-      "nameEs": "Steel Beam",
+      "nameEs": "Metaláser",
       "nameEn": "Steel Beam",
       "type": "steel",
       "category": "special",
@@ -37064,7 +37064,7 @@
     },
     {
       "moveId": "expandingforce",
-      "nameEs": "Expanding Force",
+      "nameEs": "Vasta Fuerza",
       "nameEn": "Expanding Force",
       "type": "psychic",
       "category": "special",
@@ -37074,7 +37074,7 @@
     },
     {
       "moveId": "steelroller",
-      "nameEs": "Steel Roller",
+      "nameEs": "Allanador Férreo",
       "nameEn": "Steel Roller",
       "type": "steel",
       "category": "physical",
@@ -37084,7 +37084,7 @@
     },
     {
       "moveId": "scaleshot",
-      "nameEs": "Scale Shot",
+      "nameEs": "Ráfaga Escamas",
       "nameEn": "Scale Shot",
       "type": "dragon",
       "category": "physical",
@@ -37094,7 +37094,7 @@
     },
     {
       "moveId": "meteorbeam",
-      "nameEs": "Meteor Beam",
+      "nameEs": "Rayo Meteórico",
       "nameEn": "Meteor Beam",
       "type": "rock",
       "category": "special",
@@ -37104,7 +37104,7 @@
     },
     {
       "moveId": "shellsidearm",
-      "nameEs": "Shell Side Arm",
+      "nameEs": "Moluscañón",
       "nameEn": "Shell Side Arm",
       "type": "poison",
       "category": "special",
@@ -37114,7 +37114,7 @@
     },
     {
       "moveId": "mistyexplosion",
-      "nameEs": "Misty Explosion",
+      "nameEs": "Bruma Explosiva",
       "nameEn": "Misty Explosion",
       "type": "fairy",
       "category": "special",
@@ -37124,7 +37124,7 @@
     },
     {
       "moveId": "grassyglide",
-      "nameEs": "Grassy Glide",
+      "nameEs": "Fitoimpulso",
       "nameEn": "Grassy Glide",
       "type": "grass",
       "category": "physical",
@@ -37134,7 +37134,7 @@
     },
     {
       "moveId": "risingvoltage",
-      "nameEs": "Rising Voltage",
+      "nameEs": "Alto Voltaje",
       "nameEn": "Rising Voltage",
       "type": "electric",
       "category": "special",
@@ -37144,7 +37144,7 @@
     },
     {
       "moveId": "terrainpulse",
-      "nameEs": "Terrain Pulse",
+      "nameEs": "Pulso de Campo",
       "nameEn": "Terrain Pulse",
       "type": "normal",
       "category": "special",
@@ -37154,7 +37154,7 @@
     },
     {
       "moveId": "skittersmack",
-      "nameEs": "Skitter Smack",
+      "nameEs": "Golpe Rastrero",
       "nameEn": "Skitter Smack",
       "type": "bug",
       "category": "physical",
@@ -37164,7 +37164,7 @@
     },
     {
       "moveId": "burningjealousy",
-      "nameEs": "Burning Jealousy",
+      "nameEs": "Envidia Ardiente",
       "nameEn": "Burning Jealousy",
       "type": "fire",
       "category": "special",
@@ -37174,7 +37174,7 @@
     },
     {
       "moveId": "lashout",
-      "nameEs": "Lash Out",
+      "nameEs": "Desahogo",
       "nameEn": "Lash Out",
       "type": "dark",
       "category": "physical",
@@ -37194,7 +37194,7 @@
     },
     {
       "moveId": "corrosivegas",
-      "nameEs": "Corrosive Gas",
+      "nameEs": "Gas Corrosivo",
       "nameEn": "Corrosive Gas",
       "type": "poison",
       "category": "status",
@@ -37204,7 +37204,7 @@
     },
     {
       "moveId": "coaching",
-      "nameEs": "Coaching",
+      "nameEs": "Motivación",
       "nameEn": "Coaching",
       "type": "fighting",
       "category": "status",
@@ -37214,7 +37214,7 @@
     },
     {
       "moveId": "flipturn",
-      "nameEs": "Flip Turn",
+      "nameEs": "Viraje",
       "nameEn": "Flip Turn",
       "type": "water",
       "category": "physical",
@@ -37234,7 +37234,7 @@
     },
     {
       "moveId": "dualwingbeat",
-      "nameEs": "Dual Wingbeat",
+      "nameEs": "Ala Bis",
       "nameEn": "Dual Wingbeat",
       "type": "flying",
       "category": "physical",
@@ -37244,7 +37244,7 @@
     },
     {
       "moveId": "scorchingsands",
-      "nameEs": "Scorching Sands",
+      "nameEs": "Arenas Ardientes",
       "nameEn": "Scorching Sands",
       "type": "ground",
       "category": "special",
@@ -37254,7 +37254,7 @@
     },
     {
       "moveId": "eeriespell",
-      "nameEs": "Eerie Spell",
+      "nameEs": "Conjuro Funesto",
       "nameEn": "Eerie Spell",
       "type": "psychic",
       "category": "special",
@@ -37264,7 +37264,7 @@
     },
     {
       "moveId": "direclaw",
-      "nameEs": "Dire Claw",
+      "nameEs": "Garra Nociva",
       "nameEn": "Dire Claw",
       "type": "poison",
       "category": "physical",
@@ -37274,7 +37274,7 @@
     },
     {
       "moveId": "psyshieldbash",
-      "nameEs": "Psyshield Bash",
+      "nameEs": "Asalto Barrera",
       "nameEn": "Psyshield Bash",
       "type": "psychic",
       "category": "physical",
@@ -37284,7 +37284,7 @@
     },
     {
       "moveId": "stoneaxe",
-      "nameEs": "Stone Axe",
+      "nameEs": "Hachazo Pétreo",
       "nameEn": "Stone Axe",
       "type": "rock",
       "category": "physical",
@@ -37294,7 +37294,7 @@
     },
     {
       "moveId": "ragingfury",
-      "nameEs": "Raging Fury",
+      "nameEs": "Erupción de Ira",
       "nameEn": "Raging Fury",
       "type": "fire",
       "category": "physical",
@@ -37304,7 +37304,7 @@
     },
     {
       "moveId": "wavecrash",
-      "nameEs": "Wave Crash",
+      "nameEs": "Envite Acuático",
       "nameEn": "Wave Crash",
       "type": "water",
       "category": "physical",
@@ -37314,7 +37314,7 @@
     },
     {
       "moveId": "mountaingale",
-      "nameEs": "Mountain Gale",
+      "nameEs": "Viento Carámbano",
       "nameEn": "Mountain Gale",
       "type": "ice",
       "category": "physical",
@@ -37324,7 +37324,7 @@
     },
     {
       "moveId": "headlongrush",
-      "nameEs": "Headlong Rush",
+      "nameEs": "Arremetida",
       "nameEn": "Headlong Rush",
       "type": "ground",
       "category": "physical",
@@ -37334,7 +37334,7 @@
     },
     {
       "moveId": "barbbarrage",
-      "nameEs": "Barb Barrage",
+      "nameEs": "Mil Púas Tóxicas",
       "nameEn": "Barb Barrage",
       "type": "poison",
       "category": "physical",
@@ -37344,7 +37344,7 @@
     },
     {
       "moveId": "bittermalice",
-      "nameEs": "Bitter Malice",
+      "nameEs": "Rencor Reprimido",
       "nameEn": "Bitter Malice",
       "type": "ghost",
       "category": "special",
@@ -37354,7 +37354,7 @@
     },
     {
       "moveId": "shelter",
-      "nameEs": "Shelter",
+      "nameEs": "Retracción",
       "nameEn": "Shelter",
       "type": "steel",
       "category": "status",
@@ -37364,7 +37364,7 @@
     },
     {
       "moveId": "triplearrows",
-      "nameEs": "Triple Arrows",
+      "nameEs": "Triple Flecha",
       "nameEn": "Triple Arrows",
       "type": "fighting",
       "category": "physical",
@@ -37374,7 +37374,7 @@
     },
     {
       "moveId": "infernalparade",
-      "nameEs": "Infernal Parade",
+      "nameEs": "Marcha Espectral",
       "nameEn": "Infernal Parade",
       "type": "ghost",
       "category": "special",
@@ -37384,7 +37384,7 @@
     },
     {
       "moveId": "ceaselessedge",
-      "nameEs": "Ceaseless Edge",
+      "nameEs": "Tajo Metralla",
       "nameEn": "Ceaseless Edge",
       "type": "dark",
       "category": "physical",
@@ -37394,7 +37394,7 @@
     },
     {
       "moveId": "axekick",
-      "nameEs": "Axe Kick",
+      "nameEs": "Patada Hacha",
       "nameEn": "Axe Kick",
       "type": "fighting",
       "category": "physical",
@@ -37404,7 +37404,7 @@
     },
     {
       "moveId": "lastrespects",
-      "nameEs": "Last Respects",
+      "nameEs": "Homenaje Póstumo",
       "nameEn": "Last Respects",
       "type": "ghost",
       "category": "physical",
@@ -37414,7 +37414,7 @@
     },
     {
       "moveId": "luminacrash",
-      "nameEs": "Lumina Crash",
+      "nameEs": "Fotocolisión",
       "nameEn": "Lumina Crash",
       "type": "psychic",
       "category": "special",
@@ -37424,7 +37424,7 @@
     },
     {
       "moveId": "jetpunch",
-      "nameEs": "Jet Punch",
+      "nameEs": "Puño Jet",
       "nameEn": "Jet Punch",
       "type": "water",
       "category": "physical",
@@ -37434,7 +37434,7 @@
     },
     {
       "moveId": "spicyextract",
-      "nameEs": "Spicy Extract",
+      "nameEs": "Extracto Picante",
       "nameEn": "Spicy Extract",
       "type": "grass",
       "category": "status",
@@ -37444,7 +37444,7 @@
     },
     {
       "moveId": "populationbomb",
-      "nameEs": "Population Bomb",
+      "nameEs": "Proliferación",
       "nameEn": "Population Bomb",
       "type": "normal",
       "category": "physical",
@@ -37454,7 +37454,7 @@
     },
     {
       "moveId": "icespinner",
-      "nameEs": "Ice Spinner",
+      "nameEs": "Pirueta Helada",
       "nameEn": "Ice Spinner",
       "type": "ice",
       "category": "physical",
@@ -37464,7 +37464,7 @@
     },
     {
       "moveId": "glaiverush",
-      "nameEs": "Glaive Rush",
+      "nameEs": "Asalto Espadón",
       "nameEn": "Glaive Rush",
       "type": "dragon",
       "category": "physical",
@@ -37474,7 +37474,7 @@
     },
     {
       "moveId": "revivalblessing",
-      "nameEs": "Revival Blessing",
+      "nameEs": "Plegaria Vital",
       "nameEn": "Revival Blessing",
       "type": "normal",
       "category": "status",
@@ -37484,7 +37484,7 @@
     },
     {
       "moveId": "saltcure",
-      "nameEs": "Salt Cure",
+      "nameEs": "Salazón",
       "nameEn": "Salt Cure",
       "type": "rock",
       "category": "physical",
@@ -37494,7 +37494,7 @@
     },
     {
       "moveId": "mortalspin",
-      "nameEs": "Mortal Spin",
+      "nameEs": "Giro Mortífero",
       "nameEn": "Mortal Spin",
       "type": "poison",
       "category": "physical",
@@ -37504,7 +37504,7 @@
     },
     {
       "moveId": "kowtowcleave",
-      "nameEs": "Kowtow Cleave",
+      "nameEs": "Genufendiente",
       "nameEn": "Kowtow Cleave",
       "type": "dark",
       "category": "physical",
@@ -37514,7 +37514,7 @@
     },
     {
       "moveId": "flowertrick",
-      "nameEs": "Flower Trick",
+      "nameEs": "Truco Floral",
       "nameEn": "Flower Trick",
       "type": "grass",
       "category": "physical",
@@ -37524,7 +37524,7 @@
     },
     {
       "moveId": "torchsong",
-      "nameEs": "Torch Song",
+      "nameEs": "Canto Ardiente",
       "nameEn": "Torch Song",
       "type": "fire",
       "category": "special",
@@ -37534,7 +37534,7 @@
     },
     {
       "moveId": "aquastep",
-      "nameEs": "Aqua Step",
+      "nameEs": "Danza Acuática",
       "nameEn": "Aqua Step",
       "type": "water",
       "category": "physical",
@@ -37544,7 +37544,7 @@
     },
     {
       "moveId": "ragingbull",
-      "nameEs": "Raging Bull",
+      "nameEs": "Furia Taurina",
       "nameEn": "Raging Bull",
       "type": "normal",
       "category": "physical",
@@ -37554,7 +37554,7 @@
     },
     {
       "moveId": "makeitrain",
-      "nameEs": "Make It Rain",
+      "nameEs": "Fiebre Dorada",
       "nameEn": "Make It Rain",
       "type": "steel",
       "category": "special",
@@ -37564,7 +37564,7 @@
     },
     {
       "moveId": "shedtail",
-      "nameEs": "Shed Tail",
+      "nameEs": "Autotomía",
       "nameEn": "Shed Tail",
       "type": "normal",
       "category": "status",
@@ -37574,7 +37574,7 @@
     },
     {
       "moveId": "chillyreception",
-      "nameEs": "Chilly Reception",
+      "nameEs": "Fría Acogida",
       "nameEn": "Chilly Reception",
       "type": "ice",
       "category": "status",
@@ -37584,7 +37584,7 @@
     },
     {
       "moveId": "tidyup",
-      "nameEs": "Tidy Up",
+      "nameEs": "Limpieza General",
       "nameEn": "Tidy Up",
       "type": "normal",
       "category": "status",
@@ -37594,7 +37594,7 @@
     },
     {
       "moveId": "snowscape",
-      "nameEs": "Snowscape",
+      "nameEs": "Paisaje Nevado",
       "nameEn": "Snowscape",
       "type": "ice",
       "category": "status",
@@ -37604,7 +37604,7 @@
     },
     {
       "moveId": "pounce",
-      "nameEs": "Pounce",
+      "nameEs": "Brinco",
       "nameEn": "Pounce",
       "type": "bug",
       "category": "physical",
@@ -37614,7 +37614,7 @@
     },
     {
       "moveId": "trailblaze",
-      "nameEs": "Trailblaze",
+      "nameEs": "Abrecaminos",
       "nameEn": "Trailblaze",
       "type": "grass",
       "category": "physical",
@@ -37624,7 +37624,7 @@
     },
     {
       "moveId": "chillingwater",
-      "nameEs": "Chilling Water",
+      "nameEs": "Agua Fría",
       "nameEn": "Chilling Water",
       "type": "water",
       "category": "special",
@@ -37634,7 +37634,7 @@
     },
     {
       "moveId": "twinbeam",
-      "nameEs": "Twin Beam",
+      "nameEs": "Láser Doble",
       "nameEn": "Twin Beam",
       "type": "psychic",
       "category": "special",
@@ -37644,7 +37644,7 @@
     },
     {
       "moveId": "ragefist",
-      "nameEs": "Rage Fist",
+      "nameEs": "Puño Furia",
       "nameEn": "Rage Fist",
       "type": "ghost",
       "category": "physical",
@@ -37654,7 +37654,7 @@
     },
     {
       "moveId": "armorcannon",
-      "nameEs": "Armor Cannon",
+      "nameEs": "Cañón Armadura",
       "nameEn": "Armor Cannon",
       "type": "fire",
       "category": "special",
@@ -37664,7 +37664,7 @@
     },
     {
       "moveId": "bitterblade",
-      "nameEs": "Bitter Blade",
+      "nameEs": "Espada Lamento",
       "nameEn": "Bitter Blade",
       "type": "fire",
       "category": "physical",
@@ -37674,7 +37674,7 @@
     },
     {
       "moveId": "doubleshock",
-      "nameEs": "Double Shock",
+      "nameEs": "Electropalmas",
       "nameEn": "Double Shock",
       "type": "electric",
       "category": "physical",
@@ -37684,7 +37684,7 @@
     },
     {
       "moveId": "gigatonhammer",
-      "nameEs": "Gigaton Hammer",
+      "nameEs": "Martillo Colosal",
       "nameEn": "Gigaton Hammer",
       "type": "steel",
       "category": "physical",
@@ -37694,7 +37694,7 @@
     },
     {
       "moveId": "comeuppance",
-      "nameEs": "Comeuppance",
+      "nameEs": "Resarcimiento",
       "nameEn": "Comeuppance",
       "type": "dark",
       "category": "physical",
@@ -37704,7 +37704,7 @@
     },
     {
       "moveId": "aquacutter",
-      "nameEs": "Aqua Cutter",
+      "nameEs": "Tajo Acuático",
       "nameEn": "Aqua Cutter",
       "type": "water",
       "category": "physical",
@@ -37714,7 +37714,7 @@
     },
     {
       "moveId": "matchagotcha",
-      "nameEs": "Matcha Gotcha",
+      "nameEs": "Cañón Batidor",
       "nameEn": "Matcha Gotcha",
       "type": "grass",
       "category": "special",
@@ -37724,7 +37724,7 @@
     },
     {
       "moveId": "syrupbomb",
-      "nameEs": "Syrup Bomb",
+      "nameEs": "Bomba Caramelo",
       "nameEn": "Syrup Bomb",
       "type": "grass",
       "category": "special",
@@ -37734,7 +37734,7 @@
     },
     {
       "moveId": "electroshot",
-      "nameEs": "Electro Shot",
+      "nameEs": "Electrorrayo",
       "nameEn": "Electro Shot",
       "type": "electric",
       "category": "special",
@@ -37744,7 +37744,7 @@
     },
     {
       "moveId": "ficklebeam",
-      "nameEs": "Fickle Beam",
+      "nameEs": "Láser Veleidoso",
       "nameEn": "Fickle Beam",
       "type": "dragon",
       "category": "special",
@@ -37754,7 +37754,7 @@
     },
     {
       "moveId": "hardpress",
-      "nameEs": "Hard Press",
+      "nameEs": "Prensa Metálica",
       "nameEn": "Hard Press",
       "type": "steel",
       "category": "physical",
@@ -37764,7 +37764,7 @@
     },
     {
       "moveId": "dragoncheer",
-      "nameEs": "Dragon Cheer",
+      "nameEs": "Bramido Dragón",
       "nameEn": "Dragon Cheer",
       "type": "dragon",
       "category": "status",
@@ -37774,7 +37774,7 @@
     },
     {
       "moveId": "alluringvoice",
-      "nameEs": "Alluring Voice",
+      "nameEs": "Canto Encantador",
       "nameEn": "Alluring Voice",
       "type": "fairy",
       "category": "special",
@@ -37784,7 +37784,7 @@
     },
     {
       "moveId": "temperflare",
-      "nameEs": "Temper Flare",
+      "nameEs": "Cólera Ardiente",
       "nameEn": "Temper Flare",
       "type": "fire",
       "category": "physical",
@@ -37794,7 +37794,7 @@
     },
     {
       "moveId": "supercellslam",
-      "nameEs": "Supercell Slam",
+      "nameEs": "Plancha Voltaica",
       "nameEn": "Supercell Slam",
       "type": "electric",
       "category": "physical",
@@ -37804,7 +37804,7 @@
     },
     {
       "moveId": "psychicnoise",
-      "nameEs": "Psychic Noise",
+      "nameEs": "Psicorruido",
       "nameEn": "Psychic Noise",
       "type": "psychic",
       "category": "special",
@@ -37814,7 +37814,7 @@
     },
     {
       "moveId": "upperhand",
-      "nameEs": "Upper Hand",
+      "nameEs": "Palma Rauda",
       "nameEn": "Upper Hand",
       "type": "fighting",
       "category": "physical",
