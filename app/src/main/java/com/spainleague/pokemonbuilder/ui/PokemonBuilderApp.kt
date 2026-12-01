@@ -1296,11 +1296,11 @@ private fun PokemonDetailDialog(formId: String, onDismiss: () -> Unit) {
                                         Text(move.nameEs, style = MaterialTheme.typography.bodyMedium)
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             PokemonTypeBadge(move.type)
-                                            if (move.power != null) {
+                                            if (move.power != null && move.power > 0) {
                                                 Text("Potencia ${move.power}", style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             }
-                                            if (move.accuracy != null) {
+                                            if (move.accuracy != null && move.accuracy in 1..100) {
                                                 Text("Prec. ${move.accuracy}%", style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             }
@@ -1359,6 +1359,7 @@ private fun MoveCategoryIcon(category: String) {
     }
     Icon(imageVector = image, contentDescription = description, tint = tint, modifier = Modifier.size(26.dp))
 }
+
 private fun parsePokemonType(value: String): PokemonType? = when (
     value.uppercase().replace("É", "E").replace("Á", "A").replace("Í", "I").replace("Í", "I")
 ) {
