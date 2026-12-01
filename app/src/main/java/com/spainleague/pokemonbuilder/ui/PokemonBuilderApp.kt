@@ -314,15 +314,20 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
     }
 
     val slots = teamWithSlots!!.slots.sortedBy { it.slotIndex }
-    val profiles = slots.mapNotNull { slot ->
-        val form = slot.formId?.let { formsById[it] } ?: return@mapNotNull null
-        DefensiveProfile(
-            formId = form.formId,
-            displayName = form.nameEs,
-            types = formTypes(form),
-            abilityId = slot.abilityId
-        )
+    // Mantiene los seis puestos en el mismo orden para que la matriz no cambie
+    // de estructura mientras se va completando el equipo.
+    val slotProfiles: List<DefensiveProfile?> = slots.map { slot ->
+        val form = slot.formId?.let { formsById[it] }
+        form?.let {
+            DefensiveProfile(
+                formId = it.formId,
+                displayName = it.nameEs,
+                types = formTypes(it),
+                abilityId = slot.abilityId
+            )
+        }
     }
+    val profiles = slotProfiles.filterNotNull()
     val defensiveSummary = DefensiveAnalysis.analyzeTeam(profiles)
     val uncovered = defensiveSummary.filter { it.weakTo.isNotEmpty() }
     val selectedRegulation = when (team.regulationId) {
@@ -494,7 +499,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
             }
         }
 
-        if (profiles.isNotEmpty()) {
+        run {
             val abilityNotes = profiles.mapNotNull { profile ->
                 DefensiveAbilityCatalog.defensiveNoteEsFor(profile.abilityId)
                     ?.let { "${profile.displayName}: $it" }
@@ -518,13 +523,16 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Tipo", modifier = Modifier.width(92.dp), style = MaterialTheme.typography.labelMedium)
-                        profiles.forEach { profile ->
-                            formsById[profile.formId]?.let { form ->
+                        slots.forEach { slot ->
+                            val form = slot.formId?.let { formsById[it] }
+                            if (form != null) {
                                 PokemonSprite(form, Modifier.width(54.dp).height(48.dp).padding(horizontal = 2.dp))
+                            } else {
+                                Spacer(Modifier.width(54.dp).height(48.dp))
                             }
                         }
-                        Text("Debilidades", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
-                        Text("Resistencias", modifier = Modifier.width(132.dp), style = MaterialTheme.typography.labelMedium)
+                        Text("Debilidades", modifier = Modifier.width(76.dp), style = MaterialTheme.typography.labelMedium)
+                        Text("Resistencias", modifier = Modifier.width(76.dp), style = MaterialTheme.typography.labelMedium)
                     }
                     PokemonType.entries.forEach { attackType ->
                         Row(
@@ -534,73 +542,75 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                             Box(modifier = Modifier.width(92.dp), contentAlignment = Alignment.CenterStart) {
                                 PokemonTypeBadge(attackType.displayNameEs)
                             }
-                            profiles.forEach { profile ->
-                                val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
-                                // Todo multiplicador superior a 1 es una debilidad (rojo).
-                                // ×0 usa azul para diferenciarlo visualmente de ×1 (—).
-                                val cellColor = when {
-                                    multiplier == 0.0 -> Color(0xFFDCE6F1)
-                                    multiplier >= 4.0 -> Color(0xFFFFB8B8)
-                                    multiplier > 1.0 -> Color(0xFFFFE0E0)
-                                    multiplier <= 0.25 -> Color(0xFFB7E4C7)
-                                    multiplier <= 0.5 -> Color(0xFFE2F2E5)
-                                    else -> MaterialTheme.colorScheme.surfaceVariant
-                                }
-                                val labelColor = when {
-                                    multiplier == 0.0 -> Color(0xFF27445F)
-                                    multiplier >= 4.0 -> Color(0xFF8F1010)
-                                    multiplier > 1.0 -> Color(0xFF9B1C1C)
-                                    multiplier <= 0.25 -> Color(0xFF145C2E)
-                                    multiplier <= 0.5 -> Color(0xFF286B3B)
-                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
-                                }
-                                Surface(
-                                    modifier = Modifier.width(54.dp).padding(horizontal = 2.dp),
-                                    color = cellColor,
-                                    shape = RoundedCornerShape(6.dp)
-                                ) {
-                                    Text(
-                                        when (multiplier) {
-                                            0.0 -> "×0"
-                                            0.25 -> "×¼"
-                                            0.5 -> "×½"
-                                            1.0 -> "—"
-                                            1.5 -> "×1.5"
-                                            2.0 -> "×2"
-                                            2.5 -> "×2.5"
-                                            3.5 -> "×3.5"
-                                            4.0 -> "×4"
-                                            else -> "×${multiplier}"
-                                        },
-                                        modifier = Modifier.padding(vertical = 5.dp),
-                                        color = labelColor,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                                    )
+                            slotProfiles.forEach { profile ->
+                                if (profile == null) {
+                                    // Puesto vacío: conserva su columna y deja que se rellene al elegir Pokémon.
+                                    Spacer(Modifier.width(54.dp).height(28.dp))
+                                } else {
+                                    val multiplier = DefensiveAnalysis.typeMultiplier(profile, attackType)
+                                    // Todo multiplicador superior a 1 es una debilidad (rojo).
+                                    // ×0 usa azul para diferenciarlo visualmente de ×1 (—).
+                                    val cellColor = when {
+                                        multiplier == 0.0 -> Color(0xFFDCE6F1)
+                                        multiplier >= 4.0 -> Color(0xFFFFB8B8)
+                                        multiplier > 1.0 -> Color(0xFFFFE0E0)
+                                        multiplier <= 0.25 -> Color(0xFFB7E4C7)
+                                        multiplier <= 0.5 -> Color(0xFFE2F2E5)
+                                        else -> MaterialTheme.colorScheme.surfaceVariant
+                                    }
+                                    val labelColor = when {
+                                        multiplier == 0.0 -> Color(0xFF27445F)
+                                        multiplier >= 4.0 -> Color(0xFF8F1010)
+                                        multiplier > 1.0 -> Color(0xFF9B1C1C)
+                                        multiplier <= 0.25 -> Color(0xFF145C2E)
+                                        multiplier <= 0.5 -> Color(0xFF286B3B)
+                                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                    }
+                                    Surface(
+                                        modifier = Modifier.width(54.dp).padding(horizontal = 2.dp),
+                                        color = cellColor,
+                                        shape = RoundedCornerShape(6.dp)
+                                    ) {
+                                        Text(
+                                            when (multiplier) {
+                                                0.0 -> "×0"
+                                                0.25 -> "×¼"
+                                                0.5 -> "×½"
+                                                1.0 -> "—"
+                                                1.5 -> "×1.5"
+                                                2.0 -> "×2"
+                                                2.5 -> "×2.5"
+                                                3.5 -> "×3.5"
+                                                4.0 -> "×4"
+                                                else -> "×${multiplier}"
+                                            },
+                                            modifier = Modifier.padding(vertical = 5.dp),
+                                            color = labelColor,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                        )
+                                    }
                                 }
                             }
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Text(
-                                if (teamSummary.weakTo.isEmpty()) "—" else teamSummary.weakTo.joinToString("\n"),
-                                modifier = Modifier.width(132.dp).padding(horizontal = 4.dp, vertical = 3.dp),
+                                teamSummary.weakTo.size.toString(),
+                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
                                 color = if (teamSummary.weakTo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9B1C1C),
-                                style = MaterialTheme.typography.bodySmall
+                                style = MaterialTheme.typography.bodyMedium,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
                             Text(
-                                if (teamSummary.resist.isEmpty()) "—" else teamSummary.resist.joinToString("\n"),
-                                modifier = Modifier.width(132.dp).padding(horizontal = 4.dp, vertical = 3.dp),
+                                teamSummary.resist.size.toString(),
+                                modifier = Modifier.width(76.dp).padding(horizontal = 4.dp, vertical = 3.dp),
                                 color = if (teamSummary.resist.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF286B3B),
-                                style = MaterialTheme.typography.bodySmall
+                                style = MaterialTheme.typography.bodyMedium,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
                         }
                     }
                 }
             }
-            Text(
-                "Cualquier multiplicador >1: rojo · ×4 o más: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: azul.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
             defensiveSummary.filter { it.redirects.isNotEmpty() }.forEach { summary ->
                 Text(
                     "Redirección de ${summary.attackType.displayNameEs}: ${summary.redirects.joinToString()}",
