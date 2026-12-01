@@ -241,7 +241,8 @@ def main():
         "status": {
             "snapshotRegulation": "M-C + confirmed M-D additions",
             "pokemonCandidateCount": len(forms),
-            "mDConfirmedAdditionsIncluded": True,\n            "mDComplete": False,
+            "mDConfirmedAdditionsIncluded": True,
+            "mDComplete": False,
             "legalRosterVerifiedInGame": False,
             "notes": "Cumulative M-A to M-C candidate roster plus nine publicly confirmed M-D forms. Newcomer Champions learnsets remain unverified; the full M-D list of 24 new Pokémon and four Mega Evolutions still requires in-game roster cross-check.",
         },
