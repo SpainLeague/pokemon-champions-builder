@@ -231,7 +231,7 @@
     "Scovillain": "https://play.pokemonshowdown.com/sprites/dex/scovillain.png",
     "Camerupt": "https://play.pokemonshowdown.com/sprites/dex/camerupt.png",
     "Heatran": "https://play.pokemonshowdown.com/sprites/dex/heatran.png",
-    "Mega Heatran": "https://play.pokemonshowdown.com/sprites/dex/heatran-mega.png",
+    "Mega Heatran": "https://www.serebii.net/legendsz-a/pokemon/485-m.png",
     "Dondozo": "https://play.pokemonshowdown.com/sprites/dex/dondozo.png",
     "Tatsugiri": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri.png",
     "Tatsugiri Droopy": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri-droopy.png",
@@ -244,7 +244,11 @@
     "Tatsugiri (Stretchy Form)": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri-stretchy.png",
     "Mega Tatsugiri (Curly Form)": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri-mega.png",
     "Mega Tatsugiri (Droopy Form)": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri-droopy-mega.png",
-    "Mega Tatsugiri (Stretchy Form)": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri-stretchy-mega.png"
+    "Mega Tatsugiri (Stretchy Form)": "https://play.pokemonshowdown.com/sprites/dex/tatsugiri-stretchy-mega.png",
+    "Mega Charizard X": "https://www.serebii.net/legendsz-a/pokemon/006-mx.png",
+    "Mega Charizard Y": "https://www.serebii.net/legendsz-a/pokemon/006-my.png",
+    "Mega Raichu X": "https://www.serebii.net/legendsz-a/pokemon/026-mx.png",
+    "Mega Raichu Y": "https://www.serebii.net/legendsz-a/pokemon/026-my.png"
   },
   "megaStones": {
     "clefablite": "https://s-stats-platform-cdn.op.gg/pokemon-champions/images/items/clefablite.png?image=q_auto:good,f_png,w_48&v=1788766961",
