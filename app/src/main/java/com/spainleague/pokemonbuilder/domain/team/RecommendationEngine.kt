@@ -6,7 +6,8 @@ import com.spainleague.pokemonbuilder.domain.defense.PokemonType
 
 data class RecommendationCandidate(
     val profile: DefensiveProfile,
-    val learnableMoveTypes: Set<PokemonType> = emptySet()
+    val learnableMoveTypes: Set<PokemonType> = emptySet(),
+    val availableAbilityIds: List<String> = emptyList()
 )
 
 data class TeamRecommendation(
@@ -28,43 +29,61 @@ object RecommendationEngine {
         return candidates
             .filterNot { it.profile.formId in existingIds }
             .map { candidate ->
-                val reasons = mutableListOf<String>()
-                var score = 0
+                // Evaluate each legal ability option: an ability such as Levitate or
+                // Flash Fire can materially change the team's defensive coverage.
+                val abilityVariants = (candidate.availableAbilityIds.map { abilityId ->
+                    candidate.profile.copy(abilityId = abilityId)
+                } + candidate.profile).distinctBy { it.abilityId }
 
-                baseline.forEach { before ->
-                    val candidateMultiplier = DefensiveAnalysis.typeMultiplier(
-                        candidate.profile,
-                        before.attackType
-                    )
-                    if (before.weakTo.isNotEmpty() && candidateMultiplier in 0.0..0.5) {
-                        score += before.weakTo.size * 4
-                        reasons += "Aporta resistencia frente a ataques de tipo ${before.attackType.displayNameEs}"
-                        if (candidateMultiplier == 0.0) {
-                            score += 2
-                            reasons += "Aporta inmunidad al tipo ${before.attackType.displayNameEs}"
+                val evaluations = abilityVariants.map { profile ->
+                    val reasons = mutableListOf<String>()
+                    var score = 0
+
+                    baseline.forEach { before ->
+                        val candidateMultiplier = DefensiveAnalysis.typeMultiplier(
+                            profile,
+                            before.attackType
+                        )
+                        if (before.weakTo.isNotEmpty() && candidateMultiplier in 0.0..0.5) {
+                            score += before.weakTo.size * 4
+                            reasons += "Aporta resistencia frente a ataques de tipo ${before.attackType.displayNameEs}"
+                            if (candidateMultiplier == 0.0) {
+                                score += 2
+                                reasons += "Aporta inmunidad al tipo ${before.attackType.displayNameEs}"
+                            }
+                        } else if (before.weakTo.isNotEmpty() && candidateMultiplier > 1.0) {
+                            score -= before.weakTo.size * 2
                         }
-                    } else if (before.weakTo.isNotEmpty() && candidateMultiplier > 1.0) {
-                        score -= before.weakTo.size * 2
                     }
+
+                    val uncoveredTypes = candidate.learnableMoveTypes
+                        .filter { moveType -> moveType !in currentCoverageMoveTypes }
+                    if (uncoveredTypes.isNotEmpty()) {
+                        score += uncoveredTypes.size
+                        reasons += "Aporta cobertura ofensiva de ${uncoveredTypes.joinToString { it.displayNameEs }}"
+                    }
+
+                    Triple(profile, score, reasons.distinct())
                 }
 
-                val uncoveredTypes = candidate.learnableMoveTypes
-                    .filter { moveType -> moveType !in currentCoverageMoveTypes }
-                if (uncoveredTypes.isNotEmpty()) {
-                    score += uncoveredTypes.size
-                    reasons += "Aporta cobertura ofensiva de ${uncoveredTypes.joinToString { it.displayNameEs }}"
-                }
+                val best = evaluations.maxWithOrNull(
+                    compareBy<Triple<DefensiveProfile, Int, List<String>>> { it.second }
+                        .thenBy { it.first.abilityId ?: "" }
+                ) ?: Triple(candidate.profile, 0, emptyList())
 
+                val abilityAwareCandidate = candidate.copy(profile = best.first)
                 TeamRecommendation(
-                    candidate = candidate,
-                    score = score,
-                    reasons = reasons.distinct().ifEmpty {
+                    candidate = abilityAwareCandidate,
+                    score = best.second,
+                    reasons = best.third.ifEmpty {
                         listOf("Amplía las opciones de tipos y combinaciones del equipo")
                     }
                 )
             }
-            .sortedWith(compareByDescending<TeamRecommendation> { it.score }
-                .thenBy { it.candidate.profile.displayName })
+            .sortedWith(
+                compareByDescending<TeamRecommendation> { it.score }
+                    .thenBy { it.candidate.profile.displayName }
+            )
             .take(limit.coerceAtLeast(0))
     }
 }
