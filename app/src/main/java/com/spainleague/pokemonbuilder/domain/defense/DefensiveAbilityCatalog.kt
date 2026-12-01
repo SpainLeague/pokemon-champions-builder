@@ -108,14 +108,40 @@ object DefensiveAbilityCatalog {
         "superguarda" to "wonder-guard"
     )
 
-    fun effectFor(abilityIdOrName: String?): AbilityEffect {
-        if (abilityIdOrName.isNullOrBlank()) return AbilityEffect()
+    private fun canonicalId(abilityIdOrName: String?): String? {
+        if (abilityIdOrName.isNullOrBlank()) return null
         val key = abilityIdOrName.trim().lowercase()
             .replace(" ", "-")
             .replace("_", "-")
-        val canonical = aliases[abilityIdOrName.trim().lowercase()]
+        return aliases[abilityIdOrName.trim().lowercase()]
             ?: aliases[key]
             ?: key
-        return effects[canonical] ?: AbilityEffect()
     }
+
+    fun effectFor(abilityIdOrName: String?): AbilityEffect =
+        effects[canonicalId(abilityIdOrName)] ?: AbilityEffect()
+
+    /**
+     * Describes defensive effects that are conditional or do not fit a static
+     * type multiplier (physical/special reduction, sound moves, residual damage,
+     * full-HP effects and status protection).
+     */
+    fun defensiveNoteEsFor(abilityIdOrName: String?): String? =
+        when (canonicalId(abilityIdOrName)) {
+            "fur-coat" -> "Reduce a la mitad el daño de movimientos físicos."
+            "ice-scales" -> "Reduce a la mitad el daño de movimientos especiales."
+            "fluffy" -> "Reduce a la mitad el daño de movimientos de contacto físicos; recibe el doble de daño de Fuego."
+            "punk-rock" -> "Reduce a la mitad el daño de los movimientos de sonido."
+            "soundproof" -> "Es inmune a los movimientos de sonido."
+            "bulletproof" -> "Es inmune a los movimientos de proyectil."
+            "overcoat" -> "Es inmune a movimientos de polvo y al daño del clima."
+            "magicguard" -> "Evita el daño indirecto."
+            "multiscale", "shadow-shield" -> "Reduce a la mitad el daño recibido mientras tiene los PS al máximo."
+            "watercompaction" -> "Al recibir daño de un movimiento de Agua, aumenta dos niveles la Defensa; el golpe inicial sí causa daño."
+            "waterveil" -> "Impide que el Pokémon sea quemado."
+            "sturdy" -> "Con los PS al máximo, puede resistir un golpe que lo debilitaría y quedarse con 1 PS."
+            "iceface" -> "La forma Ice Face puede anular el primer movimiento físico recibido."
+            "disguise" -> "Disguise puede proteger del primer golpe recibido; su efecto depende del estado de la forma."
+            else -> null
+        }
 }
