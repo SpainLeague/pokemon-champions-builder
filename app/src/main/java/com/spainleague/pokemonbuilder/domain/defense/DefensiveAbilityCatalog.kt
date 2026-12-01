@@ -122,6 +122,13 @@ object DefensiveAbilityCatalog {
     fun effectFor(abilityIdOrName: String?): AbilityEffect =
         canonicalId(abilityIdOrName)?.let { effects[it] } ?: AbilityEffect()
 
+    /** True when the ability has a modeled defensive effect or a conditional defensive note. */
+    fun isDefensive(abilityIdOrName: String?): Boolean {
+        if (abilityIdOrName.isNullOrBlank()) return false
+        return effectFor(abilityIdOrName) != AbilityEffect() ||
+            defensiveNoteEsFor(abilityIdOrName) != null
+    }
+
     /**
      * Describes defensive effects that are conditional or do not fit a static
      * type multiplier (physical/special reduction, sound moves, residual damage,
