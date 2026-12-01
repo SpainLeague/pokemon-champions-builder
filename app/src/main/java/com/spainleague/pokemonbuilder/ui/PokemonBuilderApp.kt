@@ -806,19 +806,30 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                         items(sortedEligibleForms, key = { it.formId }) { form ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().clickable {
-                                    val updated = slots.map { slot ->
-                                        if (slot.slotIndex == selectingSlot) slot.copy(
-                                            formId = form.formId,
-                                            abilityId = null,
-                                            itemId = MegaStoneResolver.itemIdFor(form.formId),
-                                            move1Id = null,
-                                            move2Id = null,
-                                            move3Id = null,
-                                            move4Id = null
-                                        ) else slot
+                                    scope.launch {
+                                        // Load the form's actual ability list before deciding whether
+                                        // a single defensive ability can be selected automatically.
+                                        val availableAbilities = catalog.observeAbilitiesForForm(form.formId).first()
+                                        val automaticAbilityId = availableAbilities.singleOrNull()
+                                            ?.abilityId
+                                            ?.takeIf { DefensiveAbilityCatalog.isDefensive(it) }
+                                        val updated = slots.map { slot ->
+                                            if (slot.slotIndex == selectingSlot) slot.copy(
+                                                formId = form.formId,
+                                                abilityId = automaticAbilityId,
+                                                itemId = MegaStoneResolver.itemIdFor(form.formId),
+                                                move1Id = null,
+                                                move2Id = null,
+                                                move3Id = null,
+                                                move4Id = null
+                                            ) else slot
+                                        }
+                                        dao.saveTeam(
+                                            team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                            updated
+                                        )
+                                        selectingSlot = -1
                                     }
-                                    persist(team, updated)
-                                    selectingSlot = -1
                                 }.padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
