@@ -3,6 +3,11 @@ package com.spainleague.pokemonbuilder
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import com.spainleague.pokemonbuilder.data.local.CatalogAssetImporter
 import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
@@ -17,8 +22,22 @@ class MainActivity : ComponentActivity() {
             CatalogAssetImporter.importCatalog(this@MainActivity, DatabaseProvider.get(this@MainActivity))
         }
         setContent {
-            PokemonBuilderTheme {
-                PokemonBuilderApp()
+            val preferences = remember { getSharedPreferences("app_preferences", MODE_PRIVATE) }
+            var themeMode by remember { mutableStateOf(preferences.getString("theme_mode", "system") ?: "system") }
+            val systemDark = isSystemInDarkTheme()
+            val darkTheme = when (themeMode) {
+                "dark" -> true
+                "light" -> false
+                else -> systemDark
+            }
+            PokemonBuilderTheme(darkTheme = darkTheme) {
+                PokemonBuilderApp(
+                    themeMode = themeMode,
+                    onThemeModeChange = { mode ->
+                        themeMode = mode
+                        preferences.edit().putString("theme_mode", mode).apply()
+                    }
+                )
             }
         }
     }
