@@ -1584,9 +1584,13 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     listOfNotNull(form.primaryType, form.secondaryType).forEach { PokemonTypeBadge(it) }
                                 }
-                                Text(
-                                    "PS ${form.hp} · Atq ${form.attack} · Def ${form.defense} · At. Esp. ${form.specialAttack} · Def. Esp. ${form.specialDefense} · Vel ${form.speed}",
-                                    style = MaterialTheme.typography.bodySmall
+                                BaseStatCells(
+                                    hp = form.hp,
+                                    attack = form.attack,
+                                    defense = form.defense,
+                                    specialAttack = form.specialAttack,
+                                    specialDefense = form.specialDefense,
+                                    speed = form.speed
                                 )
                             }
                         }
@@ -1605,6 +1609,58 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     }
 }
 
+
+@Composable
+private fun BaseStatCells(
+    hp: Int, attack: Int, defense: Int,
+    specialAttack: Int, specialDefense: Int, speed: Int
+) {
+    val stats = listOf(
+        "PS" to hp,
+        "Atq" to attack,
+        "Def" to defense,
+        "At. Esp." to specialAttack,
+        "Def. Esp." to specialDefense,
+        "Vel" to speed
+    )
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        stats.chunked(3).forEach { rowStats ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                rowStats.forEach { (label, value) ->
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .background(
+                                MaterialTheme.colorScheme.surfaceVariant,
+                                RoundedCornerShape(7.dp)
+                            )
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(1.dp)
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
+                        Text(
+                            value.toString(),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun BaseStatsPanel(
