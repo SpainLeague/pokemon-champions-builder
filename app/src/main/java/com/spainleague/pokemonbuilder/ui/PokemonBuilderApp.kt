@@ -3,6 +3,7 @@ package com.spainleague.pokemonbuilder.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -596,7 +597,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                 }
             }
             Text(
-                "×2: rojo suave · ×4: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: neutro.",
+                "Cualquier multiplicador >1: rojo · ×4 o más: rojo intenso · ×½: verde suave · ×¼: verde intenso · ×1: — · ×0: azul.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
