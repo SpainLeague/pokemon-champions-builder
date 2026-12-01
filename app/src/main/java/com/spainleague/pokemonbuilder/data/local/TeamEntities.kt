@@ -1,5 +1,6 @@
 package com.spainleague.pokemonbuilder.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -12,7 +13,7 @@ data class TeamEntity(
     val createdAtEpochMs: Long,
     val updatedAtEpochMs: Long,
     // Regulation belongs to each team; changing one team never changes another.
-    val regulationId: String = "M-C"
+    @ColumnInfo(defaultValue = "'M-C'") val regulationId: String = "M-C"
 )
 
 @Entity(
