@@ -65,6 +65,7 @@ import com.spainleague.pokemonbuilder.domain.team.ShowdownExporter
 import com.spainleague.pokemonbuilder.domain.team.ShowdownImporter
 import com.spainleague.pokemonbuilder.domain.team.ShowdownPokemonSet
 import com.spainleague.pokemonbuilder.domain.team.TeamLegalityValidator
+import com.spainleague.pokemonbuilder.domain.team.MegaStoneResolver
 import com.spainleague.pokemonbuilder.domain.team.TeamMemberSelection
 import com.spainleague.pokemonbuilder.domain.regulation.RegulationId
 import com.spainleague.pokemonbuilder.ui.ItemSprite
@@ -753,7 +754,7 @@ private fun TeamEditorScreen(teamId: Long, onBack: () -> Unit) {
                                         if (slot.slotIndex == selectingSlot) slot.copy(
                                             formId = form.formId,
                                             abilityId = null,
-                                            itemId = null,
+                                            itemId = MegaStoneResolver.itemIdFor(form.formId),
                                             move1Id = null,
                                             move2Id = null,
                                             move3Id = null,
