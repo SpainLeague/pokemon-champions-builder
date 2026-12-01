@@ -11,7 +11,9 @@ data class TeamMemberSelection(
 enum class TeamIssueCode {
     TOO_MANY_POKEMON,
     DUPLICATE_HELD_ITEM,
-    FORM_NOT_AVAILABLE
+    FORM_NOT_AVAILABLE,
+    MEGA_STONE_REQUIRED,
+    MEGA_STONE_MISMATCH
 }
 
 data class TeamLegalityIssue(
@@ -56,6 +58,22 @@ object TeamLegalityValidator {
                 affectedFormIds = listOf(member.formId),
                 detail = "La forma ${member.formId} no está disponible en ${regulation.label}."
             )
+        }
+
+        team.forEach { member ->
+            val requiredStone = MegaStoneResolver.itemIdFor(member.formId) ?: return@forEach
+            when {
+                member.heldItemId == null -> issues += TeamLegalityIssue(
+                    code = TeamIssueCode.MEGA_STONE_REQUIRED,
+                    affectedFormIds = listOf(member.formId),
+                    detail = "${member.formId} necesita el objeto $requiredStone para usar su forma Mega."
+                )
+                member.heldItemId != requiredStone -> issues += TeamLegalityIssue(
+                    code = TeamIssueCode.MEGA_STONE_MISMATCH,
+                    affectedFormIds = listOf(member.formId),
+                    detail = "${member.formId} necesita $requiredStone, no ${member.heldItemId}."
+                )
+            }
         }
 
         return issues
