@@ -12,6 +12,7 @@ data class AbilityEffect(
     val bulletMoveImmunity: Boolean = false,
     val powderMoveImmunity: Boolean = false,
     val weatherDamageImmunity: Boolean = false,
+    val indirectDamageImmunity: Boolean = false,
     val fullHpDamageMultiplier: Double = 1.0,
     val redirectsTypes: Set<PokemonType> = emptySet(),
     val wonderGuard: Boolean = false
