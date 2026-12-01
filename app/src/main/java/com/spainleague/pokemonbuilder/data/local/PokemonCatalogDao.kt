@@ -30,11 +30,20 @@ interface PokemonCatalogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertItems(rows: List<PokemonItemEntity>)
 
+    @Query("DELETE FROM form_abilities")
+    suspend fun clearFormAbilities()
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFormAbilities(rows: List<FormAbilityEntity>)
 
+    @Query("DELETE FROM form_moves")
+    suspend fun clearFormMoves()
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFormMoves(rows: List<FormMoveEntity>)
+
+    @Query("DELETE FROM form_regulation")
+    suspend fun clearFormRegulations()
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFormRegulations(rows: List<FormRegulationEntity>)
