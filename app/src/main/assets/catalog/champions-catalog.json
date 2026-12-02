@@ -14,7 +14,7 @@
     "mDConfirmedAdditionsIncluded": true,
     "mDComplete": true,
     "legalRosterVerifiedInGame": false,
-    "notes": "Catálogo acumulativo M-A a M-D. Incluye las 24 especies nuevas del roster M-D, las cuatro líneas de Mega Evolución nuevas (Mega-Heatran, Mega-Latias, Mega-Latios y Mega-Tatsugiri en sus tres formas) y la variante especial Greninja con Fuerte Afecto. Los movimientos de las incorporaciones M-D siguen pendientes de verificar con los learnsets específicos de Champions; no se han inventado."
+    "notes": "Catálogo acumulativo M-A a M-D. Incluye las especies nuevas confirmadas del roster M-D y las cuatro líneas de Mega Evolución nuevas (Mega-Heatran, Mega-Latias, Mega-Latios y Mega-Tatsugiri en sus tres formas). Greninja se representa en una sola entrada y Fuerte Afecto figura como habilidad adicional. Los movimientos de las incorporaciones M-D siguen pendientes de verificar con los learnsets específicos de Champions; no se han inventado."
   },
   "pokemon": [
     {
@@ -20017,7 +20017,8 @@
       "spriteKey": "greninja",
       "abilities": [
         "torrent",
-        "protean"
+        "protean",
+        "battlebond"
       ],
       "moves": [
         "acrobatics",
@@ -31838,32 +31839,6 @@
       "spriteKey": "virizion",
       "abilities": [
         "justified"
-      ],
-      "moves": [],
-      "sourceStatus": "confirmed_md_roster_species_reference_moves_unverified",
-      "sourceId": "official-md-roster+species-reference",
-      "movesStatus": "unverified_champions_learnset"
-    },
-    {
-      "formId": "greninja-battle-bond",
-      "speciesId": 658,
-      "nationalDex": 658,
-      "nameEs": "Greninja (Fuerte Afecto)",
-      "nameEn": "Greninja (Battle Bond)",
-      "formLabelEs": "Fuerte Afecto",
-      "primaryType": "water",
-      "secondaryType": "dark",
-      "hp": 72,
-      "attack": 95,
-      "defense": 67,
-      "specialAttack": 103,
-      "specialDefense": 71,
-      "speed": 122,
-      "introducedIn": "M-D",
-      "isMega": false,
-      "spriteKey": "greninja",
-      "abilities": [
-        "battlebond"
       ],
       "moves": [],
       "sourceStatus": "confirmed_md_roster_species_reference_moves_unverified",
