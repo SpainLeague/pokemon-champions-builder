@@ -23,8 +23,7 @@ EXPECTED_MD = {
     "grumpig", "flygon", "zangoose", "seviper", "kecleon",
     "regirock", "regice", "registeel", "latias", "latias-mega",
     "latios", "latios-mega", "porygon-z", "regigigas", "cryogonal",
-    "cobalion", "terrakion", "virizion", "greninja-battle-bond",
-    "regieleki", "regidrago", "grafaiai", "flamigo",
+    "cobalion", "terrakion", "virizion",     "regieleki", "regidrago", "grafaiai", "flamigo",
 }
 
 
@@ -47,8 +46,8 @@ def main() -> None:
         raise SystemExit("Duplicate Pokémon formId in catalog")
 
     by_id = {row["formId"]: row for row in pokemon}
-    if len(pokemon) != 377:
-        raise SystemExit(f"Expected 377 selectable forms (264 M-C roster rows + 81 M-C Megas + 32 M-D forms), found {len(pokemon)}")
+    if len(pokemon) != 376:
+        raise SystemExit(f"Expected 376 selectable forms (264 M-C roster rows + 81 M-C Megas + 31 M-D forms), found {len(pokemon)}")
     if any(form_id in by_id for form_id in NONSELECTABLE_IDS):
         raise SystemExit("Battle-only or non-selectable form found in the app catalog")
     if any(row["formId"].endswith("-f") and row["formId"] not in {"meowstic-f", "indeedee-f", "basculegion-f"} for row in pokemon):
