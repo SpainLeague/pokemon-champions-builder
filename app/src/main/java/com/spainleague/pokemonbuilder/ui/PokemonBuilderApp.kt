@@ -1558,21 +1558,7 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                if (showFilters) "Ocultar filtros ▲"
-                else "Filtros · $regulation · " + when (searchMode) {
-                    "ability" -> "Habilidad"
-                    "move" -> "Movimiento"
-                    else -> "Pokémon"
-                } + " · " + (selectedType?.let { type -> PokemonType.entries.firstOrNull { it.name.equals(type, ignoreCase = true) }?.displayNameEs } ?: "Todos los tipos") + " · " + when (sortMode) {
-                    "dex" -> "N.º"
-                    "name" -> "Nombre"
-                    "hp" -> "PS"
-                    "attack" -> "Ataque"
-                    "defense" -> "Defensa"
-                    "specialAttack" -> "At. Esp."
-                    "specialDefense" -> "Def. Esp."
-                    else -> "Velocidad"
-                } + if (sortAscending ?: (sortMode == "dex" || sortMode == "name")) " ↑" else " ↓"
+                if (showFilters) "Ocultar filtros ▲" else "Mostrar filtros ▼"
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
