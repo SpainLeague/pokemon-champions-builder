@@ -649,6 +649,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             "Deb.",
                             modifier = Modifier.width(summaryColumnWidth),
                             style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             maxLines = 1
                         )
@@ -656,6 +657,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             "Res.",
                             modifier = Modifier.width(summaryColumnWidth),
                             style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             maxLines = 1
                         )
