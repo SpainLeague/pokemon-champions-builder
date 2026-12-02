@@ -13,7 +13,7 @@ data class TeamEntity(
     val createdAtEpochMs: Long,
     val updatedAtEpochMs: Long,
     // Regulation belongs to each team; changing one team never changes another.
-    @ColumnInfo(defaultValue = "'M-C'") val regulationId: String = "M-C"
+    @ColumnInfo(defaultValue = "'M-C'") val regulationId: String = "M-D"
 )
 
 @Entity(
