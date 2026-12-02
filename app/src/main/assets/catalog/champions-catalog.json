@@ -39659,6 +39659,20 @@
       "nameEn": "Tatsugirinite",
       "descriptionEs": "Permite megaevolucionar a la forma correspondiente.",
       "spriteKey": "tatsugirinite"
+    },
+    {
+      "itemId": "latiasite",
+      "nameEs": "Latiasita",
+      "nameEn": "Latiasita",
+      "descriptionEs": null,
+      "spriteKey": "latiasite"
+    },
+    {
+      "itemId": "latiosite",
+      "nameEs": "Latiosita",
+      "nameEn": "Latiosita",
+      "descriptionEs": null,
+      "spriteKey": "latiosite"
     }
   ],
   "pendingMdAdditions": []
