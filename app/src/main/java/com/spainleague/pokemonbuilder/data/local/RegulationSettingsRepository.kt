@@ -14,7 +14,7 @@ class RegulationSettingsRepository(context: Context) {
     private val activeRegulationKey = stringPreferencesKey("active_regulation")
 
     val activeRegulation: Flow<String> = store.data.map { preferences ->
-        preferences[activeRegulationKey] ?: "M-C"
+        preferences[activeRegulationKey] ?: "M-D"
     }
 
     suspend fun setActiveRegulation(regulationId: String) {
