@@ -387,7 +387,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
 
     val team = teamWithSlots?.team
     val eligibleForms by catalog.observeForms(
-        regulation = team?.regulationId ?: "M-C",
+        regulation = team?.regulationId ?: "M-D",
         search = search.trim().takeIf { it.isNotEmpty() },
         type = selectingType,
         searchMode = searchMode
@@ -1201,7 +1201,7 @@ private fun AdviceScreen(padding: PaddingValues) {
     var showFullTeamDialog by remember { mutableStateOf(false) }
     var pendingReplacement by remember { mutableStateOf<TeamReplacementRecommendation?>(null) }
     val selectedTeam = teams.firstOrNull { it.team.id == selectedTeamId } ?: teams.firstOrNull()
-    val regulation = selectedTeam?.team?.regulationId ?: "M-C"
+    val regulation = selectedTeam?.team?.regulationId ?: "M-D"
     val catalog = database.pokemonCatalogDao()
     val forms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
     val allFormAbilities by catalog.observeAllFormAbilities().collectAsState(initial = emptyList())
@@ -1520,7 +1520,7 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     val database = remember { DatabaseProvider.get(context) }
     val settings = remember { RegulationSettingsRepository(context) }
     val scope = rememberCoroutineScope()
-    val regulation by settings.activeRegulation.collectAsState(initial = "M-C")
+    val regulation by settings.activeRegulation.collectAsState(initial = "M-D")
     var search by remember { mutableStateOf("") }
     var searchMode by remember { mutableStateOf("pokemon") }
     var selectedType by remember { mutableStateOf<String?>(null) }
