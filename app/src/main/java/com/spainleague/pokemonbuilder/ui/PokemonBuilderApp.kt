@@ -1575,6 +1575,15 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                 } + if (sortAscending ?: (sortMode == "dex" || sortMode == "name")) " ↑" else " ↓"
             )
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("pokemon" to "Pokémon", "ability" to "Habilidad", "move" to "Movimiento").forEach { option ->
+                FilterChip(
+                    selected = searchMode == option.first,
+                    onClick = { searchMode = option.first },
+                    label = { Text(option.second) }
+                )
+            }
+        }
         OutlinedTextField(
             value = search,
             onValueChange = { search = it },
@@ -1584,15 +1593,6 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
         )
         if (showFilters) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("pokemon" to "Pokémon", "ability" to "Habilidad", "move" to "Movimiento").forEach { option ->
-                        FilterChip(
-                            selected = searchMode == option.first,
-                            onClick = { searchMode = option.first },
-                            label = { Text(option.second) }
-                        )
-                    }
-                }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("M-A", "M-B", "M-C", "M-D").forEach { option ->
                         FilterChip(
