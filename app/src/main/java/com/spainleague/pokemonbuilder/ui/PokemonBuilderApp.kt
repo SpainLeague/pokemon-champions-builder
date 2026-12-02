@@ -1575,6 +1575,13 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                 } + if (sortAscending ?: (sortMode == "dex" || sortMode == "name")) " ↑" else " ↓"
             )
         }
+        OutlinedTextField(
+            value = search,
+            onValueChange = { search = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Buscar " + when (searchMode) { "ability" -> "habilidad"; "move" -> "movimiento"; else -> "Pokémon" }) },
+            singleLine = true
+        )
         if (showFilters) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
