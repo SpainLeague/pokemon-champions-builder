@@ -75,13 +75,22 @@ interface PokemonCatalogDao {
         WHERE p.introducedIn <= :regulation
           AND (
             :search IS NULL
-            OR p.nameEs LIKE '%' || :search || '%'
-            OR p.nameEn LIKE '%' || :search || '%'
-            OR p.formLabelEs LIKE '%' || :search || '%'
-            OR a.nameEs LIKE '%' || :search || '%'
-            OR a.nameEn LIKE '%' || :search || '%'
-            OR m.nameEs LIKE '%' || :search || '%'
-            OR m.nameEn LIKE '%' || :search || '%'
+            OR (
+              :searchMode = 'pokemon'
+              AND (
+                p.nameEs LIKE '%' || :search || '%'
+                OR p.nameEn LIKE '%' || :search || '%'
+                OR p.formLabelEs LIKE '%' || :search || '%'
+              )
+            )
+            OR (
+              :searchMode = 'ability'
+              AND (a.nameEs LIKE '%' || :search || '%' OR a.nameEn LIKE '%' || :search || '%')
+            )
+            OR (
+              :searchMode = 'move'
+              AND (m.nameEs LIKE '%' || :search || '%' OR m.nameEn LIKE '%' || :search || '%')
+            )
           )
           AND (
             :type IS NULL
@@ -93,7 +102,8 @@ interface PokemonCatalogDao {
     fun observeForms(
         regulation: String,
         search: String?,
-        type: String?
+        type: String?,
+        searchMode: String = "pokemon"
     ): Flow<List<PokemonFormEntity>>
 
     @Query("SELECT * FROM pokemon_forms WHERE formId = :formId LIMIT 1")
