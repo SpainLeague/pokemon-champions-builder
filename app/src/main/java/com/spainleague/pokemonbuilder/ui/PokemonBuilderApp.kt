@@ -1526,6 +1526,7 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     var selectedType by remember { mutableStateOf<String?>(null) }
     var sortMode by remember { mutableStateOf("dex") }
     var sortAscending by remember { mutableStateOf<Boolean?>(null) }
+    var showFilters by remember { mutableStateOf(false) }
     val forms by database.pokemonCatalogDao().observeForms(
         regulation = regulation,
         search = search.trim().takeIf { it.isNotEmpty() },
@@ -1552,85 +1553,99 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Pokédex", style = MaterialTheme.typography.headlineMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("pokemon" to "Pokémon", "ability" to "Habilidad", "move" to "Movimiento").forEach { option ->
-                FilterChip(
-                    selected = searchMode == option.first,
-                    onClick = { searchMode = option.first },
-                    label = { Text(option.second) }
-                )
-            }
-        }
-        OutlinedTextField(
-            value = search,
-            onValueChange = { search = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text("Buscar " + when (searchMode) { "ability" -> "habilidad"; "move" -> "movimiento"; else -> "Pokémon" }) },
-            singleLine = true
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("M-A", "M-B", "M-C", "M-D").forEach { option ->
-                FilterChip(
-                    selected = regulation == option,
-                    onClick = { scope.launch { settings.setActiveRegulation(option) } },
-                    label = { Text(option) }
-                )
-            }
-        }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            item {
-                FilterChip(
-                    selected = selectedType == null,
-                    onClick = { selectedType = null },
-                    label = { Text("Todos los tipos") }
-                )
-            }
-            items(PokemonType.entries, key = { it.name }) { type ->
-                FilterChip(
-                    selected = selectedType == type.name.lowercase(),
-                    onClick = { selectedType = type.name.lowercase() },
-                    label = { Text(type.displayNameEs) }
-                )
-            }
-        }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            item { Text("Ordenar:", modifier = Modifier.padding(vertical = 8.dp)) }
-            items(
-                listOf(
-                    "dex" to "N.º",
-                    "name" to "Nombre",
-                    "hp" to "PS",
-                    "attack" to "Ataque",
-                    "defense" to "Defensa",
-                    "specialAttack" to "At. Esp.",
-                    "specialDefense" to "Def. Esp.",
-                    "speed" to "Velocidad"
-                )
-            ) { option ->
-                FilterChip(
-                    selected = sortMode == option.first,
-                    onClick = { sortMode = option.first },
-                    label = { Text(option.second) }
-                )
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(
-                selected = (sortAscending ?: (sortMode == "dex" || sortMode == "name")),
-                onClick = { sortAscending = true },
-                label = { Text("Ascendente ↑") }
-            )
-            FilterChip(
-                selected = !(sortAscending ?: (sortMode == "dex" || sortMode == "name")),
-                onClick = { sortAscending = false },
-                label = { Text("Descendente ↓") }
+        TextButton(
+            onClick = { showFilters = !showFilters },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                if (showFilters) "Ocultar filtros ▲"
+                else "Filtros · $regulation · " + when (searchMode) {
+                    "ability" -> "Habilidad"
+                    "move" -> "Movimiento"
+                    else -> "Pokémon"
+                } + " · " + (selectedType?.let { type -> PokemonType.entries.firstOrNull { it.name.equals(type, ignoreCase = true) }?.displayNameEs } ?: "Todos los tipos") + " · " + when (sortMode) {
+                    "dex" -> "N.º"
+                    "name" -> "Nombre"
+                    "hp" -> "PS"
+                    "attack" -> "Ataque"
+                    "defense" -> "Defensa"
+                    "specialAttack" -> "At. Esp."
+                    "specialDefense" -> "Def. Esp."
+                    else -> "Velocidad"
+                } + if (sortAscending ?: (sortMode == "dex" || sortMode == "name")) " ↑" else " ↓"
             )
         }
-        Text(
-            "Regulación de consulta: $regulation",
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (showFilters) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("pokemon" to "Pokémon", "ability" to "Habilidad", "move" to "Movimiento").forEach { option ->
+                        FilterChip(
+                            selected = searchMode == option.first,
+                            onClick = { searchMode = option.first },
+                            label = { Text(option.second) }
+                        )
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("M-A", "M-B", "M-C", "M-D").forEach { option ->
+                        FilterChip(
+                            selected = regulation == option,
+                            onClick = { scope.launch { settings.setActiveRegulation(option) } },
+                            label = { Text(option) }
+                        )
+                    }
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    item {
+                        FilterChip(
+                            selected = selectedType == null,
+                            onClick = { selectedType = null },
+                            label = { Text("Todos los tipos") }
+                        )
+                    }
+                    items(PokemonType.entries, key = { it.name }) { type ->
+                        FilterChip(
+                            selected = selectedType == type.name.lowercase(),
+                            onClick = { selectedType = type.name.lowercase() },
+                            label = { Text(type.displayNameEs) }
+                        )
+                    }
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    item { Text("Ordenar:", modifier = Modifier.padding(vertical = 8.dp)) }
+                    items(
+                        listOf(
+                            "dex" to "N.º",
+                            "name" to "Nombre",
+                            "hp" to "PS",
+                            "attack" to "Ataque",
+                            "defense" to "Defensa",
+                            "specialAttack" to "At. Esp.",
+                            "specialDefense" to "Def. Esp.",
+                            "speed" to "Velocidad"
+                        )
+                    ) { option ->
+                        FilterChip(
+                            selected = sortMode == option.first,
+                            onClick = { sortMode = option.first },
+                            label = { Text(option.second) }
+                        )
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = (sortAscending ?: (sortMode == "dex" || sortMode == "name")),
+                        onClick = { sortAscending = true },
+                        label = { Text("Ascendente ↑") }
+                    )
+                    FilterChip(
+                        selected = !(sortAscending ?: (sortMode == "dex" || sortMode == "name")),
+                        onClick = { sortAscending = false },
+                        label = { Text("Descendente ↓") }
+                    )
+                }
+            }
+        }
         if (forms.isEmpty()) {
             Text(
                 if (search.isBlank()) {
