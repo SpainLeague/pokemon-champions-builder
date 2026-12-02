@@ -17,15 +17,14 @@ NONSELECTABLE_IDS = {"aegislash-blade", "mimikyu-busted", "morpeko-hangry", "pal
                      "polteageist-antique", "maushold-three", "sinistcha-masterpiece"}
 
 EXPECTED_MD = {
-    "heatran",
-    "heatran-mega",
-    "dondozo",
-    "tatsugiri",
-    "tatsugiri-droopy",
-    "tatsugiri-stretchy",
-    "tatsugiri-mega",
-    "tatsugiri-droopy-mega",
-    "tatsugiri-stretchy-mega",
+    "heatran", "heatran-mega", "dondozo",
+    "tatsugiri", "tatsugiri-droopy", "tatsugiri-stretchy",
+    "tatsugiri-mega", "tatsugiri-droopy-mega", "tatsugiri-stretchy-mega",
+    "grumpig", "flygon", "zangoose", "seviper", "kecleon",
+    "regirock", "regice", "registeel", "latias", "latias-mega",
+    "latios", "latios-mega", "porygon-z", "regigigas", "cryogonal",
+    "cobalion", "terrakion", "virizion", "greninja-battle-bond",
+    "regieleki", "regidrago", "grafaiai", "flamigo",
 }
 
 
@@ -48,8 +47,8 @@ def main() -> None:
         raise SystemExit("Duplicate Pokémon formId in catalog")
 
     by_id = {row["formId"]: row for row in pokemon}
-    if len(pokemon) != 354:
-        raise SystemExit(f"Expected 354 selectable forms (264 M-C roster rows + 81 M-C Megas + 9 M-D entries), found {len(pokemon)}")
+    if len(pokemon) != 377:
+        raise SystemExit(f"Expected 377 selectable forms (264 M-C roster rows + 81 M-C Megas + 32 M-D forms), found {len(pokemon)}")
     if any(form_id in by_id for form_id in NONSELECTABLE_IDS):
         raise SystemExit("Battle-only or non-selectable form found in the app catalog")
     if any(row["formId"].endswith("-f") and row["formId"] not in {"meowstic-f", "indeedee-f", "basculegion-f"} for row in pokemon):
@@ -104,12 +103,12 @@ def main() -> None:
     for ability_id in ("watercompaction", "megatatsugirientryboost", "waterveil", "commander", "stormdrain"):
         if ability_id not in ability_ids:
             raise SystemExit(f"Missing M-D ability: {ability_id}")
-    for item_id in ("heatranite", "tatsugirinite"):
+    for item_id in ("heatranite", "tatsugirinite", "latiasite", "latiosite"):
         if item_id not in item_ids:
             raise SystemExit(f"Missing M-D Mega Stone: {item_id}")
 
-    if catalog.get("status", {}).get("mDComplete") is not False:
-        raise SystemExit("M-D must not be marked complete before the full roster is verified")
+    if catalog.get("status", {}).get("mDComplete") is not True:
+        raise SystemExit("M-D must be marked complete once all confirmed roster forms are included")
 
     print(
         f"Catalog valid: {len(pokemon)} Pokémon forms, "
