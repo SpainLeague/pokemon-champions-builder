@@ -1833,6 +1833,25 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
         .collectAsState(initial = emptyList())
     val moves by remember(formId) { dao.observeMovesForForm(formId) }
         .collectAsState(initial = emptyList())
+    val movesByType = remember(moves, languageMode) {
+        val collator = Collator.getInstance(if (languageMode == "en") Locale.ENGLISH else Locale("es", "ES"))
+        moves.groupBy { it.type }
+            .entries
+            .sortedWith(
+                compareBy<Map.Entry<String, List<com.spainleague.pokemonbuilder.data.local.PokemonMoveEntity>>> {
+                    val index = PokemonType.entries.indexOfFirst { type -> type.name.equals(it.key, ignoreCase = true) }
+                    if (index < 0) Int.MAX_VALUE else index
+                }.thenBy { it.key }
+            )
+            .map { entry ->
+                entry.key to entry.value.sortedWith { first, second ->
+                    val firstName = if (languageMode == "en") first.nameEn else first.nameEs
+                    val secondName = if (languageMode == "en") second.nameEn else second.nameEs
+                    val byName = collator.compare(firstName, secondName)
+                    if (byName != 0) byName else first.moveId.compareTo(second.moveId)
+                }
+            }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1895,27 +1914,6 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
                     if (moves.isEmpty()) {
                         item { Text("El catálogo aún no contiene movimientos verificados para esta forma.") }
                     } else {
-                        val collator = remember(languageMode) {
-                            Collator.getInstance(if (languageMode == "en") Locale.ENGLISH else Locale("es", "ES"))
-                        }
-                        val movesByType = remember(moves, languageMode) {
-                            moves.groupBy { it.type }
-                                .entries
-                                .sortedWith(
-                                    compareBy<Map.Entry<String, List<com.spainleague.pokemonbuilder.data.local.PokemonMoveEntity>>> {
-                                        val index = PokemonType.entries.indexOfFirst { type -> type.name.equals(it.key, ignoreCase = true) }
-                                        if (index < 0) Int.MAX_VALUE else index
-                                    }.thenBy { it.key }
-                                )
-                                .map { entry ->
-                                    entry.key to entry.value.sortedWith { first, second ->
-                                        val firstName = if (languageMode == "en") first.nameEn else first.nameEs
-                                        val secondName = if (languageMode == "en") second.nameEn else second.nameEs
-                                        val byName = collator.compare(firstName, secondName)
-                                        if (byName != 0) byName else first.moveId.compareTo(second.moveId)
-                                    }
-                                }
-                        }
                         items(movesByType, key = { it.first }) { (type, typedMoves) ->
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 PokemonTypeBadge(type)
