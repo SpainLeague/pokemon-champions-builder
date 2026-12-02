@@ -98,6 +98,8 @@ import com.spainleague.pokemonbuilder.ui.ItemSprite
 import com.spainleague.pokemonbuilder.ui.PokemonSprite
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import java.text.Collator
+import java.util.Locale
 
 private enum class MainTab(val label: String) {
     Teams("Equipos"),
@@ -1831,6 +1833,25 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
         .collectAsState(initial = emptyList())
     val moves by remember(formId) { dao.observeMovesForForm(formId) }
         .collectAsState(initial = emptyList())
+    val movesByType = remember(moves, languageMode) {
+        val collator = Collator.getInstance(if (languageMode == "en") Locale.ENGLISH else Locale("es", "ES"))
+        moves.groupBy { it.type }
+            .entries
+            .sortedWith(
+                compareBy<Map.Entry<String, List<com.spainleague.pokemonbuilder.data.local.PokemonMoveEntity>>> {
+                    val index = PokemonType.entries.indexOfFirst { type -> type.name.equals(it.key, ignoreCase = true) }
+                    if (index < 0) Int.MAX_VALUE else index
+                }.thenBy { it.key }
+            )
+            .map { entry ->
+                entry.key to entry.value.sortedWith { first, second ->
+                    val firstName = if (languageMode == "en") first.nameEn else first.nameEs
+                    val secondName = if (languageMode == "en") second.nameEn else second.nameEs
+                    val byName = collator.compare(firstName, secondName)
+                    if (byName != 0) byName else first.moveId.compareTo(second.moveId)
+                }
+            }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1893,28 +1914,32 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
                     if (moves.isEmpty()) {
                         item { Text("El catálogo aún no contiene movimientos verificados para esta forma.") }
                     } else {
-                        items(moves, key = { it.moveId }) { move ->
-                            Card(Modifier.fillMaxWidth()) {
-                                Row(
-                                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(if (languageMode == "en") move.nameEn else move.nameEs, style = MaterialTheme.typography.bodyMedium)
-                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            PokemonTypeBadge(move.type)
-                                            if (move.power != null && move.power > 0) {
-                                                Text("Potencia ${move.power}", style = MaterialTheme.typography.labelSmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        items(movesByType, key = { it.first }) { (type, typedMoves) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                PokemonTypeBadge(type)
+                                typedMoves.forEach { move ->
+                                    Card(Modifier.fillMaxWidth()) {
+                                        Row(
+                                            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                Text(if (languageMode == "en") move.nameEn else move.nameEs, style = MaterialTheme.typography.bodyMedium)
+                                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                    if (move.power != null && move.power > 0) {
+                                                        Text("Potencia ${move.power}", style = MaterialTheme.typography.labelSmall,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    }
+                                                    if (move.accuracy != null && move.accuracy in 1..100) {
+                                                        Text("Prec. ${move.accuracy}%", style = MaterialTheme.typography.labelSmall,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    }
+                                                }
                                             }
-                                            if (move.accuracy != null && move.accuracy in 1..100) {
-                                                Text("Prec. ${move.accuracy}%", style = MaterialTheme.typography.labelSmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            }
+                                            MoveCategoryIcon(move.category)
                                         }
                                     }
-                                    MoveCategoryIcon(move.category)
                                 }
                             }
                         }
