@@ -1020,11 +1020,11 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                 PokemonSprite(form, Modifier.size(48.dp))
                                 Column {
                                     Text(form.nameEs, style = MaterialTheme.typography.bodyLarge)
-                                    Text(
-                                        listOfNotNull(form.primaryType, form.secondaryType).joinToString("/"),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        listOfNotNull(form.primaryType, form.secondaryType).forEach { type ->
+                                            PokemonTypeBadge(type)
+                                        }
+                                    }
                                 }
                             }
                         }
