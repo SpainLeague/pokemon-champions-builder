@@ -127,11 +127,17 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         if (editingTeamId != 0L) {
-            TeamEditorScreen(
-                teamId = editingTeamId,
-                languageMode = languageMode,
-                onBack = { editingTeamId = 0L }
-            )
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background,
+                contentColor = MaterialTheme.colorScheme.onBackground
+            ) {
+                TeamEditorScreen(
+                    teamId = editingTeamId,
+                    languageMode = languageMode,
+                    onBack = { editingTeamId = 0L }
+                )
+            }
         } else {
             Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
