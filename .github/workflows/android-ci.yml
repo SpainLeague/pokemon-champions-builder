@@ -5,6 +5,7 @@ concurrency:
   cancel-in-progress: true
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/**
@@ -40,26 +41,52 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] && [ -z "$ANDROID_KEYSTORE_PASSWORD" ] && [ -z "$ANDROID_KEY_ALIAS" ] && [ -z "$ANDROID_KEY_PASSWORD" ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Sin clave permanente: se compila y ejecutan tests, pero no se publica APK."
+            echo "No se publica APK: faltan los secretos de firma permanente."
             exit 0
           fi
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "Error: configura los cuatro secretos de firma Android."
+            exit 1
+          fi
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/champions-builder-signing.jks"
+          keytool -list -keystore "$RUNNER_TEMP/champions-builder-signing.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
           echo "configured=true" >> "$GITHUB_OUTPUT"
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/champions-builder-signing.jks"
           {
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/champions-builder-signing.jks"
             echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
             echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Assemble and test
-        run: gradle assembleDebug testDebugUnitTest
-      - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/pokemonChampionsBuilder.apk
-      - name: Upload APK
+      - name: Run unit tests
+        run: gradle testDebugUnitTest
+      - name: Build signed release APK
+        if: steps.prepare_signing.outputs.configured == 'true'
+        run: gradle assembleRelease
+      - name: Rename APK with version
+        if: steps.prepare_signing.outputs.configured == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+          import shutil
+          metadata = pathlib.Path("app/build/outputs/apk/release/output-metadata.json")
+          data = json.loads(metadata.read_text())
+          version = data["elements"][0]["versionName"]
+          source = pathlib.Path("app/build/outputs/apk/release/app-release.apk")
+          target = source.with_name(f"pokemonChampionsBuilder-v{version}.apk")
+          shutil.copy2(source, target)
+          print(f"APK preparado: {target}")
+          PY
+      - name: Upload signed APK
+        if: steps.prepare_signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: pokemonChampionsBuilder
-          path: app/build/outputs/apk/debug/pokemonChampionsBuilder.apk
+          name: pokemonChampionsBuilder-v0.1.1
+          path: app/build/outputs/apk/release/pokemonChampionsBuilder-v*.apk
           if-no-files-found: error
+      - name: Explain missing signing configuration
+        if: steps.prepare_signing.outputs.configured != 'true'
+        run: |
+          echo "Tests completados. No se genera APK distribuible hasta configurar la clave permanente." >> "$GITHUB_STEP_SUMMARY"
