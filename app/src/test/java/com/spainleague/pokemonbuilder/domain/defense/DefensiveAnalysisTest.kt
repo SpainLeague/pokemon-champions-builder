@@ -6,6 +6,20 @@ import org.junit.Test
 
 class DefensiveAnalysisTest {
     @Test
+    fun teamResistanceCoverageAlsoCountsImmunities() {
+        val ghost = DefensiveProfile(
+            formId = "ghost-test",
+            displayName = "Ghost",
+            types = setOf(PokemonType.GHOST)
+        )
+        val summary = DefensiveAnalysis.analyzeTeam(listOf(ghost))
+            .first { it.attackType == PokemonType.NORMAL }
+
+        assertTrue(summary.resist.contains("Ghost"))
+        assertTrue(summary.immune.contains("Ghost"))
+    }
+
+    @Test
     fun flashFireTurnsFireDamageIntoImmunity() {
         val chandelure = DefensiveProfile(
             formId = "chandelure",

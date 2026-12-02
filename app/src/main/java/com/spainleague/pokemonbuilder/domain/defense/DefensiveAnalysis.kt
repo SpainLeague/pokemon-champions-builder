@@ -77,7 +77,8 @@ object DefensiveAnalysis {
             TeamTypeSummary(
                 attackType = attackType,
                 weakTo = matchups.filter { it.second > 1.0 }.map { it.first },
-                resist = matchups.filter { it.second > 0.0 && it.second <= 0.5 }.map { it.first },
+                // Las inmunidades también cuentan como cobertura defensiva del equipo.
+                resist = matchups.filter { it.second <= 0.5 }.map { it.first },
                 immune = matchups.filter { it.second == 0.0 }.map { it.first },
                 redirects = team.filter { profile ->
                     attackType in DefensiveAbilityCatalog.effectFor(profile.abilityId).redirectsTypes
