@@ -370,6 +370,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var search by remember { mutableStateOf("") }
+    var searchMode by remember { mutableStateOf("pokemon") }
     var selectingType by remember { mutableStateOf<String?>(null) }
     var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
@@ -388,7 +389,8 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     val eligibleForms by catalog.observeForms(
         regulation = team?.regulationId ?: "M-C",
         search = search.trim().takeIf { it.isNotEmpty() },
-        type = selectingType
+        type = selectingType,
+        searchMode = searchMode
     ).collectAsState(initial = emptyList())
     val sortedEligibleForms = remember(eligibleForms, sortMode) {
         when (sortMode) {
@@ -941,11 +943,20 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             title = { Text("Elegir Pokémon · ${team.regulationId}") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(listOf("pokemon" to "Pokémon", "ability" to "Habilidad", "move" to "Movimiento")) { option ->
+                            FilterChip(
+                                selected = searchMode == option.first,
+                                onClick = { searchMode = option.first },
+                                label = { Text(option.second) }
+                            )
+                        }
+                    }
                     OutlinedTextField(
                         value = search,
                         onValueChange = { search = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Nombre, habilidad o movimiento") },
+                        label = { Text("Buscar " + when (searchMode) { "ability" -> "habilidad"; "move" -> "movimiento"; else -> "Pokémon" }) },
                         singleLine = true
                     )
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1511,13 +1522,15 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     val scope = rememberCoroutineScope()
     val regulation by settings.activeRegulation.collectAsState(initial = "M-C")
     var search by remember { mutableStateOf("") }
+    var searchMode by remember { mutableStateOf("pokemon") }
     var selectedType by remember { mutableStateOf<String?>(null) }
     var sortMode by remember { mutableStateOf("dex") }
     var sortAscending by remember { mutableStateOf<Boolean?>(null) }
     val forms by database.pokemonCatalogDao().observeForms(
         regulation = regulation,
         search = search.trim().takeIf { it.isNotEmpty() },
-        type = selectedType
+        type = selectedType,
+        searchMode = searchMode
     ).collectAsState(initial = emptyList())
     val sortedForms = remember(forms, sortMode, sortAscending) {
         val ascending = sortAscending ?: (sortMode == "dex" || sortMode == "name")
@@ -1539,11 +1552,20 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Pokédex", style = MaterialTheme.typography.headlineMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("pokemon" to "Pokémon", "ability" to "Habilidad", "move" to "Movimiento").forEach { option ->
+                FilterChip(
+                    selected = searchMode == option.first,
+                    onClick = { searchMode = option.first },
+                    label = { Text(option.second) }
+                )
+            }
+        }
         OutlinedTextField(
             value = search,
             onValueChange = { search = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Pokémon, habilidad o movimiento") },
+            label = { Text("Buscar " + when (searchMode) { "ability" -> "habilidad"; "move" -> "movimiento"; else -> "Pokémon" }) },
             singleLine = true
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
