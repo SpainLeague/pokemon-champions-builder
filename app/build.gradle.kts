@@ -13,8 +13,8 @@ android {
         applicationId = "com.spainleague.pokemonbuilder"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -35,7 +35,11 @@ android {
                 keyPassword = signingKeyPassword!!
             }
         }
-        buildTypes.getByName("debug").signingConfig = signingConfigs.getByName("stable")
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("stable")
+    }
+
+    buildTypes.getByName("release") {
+        isMinifyEnabled = false
     }
 
     buildFeatures { compose = true }
