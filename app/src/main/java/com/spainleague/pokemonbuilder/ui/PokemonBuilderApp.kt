@@ -1513,21 +1513,23 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     var search by remember { mutableStateOf("") }
     var selectedType by remember { mutableStateOf<String?>(null) }
     var sortMode by remember { mutableStateOf("dex") }
-    var sortAscending by remember { mutableStateOf(false) }
+    var sortAscending by remember { mutableStateOf<Boolean?>(null) }
     val forms by database.pokemonCatalogDao().observeForms(
         regulation = regulation,
         search = search.trim().takeIf { it.isNotEmpty() },
         type = selectedType
     ).collectAsState(initial = emptyList())
     val sortedForms = remember(forms, sortMode, sortAscending) {
+        val ascending = sortAscending ?: (sortMode == "dex" || sortMode == "name")
         when (sortMode) {
-            "name" -> forms.sortedBy { it.nameEs }
-            "hp" -> if (sortAscending) forms.sortedBy { it.hp } else forms.sortedByDescending { it.hp }
-            "attack" -> if (sortAscending) forms.sortedBy { it.attack } else forms.sortedByDescending { it.attack }
-            "defense" -> if (sortAscending) forms.sortedBy { it.defense } else forms.sortedByDescending { it.defense }
-            "specialAttack" -> if (sortAscending) forms.sortedBy { it.specialAttack } else forms.sortedByDescending { it.specialAttack }
-            "specialDefense" -> if (sortAscending) forms.sortedBy { it.specialDefense } else forms.sortedByDescending { it.specialDefense }
-            "speed" -> if (sortAscending) forms.sortedBy { it.speed } else forms.sortedByDescending { it.speed }
+            "dex" -> if (ascending) forms.sortedBy { it.nationalDex } else forms.sortedByDescending { it.nationalDex }
+            "name" -> if (ascending) forms.sortedBy { it.nameEs.lowercase() } else forms.sortedByDescending { it.nameEs.lowercase() }
+            "hp" -> if (ascending) forms.sortedBy { it.hp } else forms.sortedByDescending { it.hp }
+            "attack" -> if (ascending) forms.sortedBy { it.attack } else forms.sortedByDescending { it.attack }
+            "defense" -> if (ascending) forms.sortedBy { it.defense } else forms.sortedByDescending { it.defense }
+            "specialAttack" -> if (ascending) forms.sortedBy { it.specialAttack } else forms.sortedByDescending { it.specialAttack }
+            "specialDefense" -> if (ascending) forms.sortedBy { it.specialDefense } else forms.sortedByDescending { it.specialDefense }
+            "speed" -> if (ascending) forms.sortedBy { it.speed } else forms.sortedByDescending { it.speed }
             else -> forms
         }
     }
@@ -1590,19 +1592,17 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                 )
             }
         }
-        if (sortMode !in listOf("dex", "name")) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = sortAscending,
-                    onClick = { sortAscending = true },
-                    label = { Text("Ascendente ↑") }
-                )
-                FilterChip(
-                    selected = !sortAscending,
-                    onClick = { sortAscending = false },
-                    label = { Text("Descendente ↓") }
-                )
-            }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = (sortAscending ?: (sortMode == "dex" || sortMode == "name")),
+                onClick = { sortAscending = true },
+                label = { Text("Ascendente ↑") }
+            )
+            FilterChip(
+                selected = !(sortAscending ?: (sortMode == "dex" || sortMode == "name")),
+                onClick = { sortAscending = false },
+                label = { Text("Descendente ↓") }
+            )
         }
         Text(
             "Regulación de consulta: $regulation",
