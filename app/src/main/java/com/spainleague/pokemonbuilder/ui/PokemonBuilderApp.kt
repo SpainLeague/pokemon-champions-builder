@@ -106,6 +106,7 @@ private enum class MainTab(val label: String) {
     Teams("Equipos"),
     Advice("Consejos"),
     Pokedex("Pokédex"),
+    Results("Resultados"),
     Settings("Ajustes")
 }
 
@@ -155,6 +156,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                                 MainTab.Teams -> Icons.Filled.Groups
                                 MainTab.Advice -> Icons.Filled.Lightbulb
                                 MainTab.Pokedex -> Icons.Filled.MenuBook
+                                MainTab.Results -> Icons.Filled.EmojiEvents
                                 MainTab.Settings -> Icons.Filled.Settings
                             }
                             Icon(imageVector = image, contentDescription = tab.label)
@@ -169,6 +171,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
             MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it })
             MainTab.Advice -> AdviceScreen(padding)
             MainTab.Pokedex -> PokedexScreen(padding, languageMode)
+            MainTab.Results -> ResultsScreen(padding)
             MainTab.Settings -> SettingsScreen(padding, themeMode, languageMode, onThemeModeChange, onLanguageModeChange)
         }
             }
