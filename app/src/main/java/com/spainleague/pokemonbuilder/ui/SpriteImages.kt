@@ -75,20 +75,32 @@ object SpriteUrlResolver {
         val root = manifest(context)
         val regularItems = root.optJSONObject("items") ?: JSONObject()
         val stones = root.optJSONObject("megaStones") ?: JSONObject()
+        // Mega stones are keyed by their stable catalog ID, not by localized labels.
+        // Check the exact ID first, then normalized English/Spanish display names.
         val keys = listOf(item.itemId, item.nameEn, item.nameEs)
+            .filter(String::isNotBlank)
         val mapped = keys.firstNotNullOfOrNull { key ->
-            regularItems.optString(key).takeIf(String::isNotBlank)
-                ?: stones.optString(slug(key)).takeIf(String::isNotBlank)
+            val canonical = slug(key)
+            stones.optString(canonical, "").takeIf(String::isNotBlank)
+                ?: regularItems.optString(key, "").takeIf(String::isNotBlank)
         }
-        val itemSlug = slug(item.nameEn.ifBlank { item.itemId })
-        val isMegaStone = item.itemId != "eviolite" && itemSlug.endsWith("ite")
-        val primary = mapped ?: if (isMegaStone) {
-            "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$itemSlug.png"
+        val itemSlug = slug(item.itemId.ifBlank { item.nameEn.ifBlank { item.nameEs } })
+        val isMegaStone = item.itemId != "eviolite" &&
+            (item.itemId.endsWith("ite") || item.itemId.endsWith("inite"))
+        val urls = if (isMegaStone) {
+            listOfNotNull(
+                mapped,
+                "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$itemSlug.png",
+                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
+            )
         } else {
-            "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$itemSlug.png"
+            listOfNotNull(
+                mapped,
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$itemSlug.png",
+                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
+            )
         }
-        val fallback = "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
-        return listOfNotNull(primary, fallback).distinct()
+        return urls.distinct()
     }
 }
 
