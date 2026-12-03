@@ -84,7 +84,7 @@ jobs:
         if: steps.prepare_signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: pokemonChampionsBuilder-v0.1.2
+          name: pokemonChampionsBuilder-v0.1.3
           path: app/build/outputs/apk/release/pokemonChampionsBuilder-v*.apk
           if-no-files-found: error
       - name: Explain missing signing configuration
