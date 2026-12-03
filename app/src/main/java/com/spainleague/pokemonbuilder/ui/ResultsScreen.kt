@@ -32,9 +32,9 @@ fun ResultsScreen(padding:PaddingValues) {
  val players=remember {
   val a=data.getJSONArray("participants")
   (0 until a.length()).map { i ->
-   val p=a.getJSONObject(i); val t=p.getJSONArray("team"); val it=p.optJSONArray("items")
+   val p=a.getJSONObject(i); val t=p.getJSONArray("team"); val itemArray=p.optJSONArray("items")
    TournamentPlayer(p.getInt("position"),p.getString("name"),p.getString("record"),p.getString("paste"),
-    (0 until t.length()).map { t.getString(it) },if(it==null) emptyList() else (0 until it.length()).map { it.getString(it) })
+    (0 until t.length()).map { t.getString(it) },if(itemArray==null) emptyList() else (0 until itemArray.length()).map { itemIndex -> itemArray.getString(itemIndex) })
   }
  }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
