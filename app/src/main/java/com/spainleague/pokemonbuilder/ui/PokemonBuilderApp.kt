@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
@@ -115,7 +116,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
     var showExitDialog by remember { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
     // Consejos se conserva implementado, pero queda oculto temporalmente de la navegación.
-    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Settings)
+    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Results, MainTab.Settings)
 
     BackHandler(enabled = !showExitDialog) {
         when {
