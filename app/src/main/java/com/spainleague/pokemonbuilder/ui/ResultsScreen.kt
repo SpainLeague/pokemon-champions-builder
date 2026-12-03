@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import org.json.JSONObject
 import java.text.Normalizer
 
@@ -102,9 +101,11 @@ private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boole
       else Spacer(Modifier.size(if(finalist)53.dp else 45.dp))
       val item=player.itemNames.getOrNull(index).orEmpty()
       if(item.isNotBlank()) {
-       val slug=resultSlug(item)
-       val url=if(slug.endsWith("ite")) "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$slug.png" else "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$slug.png"
-       AsyncImage(model=url,contentDescription=item,modifier=Modifier.size(20.dp))
+       RemoteSprite(
+        urls = remember(item) { SpriteUrlResolver.itemUrls(context, item) },
+        contentDescription = item,
+        modifier = Modifier.size(20.dp)
+       )
       } else Spacer(Modifier.height(20.dp))
      }
     }
