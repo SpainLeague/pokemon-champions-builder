@@ -1,0 +1,115 @@
+package com.spainleague.pokemonbuilder.ui
+
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import org.json.JSONObject
+import java.text.Normalizer
+
+private data class TournamentPlayer(val position:Int,val name:String,val record:String,val paste:String,val team:List<String>,val itemNames:List<String>)
+private fun resultSlug(value:String)=Normalizer.normalize(value,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().replace("[^a-z0-9]+".toRegex(),"-").trim('-')
+
+@Composable
+fun ResultsScreen(padding:PaddingValues) {
+ val context= LocalContext.current
+ var selectedYear by remember { mutableStateOf<Int?>(null) }
+ var selectedTournament by remember { mutableStateOf(false) }
+ val raw=remember { context.assets.open("results-2026.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }
+ val data=remember { JSONObject(raw) }
+ val sprites=remember { data.optJSONObject("sprites") ?: JSONObject() }
+ val players=remember {
+  val a=data.getJSONArray("participants")
+  (0 until a.length()).map { i ->
+   val p=a.getJSONObject(i); val t=p.getJSONArray("team"); val itemArray=p.optJSONArray("items")
+   TournamentPlayer(p.getInt("position"),p.getString("name"),p.getString("record"),p.getString("paste"),
+    (0 until t.length()).map { t.getString(it) },if(itemArray==null) emptyList() else (0 until itemArray.length()).map { itemIndex -> itemArray.getString(itemIndex) })
+  }
+ }
+ Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+  Row(verticalAlignment=Alignment.CenterVertically) {
+   if(selectedYear!=null) TextButton(onClick={selectedTournament=false;selectedYear=null}) { Text("‹ Años") }
+   else if(selectedTournament) TextButton(onClick={selectedTournament=false}) { Text("‹ Torneos") }
+   Text("Resultados",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+  }
+  when {
+   selectedYear==null -> {
+    Text("Consulta las clasificaciones de cada temporada.",color=MaterialTheme.colorScheme.onSurfaceVariant)
+    Card(Modifier.fillMaxWidth().clickable { selectedYear=2026 }) {
+     Row(Modifier.padding(20.dp),verticalAlignment=Alignment.CenterVertically) {
+      Text("2026",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
+      Spacer(Modifier.weight(1f)); Text("Ver torneos  ›",color=MaterialTheme.colorScheme.primary)
+     }
+    }
+   }
+   !selectedTournament -> {
+    Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge)
+    Card(Modifier.fillMaxWidth().clickable { selectedTournament=true }) {
+     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+      Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+      Text("Clasificación final · 17 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     }
+    }
+   }
+   else -> {
+    Text("Offmeta 0% MC · Clasificación final",style=MaterialTheme.typography.titleMedium)
+    LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
+     item {
+      Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
+       players.take(2).forEach { PlayerCard(it,sprites,true) }
+       Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
+      }
+     }
+     items(players.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
+    }
+   }
+  }
+ }
+}
+
+@Composable
+private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boolean) {
+ val context=LocalContext.current
+ val accent=when(player.position){1->MaterialTheme.colorScheme.tertiary;2->MaterialTheme.colorScheme.secondary;else->MaterialTheme.colorScheme.outline}
+ Card(Modifier.fillMaxWidth().clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) },
+  shape=RoundedCornerShape(15.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
+  Column(Modifier.padding(if(finalist)15.dp else 11.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+   Row(verticalAlignment=Alignment.CenterVertically) {
+    Text(when(player.position){1->"1.º 🏆";2->"2.º 🥈";else->player.position.toString()+"."},color=accent,fontWeight=FontWeight.ExtraBold,style=if(finalist)MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium)
+    Spacer(Modifier.width(9.dp))
+    Text(player.name,Modifier.weight(1f),fontWeight=FontWeight.Bold,style=if(finalist)MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium)
+    Surface(shape=RoundedCornerShape(20.dp),color=MaterialTheme.colorScheme.surface) {
+     Text(player.record,Modifier.padding(horizontal=10.dp,vertical=5.dp),fontWeight=FontWeight.Bold,style=MaterialTheme.typography.labelLarge)
+    }
+   }
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    player.team.forEachIndexed { index,pokemon ->
+     Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
+      val sprite=sprites.optString(pokemon).takeIf { it.isNotBlank() }
+      if(sprite!=null) AsyncImage(model=sprite,contentDescription=pokemon,modifier=Modifier.size(if(finalist)53.dp else 45.dp))
+      else Spacer(Modifier.size(if(finalist)53.dp else 45.dp))
+      val item=player.itemNames.getOrNull(index).orEmpty()
+      if(item.isNotBlank()) {
+       val slug=resultSlug(item)
+       val url=if(slug.endsWith("ite")) "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$slug.png" else "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$slug.png"
+       AsyncImage(model=url,contentDescription=item,modifier=Modifier.size(20.dp))
+      } else Spacer(Modifier.height(20.dp))
+     }
+    }
+   }
+   Text("Toca para abrir el equipo en VRPaste ↗",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+ }
+}
