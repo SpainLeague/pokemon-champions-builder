@@ -124,7 +124,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
     var showExitDialog by remember { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
     // Consejos se conserva implementado, pero queda oculto temporalmente de la navegación.
-    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Results, MainTab.Battlefy, MainTab.Settings)
+    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Battlefy, MainTab.Results, MainTab.Settings)
 
     BackHandler(enabled = !showExitDialog) {
         when {
