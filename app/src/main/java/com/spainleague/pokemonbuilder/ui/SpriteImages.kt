@@ -71,6 +71,35 @@ object SpriteUrlResolver {
         return listOfNotNull(mapped, fallback).distinct()
     }
 
+    /**
+     * Resolves tournament-result item names through the same curated manifest used
+     * by the Pokédex and team builder. Results data stores display names rather
+     * than catalogue item IDs, so normalize the name to the manifest key.
+     */
+    fun itemUrls(context: Context, itemName: String): List<String> {
+        val root = manifest(context)
+        val stones = root.optJSONObject("megaStones") ?: JSONObject()
+        val regularItems = root.optJSONObject("items") ?: JSONObject()
+        val itemSlug = slug(itemName)
+        val mapped = stones.optString(itemSlug, "").takeIf(String::isNotBlank)
+            ?: regularItems.optString(itemSlug, "").takeIf(String::isNotBlank)
+        val isMegaStone = itemSlug != "eviolite" &&
+            (itemSlug.endsWith("ite") || itemSlug.endsWith("inite"))
+        return if (isMegaStone) {
+            listOfNotNull(
+                mapped,
+                "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$itemSlug.png",
+                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
+            ).distinct()
+        } else {
+            listOfNotNull(
+                mapped,
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$itemSlug.png",
+                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
+            ).distinct()
+        }
+    }
+
     fun itemUrls(context: Context, item: PokemonItemEntity): List<String> {
         val root = manifest(context)
         val regularItems = root.optJSONObject("items") ?: JSONObject()
