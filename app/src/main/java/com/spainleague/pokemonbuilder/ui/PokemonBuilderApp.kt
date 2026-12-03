@@ -73,6 +73,12 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import android.webkit.CookieManager
+import android.webkit.WebChromeClient
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
 import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
 import com.spainleague.pokemonbuilder.data.local.PokemonFormEntity
@@ -107,6 +113,7 @@ private enum class MainTab(val label: String) {
     Advice("Consejos"),
     Pokedex("Pokédex"),
     Results("Resultados"),
+    Battlefy("Battlefy"),
     Settings("Ajustes")
 }
 
@@ -117,7 +124,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
     var showExitDialog by remember { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
     // Consejos se conserva implementado, pero queda oculto temporalmente de la navegación.
-    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Results, MainTab.Settings)
+    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Battlefy, MainTab.Results, MainTab.Settings)
 
     BackHandler(enabled = !showExitDialog) {
         when {
@@ -152,14 +159,19 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                         selected = selectedTab == index,
                         onClick = { selectedTab = index },
                         icon = {
-                            val image = when (tab) {
-                                MainTab.Teams -> Icons.Filled.Groups
-                                MainTab.Advice -> Icons.Filled.Lightbulb
-                                MainTab.Pokedex -> Icons.Filled.MenuBook
-                                MainTab.Results -> Icons.Filled.EmojiEvents
-                                MainTab.Settings -> Icons.Filled.Settings
+                            if (tab == MainTab.Battlefy) {
+                                BattlefyWordmark()
+                            } else {
+                                val image = when (tab) {
+                                    MainTab.Teams -> Icons.Filled.Groups
+                                    MainTab.Advice -> Icons.Filled.Lightbulb
+                                    MainTab.Pokedex -> Icons.Filled.MenuBook
+                                    MainTab.Results -> Icons.Filled.EmojiEvents
+                                    MainTab.Battlefy -> Icons.Filled.EmojiEvents
+                                    MainTab.Settings -> Icons.Filled.Settings
+                                }
+                                Icon(imageVector = image, contentDescription = tab.label)
                             }
-                            Icon(imageVector = image, contentDescription = tab.label)
                         },
                         label = { Text(tab.label) }
                     )
@@ -172,6 +184,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
             MainTab.Advice -> AdviceScreen(padding)
             MainTab.Pokedex -> PokedexScreen(padding, languageMode)
             MainTab.Results -> ResultsScreen(padding)
+            MainTab.Battlefy -> BattlefyScreen(padding)
             MainTab.Settings -> SettingsScreen(padding, themeMode, languageMode, onThemeModeChange, onLanguageModeChange)
         }
             }
@@ -193,6 +206,83 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
             },
             dismissButton = {
                 TextButton(onClick = { showExitDialog = false }) { Text("Cancelar") }
+            }
+        )
+    }
+}
+
+@Composable
+private fun BattlefyWordmark() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            "BATTLE",
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 8.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = (-0.5).sp
+        )
+        Text(
+            "FY",
+            color = Color(0xFFE53945),
+            fontSize = 8.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = (-0.5).sp
+        )
+    }
+}
+
+private const val BATTLEFY_TOURNAMENT_URL =
+    "https://battlefy.com/spain-league-vgc/torneo-off-meta-noviembre-2026/6ae123a0bffb04001a1f0267/info?infoTab=details"
+
+@Composable
+private fun BattlefyScreen(padding: PaddingValues) {
+    var tournamentWebView by remember { mutableStateOf<WebView?>(null) }
+
+    BackHandler(enabled = tournamentWebView?.canGoBack() == true) {
+        tournamentWebView?.goBack()
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(padding)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                "Torneo Off Meta · Noviembre 2026",
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1
+            )
+            TextButton(onClick = { tournamentWebView?.reload() }) {
+                Text("Recargar")
+            }
+        }
+        AndroidView(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            factory = { context ->
+                WebView(context).apply {
+                    tournamentWebView = this
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.databaseEnabled = true
+                    settings.loadsImagesAutomatically = true
+                    settings.useWideViewPort = true
+                    settings.loadWithOverviewMode = true
+                    settings.javaScriptCanOpenWindowsAutomatically = true
+                    settings.setSupportMultipleWindows(false)
+                    settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                    CookieManager.getInstance().setAcceptCookie(true)
+                    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                    webViewClient = WebViewClient()
+                    webChromeClient = WebChromeClient()
+                    loadUrl(BATTLEFY_TOURNAMENT_URL)
+                }
+            },
+            update = { view ->
+                if (tournamentWebView !== view) tournamentWebView = view
             }
         )
     }
