@@ -232,7 +232,7 @@ private fun BattlefyWordmark() {
 }
 
 private const val BATTLEFY_TOURNAMENT_URL =
-    "https://battlefy.com/spain-league-vgc/torneo-off-meta-noviembre-2026/6ae123a0bffb04001a1f0267/info?infoTab=details"
+    "https://battlefy.com/spain-league-vgc/primer-torneo-regulaci%C3%B3n-md/6b128d5b44bbb5001a52a766/info?infoTab=details"
 
 @Composable
 private fun BattlefyScreen(padding: PaddingValues) {
@@ -251,7 +251,7 @@ private fun BattlefyScreen(padding: PaddingValues) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                "Torneo Off Meta · Noviembre 2026",
+                "Primer Torneo Regulación MD",
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 1
