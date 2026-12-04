@@ -120,6 +120,7 @@ private enum class MainTab(val label: String) {
 @Composable
 fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange: (String) -> Unit, onLanguageModeChange: (String) -> Unit) {
     var selectedTab by remember { mutableIntStateOf(0) }
+    val tabHistory = remember { androidx.compose.runtime.mutableStateListOf<MainTab>() }
     var editingTeamId by remember { mutableLongStateOf(0L) }
     var showExitDialog by remember { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
@@ -129,7 +130,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
     BackHandler(enabled = !showExitDialog) {
         when {
             editingTeamId != 0L -> editingTeamId = 0L
-            selectedTab != 0 -> selectedTab = 0
+            tabHistory.isNotEmpty() -> selectedTab = tabHistory.removeAt(tabHistory.lastIndex).let { tabs.indexOf(it) }
             else -> showExitDialog = true
         }
     }
@@ -157,7 +158,12 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                 tabs.forEachIndexed { index, tab ->
                     NavigationBarItem(
                         selected = selectedTab == index,
-                        onClick = { selectedTab = index },
+                        onClick = {
+                            if (selectedTab != index) {
+                                tabHistory.add(tabs[selectedTab])
+                                selectedTab = index
+                            }
+                        },
                         icon = {
                             if (tab == MainTab.Battlefy) {
                                 BattlefyWordmark()
