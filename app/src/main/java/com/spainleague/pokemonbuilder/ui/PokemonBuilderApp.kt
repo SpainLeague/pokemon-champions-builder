@@ -707,6 +707,8 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                 persist(team, updated)
                             },
                             onAbility = { abilitySlot = index },
+                            selectedAbilityId = slot.abilityId,
+                            languageMode = languageMode,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -1185,8 +1187,17 @@ private fun TeamPickCard(
     onClick: () -> Unit,
     onRemove: () -> Unit,
     onAbility: () -> Unit,
+    selectedAbilityId: String?,
+    languageMode: String,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val abilities by remember(form?.formId) {
+        if (form == null) kotlinx.coroutines.flow.flowOf(emptyList())
+        else DatabaseProvider.get(context).pokemonCatalogDao().observeAbilitiesForForm(form.formId)
+    }.collectAsState(initial = emptyList())
+    val selectedAbility = abilities.firstOrNull { it.abilityId == selectedAbilityId }
+
     // Cada forma tiene su propia animación: al cambiar un Pokémon por otro,
     // la Poké Ball vuelve a cerrarse y se abre de nuevo.
     val reveal = remember(form?.formId) { Animatable(0f) }
@@ -1279,7 +1290,12 @@ private fun TeamPickCard(
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
                         modifier = Modifier.height(26.dp)
                     ) {
-                        Text("Habilidad", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                        Text(
+                            selectedAbility?.let { if (languageMode == "en") it.nameEn else it.nameEs }
+                                ?: "Sin asignar",
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
+                        )
                     }
                     if (!isLegal) {
                         Text(
