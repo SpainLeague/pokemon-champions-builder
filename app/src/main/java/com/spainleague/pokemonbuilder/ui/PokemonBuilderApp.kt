@@ -83,6 +83,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import coil.compose.AsyncImage
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
@@ -123,6 +124,7 @@ private enum class MainTab(val label: String) {
     Pokedex("Pokédex"),
     Results("Resultados"),
     Battlefy("Battlefy"),
+    Showdown("Showdown"),
     Settings("Ajustes")
 }
 
@@ -131,9 +133,10 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
     var selectedTab by remember { mutableIntStateOf(0) }
     var editingTeamId by remember { mutableLongStateOf(0L) }
     var showExitDialog by remember { mutableStateOf(false) }
+    var showdownWebView by remember { mutableStateOf<WebView?>(null) }
     val activity = LocalContext.current as? Activity
     // Consejos se conserva implementado, pero queda oculto temporalmente de la navegación.
-    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Battlefy, MainTab.Results, MainTab.Settings)
+    val tabs = listOf(MainTab.Teams, MainTab.Pokedex, MainTab.Battlefy, MainTab.Showdown, MainTab.Results, MainTab.Settings)
 
     BackHandler(enabled = !showExitDialog) {
         if (editingTeamId != 0L) {
@@ -172,6 +175,8 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                         icon = {
                             if (tab == MainTab.Battlefy) {
                                 BattlefyWordmark()
+                            } else if (tab == MainTab.Showdown) {
+                                ShowdownIcon()
                             } else {
                                 val image = when (tab) {
                                     MainTab.Teams -> Icons.Filled.Groups
@@ -179,6 +184,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                                     MainTab.Pokedex -> Icons.Filled.MenuBook
                                     MainTab.Results -> Icons.Filled.EmojiEvents
                                     MainTab.Battlefy -> Icons.Filled.EmojiEvents
+                                    MainTab.Showdown -> Icons.Filled.Language
                                     MainTab.Settings -> Icons.Filled.Settings
                                 }
                                 Icon(imageVector = image, contentDescription = tab.label)
@@ -196,6 +202,11 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
             MainTab.Pokedex -> PokedexScreen(padding, languageMode)
             MainTab.Results -> ResultsScreen(padding)
             MainTab.Battlefy -> BattlefyScreen(padding)
+            MainTab.Showdown -> ShowdownScreen(
+                padding = padding,
+                existingWebView = showdownWebView,
+                onWebViewCreated = { showdownWebView = it }
+            )
             MainTab.Settings -> SettingsScreen(padding, themeMode, languageMode, onThemeModeChange, onLanguageModeChange)
         }
             }
@@ -244,6 +255,71 @@ private fun BattlefyWordmark() {
 
 private const val BATTLEFY_TOURNAMENT_URL =
     "https://battlefy.com/spain-league-vgc/primer-torneo-regulaci%C3%B3n-md/6b128d5b44bbb5001a52a766/info?infoTab=details"
+
+private const val POKEMON_SHOWDOWN_URL = "https://play.pokemonshowdown.com/"
+private const val POKEMON_SHOWDOWN_ICON_URL = "https://pokemonshowdown.com/images/icon.png"
+
+@Composable
+private fun ShowdownIcon() {
+    AsyncImage(
+        model = POKEMON_SHOWDOWN_ICON_URL,
+        contentDescription = "Showdown",
+        modifier = Modifier.size(24.dp)
+    )
+}
+
+@Composable
+private fun ShowdownScreen(
+    padding: PaddingValues,
+    existingWebView: WebView?,
+    onWebViewCreated: (WebView) -> Unit
+) {
+    BackHandler(enabled = existingWebView?.canGoBack() == true) {
+        existingWebView?.goBack()
+    }
+
+    Column(modifier = Modifier.fillMaxSize().padding(padding)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                "Pokémon Showdown",
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1
+            )
+            TextButton(onClick = { existingWebView?.reload() }) {
+                Text("Recargar")
+            }
+        }
+        AndroidView(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            factory = { context ->
+                (existingWebView ?: WebView(context).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.databaseEnabled = true
+                    settings.loadsImagesAutomatically = true
+                    settings.useWideViewPort = true
+                    settings.loadWithOverviewMode = true
+                    settings.javaScriptCanOpenWindowsAutomatically = true
+                    settings.setSupportMultipleWindows(false)
+                    settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                    CookieManager.getInstance().setAcceptCookie(true)
+                    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                    webViewClient = WebViewClient()
+                    webChromeClient = WebChromeClient()
+                    loadUrl(POKEMON_SHOWDOWN_URL)
+                }.also(onWebViewCreated))
+            },
+            update = { view ->
+                if (existingWebView !== view) onWebViewCreated(view)
+            }
+        )
+    }
+}
 
 @Composable
 private fun BattlefyScreen(padding: PaddingValues) {
