@@ -9,6 +9,7 @@ android {
     namespace = "com.spainleague.pokemonbuilder"
     compileSdk = 36
 
+    // Build compatible with installs from the discarded Showdown test builds.
     defaultConfig {
         applicationId = "com.spainleague.pokemonbuilder"
         minSdk = 26
