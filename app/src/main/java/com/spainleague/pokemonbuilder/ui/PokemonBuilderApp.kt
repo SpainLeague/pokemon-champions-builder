@@ -84,7 +84,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil.compose.AsyncImage
+import android.text.InputType
 import android.webkit.CookieManager
+import android.webkit.JsPromptResult
+import android.webkit.JsResult
+import android.widget.EditText
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -259,6 +263,75 @@ private const val BATTLEFY_TOURNAMENT_URL =
 private const val POKEMON_SHOWDOWN_URL = "https://play.pokemonshowdown.com/"
 private const val POKEMON_SHOWDOWN_ICON_URL = "https://pokemonshowdown.com/images/icon.png"
 
+/**
+ * Showdown usa window.prompt() para pedir el nombre del jugador.
+ * WebChromeClient no muestra esos diálogos por defecto en Android WebView.
+ */
+private class ShowdownWebChromeClient : WebChromeClient() {
+    override fun onJsPrompt(
+        view: WebView?,
+        url: String?,
+        message: String?,
+        defaultValue: String?,
+        result: JsPromptResult?
+    ): Boolean {
+        val context = view?.context ?: return false
+        val jsResult = result ?: return false
+        val input = EditText(context).apply {
+            setSingleLine(true)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            setText(defaultValue.orEmpty())
+            setSelection(text.length)
+            hint = "Nombre"
+        }
+
+        android.app.AlertDialog.Builder(context)
+            .setTitle("Choose name")
+            .setMessage(message)
+            .setView(input)
+            .setPositiveButton("Aceptar") { _, _ ->
+                jsResult.confirm(input.text.toString())
+            }
+            .setNegativeButton("Cancelar") { _, _ -> jsResult.cancel() }
+            .setOnCancelListener { jsResult.cancel() }
+            .show()
+        return true
+    }
+
+    override fun onJsConfirm(
+        view: WebView?,
+        url: String?,
+        message: String?,
+        result: JsResult?
+    ): Boolean {
+        val context = view?.context ?: return false
+        val jsResult = result ?: return false
+        android.app.AlertDialog.Builder(context)
+            .setMessage(message)
+            .setPositiveButton("Aceptar") { _, _ -> jsResult.confirm() }
+            .setNegativeButton("Cancelar") { _, _ -> jsResult.cancel() }
+            .setOnCancelListener { jsResult.cancel() }
+            .show()
+        return true
+    }
+
+    override fun onJsAlert(
+        view: WebView?,
+        url: String?,
+        message: String?,
+        result: JsResult?
+    ): Boolean {
+        val context = view?.context ?: return false
+        val jsResult = result ?: return false
+        android.app.AlertDialog.Builder(context)
+            .setMessage(message)
+            .setPositiveButton("Aceptar") { _, _ -> jsResult.confirm() }
+            .setOnCancelListener { jsResult.confirm() }
+            .show()
+        return true
+    }
+}
+
 @Composable
 private fun ShowdownIcon() {
     AsyncImage(
@@ -310,7 +383,7 @@ private fun ShowdownScreen(
                     CookieManager.getInstance().setAcceptCookie(true)
                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                     webViewClient = WebViewClient()
-                    webChromeClient = WebChromeClient()
+                    webChromeClient = ShowdownWebChromeClient()
                     loadUrl(POKEMON_SHOWDOWN_URL)
                 }.also(onWebViewCreated))
             },
