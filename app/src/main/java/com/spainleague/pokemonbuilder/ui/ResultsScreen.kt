@@ -1,6 +1,7 @@
 package com.spainleague.pokemonbuilder.ui
 
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import android.net.Uri
 import androidx.compose.foundation.clickable
 import coil.compose.AsyncImage
@@ -26,6 +27,9 @@ fun ResultsScreen(padding:PaddingValues) {
  val context= LocalContext.current
  var selectedYear by remember { mutableStateOf<Int?>(null) }
  var selectedTournament by remember { mutableStateOf<String?>(null) }
+ BackHandler(enabled = selectedTournament != null || selectedYear != null) {
+  if (selectedTournament != null) selectedTournament = null else selectedYear = null
+ }
  val raw=remember { context.assets.open("results-2026.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }
  val data=remember { JSONObject(raw) }
  val sprites=remember { data.optJSONObject("sprites") ?: JSONObject() }
