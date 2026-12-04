@@ -9,8 +9,8 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
@@ -59,6 +59,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -1186,11 +1187,17 @@ private fun TeamPickCard(
     onAbility: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val reveal = animateFloatAsState(
-        targetValue = if (form == null) 0f else 1f,
-        animationSpec = tween(durationMillis = 820),
-        label = "pokeballReveal"
-    )
+    // Cada forma tiene su propia animación: al cambiar un Pokémon por otro,
+    // la Poké Ball vuelve a cerrarse y se abre de nuevo.
+    val reveal = remember(form?.formId) { Animatable(0f) }
+    LaunchedEffect(form?.formId) {
+        if (form != null) {
+            reveal.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(durationMillis = 820)
+            )
+        }
+    }
     Card(
         modifier = modifier.height(166.dp).clickable(onClick = onClick)
     ) {
