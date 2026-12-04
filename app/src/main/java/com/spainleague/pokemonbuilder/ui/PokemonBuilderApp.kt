@@ -3,6 +3,14 @@ package com.spainleague.pokemonbuilder.ui
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
@@ -657,57 +665,49 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             }
         }
 
-        Text("Plantilla", style = MaterialTheme.typography.titleLarge)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("Tu equipo", style = MaterialTheme.typography.titleLarge)
+            Text(
+                "${slots.count { it.formId != null }}/6",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            (0..5).forEach { index ->
-                val slot = slots.firstOrNull { it.slotIndex == index }
-                    ?: TeamSlotEntity(teamId = teamId, slotIndex = index)
-                val form = slot.formId?.let { formsById[it] }
-                val isLegal = form != null && form.introducedIn <= team.regulationId
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Puesto ${index + 1}", style = MaterialTheme.typography.labelLarge)
-                        Text(
-                            form?.nameEs ?: "Vacío",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        if (form != null) {
-                            PokemonSprite(form, Modifier.size(64.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                listOfNotNull(form.primaryType, form.secondaryType).forEach { PokemonTypeBadge(it) }
-                            }
-                            if (!isLegal) {
-                                Text(
-                                    "No disponible en ${team.regulationId}; cambia la regulación o sustituye esta forma.",
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                            }
-                            OutlinedButton(
-                                onClick = { abilitySlot = index },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                val abilityName = slot.abilityId?.let { id ->
-                                    // The stored ID is kept even if the ability catalog is not imported yet.
-                                    id.replace('-', ' ').replaceFirstChar { it.uppercase() }
-                                } ?: "Sin asignar"
-                                Text("Habilidad: $abilityName")
-                            }
-                            TextButton(
-                                onClick = {
-                                    val updated = slots.map {
-                                        if (it.slotIndex == index) it.copy(formId = null, abilityId = null, itemId = null,
-                                            move1Id = null, move2Id = null, move3Id = null, move4Id = null)
-                                        else it
-                                    }
-                                    persist(team, updated)
+            repeat(3) { rowIndex ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    repeat(2) { columnIndex ->
+                        val index = rowIndex * 2 + columnIndex
+                        val slot = slots.firstOrNull { it.slotIndex == index }
+                            ?: TeamSlotEntity(teamId = teamId, slotIndex = index)
+                        val form = slot.formId?.let { formsById[it] }
+                        val isLegal = form != null && form.introducedIn <= team.regulationId
+                        TeamPickCard(
+                            index = index,
+                            form = form,
+                            isLegal = isLegal,
+                            regulationId = team.regulationId,
+                            onClick = {
+                                selectingSlot = index
+                                search = ""
+                                selectingType = null
+                            },
+                            onRemove = {
+                                val updated = slots.map {
+                                    if (it.slotIndex == index) it.copy(
+                                        formId = null, abilityId = null, itemId = null,
+                                        move1Id = null, move2Id = null, move3Id = null, move4Id = null
+                                    ) else it
                                 }
-                            ) { Text("Quitar Pokémon") }
-                        }
-                        OutlinedButton(
-                            onClick = { selectingSlot = index; search = ""; selectingType = null },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text(if (form == null) "Elegir Pokémon" else "Cambiar Pokémon") }
+                                persist(team, updated)
+                            },
+                            onAbility = { abilitySlot = index },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
@@ -1173,6 +1173,196 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     }
 
 
+}
+
+@Composable
+private fun TeamPickCard(
+    index: Int,
+    form: PokemonFormEntity?,
+    isLegal: Boolean,
+    regulationId: String,
+    onClick: () -> Unit,
+    onRemove: () -> Unit,
+    onAbility: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val reveal = animateFloatAsState(
+        targetValue = if (form == null) 0f else 1f,
+        animationSpec = tween(durationMillis = 820),
+        label = "pokeballReveal"
+    )
+    Card(
+        modifier = modifier.height(166.dp).clickable(onClick = onClick)
+    ) {
+        Box(
+            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 7.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            if (form == null) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    PokeballReveal(progress = 0f, modifier = Modifier.size(62.dp))
+                    Text(
+                        "Elegir Pokémon",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                    Text(
+                        "Puesto ${index + 1}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                    )
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Box(
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        PokeballReveal(
+                            progress = reveal.value,
+                            modifier = Modifier.size(62.dp).graphicsLayer {
+                                alpha = 1f - reveal.value
+                            }
+                        )
+                        PokemonSprite(
+                            form,
+                            Modifier.size(76.dp).graphicsLayer {
+                                alpha = reveal.value
+                                val scale = 0.72f + 0.28f * reveal.value
+                                scaleX = scale
+                                scaleY = scale
+                                translationY = (1f - reveal.value) * 12.dp.toPx()
+                            }
+                        )
+                        IconButton(
+                            onClick = onRemove,
+                            modifier = Modifier.align(Alignment.TopEnd).size(32.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = "Quitar ${form.nameEs}",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Text(
+                        form.nameEs,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        listOfNotNull(form.primaryType, form.secondaryType).forEach {
+                            PokemonTypeBadge(it, uniformSize = true)
+                        }
+                    }
+                    TextButton(
+                        onClick = onAbility,
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                        modifier = Modifier.height(26.dp)
+                    ) {
+                        Text("Habilidad", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    }
+                    if (!isLegal) {
+                        Text(
+                            "No disponible en $regulationId",
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PokeballReveal(progress: Float, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val diameter = size.minDimension * 0.82f
+        val left = (size.width - diameter) / 2f
+        val top = (size.height - diameter) / 2f
+        val centerX = size.width / 2f
+        val centerY = size.height / 2f
+        val separation = diameter * 0.24f * progress
+
+        if (progress > 0f) {
+            drawCircle(
+                color = Color(0xFF75B9FF).copy(alpha = 0.24f * progress),
+                radius = diameter * (0.48f + 0.24f * progress),
+                center = Offset(centerX, centerY)
+            )
+        }
+
+        // Mitad superior roja: se desplaza hacia arriba al abrirse.
+        drawContext.transform.translate(top = -separation)
+        drawArc(
+            color = Color(0xFFE53945),
+            startAngle = -180f,
+            sweepAngle = 180f,
+            useCenter = true,
+            topLeft = Offset(left, top),
+            size = Size(diameter, diameter)
+        )
+        drawContext.transform.translate(top = separation)
+
+        // Mitad inferior blanca: se separa hacia abajo.
+        drawContext.transform.translate(top = separation)
+        drawArc(
+            color = Color(0xFFF4F6FA),
+            startAngle = 0f,
+            sweepAngle = 180f,
+            useCenter = true,
+            topLeft = Offset(left, top),
+            size = Size(diameter, diameter)
+        )
+        drawContext.transform.translate(top = -separation)
+
+        // Contorno, banda y botón central desaparecen durante la apertura.
+        val closedAlpha = 1f - progress
+        if (closedAlpha > 0f) {
+            drawCircle(
+                color = Color(0xFF18243B).copy(alpha = closedAlpha),
+                radius = diameter / 2f,
+                center = Offset(centerX, centerY),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = diameter * 0.055f)
+            )
+            drawLine(
+                color = Color(0xFF18243B).copy(alpha = closedAlpha),
+                start = Offset(left, centerY),
+                end = Offset(left + diameter, centerY),
+                strokeWidth = diameter * 0.12f
+            )
+            drawCircle(
+                color = Color(0xFFF4F6FA).copy(alpha = closedAlpha),
+                radius = diameter * 0.19f,
+                center = Offset(centerX, centerY)
+            )
+            drawCircle(
+                color = Color(0xFF18243B).copy(alpha = closedAlpha),
+                radius = diameter * 0.13f,
+                center = Offset(centerX, centerY),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = diameter * 0.045f)
+            )
+            drawCircle(
+                color = Color(0xFF75B9FF).copy(alpha = closedAlpha),
+                radius = diameter * 0.085f,
+                center = Offset(centerX, centerY)
+            )
+        }
+    }
 }
 
 @Composable
