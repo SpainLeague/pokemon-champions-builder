@@ -184,7 +184,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
                                     MainTab.Pokedex -> Icons.Filled.MenuBook
                                     MainTab.Results -> Icons.Filled.EmojiEvents
                                     MainTab.Battlefy -> Icons.Filled.EmojiEvents
-                                    MainTab.Showdown -> Icons.Filled.Language
+                                    MainTab.Showdown -> Icons.Filled.EmojiEvents
                                     MainTab.Settings -> Icons.Filled.Settings
                                 }
                                 Icon(imageVector = image, contentDescription = tab.label)
