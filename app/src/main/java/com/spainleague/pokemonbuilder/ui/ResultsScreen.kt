@@ -25,7 +25,7 @@ private fun resultSlug(value:String)=Normalizer.normalize(value,Normalizer.Form.
 fun ResultsScreen(padding:PaddingValues) {
  val context= LocalContext.current
  var selectedYear by remember { mutableStateOf<Int?>(null) }
- var selectedTournament by remember { mutableStateOf(false) }
+ var selectedTournament by remember { mutableStateOf<String?>(null) }
  val raw=remember { context.assets.open("results-2026.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }
  val data=remember { JSONObject(raw) }
  val sprites=remember { data.optJSONObject("sprites") ?: JSONObject() }
@@ -39,8 +39,8 @@ fun ResultsScreen(padding:PaddingValues) {
  }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
   Row(verticalAlignment=Alignment.CenterVertically) {
-   if(selectedYear!=null) TextButton(onClick={selectedTournament=false;selectedYear=null}) { Text("‹ Años") }
-   else if(selectedTournament) TextButton(onClick={selectedTournament=false}) { Text("‹ Torneos") }
+   if(selectedYear!=null) TextButton(onClick={selectedTournament=null;selectedYear=null}) { Text("‹ Años") }
+   else if(selectedTournament!=null) TextButton(onClick={selectedTournament=null}) { Text("‹ Torneos") }
    Text("Resultados",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
   }
   when {
@@ -53,9 +53,16 @@ fun ResultsScreen(padding:PaddingValues) {
      }
     }
    }
-   !selectedTournament -> {
+   selectedTournament==null -> {
     Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge)
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament=true }) {
+    Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
+     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+      Text("🏆  REG. MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+      Text("Primer Torneo Regulación MD",color=MaterialTheme.colorScheme.onSurfaceVariant)
+      Text("Consultar torneo  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     }
+    }
+    Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
      Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
       Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
       Text("Clasificación final · 17 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -64,15 +71,25 @@ fun ResultsScreen(padding:PaddingValues) {
     }
    }
    else -> {
-    Text("Offmeta 0% MC · Clasificación final",style=MaterialTheme.typography.titleMedium)
-    LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
-     item {
-      Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-       players.take(2).forEach { PlayerCard(it,sprites,true) }
-       Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
+    if(selectedTournament=="reg-md") {
+     Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium)
+     Card(Modifier.fillMaxWidth()) {
+      Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Text("Primer Torneo Regulación MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+       Text("La clasificación y los resultados se mostrarán aquí cuando estén disponibles.",color=MaterialTheme.colorScheme.onSurfaceVariant)
       }
      }
-     items(players.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
+    } else {
+     Text("Offmeta 0% MC · Clasificación final",style=MaterialTheme.typography.titleMedium)
+     LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
+      item {
+       Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
+        players.take(2).forEach { PlayerCard(it,sprites,true) }
+        Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
+       }
+      }
+      items(players.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
+     }
     }
    }
   }
