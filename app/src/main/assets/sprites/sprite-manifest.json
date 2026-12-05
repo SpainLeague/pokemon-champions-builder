@@ -409,6 +409,8 @@
     "choicespecs": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/choice-specs.png",
     "flameorb": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/flame-orb.png",
     "assaultvest": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/assault-vest.png",
-    "adrenalineorb": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/adrenaline-orb.png"
+    "adrenalineorb": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/adrenaline-orb.png",
+    "weaknesspolicy": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/weakness-policy.png",
+    "mirrorherb": "https://www.serebii.net/itemdex/sprites/mirrorherb.png"
   }
 }
