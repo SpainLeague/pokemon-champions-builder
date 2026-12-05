@@ -633,6 +633,19 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         nationalDexByFormId = formsById.mapValues { (_, form) -> form.nationalDex }
     )
 
+    if (showVrPastesDialog) {
+        VrPastesGeneratorScreen(
+            teamText = exportText,
+            onDismiss = { showVrPastesDialog = false },
+            onCopyLink = { url ->
+                clipboard.setText(AnnotatedString(url))
+                showVrPastesDialog = false
+            },
+            onCopyTeam = { clipboard.setText(AnnotatedString(exportText)) }
+        )
+        return
+    }
+
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -1101,20 +1114,6 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             },
             dismissButton = {
                 TextButton(onClick = { showImportDialog = false }) { Text("Cancelar") }
-            }
-        )
-    }
-
-    if (showVrPastesDialog) {
-        VrPastesGeneratorDialog(
-            teamText = exportText,
-            onDismiss = { showVrPastesDialog = false },
-            onCopyLink = { url ->
-                clipboard.setText(AnnotatedString(url))
-                showVrPastesDialog = false
-            },
-            onCopyTeam = {
-                clipboard.setText(AnnotatedString(exportText))
             }
         )
     }
@@ -2749,7 +2748,7 @@ private class VrPastesJsBridge(
 }
 
 @Composable
-private fun VrPastesGeneratorDialog(
+private fun VrPastesGeneratorScreen(
     teamText: String,
     onDismiss: () -> Unit,
     onCopyLink: (String) -> Unit,
@@ -2758,135 +2757,165 @@ private fun VrPastesGeneratorDialog(
     var status by remember { mutableStateOf("Abriendo VRPastes y preparando el equipo…") }
     var generatedUrl by remember { mutableStateOf<String?>(null) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Generar VRpaste") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    status,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                generatedUrl?.let { url ->
-                    Text(
-                        url,
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-                AndroidView(
-                    modifier = Modifier.fillMaxWidth().height(440.dp),
-                    factory = { viewContext ->
-                        WebView(viewContext).apply {
-                            settings.javaScriptEnabled = true
-                            settings.domStorageEnabled = true
-                            settings.loadsImagesAutomatically = true
-                            settings.useWideViewPort = true
-                            settings.loadWithOverviewMode = true
-                            addJavascriptInterface(
-                                VrPastesJsBridge(
-                                    onStatus = { status = it },
-                                    onGenerated = { url ->
-                                        generatedUrl = url
-                                        status = "¡VRpaste generado correctamente!"
-                                    }
-                                ),
-                                "SpainLeagueBridge"
-                            )
-                            webViewClient = object : WebViewClient() {
-                                override fun onPageFinished(view: WebView, url: String) {
-                                    super.onPageFinished(view, url)
-                                    if (url.startsWith("https://www.vrpastes.com/") &&
-                                        !url.removePrefix("https://www.vrpastes.com").trimEnd('/').isEmpty() &&
-                                        !url.contains("/create", ignoreCase = true) &&
-                                        !url.contains("/new", ignoreCase = true)
-                                    ) {
-                                        view.evaluateJavascript(
-                                            "window.SpainLeagueBridge && window.SpainLeagueBridge.generated(window.location.href);",
-                                            null
-                                        )
-                                    }
-                                    val quotedTeam = JSONObject.quote(teamText)
-                                    val script = """
-                                        (function () {
-                                          const team = $quotedTeam;
-                                          const bridge = window.SpainLeagueBridge;
-                                          const say = (m) => { if (bridge) bridge.status(m); };
-                                          const setValue = (el, value) => {
-                                            const setter = Object.getOwnPropertyDescriptor(
-                                              Object.getPrototypeOf(el), 'value'
-                                            )?.set;
-                                            if (setter) setter.call(el, value); else el.value = value;
-                                            el.dispatchEvent(new Event('input', { bubbles: true }));
-                                            el.dispatchEvent(new Event('change', { bubbles: true }));
-                                          };
-                                          const areas = Array.from(document.querySelectorAll('textarea'));
-                                          if (!areas.length) {
-                                            const createLink = Array.from(document.querySelectorAll('a,button'))
-                                              .find(el => /create paste|create/i.test((el.innerText || el.textContent || '').trim()));
-                                            if (createLink) {
-                                              say('Abriendo el formulario de creación…');
-                                              createLink.click();
-                                            } else {
-                                              say('Esperando al formulario de creación de VRPastes…');
-                                            }
-                                            return;
-                                          }
-                                          setValue(areas[0], team);
-                                          const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
-                                          const openSheet = inputs.find(input => {
-                                            const labelText = [
-                                              input.labels ? Array.from(input.labels).map(l => l.innerText).join(' ') : '',
-                                              input.closest('label')?.innerText || '',
-                                              input.parentElement?.innerText || ''
-                                            ].join(' ').toLowerCase();
-                                            return labelText.includes('open team sheet');
-                                          });
-                                          if (!openSheet) {
-                                            say('Equipo preparado. No he encontrado la opción exacta “Open Team Sheet”; selecciónala en la página antes de generar.');
-                                            return;
-                                          }
-                                          if (!openSheet.checked) openSheet.click();
-                                          const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
-                                            .find(el => /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
-                                          if (!generate) {
-                                            say('Equipo y Open Team Sheet preparados. Pulsa Generate en la página.');
-                                            return;
-                                          }
-                                          say('Equipo preparado con Open Team Sheet. Generando…');
-                                          generate.click();
-                                          setTimeout(() => {
-                                            const path = window.location.pathname;
-                                            if (path !== '/' && !/create|new/i.test(path) && bridge) {
-                                              bridge.generated(window.location.href);
-                                            }
-                                          }, 1800);
-                                        })();
-                                    """.trimIndent()
-                                    view.evaluateJavascript(script, null)
-                                }
-                            }
-                            loadUrl("https://www.vrpastes.com/")
-                        }
+    BackHandler(onBack = onDismiss)
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            Surface(shadowElevation = 2.dp) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Filled.Close, contentDescription = "Volver")
                     }
-                )
+                    Column(Modifier.weight(1f)) {
+                        Text("Generar VRpaste", style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            "Open Team Sheet activado",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         },
-        confirmButton = {
-            if (generatedUrl != null) {
-                TextButton(onClick = { onCopyLink(generatedUrl!!) }) { Text("Copiar enlace") }
-            } else {
-                TextButton(onClick = onDismiss) { Text("Cerrar") }
-            }
-        },
-        dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onCopyTeam) { Text("Copiar equipo") }
-                TextButton(onClick = onDismiss) { Text("Cancelar") }
+        bottomBar = {
+            Surface(shadowElevation = 8.dp) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        status,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    generatedUrl?.let { url ->
+                        Text(
+                            url,
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 2
+                        )
+                    }
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(
+                            onClick = onCopyTeam,
+                            modifier = Modifier.weight(1f)
+                        ) { Text("Copiar equipo") }
+                        Button(
+                            onClick = { generatedUrl?.let(onCopyLink) },
+                            enabled = generatedUrl != null,
+                            modifier = Modifier.weight(1f)
+                        ) { Text("Copiar enlace") }
+                    }
+                }
             }
         }
-    )
+    ) { innerPadding ->
+        AndroidView(
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            factory = { viewContext ->
+                WebView(viewContext).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.loadsImagesAutomatically = true
+                    settings.useWideViewPort = true
+                    settings.loadWithOverviewMode = true
+                    addJavascriptInterface(
+                        VrPastesJsBridge(
+                            onStatus = { status = it },
+                            onGenerated = { url ->
+                                generatedUrl = url
+                                status = "¡VRpaste generado correctamente!"
+                            }
+                        ),
+                        "SpainLeagueBridge"
+                    )
+                    webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView, url: String) {
+                            super.onPageFinished(view, url)
+                            if (url.startsWith("https://www.vrpastes.com/") &&
+                                !url.removePrefix("https://www.vrpastes.com").trimEnd('/').isEmpty() &&
+                                !url.contains("/create", ignoreCase = true) &&
+                                !url.contains("/new", ignoreCase = true)
+                            ) {
+                                view.evaluateJavascript(
+                                    "window.SpainLeagueBridge && window.SpainLeagueBridge.generated(window.location.href);",
+                                    null
+                                )
+                            }
+                            val quotedTeam = JSONObject.quote(teamText)
+                            val script = """
+                                (function () {
+                                  const team = $quotedTeam;
+                                  const bridge = window.SpainLeagueBridge;
+                                  const say = (m) => { if (bridge) bridge.status(m); };
+                                  const setValue = (el, value) => {
+                                    const setter = Object.getOwnPropertyDescriptor(
+                                      Object.getPrototypeOf(el), 'value'
+                                    )?.set;
+                                    if (setter) setter.call(el, value); else el.value = value;
+                                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                                  };
+                                  const areas = Array.from(document.querySelectorAll('textarea'));
+                                  if (!areas.length) {
+                                    const createLink = Array.from(document.querySelectorAll('a,button'))
+                                      .find(el => /create paste|create/i.test((el.innerText || el.textContent || '').trim()));
+                                    if (createLink) {
+                                      say('Abriendo el formulario de creación…');
+                                      createLink.click();
+                                    } else {
+                                      say('Esperando al formulario de creación de VRPastes…');
+                                    }
+                                    return;
+                                  }
+                                  setValue(areas[0], team);
+                                  const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
+                                  const openSheet = inputs.find(input => {
+                                    const labelText = [
+                                      input.labels ? Array.from(input.labels).map(l => l.innerText).join(' ') : '',
+                                      input.closest('label')?.innerText || '',
+                                      input.parentElement?.innerText || ''
+                                    ].join(' ').toLowerCase();
+                                    return labelText.includes('open team sheet');
+                                  });
+                                  if (!openSheet) {
+                                    say('Equipo preparado. No he encontrado la opción exacta “Open Team Sheet”; selecciónala en la página antes de generar.');
+                                    return;
+                                  }
+                                  if (!openSheet.checked) openSheet.click();
+                                  const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
+                                    .find(el => /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
+                                  if (!generate) {
+                                    say('Equipo y Open Team Sheet preparados. Pulsa Generate en la página.');
+                                    return;
+                                  }
+                                  say('Equipo preparado con Open Team Sheet. Generando…');
+                                  generate.click();
+                                  setTimeout(() => {
+                                    const path = window.location.pathname;
+                                    if (path !== '/' && !/create|new/i.test(path) && bridge) {
+                                      bridge.generated(window.location.href);
+                                    }
+                                  }, 1800);
+                                })();
+                            """.trimIndent()
+                            view.evaluateJavascript(script, null)
+                        }
+                    }
+                    loadUrl("https://www.vrpastes.com/")
+                }
+            }
+        )
+    }
 }
 
 @Composable
