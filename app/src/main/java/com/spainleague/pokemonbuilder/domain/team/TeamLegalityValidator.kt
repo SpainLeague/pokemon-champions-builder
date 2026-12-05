@@ -5,7 +5,9 @@ import com.spainleague.pokemonbuilder.domain.regulation.RegulationPolicy
 
 data class TeamMemberSelection(
     val formId: String,
-    val heldItemId: String? = null
+    val heldItemId: String? = null,
+    val abilityId: String? = null,
+    val moveIds: List<String> = emptyList()
 )
 
 enum class TeamIssueCode {
@@ -13,7 +15,11 @@ enum class TeamIssueCode {
     DUPLICATE_HELD_ITEM,
     FORM_NOT_AVAILABLE,
     MEGA_STONE_REQUIRED,
-    MEGA_STONE_MISMATCH
+    MEGA_STONE_MISMATCH,
+    MISSING_ABILITY,
+    INVALID_ABILITY,
+    INVALID_MOVE,
+    DUPLICATE_MOVE
 }
 
 data class TeamLegalityIssue(
@@ -26,7 +32,9 @@ object TeamLegalityValidator {
     fun validate(
         team: List<TeamMemberSelection>,
         regulation: RegulationId,
-        introductionByFormId: Map<String, RegulationId>
+        introductionByFormId: Map<String, RegulationId>,
+        abilityIdsByForm: Map<String, Set<String>> = emptyMap(),
+        moveIdsByForm: Map<String, Set<String>> = emptyMap()
     ): List<TeamLegalityIssue> {
         val issues = mutableListOf<TeamLegalityIssue>()
 
@@ -58,6 +66,35 @@ object TeamLegalityValidator {
                 affectedFormIds = listOf(member.formId),
                 detail = "La forma ${member.formId} no está disponible en ${regulation.label}."
             )
+        }
+
+        team.forEach { member ->
+            abilityIdsByForm[member.formId]?.let { allowed ->
+                when {
+                    member.abilityId == null -> issues += TeamLegalityIssue(
+                        TeamIssueCode.MISSING_ABILITY, listOf(member.formId),
+                        "Selecciona una habilidad para ${member.formId}."
+                    )
+                    member.abilityId !in allowed -> issues += TeamLegalityIssue(
+                        TeamIssueCode.INVALID_ABILITY, listOf(member.formId),
+                        "La habilidad seleccionada no está disponible para ${member.formId}."
+                    )
+                }
+            }
+            if (member.moveIds.distinct().size != member.moveIds.size) {
+                issues += TeamLegalityIssue(
+                    TeamIssueCode.DUPLICATE_MOVE, listOf(member.formId),
+                    "${member.formId} tiene movimientos repetidos."
+                )
+            }
+            moveIdsByForm[member.formId]?.let { allowed ->
+                member.moveIds.filterNot { it in allowed }.forEach { moveId ->
+                    issues += TeamLegalityIssue(
+                        TeamIssueCode.INVALID_MOVE, listOf(member.formId),
+                        "El movimiento $moveId no está disponible para ${member.formId}."
+                    )
+                }
+            }
         }
 
         team.forEach { member ->
