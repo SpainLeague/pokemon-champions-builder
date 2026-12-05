@@ -831,15 +831,15 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     val isStrongWeakness = multiplier >= 3.0
                                     val isQuarterResistance = multiplier == 0.25
                                     val cellColor = when {
-                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFF344B68) else Color(0xFFDCE6F1)
+                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFF496B91) else Color(0xFF789BC2)
                                         isStrongWeakness -> if (isDarkTheme) Color(0xFFC94A62) else Color(0xFFE05A6D)
                                         isWeakness -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
                                         isQuarterResistance -> if (isDarkTheme) Color(0xFF2F8655) else Color(0xFF329B57)
                                         multiplier <= 0.5 -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
-                                        else -> if (isDarkTheme) Color(0xFF101E32) else Color(0xFFF1F4F8)
+                                        else -> MaterialTheme.colorScheme.background
                                     }
                                     val labelColor = when {
-                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFFD7E7F5) else Color(0xFF27445F)
+                                        multiplier == 0.0 -> Color.White
                                         isStrongWeakness || isQuarterResistance -> Color.White
                                         isWeakness -> if (isDarkTheme) Color(0xFFFFD6DD) else Color(0xFF9B1C1C)
                                         multiplier <= 0.5 -> if (isDarkTheme) Color(0xFFC5E8D0) else Color(0xFF286B3B)
@@ -884,7 +884,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFFB7185), androidx.compose.ui.graphics.RectangleShape) else Modifier
                                 ),
                                 color = when {
-                                    teamSummary.weakTo.isEmpty() -> if (isDarkTheme) Color(0xFF101E32) else Color(0xFFF1F4F8)
+                                    teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.background
                                     teamSummary.weakTo.size >= 3 -> if (isDarkTheme) Color(0xFFC94A62) else Color(0xFFE11D48)
                                     else -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
                                 },
@@ -907,7 +907,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF4ADE80), androidx.compose.ui.graphics.RectangleShape) else Modifier
                                 ),
                                 color = when {
-                                    teamSummary.resist.isEmpty() -> if (isDarkTheme) Color(0xFF101E32) else Color(0xFFF1F4F8)
+                                    teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.background
                                     teamSummary.resist.size >= 3 -> if (isDarkTheme) Color(0xFF2F8655) else Color(0xFF16A34A)
                                     else -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
                                 },
