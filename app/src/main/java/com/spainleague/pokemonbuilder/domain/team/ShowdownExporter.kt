@@ -24,7 +24,8 @@ object ShowdownExporter {
             .joinToString("\n\n") { set -> format(set) }
 
     private fun showdownSpeciesName(set: ShowdownPokemonSet): String {
-        // El ID estable del catálogo evita depender de etiquetas traducidas o nombres descriptivos.\n        val id = set.formId?.trim()?.lowercase().orEmpty()
+        // El ID estable del catálogo evita depender de etiquetas traducidas o nombres descriptivos.
+        val id = set.formId?.trim()?.lowercase().orEmpty()
         if (id.isNotEmpty()) {
             if (set.isMega) {
                 // Las variantes X/Y/Z forman parte del identificador y no deben perderse.
