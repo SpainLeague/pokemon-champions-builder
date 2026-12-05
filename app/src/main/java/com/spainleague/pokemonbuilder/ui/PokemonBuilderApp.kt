@@ -2852,16 +2852,16 @@ private fun VrPastesGeneratorScreen(
                                       const labels = el.labels ? Array.from(el.labels).map(label => label.innerText || label.textContent || '').join(' ') : '';
                                       const nearby = [el.id, el.name, el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), labels,
                                         el.closest('div')?.innerText || '', el.parentElement?.innerText || ''].join(' ');
-                                      if (!/share\\s*link/i.test(nearby)) continue;
+                                      if (!/share\s*link/i.test(nearby)) continue;
                                       const raw = el.value || el.href || el.innerText || el.textContent || '';
-                                      const match = raw.match(/https?:\\/\\/[^\\s"'<>]+/i);
+                                      const match = raw.match(/https?:\/\/[^\s"'<>]+/i);
                                       if (match) return match[0];
                                     }
                                     const shareLabel = Array.from(document.querySelectorAll('label,span,div,p')).find(el =>
-                                      visible(el) && (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase() === 'share link');
+                                      visible(el) && (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() === 'share link');
                                     const field = shareLabel?.parentElement?.querySelector('input,textarea,a');
                                     const raw = field?.value || field?.href || field?.innerText || field?.textContent || '';
-                                    return raw.match(/https?:\\/\\/[^\\s"'<>]+/i)?.[0] || null;
+                                    return raw.match(/https?:\/\/[^\s"'<>]+/i)?.[0] || null;
                                   };
                                   if (window.location.pathname !== '/' && !/create|new/i.test(window.location.pathname)) {
                                     let linkAttempts = 0;
@@ -2921,13 +2921,13 @@ private fun VrPastesGeneratorScreen(
                                       input.labels ? Array.from(input.labels).map(label => label.innerText || label.textContent || '').join(' ') : '',
                                       input.closest('label')?.innerText || input.closest('label')?.textContent || '',
                                       input.parentElement?.innerText || input.parentElement?.textContent || ''
-                                    ].join(' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+                                    ].join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
                                     const pasteTypeInputs = inputs.map(input => ({ input, text: optionText(input) }));
                                     const openTeamList = pasteTypeInputs.find(({ text }) =>
-                                      /(^|\\b)open team list(\\b|$)/i.test(text) && !text.includes('password')
+                                      /(^|\b)open team list(\b|$)/i.test(text) && !text.includes('password')
                                     )?.input;
                                     const closedTeamList = pasteTypeInputs.find(({ text }) =>
-                                      /(^|\\b)closed team list(\\b|$)/i.test(text) && !text.includes('password')
+                                      /(^|\b)closed team list(\b|$)/i.test(text) && !text.includes('password')
                                     )?.input;
                                     if (!openTeamList || !closedTeamList) {
                                       say('No he podido localizar Open Team List y Closed Team List en Paste types.');
@@ -2941,7 +2941,7 @@ private fun VrPastesGeneratorScreen(
                                     }
                                     const createPastes = Array.from(document.querySelectorAll('button,input[type="submit"],input[type="button"],[role="button"]'))
                                       .find(el => visible(el) &&
-                                        (el.innerText || el.value || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase() === 'create pastes');
+                                        (el.innerText || el.value || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() === 'create pastes');
                                     if (!createPastes) {
                                       say('No he podido encontrar el botón Create Pastes.');
                                       return;
@@ -2957,21 +2957,21 @@ private fun VrPastesGeneratorScreen(
                                         const labels = el.labels ? Array.from(el.labels).map(label => label.innerText || label.textContent || '').join(' ') : '';
                                         const nearby = [el.id, el.name, el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), labels,
                                           el.closest('div')?.innerText || '', el.parentElement?.innerText || ''].join(' ');
-                                        if (!/share\\s*link/i.test(nearby)) continue;
+                                        if (!/share\s*link/i.test(nearby)) continue;
                                         const raw = el.value || el.href || el.innerText || el.textContent || '';
-                                        const match = raw.match(/https?:\\/\\/[^\\s"'<>]+/i);
+                                        const match = raw.match(/https?:\/\/[^\s"'<>]+/i);
                                         if (match) { shareUrl = match[0]; break; }
                                       }
                                       if (!shareUrl) {
                                         const shareLabel = Array.from(document.querySelectorAll('label,span,div,p')).find(el =>
-                                          visible(el) && (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase() === 'share link');
+                                          visible(el) && (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() === 'share link');
                                         const container = shareLabel?.parentElement;
                                         const field = container?.querySelector('input,textarea,a');
                                         const raw = field?.value || field?.href || field?.innerText || field?.textContent || '';
-                                        const match = raw.match(/https?:\\/\\/[^\\s"'<>]+/i);
+                                        const match = raw.match(/https?:\/\/[^\s"'<>]+/i);
                                         if (match) shareUrl = match[0];
                                       }
-                                      if (shareUrl && /^https?:\\/\\//i.test(shareUrl)) {
+                                      if (shareUrl && /^https?:\/\//i.test(shareUrl)) {
                                         clearInterval(shareTimer);
                                         if (bridge) bridge.generated(shareUrl);
                                         return;
