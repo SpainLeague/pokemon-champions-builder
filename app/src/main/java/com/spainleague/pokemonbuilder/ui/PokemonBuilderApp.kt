@@ -81,6 +81,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -110,6 +113,8 @@ import com.spainleague.pokemonbuilder.domain.team.ShowdownImporter
 import com.spainleague.pokemonbuilder.domain.team.ShowdownPokemonSet
 import com.spainleague.pokemonbuilder.domain.team.TeamLegalityValidator
 import com.spainleague.pokemonbuilder.domain.team.MegaStoneResolver
+import com.spainleague.pokemonbuilder.domain.team.NatureCatalog
+import com.spainleague.pokemonbuilder.domain.team.PokemonNature
 import com.spainleague.pokemonbuilder.domain.team.TeamMemberSelection
 import com.spainleague.pokemonbuilder.domain.regulation.RegulationId
 import com.spainleague.pokemonbuilder.ui.ItemSprite
@@ -117,6 +122,7 @@ import com.spainleague.pokemonbuilder.ui.PokemonSprite
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import java.text.Collator
+import java.text.Normalizer
 import java.util.Locale
 
 private enum class MainTab(val label: String) {
@@ -498,6 +504,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var abilitySlot by remember { mutableIntStateOf(-1) }
     var moveSlot by remember { mutableIntStateOf(-1) }
     var itemSlot by remember { mutableIntStateOf(-1) }
+    var natureSlot by remember { mutableIntStateOf(-1) }
     var showExportDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -669,7 +676,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                 nickname = slot.nickname,
                                 itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
                                 abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
-                                natureEnglishName = null,
+                                natureEnglishName = NatureCatalog.find(slot.natureId)?.nameEn,
                                 hpEv = slot.evHp,
                                 attackEv = slot.evAtk,
                                 defenseEv = slot.evDef,
@@ -742,7 +749,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             onRemove = {
                                 val updated = slots.map {
                                     if (it.slotIndex == index) it.copy(
-                                        formId = null, abilityId = null, itemId = null,
+                                        formId = null, abilityId = null, itemId = null, natureId = null,
                                         move1Id = null, move2Id = null, move3Id = null, move4Id = null
                                     ) else it
                                 }
@@ -751,7 +758,9 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             onAbility = { abilitySlot = index },
                             onMoves = { moveSlot = index },
                             onItem = { if (form?.isMega != true) itemSlot = index },
+                            onNature = { natureSlot = index },
                             selectedAbilityId = slot.abilityId,
+                            selectedNatureId = slot.natureId,
                             selectedItem = slot.itemId?.let { itemsById[it] },
                             languageMode = languageMode,
                             modifier = Modifier.weight(1f)
@@ -1239,6 +1248,26 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         }
     }
 
+    if (natureSlot >= 0) {
+        val slot = slots.firstOrNull { it.slotIndex == natureSlot }
+        if (slot != null && slot.formId != null) {
+            NaturePickerDialog(
+                selectedNatureId = slot.natureId,
+                languageMode = languageMode,
+                onDismiss = { natureSlot = -1 },
+                onSelect = { nature ->
+                    val updated = slots.map {
+                        if (it.slotIndex == natureSlot) it.copy(natureId = nature.id) else it
+                    }
+                    persist(team, updated)
+                    natureSlot = -1
+                }
+            )
+        } else {
+            natureSlot = -1
+        }
+    }
+
     if (abilitySlot >= 0) {
         val slot = slots.firstOrNull { it.slotIndex == abilitySlot }
         val formId = slot?.formId
@@ -1273,9 +1302,11 @@ private fun TeamPickCard(
     onClick: () -> Unit,
     onRemove: () -> Unit,
     onAbility: () -> Unit,
+    onNature: () -> Unit,
     onMoves: () -> Unit,
     onItem: () -> Unit,
     selectedAbilityId: String?,
+    selectedNatureId: String?,
     selectedItem: PokemonItemEntity?,
     languageMode: String,
     modifier: Modifier = Modifier
@@ -1300,7 +1331,7 @@ private fun TeamPickCard(
         }
     }
     Card(
-        modifier = modifier.height(166.dp).clickable(enabled = form == null, onClick = onClick)
+        modifier = modifier.height(190.dp).clickable(enabled = form == null, onClick = onClick)
     ) {
         Box(
             modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 7.dp),
@@ -1397,6 +1428,18 @@ private fun TeamPickCard(
                         Text(
                             selectedAbility?.let { if (languageMode == "en") it.nameEn else it.nameEs }
                                 ?: "Selecciona hab.",
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
+                        )
+                    }
+                    TextButton(
+                        onClick = onNature,
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                        modifier = Modifier.height(26.dp)
+                    ) {
+                        Text(
+                            NatureCatalog.find(selectedNatureId)?.let { natureAnnotatedLabel(it, languageMode) }
+                                ?: AnnotatedString(if (languageMode == "en") "Select nature" else "Selecciona naturaleza"),
                             style = MaterialTheme.typography.labelSmall,
                             maxLines = 1
                         )
@@ -1667,6 +1710,86 @@ private fun AbilityPickerDialog(
 }
 
 
+private fun normalizeCatalogSearch(value: String): String =
+    Normalizer.normalize(value.lowercase(Locale.ROOT), Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .trim()
+
+private fun natureAnnotatedLabel(nature: PokemonNature, languageMode: String): AnnotatedString =
+    buildAnnotatedString {
+        append(if (languageMode == "en") nature.nameEn else nature.nameEs)
+        if (nature.increasedStat != null && nature.decreasedStat != null) {
+            append("(")
+            withStyle(SpanStyle(color = Color(0xFFE53935), fontWeight = FontWeight.SemiBold)) {
+                append("+${NatureCatalog.statLabel(nature.increasedStat, languageMode)}")
+            }
+            append(", ")
+            withStyle(SpanStyle(color = Color(0xFF2878D0), fontWeight = FontWeight.SemiBold)) {
+                append("-${NatureCatalog.statLabel(nature.decreasedStat, languageMode)}")
+            }
+            append(")")
+        }
+    }
+
+@Composable
+private fun NaturePickerDialog(
+    selectedNatureId: String?,
+    languageMode: String,
+    onDismiss: () -> Unit,
+    onSelect: (PokemonNature) -> Unit
+) {
+    var search by remember { mutableStateOf("") }
+    val collator = remember(languageMode) {
+        Collator.getInstance(if (languageMode == "en") Locale.ENGLISH else Locale("es", "ES"))
+    }
+    val natures = remember(search, languageMode) {
+        NatureCatalog.search(search).sortedWith { first, second ->
+            collator.compare(
+                if (languageMode == "en") first.nameEn else first.nameEs,
+                if (languageMode == "en") second.nameEn else second.nameEs
+            )
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (languageMode == "en") "Select nature" else "Seleccionar naturaleza") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = search,
+                    onValueChange = { search = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text(if (languageMode == "en") "Search nature" else "Buscar naturaleza") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) }
+                )
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(natures, key = { it.id }) { nature ->
+                        TextButton(
+                            onClick = { onSelect(nature) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
+                                if (nature.id == selectedNatureId) {
+                                    Text("✓ ", color = MaterialTheme.colorScheme.primary)
+                                }
+                                Text(natureAnnotatedLabel(nature, languageMode))
+                            }
+                        }
+                    }
+                    if (natures.isEmpty()) {
+                        item {
+                            Text(if (languageMode == "en") "No natures match this search." else "No hay naturalezas que coincidan.")
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(if (languageMode == "en") "Close" else "Cerrar") } }
+    )
+}
+
 @Composable
 private fun ItemPickerDialog(
     selectedItemId: String?,
@@ -1681,7 +1804,7 @@ private fun ItemPickerDialog(
     var search by remember { mutableStateOf("") }
     val filteredItems = remember(availableItems, search, languageMode) {
         availableItems.filter { item ->
-            search.isBlank() || item.nameEs.contains(search, true) || item.nameEn.contains(search, true) || item.itemId.contains(search, true)
+            search.isBlank() || listOf(item.nameEs, item.nameEn, item.itemId).any { normalizeCatalogSearch(it).contains(normalizeCatalogSearch(search)) }
         }.sortedBy { if (languageMode == "en") it.nameEn else it.nameEs }
     }
 
