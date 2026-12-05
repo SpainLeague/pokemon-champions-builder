@@ -117,7 +117,7 @@ object SpriteUrlResolver {
         val mega = isMegaStone(item.itemId, itemSlug)
         val pokeApi = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/" + itemSlug + ".png"
         val pokeSpritePath = if (mega) "mega-stone" else "hold-item"
-        val pokeSprite = "https://raw.githubusercontent.com/msikma/pokesprite/master/items/" + pokeSpritePath + "/" + slug(item.itemId) + ".png"
+        val pokeSprite = "https://raw.githubusercontent.com/msikma/pokesprite/master/items/" + pokeSpritePath + "/" + itemSlug + ".png"
         val showdown = "https://play.pokemonshowdown.com/sprites/itemicons/" + normalize(item.itemId) + ".png"
         return listOfNotNull(if (mega) mapped else null, pokeApi, mapped, pokeSprite, showdown).distinct()
     }
