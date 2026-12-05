@@ -7,6 +7,8 @@ The bundled offline catalog now contains: **376 selectable form records, 230 abi
 The app's catalog is generated locally during development by `tools/import_champions_catalog.py`. The importer appends the confirmed M-D forms and the eight new M-D held items reproducibly, preserving stable source IDs.
 The Android app will read the generated `app/src/main/assets/catalog/champions-catalog.json`; it will not call any catalog API at runtime.
 
+Spanish item names for all 178 catalog entries are bundled from the pinned PokéPC Dataset `data/i18n/es-es/items.json` source and merged with the existing Champions item descriptions. The catalog validator rejects missing or English-fallback item names in the Spanish field.
+
 The first source snapshot is pinned to PokéPC Dataset commit `f2cd0720d69da414690f33db89685c283a5da4a3` (MIT). Its raw reference files and the complete MIT license text are retained under `app/src/main/assets/catalog/source/`.
 
 Attribution: **PokéPC Dataset — https://github.com/pokepc/dataset (MIT)**. The source repository also credits Pokémon Showdown, PokéAPI, Project Pokémon, Serebii.net and Bulbapedia. We retain this attribution and do not copy species flavor text or artwork into the catalog.
