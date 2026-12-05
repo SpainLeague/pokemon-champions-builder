@@ -608,6 +608,211 @@
     "Golurk": "https://play.pokemonshowdown.com/sprites/dex/golurk.png",
     "Leafeon": "https://play.pokemonshowdown.com/sprites/dex/leafeon.png",
     "Scovillain": "https://play.pokemonshowdown.com/sprites/dex/scovillain.png",
-    "Camerupt": "https://play.pokemonshowdown.com/sprites/dex/camerupt.png"
-  }
+    "Camerupt": "https://play.pokemonshowdown.com/sprites/dex/camerupt.png",
+    "Mega Archaludon": "https://play.pokemonshowdown.com/sprites/dex/archaludon.png",
+    "Pelipper": "https://play.pokemonshowdown.com/sprites/dex/pelipper.png",
+    "Basculegion": "https://play.pokemonshowdown.com/sprites/dex/basculegion.png",
+    "Sneasler": "https://play.pokemonshowdown.com/sprites/dex/sneasler.png",
+    "Mega Garchomp Z": "https://play.pokemonshowdown.com/sprites/dex/garchomp-mega.png",
+    "Golisopod": "https://play.pokemonshowdown.com/sprites/dex/golisopod.png",
+    "Mega Gardevoir": "https://play.pokemonshowdown.com/sprites/dex/gardevoir-mega.png",
+    "Indeedee-F": "https://play.pokemonshowdown.com/sprites/dex/indeedee-f.png",
+    "Kingambit": "https://play.pokemonshowdown.com/sprites/dex/kingambit.png",
+    "Mega Charizard Y": "https://play.pokemonshowdown.com/sprites/dex/charizard-mega-y.png",
+    "Farigiraf": "https://play.pokemonshowdown.com/sprites/dex/farigiraf.png",
+    "Arcanine Hisui": "https://play.pokemonshowdown.com/sprites/dex/arcanine-hisui.png",
+    "Rillaboom": "https://play.pokemonshowdown.com/sprites/dex/rillaboom.png",
+    "Annihilape": "https://play.pokemonshowdown.com/sprites/dex/annihilape.png",
+    "Incineroar": "https://play.pokemonshowdown.com/sprites/dex/incineroar.png",
+    "Mega Metagross": "https://play.pokemonshowdown.com/sprites/dex/metagross-mega.png",
+    "Indeedee": "https://play.pokemonshowdown.com/sprites/dex/indeedee.png",
+    "Mega Salamence": "https://play.pokemonshowdown.com/sprites/dex/salamence-mega.png",
+    "Mega Raichu Y": "https://play.pokemonshowdown.com/sprites/dex/raichu-mega-y.png",
+    "Volcarona": "https://play.pokemonshowdown.com/sprites/dex/volcarona.png",
+    "Mega Blastoise": "https://play.pokemonshowdown.com/sprites/dex/blastoise-mega.png",
+    "Kangaskhan": "https://play.pokemonshowdown.com/sprites/dex/kangaskhan.png",
+    "Vivillon Archipelago": "https://play.pokemonshowdown.com/sprites/dex/vivillon-archipelago.png",
+    "Torkoal": "https://play.pokemonshowdown.com/sprites/dex/torkoal.png",
+    "Mega Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png",
+    "Milotic": "https://play.pokemonshowdown.com/sprites/dex/milotic.png",
+    "Mega Floette": "https://play.pokemonshowdown.com/sprites/dex/floette-eternal.png"
+  },
+  "regMcParticipants": [
+    {
+      "position": 1,
+      "name": "Janusai",
+      "record": "7-3",
+      "paste": "https://www.vrpastes.com/7bOjhXa2",
+      "team": [
+        "Mega Archaludon",
+        "Pelipper",
+        "Basculegion",
+        "Sneasler",
+        "Mega Garchomp Z",
+        "Golisopod"
+      ],
+      "items": [
+        "Leftovers",
+        "Focus Sash",
+        "Choice Scarf",
+        "White Herb",
+        "Garchompite Z",
+        "Golisopite"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "David",
+      "record": "7-3",
+      "paste": "https://www.vrpastes.com/88KD0mQA",
+      "team": [
+        "Mega Gardevoir",
+        "Indeedee-F",
+        "Sneasler",
+        "Kingambit",
+        "Mega Charizard Y",
+        "Basculegion"
+      ],
+      "items": [
+        "Gardevoirite",
+        "Sitrus Berry",
+        "Psychic Seed",
+        "Focus Sash",
+        "Charizardite Y",
+        "Choice Scarf"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "Gaby",
+      "record": "6-3",
+      "paste": "https://www.vrpastes.com/JKEvmNWw",
+      "team": [
+        "Golisopod",
+        "Mega Garchomp Z",
+        "Farigiraf",
+        "Pelipper",
+        "Arcanine Hisui",
+        "Rillaboom"
+      ],
+      "items": [
+        "Golisopite",
+        "Garchompite Z",
+        "Grassy Seed",
+        "Sitrus Berry",
+        "Focus Sash",
+        "Life Orb"
+      ]
+    },
+    {
+      "position": 4,
+      "name": "Hohen",
+      "record": "6-3",
+      "paste": "https://www.vrpastes.com/uRpQTkxA",
+      "team": [
+        "Annihilape",
+        "Incineroar",
+        "Rillaboom",
+        "Mega Metagross",
+        "Indeedee",
+        "Mega Salamence"
+      ],
+      "items": [
+        "Focus Sash",
+        "Sitrus Berry",
+        "Life Orb",
+        "Metagrossite",
+        "Choice Scarf",
+        "Salamencite"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "Sarox",
+      "record": "6-2",
+      "paste": "https://pokepast.es/a1b5b2e2115584f1",
+      "team": [
+        "Mega Garchomp Z",
+        "Mega Raichu Y",
+        "Volcarona",
+        "Incineroar",
+        "Rillaboom",
+        "Basculegion"
+      ],
+      "items": [
+        "Garchompite Z",
+        "Raichunite Y",
+        "Grassy Seed",
+        "Sitrus Berry",
+        "Miracle Seed",
+        "Choice Scarf"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "Markusme",
+      "record": "5-3",
+      "paste": "https://pokepast.es/6aab907d2646a976",
+      "team": [
+        "Farigiraf",
+        "Mega Blastoise",
+        "Kangaskhan",
+        "Vivillon Archipelago",
+        "Torkoal",
+        "Basculegion"
+      ],
+      "items": [
+        "Sitrus Berry",
+        "Blastoisinite",
+        "Life Orb",
+        "Choice Scarf",
+        "Charcoal",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "Rule",
+      "record": "4-4",
+      "paste": "https://www.vrpastes.com/bkceKp3K",
+      "team": [
+        "Annihilape",
+        "Rillaboom",
+        "Incineroar",
+        "Mega Glimmora",
+        "Volcarona",
+        "Milotic"
+      ],
+      "items": [
+        "Choice Scarf",
+        "Life Orb",
+        "Chople Berry",
+        "Glimmoranite",
+        "Grassy Seed",
+        "Leftovers"
+      ]
+    },
+    {
+      "position": 8,
+      "name": "FlopperWilly",
+      "record": "4-4",
+      "paste": "https://pokepast.es/19ec06cbe6b1cc9e",
+      "team": [
+        "Incineroar",
+        "Basculegion",
+        "Rillaboom",
+        "Mega Raichu Y",
+        "Volcarona",
+        "Mega Floette"
+      ],
+      "items": [
+        "Sitrus Berry",
+        "Choice Scarf",
+        "Miracle Seed",
+        "Raichunite Y",
+        "Grassy Seed",
+        "Floettite"
+      ]
+    }
+  ]
 }
