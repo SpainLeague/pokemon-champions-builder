@@ -66,25 +66,29 @@ jobs:
         if: steps.prepare_signing.outputs.configured == 'true'
         run: gradle assembleRelease
       - name: Rename APK with version
+        id: rename_apk
         if: steps.prepare_signing.outputs.configured == 'true'
         run: |
           python - <<'PY'
           import json
           import pathlib
           import shutil
+          import os
           metadata = pathlib.Path("app/build/outputs/apk/release/output-metadata.json")
           data = json.loads(metadata.read_text())
           version = data["elements"][0]["versionName"]
           source = pathlib.Path("app/build/outputs/apk/release/app-release.apk")
           target = source.with_name(f"pokemonChampionsBuilder-v{version}.apk")
           shutil.copy2(source, target)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"version={version}\\n")
           print(f"APK preparado: {target}")
           PY
       - name: Upload signed APK
         if: steps.prepare_signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: pokemonChampionsBuilder-v0.1.15
+          name: pokemonChampionsBuilder-v${{ steps.rename_apk.outputs.version }}
           path: app/build/outputs/apk/release/pokemonChampionsBuilder-v*.apk
           if-no-files-found: error
       - name: Explain missing signing configuration
