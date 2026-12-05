@@ -1535,8 +1535,8 @@ private fun MovePickerDialog(
                                     }
                                     val details = buildList {
                                         add(category)
-                                        move.power?.let { add("Pot. $it") }
-                                        move.accuracy?.let { add("Prec. $it%") }
+                                        move.power?.takeIf { it > 0 }?.let { add("Pot. $it") }
+                                        move.accuracy?.takeIf { it in 1..100 }?.let { add("Prec. $it%") }
                                     }.joinToString(" · ")
                                     Text(
                                         details,
