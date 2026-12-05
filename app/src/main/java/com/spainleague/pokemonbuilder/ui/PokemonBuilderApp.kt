@@ -797,7 +797,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                     }
                     PokemonType.entries.forEach { attackType ->
                         Row(
-                            modifier = Modifier.padding(vertical = 2.dp),
+                            modifier = Modifier,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(modifier = Modifier.width(typeColumnWidth), contentAlignment = Alignment.CenterStart) {
@@ -812,30 +812,30 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     val isStrongWeakness = multiplier >= 3.0
                                     val isQuarterResistance = multiplier == 0.25
                                     val cellColor = when {
-                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFF263B4D) else Color(0xFFDCE6F1)
+                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFF496B91) else Color(0xFF789BC2)
                                         isStrongWeakness -> if (isDarkTheme) Color(0xFFC94A62) else Color(0xFFE05A6D)
                                         isWeakness -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
                                         isQuarterResistance -> if (isDarkTheme) Color(0xFF2F8655) else Color(0xFF329B57)
                                         multiplier <= 0.5 -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
-                                        else -> MaterialTheme.colorScheme.surfaceVariant
+                                        else -> MaterialTheme.colorScheme.background
                                     }
                                     val labelColor = when {
-                                        multiplier == 0.0 -> if (isDarkTheme) Color(0xFFD7E7F5) else Color(0xFF27445F)
+                                        multiplier == 0.0 -> Color.White
                                         isStrongWeakness || isQuarterResistance -> Color.White
                                         isWeakness -> if (isDarkTheme) Color(0xFFFFD6DD) else Color(0xFF9B1C1C)
                                         multiplier <= 0.5 -> if (isDarkTheme) Color(0xFFC5E8D0) else Color(0xFF286B3B)
                                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                                     }
                                     Surface(
-                                        modifier = Modifier.width(pokemonColumnWidth).padding(horizontal = 1.dp).then(
+                                        modifier = Modifier.width(pokemonColumnWidth).then(
                                             when {
-                                                isStrongWeakness -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFF5B0BB), RoundedCornerShape(6.dp))
-                                                isQuarterResistance -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF95D5AA), RoundedCornerShape(6.dp))
+                                                isStrongWeakness -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFF5B0BB), androidx.compose.ui.graphics.RectangleShape)
+                                                isQuarterResistance -> Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF95D5AA), androidx.compose.ui.graphics.RectangleShape)
                                                 else -> Modifier
                                             }
                                         ),
                                         color = cellColor,
-                                        shape = RoundedCornerShape(6.dp)
+                                        shape = androidx.compose.ui.graphics.RectangleShape
                                     ) {
                                         Text(
                                             when (multiplier) {
@@ -850,7 +850,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                                 4.0 -> "×4"
                                                 else -> "×${multiplier}"
                                             },
-                                            modifier = Modifier.padding(vertical = 5.dp),
+                                            modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
                                             color = labelColor,
                                             style = MaterialTheme.typography.labelSmall,
                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -861,15 +861,15 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             }
                             val teamSummary = defensiveSummary.first { it.attackType == attackType }
                             Surface(
-                                modifier = Modifier.width(summaryColumnWidth).padding(horizontal = 2.dp, vertical = 3.dp).then(
-                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFFB7185), RoundedCornerShape(6.dp)) else Modifier
+                                modifier = Modifier.width(summaryColumnWidth).then(
+                                    if (teamSummary.weakTo.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFFEF9BAC) else Color(0xFFFB7185), androidx.compose.ui.graphics.RectangleShape) else Modifier
                                 ),
                                 color = when {
-                                    teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
+                                    teamSummary.weakTo.isEmpty() -> MaterialTheme.colorScheme.background
                                     teamSummary.weakTo.size >= 3 -> if (isDarkTheme) Color(0xFFC94A62) else Color(0xFFE11D48)
                                     else -> if (isDarkTheme) Color(0xFF482B32) else Color(0xFFFFE0E0)
                                 },
-                                shape = RoundedCornerShape(6.dp)
+                                shape = androidx.compose.ui.graphics.RectangleShape
                             ) {
                                 Text(
                                     teamSummary.weakTo.size.toString(),
@@ -884,15 +884,15 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                 )
                             }
                             Surface(
-                                modifier = Modifier.width(summaryColumnWidth).padding(horizontal = 2.dp, vertical = 3.dp).then(
-                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF4ADE80), RoundedCornerShape(6.dp)) else Modifier
+                                modifier = Modifier.width(summaryColumnWidth).then(
+                                    if (teamSummary.resist.size >= 3) Modifier.border(2.dp, if (isDarkTheme) Color(0xFF79C99B) else Color(0xFF4ADE80), androidx.compose.ui.graphics.RectangleShape) else Modifier
                                 ),
                                 color = when {
-                                    teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.surfaceVariant
+                                    teamSummary.resist.isEmpty() -> MaterialTheme.colorScheme.background
                                     teamSummary.resist.size >= 3 -> if (isDarkTheme) Color(0xFF2F8655) else Color(0xFF16A34A)
                                     else -> if (isDarkTheme) Color(0xFF263D32) else Color(0xFFE2F2E5)
                                 },
-                                shape = RoundedCornerShape(6.dp)
+                                shape = androidx.compose.ui.graphics.RectangleShape
                             ) {
                                 Text(
                                     teamSummary.resist.size.toString(),
@@ -909,12 +909,6 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                         }
                     }
                 }
-            }
-            defensiveSummary.filter { it.redirects.isNotEmpty() }.forEach { summary ->
-                Text(
-                    "Redirección de ${summary.attackType.displayNameEs}: ${summary.redirects.joinToString()}",
-                    style = MaterialTheme.typography.bodySmall
-                )
             }
         }
     }
@@ -2304,7 +2298,7 @@ private fun PokemonTypeBadge(type: String, uniformSize: Boolean = false) {
         PokemonType.BUG -> Color(0xFFA6B91A)
         PokemonType.ROCK -> Color(0xFFB6A136)
         PokemonType.GHOST -> Color(0xFF735797)
-        PokemonType.DRAGON -> Color(0xFF6F35FC)
+        PokemonType.DRAGON -> Color(0xFF5060E1)
         PokemonType.DARK -> Color(0xFF705746)
         PokemonType.STEEL -> Color(0xFFB7B7CE)
         PokemonType.FAIRY -> Color(0xFFD685AD)
