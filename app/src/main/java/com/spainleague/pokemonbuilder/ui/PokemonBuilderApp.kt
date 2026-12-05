@@ -678,6 +678,13 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             val moves = catalog.observeMovesForForm(form.formId).first().associateBy { it.moveId }
                             val selectedAbility = abilities.firstOrNull { it.abilityId == slot.abilityId }
                                 ?: abilities.firstOrNull()
+                            // VRPastes valida la habilidad de la forma base antes de aplicar la megapiedra.
+                            val baseForm = if (form.isMega) formsById.values.firstOrNull {
+                                it.nationalDex == form.nationalDex && !it.isMega
+                            } else null
+                            val baseAbility = baseForm?.let {
+                                catalog.observeAbilitiesForForm(it.formId).first().firstOrNull()?.nameEn
+                            }
                             val selectedMoves = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
                                 .mapNotNull { moves[it]?.nameEn }
                             ShowdownPokemonSet(
@@ -687,6 +694,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                 nickname = slot.nickname,
                                 itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
                                 abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
+                                baseAbilityEnglishName = baseAbility,
                                 natureEnglishName = NatureCatalog.find(slot.natureId)?.nameEn,
                                 hpEv = slot.evHp,
                                 attackEv = slot.evAtk,
