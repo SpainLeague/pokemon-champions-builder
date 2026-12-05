@@ -14,6 +14,7 @@ enum class TeamIssueCode {
     EMPTY_TEAM,
     TOO_MANY_POKEMON,
     DUPLICATE_HELD_ITEM,
+    DUPLICATE_POKEDEX_NUMBER,
     FORM_NOT_AVAILABLE,
     MEGA_STONE_REQUIRED,
     MEGA_STONE_MISMATCH,
@@ -35,7 +36,8 @@ object TeamLegalityValidator {
         regulation: RegulationId,
         introductionByFormId: Map<String, RegulationId>,
         abilityIdsByForm: Map<String, Set<String>> = emptyMap(),
-        moveIdsByForm: Map<String, Set<String>> = emptyMap()
+        moveIdsByForm: Map<String, Set<String>> = emptyMap(),
+        nationalDexByFormId: Map<String, Int> = emptyMap()
     ): List<TeamLegalityIssue> {
         val issues = mutableListOf<TeamLegalityIssue>()
 
@@ -54,6 +56,17 @@ object TeamLegalityValidator {
                 detail = "Un equipo no puede superar los seis Pokémon."
             )
         }
+
+        team.mapNotNull { member -> nationalDexByFormId[member.formId]?.let { it to member.formId } }
+            .groupBy({ it.first }, { it.second })
+            .filterValues { it.size > 1 }
+            .forEach { (nationalDex, forms) ->
+                issues += TeamLegalityIssue(
+                    code = TeamIssueCode.DUPLICATE_POKEDEX_NUMBER,
+                    affectedFormIds = forms,
+                    detail = "No puedes repetir el número de Pokédex #$nationalDex en un mismo equipo, aunque sean formas distintas."
+                )
+            }
 
         team.mapNotNull { member -> member.heldItemId?.let { it to member.formId } }
             .groupBy({ it.first }, { it.second })
