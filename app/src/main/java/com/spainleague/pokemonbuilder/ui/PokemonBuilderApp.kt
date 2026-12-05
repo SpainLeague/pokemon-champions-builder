@@ -74,6 +74,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
@@ -89,6 +91,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.os.Handler
+import android.os.Looper
+import org.json.JSONObject
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -501,11 +507,13 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var selectingType by remember { mutableStateOf<String?>(null) }
     var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
+    var baseAbilityPicker by remember { mutableStateOf<Triple<Int, String, String>?>(null) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
     var moveSlot by remember { mutableIntStateOf(-1) }
     var itemSlot by remember { mutableIntStateOf(-1) }
     var natureSlot by remember { mutableIntStateOf(-1) }
     var showExportDialog by remember { mutableStateOf(false) }
+    var showVrPastesDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
     var showImportDialog by remember { mutableStateOf(false) }
     var importText by remember { mutableStateOf("") }
@@ -627,6 +635,14 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         nationalDexByFormId = formsById.mapValues { (_, form) -> form.nationalDex }
     )
 
+    if (showVrPastesDialog) {
+        VrPastesGeneratorScreen(
+            teamText = exportText,
+            onDismiss = { showVrPastesDialog = false }
+        )
+        return
+    }
+
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -663,7 +679,9 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
             ) { Text("Guardar nombre", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
             OutlinedButton(
-                enabled = legalityIssues.isEmpty(),
+                enabled = legalityIssues.isEmpty() && slots.none { slot ->
+                    slot.formId?.let { formsById[it]?.isMega } == true && slot.baseAbilityId == null
+                },
                 onClick = {
                     scope.launch {
                         val itemById = catalog.observeItems().first().associateBy { it.itemId }
@@ -673,13 +691,26 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             val moves = catalog.observeMovesForForm(form.formId).first().associateBy { it.moveId }
                             val selectedAbility = abilities.firstOrNull { it.abilityId == slot.abilityId }
                                 ?: abilities.firstOrNull()
+                            // Esta habilidad se guarda al elegir la mega y solo se usa en VRPastes.
+                            val baseAbility = slot.baseAbilityId?.let { baseAbilityId ->
+                                val baseForm = formsById.values.firstOrNull {
+                                    it.nationalDex == form.nationalDex && !it.isMega
+                                }
+                                baseForm?.let { base ->
+                                    catalog.observeAbilitiesForForm(base.formId).first()
+                                        .firstOrNull { it.abilityId == baseAbilityId }?.nameEn
+                                }
+                            }
                             val selectedMoves = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
                                 .mapNotNull { moves[it]?.nameEn }
                             ShowdownPokemonSet(
                                 speciesEnglishName = form.nameEn,
+                                isMega = form.isMega,
+                                formId = form.formId,
                                 nickname = slot.nickname,
                                 itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
                                 abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
+                                baseAbilityEnglishName = baseAbility,
                                 natureEnglishName = NatureCatalog.find(slot.natureId)?.nameEn,
                                 hpEv = slot.evHp,
                                 attackEv = slot.evAtk,
@@ -691,12 +722,26 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             )
                         }
                         exportText = ShowdownExporter.export(sets)
-                        showExportDialog = true
+                        showVrPastesDialog = true
                     }
                 },
                 modifier = Modifier.weight(1f).heightIn(min = 36.dp),
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-            ) { Text("Exportar", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text("Generar", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                    Spacer(Modifier.width(6.dp))
+                    AsyncImage(
+                        model = "https://www.vrpastes.com/logo_paste.png",
+                        contentDescription = "VRPastes",
+                        modifier = Modifier.width(76.dp).height(28.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                }
+            }
         }
 
         Card(Modifier.fillMaxWidth()) {
@@ -1084,33 +1129,6 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         )
     }
 
-    if (showExportDialog) {
-        AlertDialog(
-            onDismissRequest = { showExportDialog = false },
-            title = { Text("Exportación Showdown") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Formato en inglés · Nivel 50")
-                    OutlinedTextField(
-                        value = exportText,
-                        onValueChange = { exportText = it },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp, max = 420.dp),
-                        readOnly = true
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    clipboard.setText(AnnotatedString(exportText))
-                    showExportDialog = false
-                }) { Text("Copiar") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showExportDialog = false }) { Text("Cerrar") }
-            }
-        )
-    }
-
     if (selectingSlot >= 0) {
         AlertDialog(
             onDismissRequest = { selectingSlot = -1 },
@@ -1170,24 +1188,40 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     scope.launch {
                                         // Load the form's actual ability list before deciding whether
                                         // a single defensive ability can be selected automatically.
+                                        val targetSlot = selectingSlot
                                         val availableAbilities = catalog.observeAbilitiesForForm(form.formId).first()
                                         val automaticAbilityId = availableAbilities.singleOrNull()?.abilityId
-                                        val updated = slots.map { slot ->
-                                            if (slot.slotIndex == selectingSlot) slot.copy(
-                                                formId = form.formId,
-                                                abilityId = automaticAbilityId,
-                                                itemId = MegaStoneResolver.itemIdFor(form.formId),
-                                                move1Id = null,
-                                                move2Id = null,
-                                                move3Id = null,
-                                                move4Id = null
-                                            ) else slot
+                                        val baseForm = if (form.isMega) formsById.values.firstOrNull {
+                                            it.nationalDex == form.nationalDex && !it.isMega
+                                        } else null
+                                        val baseAbilities = baseForm?.let {
+                                            catalog.observeAbilitiesForForm(it.formId).first()
+                                        }.orEmpty()
+                                        if (form.isMega && baseForm != null && baseAbilities.size > 1) {
+                                            // Primero se elige la habilidad de la forma base; no cambia
+                                            // la habilidad propia de la mega en el constructor.
+                                            baseAbilityPicker = Triple(targetSlot, form.formId, baseForm.formId)
+                                            selectingSlot = -1
+                                        } else {
+                                            val selectedBaseAbilityId = baseAbilities.singleOrNull()?.abilityId
+                                            val updated = slots.map { slot ->
+                                                if (slot.slotIndex == targetSlot) slot.copy(
+                                                    formId = form.formId,
+                                                    abilityId = automaticAbilityId,
+                                                    baseAbilityId = selectedBaseAbilityId,
+                                                    itemId = MegaStoneResolver.itemIdFor(form.formId),
+                                                    move1Id = null,
+                                                    move2Id = null,
+                                                    move3Id = null,
+                                                    move4Id = null
+                                                ) else slot
+                                            }
+                                            dao.saveTeam(
+                                                team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                                updated
+                                            )
+                                            selectingSlot = -1
                                         }
-                                        dao.saveTeam(
-                                            team.copy(updatedAtEpochMs = System.currentTimeMillis()),
-                                            updated
-                                        )
-                                        selectingSlot = -1
                                     }
                                 }.padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -1224,6 +1258,35 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             },
             confirmButton = {
                 TextButton(onClick = { selectingSlot = -1 }) { Text("Cerrar") }
+            }
+        )
+    }
+
+    baseAbilityPicker?.let { (targetSlot, megaFormId, baseFormId) ->
+        BaseAbilityPickerDialog(
+            baseFormId = baseFormId,
+            languageMode = languageMode,
+            onDismiss = { baseAbilityPicker = null },
+            onSelect = { ability ->
+                val selectedMega = formsById[megaFormId]
+                if (selectedMega != null) {
+                    val updated = slots.map { slot ->
+                        if (slot.slotIndex == targetSlot) slot.copy(
+                            formId = megaFormId,
+                            // La habilidad propia de la mega sigue siendo independiente.
+                            // Si solo tiene una, la normalización existente la asigna automáticamente.
+                            abilityId = null,
+                            baseAbilityId = ability.abilityId,
+                            itemId = MegaStoneResolver.itemIdFor(megaFormId),
+                            move1Id = null,
+                            move2Id = null,
+                            move3Id = null,
+                            move4Id = null
+                        ) else slot
+                    }
+                    persist(team, updated)
+                }
+                baseAbilityPicker = null
             }
         )
     }
@@ -1704,6 +1767,42 @@ private fun MovePickerDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Cancelar") }
         }
+    )
+}
+
+@Composable
+private fun BaseAbilityPickerDialog(
+    baseFormId: String,
+    languageMode: String,
+    onDismiss: () -> Unit,
+    onSelect: (PokemonAbilityEntity) -> Unit
+) {
+    val context = LocalContext.current
+    val abilities by remember(baseFormId) {
+        DatabaseProvider.get(context).pokemonCatalogDao().observeAbilitiesForForm(baseFormId)
+    }.collectAsState(initial = emptyList())
+    val baseForm by remember(baseFormId) {
+        DatabaseProvider.get(context).pokemonCatalogDao().observeForm(baseFormId)
+    }.collectAsState(initial = null)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Habilidad de ${baseForm?.nameEs ?: "la forma base"}") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    "Esta elección solo se utilizará al generar el VRpaste.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                abilities.forEach { ability ->
+                    TextButton(onClick = { onSelect(ability) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (languageMode == "en") ability.nameEn else ability.nameEs)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
     )
 }
 
@@ -2640,6 +2739,275 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } }
     )
+}
+
+private class VrPastesJsBridge(
+    private val onStatus: (String) -> Unit,
+    private val onGenerated: (String) -> Unit
+) {
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    @JavascriptInterface
+    fun status(message: String) {
+        mainHandler.post { onStatus(message) }
+    }
+
+    @JavascriptInterface
+    fun generated(url: String) {
+        mainHandler.post { onGenerated(url) }
+    }
+}
+
+@Composable
+private fun VrPastesGeneratorScreen(
+    teamText: String,
+    onDismiss: () -> Unit
+) {
+    val clipboardManager = LocalClipboardManager.current
+    var status by remember { mutableStateOf("Abriendo VRPastes y preparando el equipo…") }
+    var generatedUrl by remember { mutableStateOf<String?>(null) }
+    var showReturnToBuilder by remember { mutableStateOf(false) }
+
+    BackHandler(onBack = onDismiss)
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            Surface(shadowElevation = 2.dp) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Filled.Close, contentDescription = "Volver")
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text("Generar VRpaste", style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            "Open Team List activado",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        },
+        bottomBar = {
+            Surface(shadowElevation = 8.dp) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (status.isNotBlank()) {
+                        Text(
+                            status,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    generatedUrl?.let { url ->
+                        Text(
+                            url,
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 2
+                        )
+                    }
+                    if (generatedUrl != null || showReturnToBuilder) {
+                        Button(
+                            onClick = onDismiss,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(if (generatedUrl != null) "Listo" else "Volver al constructor")
+                        }
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        AndroidView(
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            factory = { viewContext ->
+                WebView(viewContext).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.loadsImagesAutomatically = true
+                    settings.useWideViewPort = true
+                    settings.loadWithOverviewMode = true
+                    addJavascriptInterface(
+                        VrPastesJsBridge(
+                            onStatus = { message ->
+                                if (message.startsWith("No he podido") || message.startsWith("No he encontrado")) {
+                                    status = ""
+                                    showReturnToBuilder = true
+                                } else {
+                                    status = message
+                                }
+                            },
+                            onGenerated = { url ->
+                                generatedUrl = url
+                                clipboardManager.setText(AnnotatedString(url))
+                                status = "¡VRpaste generado! Enlace copiado al portapapeles."
+                            }
+                        ),
+                        "SpainLeagueBridge"
+                    )
+                    webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView, url: String) {
+                            super.onPageFinished(view, url)
+                            // Si VRPastes navega a la página del paste, buscar allí el campo Share Link.
+                            val quotedTeam = JSONObject.quote(teamText)
+                            val script = """
+                                (function () {
+                                  const bridge = window.SpainLeagueBridge;
+                                  const say = (m) => { if (bridge) bridge.status(m); };
+                                  const visible = (el) => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+                                  const extractShareLink = () => {
+                                    const candidates = Array.from(document.querySelectorAll('input,textarea,a,[contenteditable="true"]')).filter(visible);
+                                    for (const el of candidates) {
+                                      const labels = el.labels ? Array.from(el.labels).map(label => label.innerText || label.textContent || '').join(' ') : '';
+                                      const nearby = [el.id, el.name, el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), labels,
+                                        el.closest('div')?.innerText || '', el.parentElement?.innerText || ''].join(' ');
+                                      if (!/share\s*link/i.test(nearby)) continue;
+                                      const raw = el.value || el.href || el.innerText || el.textContent || '';
+                                      const match = raw.match(/https?:\/\/[^\s"'<>]+/i);
+                                      if (match) return match[0];
+                                    }
+                                    const shareLabel = Array.from(document.querySelectorAll('label,span,div,p')).find(el =>
+                                      visible(el) && (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() === 'share link');
+                                    const field = shareLabel?.parentElement?.querySelector('input,textarea,a');
+                                    const raw = field?.value || field?.href || field?.innerText || field?.textContent || '';
+                                    return raw.match(/https?:\/\/[^\s"'<>]+/i)?.[0] || null;
+                                  };
+                                  if (window.location.pathname !== '/' && !/create|new/i.test(window.location.pathname)) {
+                                    let linkAttempts = 0;
+                                    const linkTimer = setInterval(() => {
+                                      const link = extractShareLink();
+                                      if (link) {
+                                        clearInterval(linkTimer);
+                                        if (bridge) bridge.generated(link);
+                                      } else if (++linkAttempts >= 80) {
+                                        clearInterval(linkTimer);
+                                        say('No he podido leer la URL del campo Share Link.');
+                                      }
+                                    }, 500);
+                                    return;
+                                  }
+                                  if (window.__spainLeaguePasteAutomation) return;
+                                  window.__spainLeaguePasteAutomation = true;
+                                  const team = $quotedTeam;
+                                  let attempts = 0;
+                                  let createClicked = false;
+                                  const timer = setInterval(() => {
+                                    attempts++;
+                                    const visible = (el) => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+                                    const areas = Array.from(document.querySelectorAll('textarea')).filter(visible);
+                                    if (!areas.length) {
+                                      if (!createClicked) {
+                                        const createLink = Array.from(document.querySelectorAll('a,button,[role="button"]'))
+                                          .find(el => visible(el) && /create paste|create/i.test((el.innerText || el.textContent || '').trim()));
+                                        if (createLink) {
+                                          createClicked = true;
+                                          say('Abriendo el formulario de creación…');
+                                          createLink.click();
+                                        } else {
+                                          say('Esperando al formulario de creación de VRPastes…');
+                                        }
+                                      }
+                                      if (attempts > 60) {
+                                        clearInterval(timer);
+                                        say('No he podido localizar el campo del equipo en VRPastes.');
+                                      }
+                                      return;
+                                    }
+                                    const area = areas.find(el => !el.disabled && !el.readOnly) || areas[0];
+                                    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+                                    if (setter) setter.call(area, team); else area.value = team;
+                                    area.dispatchEvent(new Event('input', { bubbles: true }));
+                                    area.dispatchEvent(new Event('change', { bubbles: true }));
+                                    area.dispatchEvent(new Event('blur', { bubbles: true }));
+                                    if (area.value !== team) {
+                                      say('VRPastes no ha aceptado el contenido del equipo; reintentando…');
+                                      return;
+                                    }
+                                    clearInterval(timer);
+                                    say('Paste del equipo introducido automáticamente.');
+                                    const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
+                                    const optionText = (input) => [
+                                      input.labels ? Array.from(input.labels).map(label => label.innerText || label.textContent || '').join(' ') : '',
+                                      input.closest('label')?.innerText || input.closest('label')?.textContent || '',
+                                      input.parentElement?.innerText || input.parentElement?.textContent || ''
+                                    ].join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+                                    const pasteTypeInputs = inputs.map(input => ({ input, text: optionText(input) }));
+                                    const openTeamList = pasteTypeInputs.find(({ text }) =>
+                                      /(^|\b)open team list(\b|$)/i.test(text) && !text.includes('password')
+                                    )?.input;
+                                    const closedTeamList = pasteTypeInputs.find(({ text }) =>
+                                      /(^|\b)closed team list(\b|$)/i.test(text) && !text.includes('password')
+                                    )?.input;
+                                    if (!openTeamList || !closedTeamList) {
+                                      say('No he podido localizar Open Team List y Closed Team List en Paste types.');
+                                      return;
+                                    }
+                                    if (closedTeamList.checked && closedTeamList.type === 'checkbox') closedTeamList.click();
+                                    if (!openTeamList.checked) openTeamList.click();
+                                    if (!openTeamList.checked || (closedTeamList.type === 'checkbox' && closedTeamList.checked)) {
+                                      say('No he podido confirmar la selección de Open Team List. Revísala en Paste types.');
+                                      return;
+                                    }
+                                    const createPastes = Array.from(document.querySelectorAll('button,input[type="submit"],input[type="button"],[role="button"]'))
+                                      .find(el => visible(el) &&
+                                        (el.innerText || el.value || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() === 'create pastes');
+                                    if (!createPastes) {
+                                      say('No he podido encontrar el botón Create Pastes.');
+                                      return;
+                                    }
+                                    say('Open Team List activado. Pulsando Create Pastes…');
+                                    createPastes.click();
+                                    let shareAttempts = 0;
+                                    const shareTimer = setInterval(() => {
+                                      shareAttempts++;
+                                      const candidates = Array.from(document.querySelectorAll('input,textarea,a,[contenteditable="true"]')).filter(visible);
+                                      let shareUrl = null;
+                                      for (const el of candidates) {
+                                        const labels = el.labels ? Array.from(el.labels).map(label => label.innerText || label.textContent || '').join(' ') : '';
+                                        const nearby = [el.id, el.name, el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), labels,
+                                          el.closest('div')?.innerText || '', el.parentElement?.innerText || ''].join(' ');
+                                        if (!/share\s*link/i.test(nearby)) continue;
+                                        const raw = el.value || el.href || el.innerText || el.textContent || '';
+                                        const match = raw.match(/https?:\/\/[^\s"'<>]+/i);
+                                        if (match) { shareUrl = match[0]; break; }
+                                      }
+                                      if (!shareUrl) {
+                                        const shareLabel = Array.from(document.querySelectorAll('label,span,div,p')).find(el =>
+                                          visible(el) && (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() === 'share link');
+                                        const container = shareLabel?.parentElement;
+                                        const field = container?.querySelector('input,textarea,a');
+                                        const raw = field?.value || field?.href || field?.innerText || field?.textContent || '';
+                                        const match = raw.match(/https?:\/\/[^\s"'<>]+/i);
+                                        if (match) shareUrl = match[0];
+                                      }
+                                      if (shareUrl && /^https?:\/\//i.test(shareUrl)) {
+                                        clearInterval(shareTimer);
+                                        if (bridge) bridge.generated(shareUrl);
+                                        return;
+                                      }
+                                      if (shareAttempts >= 80) {
+                                        clearInterval(shareTimer);
+                                        say('VRPastes creó el paste, pero no he podido leer la URL de Share Link.');
+                                      }
+                                    }, 500);
+                                  }, 500);
+                                })();
+                            """.trimIndent()
+                            view.evaluateJavascript(script, null)
+                        }
+                    }
+                    loadUrl("https://www.vrpastes.com/")
+                }
+            }
+        )
+    }
 }
 
 @Composable

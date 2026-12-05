@@ -35,6 +35,8 @@ data class TeamSlotEntity(
     val formId: String? = null,
     val nickname: String? = null,
     val abilityId: String? = null,
+    // Habilidad de la forma base: solo se utiliza al exportar una mega a VRPastes.
+    val baseAbilityId: String? = null,
     val itemId: String? = null,
     val natureId: String? = null,
     val move1Id: String? = null,
