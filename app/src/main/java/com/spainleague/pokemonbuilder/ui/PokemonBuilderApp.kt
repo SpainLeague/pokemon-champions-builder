@@ -346,12 +346,6 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val dao = remember { DatabaseProvider.get(context).teamDao() }
     val catalog = remember { DatabaseProvider.get(context).pokemonCatalogDao() }
     val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
-    val allItems by catalog.observeItems().collectAsState(initial = emptyList())
-    val allFormAbilities by catalog.observeAllFormAbilities().collectAsState(initial = emptyList())
-    val allFormMoves by catalog.observeAllFormMoves().collectAsState(initial = emptyList())
-    val abilityIdsByForm = remember(allFormAbilities) { allFormAbilities.groupBy({ it.formId }, { it.abilityId }).mapValues { it.value.toSet() } }
-    val moveIdsByForm = remember(allFormMoves) { allFormMoves.groupBy({ it.formId }, { it.moveId }).mapValues { it.value.toSet() } }
-    val itemsById = remember(allItems) { allItems.associateBy { it.itemId } }
     val formsById = remember(allForms) { allForms.associateBy { it.formId } }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
@@ -489,6 +483,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     val catalog = database.pokemonCatalogDao()
     val teamWithSlots by dao.observeTeam(teamId).collectAsState(initial = null)
     val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
+    val allItems by catalog.observeItems().collectAsState(initial = emptyList())
+    val allFormAbilities by catalog.observeAllFormAbilities().collectAsState(initial = emptyList())
+    val allFormMoves by catalog.observeAllFormMoves().collectAsState(initial = emptyList())
+    val abilityIdsByForm = remember(allFormAbilities) { allFormAbilities.groupBy({ it.formId }, { it.abilityId }).mapValues { it.value.toSet() } }
+    val moveIdsByForm = remember(allFormMoves) { allFormMoves.groupBy({ it.formId }, { it.moveId }).mapValues { it.value.toSet() } }
+    val itemsById = remember(allItems) { allItems.associateBy { it.itemId } }
     val scope = rememberCoroutineScope()
     var search by remember { mutableStateOf("") }
     var searchMode by remember { mutableStateOf("pokemon") }
