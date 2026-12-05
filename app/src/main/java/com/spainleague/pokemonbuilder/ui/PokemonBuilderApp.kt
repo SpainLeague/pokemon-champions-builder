@@ -683,6 +683,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             ShowdownPokemonSet(
                                 speciesEnglishName = form.nameEn,
                                 isMega = form.isMega,
+                                formId = form.formId,
                                 nickname = slot.nickname,
                                 itemEnglishName = slot.itemId?.let { itemById[it]?.nameEn },
                                 abilityEnglishName = selectedAbility?.nameEn ?: "Unknown",
