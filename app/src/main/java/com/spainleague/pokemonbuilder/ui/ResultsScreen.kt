@@ -4,7 +4,6 @@ import android.content.Intent
 import androidx.activity.compose.BackHandler
 import android.net.Uri
 import androidx.compose.foundation.clickable
-import coil.compose.AsyncImage
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -99,11 +98,11 @@ fun ResultsScreen(padding:PaddingValues) {
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-        tournamentPlayers.take(2).forEach { PlayerCard(it,sprites,true) }
+        tournamentPlayers.take(2).forEach { PlayerCard(it,true) }
         Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
        }
       }
-      items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
+      items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,false) }
      }
     }
    }
@@ -112,7 +111,7 @@ fun ResultsScreen(padding:PaddingValues) {
 }
 
 @Composable
-private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boolean) {
+private fun PlayerCard(player:TournamentPlayer,finalist:Boolean) {
  val context=LocalContext.current
  val accent=when(player.position){1->MaterialTheme.colorScheme.tertiary;2->MaterialTheme.colorScheme.secondary;else->MaterialTheme.colorScheme.outline}
  Card(Modifier.fillMaxWidth().clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) },
@@ -129,9 +128,11 @@ private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boole
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
     player.team.forEachIndexed { index,pokemon ->
      Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
-      val sprite=sprites.optString(pokemon).takeIf { it.isNotBlank() }
-      if(sprite!=null) AsyncImage(model=sprite,contentDescription=pokemon,modifier=Modifier.size(if(finalist)53.dp else 45.dp))
-      else Spacer(Modifier.size(if(finalist)53.dp else 45.dp))
+      RemoteSprite(
+       urls = remember(pokemon) { SpriteUrlResolver.pokemonUrls(context, pokemon) },
+       contentDescription = pokemon,
+       modifier = Modifier.size(if(finalist)53.dp else 45.dp)
+      )
       val item=player.itemNames.getOrNull(index).orEmpty()
       if(item.isNotBlank()) {
        RemoteSprite(
