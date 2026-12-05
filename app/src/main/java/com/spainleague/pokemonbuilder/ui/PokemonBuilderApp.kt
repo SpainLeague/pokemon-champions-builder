@@ -550,12 +550,9 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     }
 
     val slots = teamWithSlots!!.slots.sortedBy { it.slotIndex }
-    val selectableForms = sortedEligibleForms.filter { candidate ->
-        slots.none { slot ->
-            slot.slotIndex != selectingSlot &&
-                slot.formId?.let { formsById[it]?.nationalDex } == candidate.nationalDex
-        }
-    }
+    // Los resultados nunca se ocultan por repetir número de Pokédex:
+    // se muestran, pero las formas que duplican otra posición quedan deshabilitadas.
+    val selectableForms = sortedEligibleForms
 
     // Completa también equipos ya guardados o importados: si una forma solo
     // tiene una habilidad disponible, esa habilidad queda asignada de forma fija.
@@ -1164,8 +1161,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                     }
                     LazyColumn(Modifier.heightIn(max = 420.dp)) {
                         items(selectableForms, key = { it.formId }) { form ->
+                            val duplicateDex = slots.any { slot ->
+                                slot.slotIndex != selectingSlot &&
+                                    slot.formId?.let { formsById[it]?.nationalDex } == form.nationalDex
+                            }
                             Row(
-                                modifier = Modifier.fillMaxWidth().clickable {
+                                modifier = Modifier.fillMaxWidth().clickable(enabled = !duplicateDex) {
                                     scope.launch {
                                         // Load the form's actual ability list before deciding whether
                                         // a single defensive ability can be selected automatically.
@@ -1194,24 +1195,30 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             ) {
                                 PokemonSprite(form, Modifier.size(48.dp))
                                 Column {
-                                    Text(form.nameEs, style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        form.nameEs,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = if (duplicateDex) MaterialTheme.colorScheme.onSurfaceVariant
+                                            else MaterialTheme.colorScheme.onSurface
+                                    )
                                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                         listOfNotNull(form.primaryType, form.secondaryType).forEach { type ->
                                             PokemonTypeBadge(type)
                                         }
+                                    }
+                                    if (duplicateDex) {
+                                        Text(
+                                            "Ya hay un Pokémon con este número de Pokédex en el equipo",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error
+                                        )
                                     }
                                 }
                             }
                         }
                     }
                     if (selectableForms.isEmpty()) {
-                        Text(
-                            if (eligibleForms.isNotEmpty()) {
-                                "Los resultados comparten número de Pokédex con un Pokémon que ya está en el equipo."
-                            } else {
-                                "No hay datos cargados para esta búsqueda. El catálogo debe importarse antes de mostrar resultados."
-                            }
-                        )
+                        Text("No hay datos cargados para esta búsqueda. El catálogo debe importarse antes de mostrar resultados.")
                     }
                 }
             },
