@@ -113,6 +113,13 @@ def main() -> None:
     missing_md_items = expected_md_items - item_ids
     if missing_md_items:
         raise SystemExit(f"Missing confirmed M-D held items: {sorted(missing_md_items)}")
+    missing_item_names = [row["itemId"] for row in catalog["items"] if not row.get("nameEs")]
+    if missing_item_names:
+        raise SystemExit("Items missing Spanish names: " + ", ".join(missing_item_names))
+    untranslated_item_names = [row["itemId"] for row in catalog["items"] if row.get("nameEs") == row.get("nameEn")]
+    if untranslated_item_names:
+        raise SystemExit("Items still using English names in Spanish catalog: " + ", ".join(untranslated_item_names))
+
     if len(catalog["items"]) != 178:
         raise SystemExit(f"Expected 178 items (166 M-C + 8 M-D + 4 Mega Stones), found {len(catalog['items'])}")
 
