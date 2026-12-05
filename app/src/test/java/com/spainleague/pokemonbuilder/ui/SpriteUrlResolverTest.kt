@@ -1,0 +1,22 @@
+package com.spainleague.pokemonbuilder.ui
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class SpriteUrlResolverTest {
+    @Test
+    fun compactCatalogIdsResolveToCanonicalPokeApiSlugs() {
+        assertEquals("silk-scarf", SpriteUrlResolver.itemSpriteSlug("silkscarf", "Silk Scarf"))
+        assertEquals("air-balloon", SpriteUrlResolver.itemSpriteSlug("airballoon", "Air Balloon"))
+        assertEquals("absolite-z", SpriteUrlResolver.itemSpriteSlug("absolitez", "Absolite Z"))
+        assertEquals("garchompite-z", SpriteUrlResolver.itemSpriteSlug("garchompitez", "Garchompite Z"))
+    }
+
+    @Test
+    fun exceptionalItemNamesUseKnownSpriteAliases() {
+        assertEquals("kings-rock", SpriteUrlResolver.itemSpriteSlug("kingsrock", "King's Rock"))
+        assertEquals("stick", SpriteUrlResolver.itemSpriteSlug("leek", "Leek"))
+        assertEquals("latiasite", SpriteUrlResolver.itemSpriteSlug("latiasite", "Latiasita"))
+        assertEquals("latiosite", SpriteUrlResolver.itemSpriteSlug("latiosite", "Latiosita"))
+    }
+}
