@@ -347,6 +347,10 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val catalog = remember { DatabaseProvider.get(context).pokemonCatalogDao() }
     val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
     val allItems by catalog.observeItems().collectAsState(initial = emptyList())
+    val allFormAbilities by catalog.observeAllFormAbilities().collectAsState(initial = emptyList())
+    val allFormMoves by catalog.observeAllFormMoves().collectAsState(initial = emptyList())
+    val abilityIdsByForm = remember(allFormAbilities) { allFormAbilities.groupBy({ it.formId }, { it.abilityId }).mapValues { it.value.toSet() } }
+    val moveIdsByForm = remember(allFormMoves) { allFormMoves.groupBy({ it.formId }, { it.moveId }).mapValues { it.value.toSet() } }
     val itemsById = remember(allItems) { allItems.associateBy { it.itemId } }
     val formsById = remember(allForms) { allForms.associateBy { it.formId } }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
@@ -597,10 +601,19 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     }
     val legalityIssues = TeamLegalityValidator.validate(
         team = slots.mapNotNull { slot ->
-            slot.formId?.let { TeamMemberSelection(it, slot.itemId) }
+            slot.formId?.let {
+                TeamMemberSelection(
+                    formId = it,
+                    heldItemId = slot.itemId,
+                    abilityId = slot.abilityId,
+                    moveIds = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
+                )
+            }
         },
         regulation = selectedRegulation,
-        introductionByFormId = introductionByFormId
+        introductionByFormId = introductionByFormId,
+        abilityIdsByForm = abilityIdsByForm,
+        moveIdsByForm = moveIdsByForm
     )
 
     Column(
