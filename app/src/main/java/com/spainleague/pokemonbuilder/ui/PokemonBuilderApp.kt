@@ -74,6 +74,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
@@ -725,7 +727,21 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                 },
                 modifier = Modifier.weight(1f).heightIn(min = 36.dp),
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-            ) { Text("Generar VRpaste", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    AsyncImage(
+                        model = "https://www.vrpastes.com/logo_paste.png",
+                        contentDescription = "VRPastes",
+                        modifier = Modifier.width(76.dp).height(28.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("Generar", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                }
+            }
         }
 
         Card(Modifier.fillMaxWidth()) {
