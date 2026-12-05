@@ -33,3 +33,8 @@ Official regulation sources:
 - M-B: https://champions-news.pokemon-home.com/en/page/777.html
 - M-C: https://news.pokemon-home.com/en/page/821.html
 - M-D: https://www.pokemon.com/us/news/regulation-set-m-d-is-coming-to-pokemon-champions
+
+
+### Item artwork
+
+Held-item sprites resolve from canonical English display-name slugs (for example `silkscarf` → `silk-scarf` and `airballoon` → `air-balloon`). Mega stones also try their canonical PokeAPI artwork before legacy sprite fallbacks. Special aliases cover King's Rock, Leek, Latiasite, and Latiosite.
