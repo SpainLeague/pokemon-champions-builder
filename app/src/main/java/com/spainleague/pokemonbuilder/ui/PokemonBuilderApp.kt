@@ -910,12 +910,6 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                     }
                 }
             }
-            defensiveSummary.filter { it.redirects.isNotEmpty() }.forEach { summary ->
-                Text(
-                    "Redirección de ${summary.attackType.displayNameEs}: ${summary.redirects.joinToString()}",
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
         }
     }
 
