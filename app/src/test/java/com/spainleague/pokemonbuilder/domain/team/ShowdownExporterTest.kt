@@ -16,7 +16,7 @@ class ShowdownExporterTest {
                     formId = id
                 )
             )
-        ).substringBefore(" @")
+        ).substringBefore("\n")
 
     @Test
     fun exportsEnglishNamesAndLevelFifty() {
