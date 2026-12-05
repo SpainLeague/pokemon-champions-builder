@@ -81,7 +81,7 @@ jobs:
           target = source.with_name(f"pokemonChampionsBuilder-v{version}.apk")
           shutil.copy2(source, target)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"version={version}\\n")
+              output.write(f"version={version}\n")
           print(f"APK preparado: {target}")
           PY
       - name: Upload signed APK
