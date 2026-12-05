@@ -89,6 +89,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.os.Handler
+import android.os.Looper
+import org.json.JSONObject
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -506,6 +510,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var itemSlot by remember { mutableIntStateOf(-1) }
     var natureSlot by remember { mutableIntStateOf(-1) }
     var showExportDialog by remember { mutableStateOf(false) }
+    var showVrPastesDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
     var showImportDialog by remember { mutableStateOf(false) }
     var importText by remember { mutableStateOf("") }
@@ -691,12 +696,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             )
                         }
                         exportText = ShowdownExporter.export(sets)
-                        showExportDialog = true
+                        showVrPastesDialog = true
                     }
                 },
                 modifier = Modifier.weight(1f).heightIn(min = 36.dp),
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-            ) { Text("Exportar", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
+            ) { Text("Generar VRpaste", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
         }
 
         Card(Modifier.fillMaxWidth()) {
@@ -1084,29 +1089,16 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         )
     }
 
-    if (showExportDialog) {
-        AlertDialog(
-            onDismissRequest = { showExportDialog = false },
-            title = { Text("Exportación Showdown") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Formato en inglés · Nivel 50")
-                    OutlinedTextField(
-                        value = exportText,
-                        onValueChange = { exportText = it },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp, max = 420.dp),
-                        readOnly = true
-                    )
-                }
+    if (showVrPastesDialog) {
+        VrPastesGeneratorDialog(
+            teamText = exportText,
+            onDismiss = { showVrPastesDialog = false },
+            onCopyLink = { url ->
+                clipboard.setText(AnnotatedString(url))
+                showVrPastesDialog = false
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    clipboard.setText(AnnotatedString(exportText))
-                    showExportDialog = false
-                }) { Text("Copiar") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showExportDialog = false }) { Text("Cerrar") }
+            onCopyTeam = {
+                clipboard.setText(AnnotatedString(exportText))
             }
         )
     }
@@ -2639,6 +2631,164 @@ private fun PokemonDetailDialog(formId: String, languageMode: String, onDismiss:
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } }
+    )
+}
+
+private class VrPastesJsBridge(
+    private val onStatus: (String) -> Unit,
+    private val onGenerated: (String) -> Unit
+) {
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    @JavascriptInterface
+    fun status(message: String) {
+        mainHandler.post { onStatus(message) }
+    }
+
+    @JavascriptInterface
+    fun generated(url: String) {
+        mainHandler.post { onGenerated(url) }
+    }
+}
+
+@Composable
+private fun VrPastesGeneratorDialog(
+    teamText: String,
+    onDismiss: () -> Unit,
+    onCopyLink: (String) -> Unit,
+    onCopyTeam: () -> Unit
+) {
+    var status by remember { mutableStateOf("Abriendo VRPastes y preparando el equipo…") }
+    var generatedUrl by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Generar VRpaste") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    status,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                generatedUrl?.let { url ->
+                    Text(
+                        url,
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+                AndroidView(
+                    modifier = Modifier.fillMaxWidth().height(440.dp),
+                    factory = { viewContext ->
+                        WebView(viewContext).apply {
+                            settings.javaScriptEnabled = true
+                            settings.domStorageEnabled = true
+                            settings.loadsImagesAutomatically = true
+                            settings.useWideViewPort = true
+                            settings.loadWithOverviewMode = true
+                            addJavascriptInterface(
+                                VrPastesJsBridge(
+                                    onStatus = { status = it },
+                                    onGenerated = { url ->
+                                        generatedUrl = url
+                                        status = "¡VRpaste generado correctamente!"
+                                    }
+                                ),
+                                "SpainLeagueBridge"
+                            )
+                            webViewClient = object : WebViewClient() {
+                                override fun onPageFinished(view: WebView, url: String) {
+                                    super.onPageFinished(view, url)
+                                    if (url.startsWith("https://www.vrpastes.com/") &&
+                                        !url.removePrefix("https://www.vrpastes.com").trimEnd('/').isEmpty() &&
+                                        !url.contains("/create", ignoreCase = true) &&
+                                        !url.contains("/new", ignoreCase = true)
+                                    ) {
+                                        view.evaluateJavascript(
+                                            "window.SpainLeagueBridge && window.SpainLeagueBridge.generated(window.location.href);",
+                                            null
+                                        )
+                                    }
+                                    val quotedTeam = JSONObject.quote(teamText)
+                                    val script = """
+                                        (function () {
+                                          const team = $quotedTeam;
+                                          const bridge = window.SpainLeagueBridge;
+                                          const say = (m) => { if (bridge) bridge.status(m); };
+                                          const setValue = (el, value) => {
+                                            const setter = Object.getOwnPropertyDescriptor(
+                                              Object.getPrototypeOf(el), 'value'
+                                            )?.set;
+                                            if (setter) setter.call(el, value); else el.value = value;
+                                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                                          };
+                                          const areas = Array.from(document.querySelectorAll('textarea'));
+                                          if (!areas.length) {
+                                            const createLink = Array.from(document.querySelectorAll('a,button'))
+                                              .find(el => /create paste|create/i.test((el.innerText || el.textContent || '').trim()));
+                                            if (createLink) {
+                                              say('Abriendo el formulario de creación…');
+                                              createLink.click();
+                                            } else {
+                                              say('Esperando al formulario de creación de VRPastes…');
+                                            }
+                                            return;
+                                          }
+                                          setValue(areas[0], team);
+                                          const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
+                                          const openSheet = inputs.find(input => {
+                                            const labelText = [
+                                              input.labels ? Array.from(input.labels).map(l => l.innerText).join(' ') : '',
+                                              input.closest('label')?.innerText || '',
+                                              input.parentElement?.innerText || ''
+                                            ].join(' ').toLowerCase();
+                                            return labelText.includes('open team sheet');
+                                          });
+                                          if (!openSheet) {
+                                            say('Equipo preparado. No he encontrado la opción exacta “Open Team Sheet”; selecciónala en la página antes de generar.');
+                                            return;
+                                          }
+                                          if (!openSheet.checked) openSheet.click();
+                                          const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
+                                            .find(el => /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
+                                          if (!generate) {
+                                            say('Equipo y Open Team Sheet preparados. Pulsa Generate en la página.');
+                                            return;
+                                          }
+                                          say('Equipo preparado con Open Team Sheet. Generando…');
+                                          generate.click();
+                                          setTimeout(() => {
+                                            const path = window.location.pathname;
+                                            if (path !== '/' && !/create|new/i.test(path) && bridge) {
+                                              bridge.generated(window.location.href);
+                                            }
+                                          }, 1800);
+                                        })();
+                                    """.trimIndent()
+                                    view.evaluateJavascript(script, null)
+                                }
+                            }
+                            loadUrl("https://www.vrpastes.com/")
+                        }
+                    }
+                )
+            }
+        },
+        confirmButton = {
+            if (generatedUrl != null) {
+                TextButton(onClick = { onCopyLink(generatedUrl!!) }) { Text("Copiar enlace") }
+            } else {
+                TextButton(onClick = onDismiss) { Text("Cerrar") }
+            }
+        },
+        dismissButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onCopyTeam) { Text("Copiar equipo") }
+                TextButton(onClick = onDismiss) { Text("Cancelar") }
+            }
+        }
     )
 }
 
