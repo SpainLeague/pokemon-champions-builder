@@ -609,7 +609,6 @@
     "Leafeon": "https://play.pokemonshowdown.com/sprites/dex/leafeon.png",
     "Scovillain": "https://play.pokemonshowdown.com/sprites/dex/scovillain.png",
     "Camerupt": "https://play.pokemonshowdown.com/sprites/dex/camerupt.png",
-    "Mega Archaludon": "https://play.pokemonshowdown.com/sprites/dex/archaludon.png",
     "Pelipper": "https://play.pokemonshowdown.com/sprites/dex/pelipper.png",
     "Basculegion": "https://play.pokemonshowdown.com/sprites/dex/basculegion.png",
     "Sneasler": "https://play.pokemonshowdown.com/sprites/dex/sneasler.png",
@@ -635,7 +634,8 @@
     "Torkoal": "https://play.pokemonshowdown.com/sprites/dex/torkoal.png",
     "Mega Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png",
     "Milotic": "https://play.pokemonshowdown.com/sprites/dex/milotic.png",
-    "Mega Floette": "https://play.pokemonshowdown.com/sprites/dex/floette-eternal.png"
+    "Mega Floette": "https://play.pokemonshowdown.com/sprites/dex/floette-eternal.png",
+    "Archaludon": "https://play.pokemonshowdown.com/sprites/dex/archaludon.png"
   },
   "regMcParticipants": [
     {
@@ -644,7 +644,7 @@
       "record": "7-3",
       "paste": "https://www.vrpastes.com/7bOjhXa2",
       "team": [
-        "Mega Archaludon",
+        "Archaludon",
         "Pelipper",
         "Basculegion",
         "Sneasler",
