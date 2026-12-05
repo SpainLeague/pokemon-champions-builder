@@ -46,6 +46,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -92,6 +93,7 @@ import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
 import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
 import com.spainleague.pokemonbuilder.data.local.PokemonFormEntity
 import com.spainleague.pokemonbuilder.data.local.PokemonItemEntity
+import com.spainleague.pokemonbuilder.data.local.PokemonMoveEntity
 import com.spainleague.pokemonbuilder.data.local.RegulationSettingsRepository
 import com.spainleague.pokemonbuilder.data.local.TeamEntity
 import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
@@ -488,6 +490,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
+    var moveSlot by remember { mutableIntStateOf(-1) }
     var showExportDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -729,6 +732,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                 persist(team, updated)
                             },
                             onAbility = { abilitySlot = index },
+                            onMoves = { moveSlot = index },
                             selectedAbilityId = slot.abilityId,
                             languageMode = languageMode,
                             modifier = Modifier.weight(1f)
@@ -1167,6 +1171,33 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         )
     }
 
+    if (moveSlot >= 0) {
+        val slot = slots.firstOrNull { it.slotIndex == moveSlot }
+        val formId = slot?.formId
+        if (slot != null && formId != null) {
+            MovePickerDialog(
+                formId = formId,
+                selectedMoveIds = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id),
+                languageMode = languageMode,
+                onDismiss = { moveSlot = -1 },
+                onSave = { selected ->
+                    val updated = slots.map {
+                        if (it.slotIndex == moveSlot) it.copy(
+                            move1Id = selected.getOrNull(0),
+                            move2Id = selected.getOrNull(1),
+                            move3Id = selected.getOrNull(2),
+                            move4Id = selected.getOrNull(3)
+                        ) else it
+                    }
+                    persist(team, updated)
+                    moveSlot = -1
+                }
+            )
+        } else {
+            moveSlot = -1
+        }
+    }
+
     if (abilitySlot >= 0) {
         val slot = slots.firstOrNull { it.slotIndex == abilitySlot }
         val formId = slot?.formId
@@ -1201,6 +1232,7 @@ private fun TeamPickCard(
     onClick: () -> Unit,
     onRemove: () -> Unit,
     onAbility: () -> Unit,
+    onMoves: () -> Unit,
     selectedAbilityId: String?,
     languageMode: String,
     modifier: Modifier = Modifier
@@ -1225,7 +1257,7 @@ private fun TeamPickCard(
         }
     }
     Card(
-        modifier = modifier.height(166.dp).clickable(onClick = onClick)
+        modifier = modifier.height(166.dp).clickable(enabled = form == null, onClick = onClick)
     ) {
         Box(
             modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 7.dp),
@@ -1267,7 +1299,7 @@ private fun TeamPickCard(
                         )
                         PokemonSprite(
                             form,
-                            Modifier.size(76.dp).graphicsLayer {
+                            Modifier.size(76.dp).clickable(onClick = onMoves).graphicsLayer {
                                 alpha = reveal.value
                                 val scale = 0.72f + 0.28f * reveal.value
                                 scaleX = scale
@@ -1402,6 +1434,114 @@ private fun PokeballReveal(progress: Float, modifier: Modifier = Modifier) {
             )
         }
     }
+}
+
+@Composable
+private fun MovePickerDialog(
+    formId: String,
+    selectedMoveIds: List<String>,
+    languageMode: String,
+    onDismiss: () -> Unit,
+    onSave: (List<String>) -> Unit
+) {
+    val context = LocalContext.current
+    val availableMoves by remember(formId) {
+        DatabaseProvider.get(context).pokemonCatalogDao().observeMovesForForm(formId)
+    }.collectAsState(initial = emptyList())
+    var selected by remember(formId, selectedMoveIds) { mutableStateOf(selectedMoveIds.take(4)) }
+    val collator = remember(languageMode) {
+        Collator.getInstance(if (languageMode == "en") Locale.ENGLISH else Locale("es", "ES"))
+    }
+    val sortedMoves = remember(availableMoves, languageMode) {
+        availableMoves.sortedWith { first, second ->
+            val firstType = PokemonType.entries.indexOfFirst { it.name.equals(first.type, ignoreCase = true) }
+                .let { if (it < 0) Int.MAX_VALUE else it }
+            val secondType = PokemonType.entries.indexOfFirst { it.name.equals(second.type, ignoreCase = true) }
+                .let { if (it < 0) Int.MAX_VALUE else it }
+            if (firstType != secondType) firstType.compareTo(secondType)
+            else {
+                val firstName = if (languageMode == "en") first.nameEn else first.nameEs
+                val secondName = if (languageMode == "en") second.nameEn else second.nameEs
+                val byName = collator.compare(firstName, secondName)
+                if (byName != 0) byName else first.moveId.compareTo(second.moveId)
+            }
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Seleccionar movimientos") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Seleccionados: ${selected.size}/4",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (availableMoves.isEmpty()) {
+                    Text("No hay movimientos registrados para este Pokémon.")
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.heightIn(max = 460.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        items(sortedMoves, key = { it.moveId }) { move ->
+                            val checked = move.moveId in selected
+                            val canSelect = checked || selected.size < 4
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .clickable(enabled = canSelect) {
+                                        selected = if (checked) selected.filterNot { it == move.moveId }
+                                        else selected + move.moveId
+                                    }
+                                    .padding(vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Checkbox(
+                                    checked = checked,
+                                    enabled = canSelect,
+                                    onCheckedChange = { isChecked ->
+                                        selected = if (isChecked) selected + move.moveId
+                                        else selected.filterNot { it == move.moveId }
+                                    }
+                                )
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        if (languageMode == "en") move.nameEn else move.nameEs,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Normal
+                                    )
+                                    val category = when (move.category.lowercase()) {
+                                        "physical", "físico", "fisico" -> "Físico"
+                                        "special", "especial" -> "Especial"
+                                        else -> "Estado"
+                                    }
+                                    val details = buildList {
+                                        add(category)
+                                        move.power?.let { add("Pot. $it") }
+                                        move.accuracy?.let { add("Prec. $it%") }
+                                    }.joinToString(" · ")
+                                    Text(
+                                        details,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                PokemonTypeBadge(move.type)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(selected) }) { Text("Guardar") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancelar") }
+        }
+    )
 }
 
 @Composable
