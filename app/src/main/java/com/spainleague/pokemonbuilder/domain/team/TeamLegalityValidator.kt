@@ -11,6 +11,7 @@ data class TeamMemberSelection(
 )
 
 enum class TeamIssueCode {
+    EMPTY_TEAM,
     TOO_MANY_POKEMON,
     DUPLICATE_HELD_ITEM,
     FORM_NOT_AVAILABLE,
@@ -37,6 +38,14 @@ object TeamLegalityValidator {
         moveIdsByForm: Map<String, Set<String>> = emptyMap()
     ): List<TeamLegalityIssue> {
         val issues = mutableListOf<TeamLegalityIssue>()
+
+        if (team.isEmpty()) {
+            issues += TeamLegalityIssue(
+                code = TeamIssueCode.EMPTY_TEAM,
+                affectedFormIds = emptyList(),
+                detail = "Añade al menos un Pokémon antes de exportar el equipo."
+            )
+        }
 
         if (team.size > 6) {
             issues += TeamLegalityIssue(
