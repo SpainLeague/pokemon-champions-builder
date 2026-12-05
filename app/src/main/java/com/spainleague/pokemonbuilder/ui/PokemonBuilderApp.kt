@@ -2892,26 +2892,35 @@ private fun VrPastesGeneratorScreen(
                                     clearInterval(timer);
                                     say('Paste del equipo introducido automáticamente.');
                                     const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
-                                    const openSheet = inputs.find(input => {
-                                      const labelText = [
-                                        input.labels ? Array.from(input.labels).map(l => l.innerText).join(' ') : '',
-                                        input.closest('label')?.innerText || '',
-                                        input.parentElement?.innerText || ''
-                                      ].join(' ').toLowerCase();
-                                      return labelText.includes('open team sheet');
-                                    });
-                                    if (!openSheet) {
-                                      say('Equipo preparado. No he encontrado la opción exacta “Open Team Sheet”; selecciónala en la página antes de generar.');
+                                    const optionText = (input) => [
+                                      input.labels ? Array.from(input.labels).map(label => label.innerText || label.textContent || '').join(' ') : '',
+                                      input.closest('label')?.innerText || input.closest('label')?.textContent || '',
+                                      input.parentElement?.innerText || input.parentElement?.textContent || ''
+                                    ].join(' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+                                    const pasteTypeInputs = inputs.map(input => ({ input, text: optionText(input) }));
+                                    const openTeamList = pasteTypeInputs.find(({ text }) =>
+                                      /(^|\\b)open team list(\\b|$)/i.test(text) && !text.includes('password')
+                                    )?.input;
+                                    const closedTeamList = pasteTypeInputs.find(({ text }) =>
+                                      /(^|\\b)closed team list(\\b|$)/i.test(text) && !text.includes('password')
+                                    )?.input;
+                                    if (!openTeamList || !closedTeamList) {
+                                      say('No he podido localizar Open Team List y Closed Team List en Paste types.');
                                       return;
                                     }
-                                    if (!openSheet.checked) openSheet.click();
+                                    if (closedTeamList.checked && closedTeamList.type === 'checkbox') closedTeamList.click();
+                                    if (!openTeamList.checked) openTeamList.click();
+                                    if (!openTeamList.checked || (closedTeamList.type === 'checkbox' && closedTeamList.checked)) {
+                                      say('No he podido confirmar la selección de Open Team List. Revísala en Paste types.');
+                                      return;
+                                    }
                                     const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
                                       .find(el => visible(el) && /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
                                     if (!generate) {
-                                      say('Paste introducido y Open Team Sheet activado. Pulsa Generate en la página.');
+                                      say('Paste introducido y Open Team List activado. Pulsa Generate en la página.');
                                       return;
                                     }
-                                    say('Paste introducido y Open Team Sheet activado. Generando…');
+                                    say('Paste introducido y Open Team List activado. Generando…');
                                     generate.click();
                                     setTimeout(() => {
                                       const path = window.location.pathname;
