@@ -533,6 +533,28 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     }
 
     val slots = teamWithSlots!!.slots.sortedBy { it.slotIndex }
+
+    // Completa también equipos ya guardados o importados: si una forma solo
+    // tiene una habilidad disponible, esa habilidad queda asignada de forma fija.
+    LaunchedEffect(teamWithSlots?.slots) {
+        val current = teamWithSlots?.slots ?: return@LaunchedEffect
+        val normalized = current.map { slot ->
+            val formId = slot.formId
+            if (formId != null && slot.abilityId == null) {
+                val onlyAbility = catalog.observeAbilitiesForForm(formId).first().singleOrNull()
+                if (onlyAbility != null) slot.copy(abilityId = onlyAbility.abilityId) else slot
+            } else {
+                slot
+            }
+        }
+        if (normalized != current) {
+            dao.saveTeam(
+                team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                normalized
+            )
+        }
+    }
+
     // Mantiene los seis puestos en el mismo orden para que la matriz no cambie
     // de estructura mientras se va completando el equipo.
     val slotProfiles: List<DefensiveProfile?> = slots.map { slot ->
@@ -1102,9 +1124,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                         // Load the form's actual ability list before deciding whether
                                         // a single defensive ability can be selected automatically.
                                         val availableAbilities = catalog.observeAbilitiesForForm(form.formId).first()
-                                        val automaticAbilityId = availableAbilities.singleOrNull()
-                                            ?.abilityId
-                                            ?.takeIf { DefensiveAbilityCatalog.isDefensive(it) }
+                                        val automaticAbilityId = availableAbilities.singleOrNull()?.abilityId
                                         val updated = slots.map { slot ->
                                             if (slot.slotIndex == selectingSlot) slot.copy(
                                                 formId = form.formId,
@@ -1193,6 +1213,7 @@ private fun TeamPickCard(
         else DatabaseProvider.get(context).pokemonCatalogDao().observeAbilitiesForForm(form.formId)
     }.collectAsState(initial = emptyList())
     val selectedAbility = abilities.firstOrNull { it.abilityId == selectedAbilityId }
+        ?: abilities.singleOrNull()
 
     // Cada forma tiene su propia animación: al cambiar un Pokémon por otro,
     // la Poké Ball vuelve a cerrarse y se abre de nuevo.
@@ -1283,12 +1304,13 @@ private fun TeamPickCard(
                     }
                     TextButton(
                         onClick = onAbility,
+                        enabled = abilities.size > 1,
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
                         modifier = Modifier.height(26.dp)
                     ) {
                         Text(
                             selectedAbility?.let { if (languageMode == "en") it.nameEn else it.nameEs }
-                                ?: "Sin asignar",
+                                ?: "Selecciona hab.",
                             style = MaterialTheme.typography.labelSmall,
                             maxLines = 1
                         )
