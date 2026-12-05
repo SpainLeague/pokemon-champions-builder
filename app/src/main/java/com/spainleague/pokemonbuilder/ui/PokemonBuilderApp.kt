@@ -548,11 +548,11 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             val formId = slot.formId
             if (formId != null) {
                 val onlyAbility = catalog.observeAbilitiesForForm(formId).first().singleOrNull()
-                if (onlyAbility != null && slot.abilityId != onlyAbility.abilityId) {
-                    slot.copy(abilityId = onlyAbility.abilityId)
-                } else {
-                    slot
-                }
+                val requiredMegaStone = MegaStoneResolver.itemIdFor(formId)
+                slot.copy(
+                    abilityId = onlyAbility?.abilityId ?: slot.abilityId,
+                    itemId = requiredMegaStone ?: slot.itemId
+                )
             } else {
                 slot
             }
@@ -639,6 +639,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
             ) { Text("Guardar nombre", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
             OutlinedButton(
+                enabled = legalityIssues.isEmpty(),
                 onClick = {
                     scope.launch {
                         val itemById = catalog.observeItems().first().associateBy { it.itemId }
