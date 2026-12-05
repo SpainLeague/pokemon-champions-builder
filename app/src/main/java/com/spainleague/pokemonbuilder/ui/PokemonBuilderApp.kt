@@ -93,7 +93,6 @@ import com.spainleague.pokemonbuilder.data.local.DatabaseProvider
 import com.spainleague.pokemonbuilder.data.local.PokemonAbilityEntity
 import com.spainleague.pokemonbuilder.data.local.PokemonFormEntity
 import com.spainleague.pokemonbuilder.data.local.PokemonItemEntity
-import com.spainleague.pokemonbuilder.data.local.PokemonMoveEntity
 import com.spainleague.pokemonbuilder.data.local.RegulationSettingsRepository
 import com.spainleague.pokemonbuilder.data.local.TeamEntity
 import com.spainleague.pokemonbuilder.data.local.TeamSlotEntity
@@ -1174,9 +1173,10 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     if (moveSlot >= 0) {
         val slot = slots.firstOrNull { it.slotIndex == moveSlot }
         val formId = slot?.formId
-        if (slot != null && formId != null) {
+        val form = formId?.let { formsById[it] }
+        if (slot != null && form != null) {
             MovePickerDialog(
-                formId = formId,
+                form = form,
                 selectedMoveIds = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id),
                 languageMode = languageMode,
                 onDismiss = { moveSlot = -1 },
@@ -1438,13 +1438,14 @@ private fun PokeballReveal(progress: Float, modifier: Modifier = Modifier) {
 
 @Composable
 private fun MovePickerDialog(
-    formId: String,
+    form: PokemonFormEntity,
     selectedMoveIds: List<String>,
     languageMode: String,
     onDismiss: () -> Unit,
     onSave: (List<String>) -> Unit
 ) {
     val context = LocalContext.current
+    val formId = form.formId
     val availableMoves by remember(formId) {
         DatabaseProvider.get(context).pokemonCatalogDao().observeMovesForForm(formId)
     }.collectAsState(initial = emptyList())
@@ -1470,7 +1471,22 @@ private fun MovePickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Seleccionar movimientos") },
+        title = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                PokemonSprite(form, Modifier.size(52.dp))
+                Column {
+                    Text(form.nameEs, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Seleccionar movimientos",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
