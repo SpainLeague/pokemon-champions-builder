@@ -540,9 +540,13 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         val current = teamWithSlots?.slots ?: return@LaunchedEffect
         val normalized = current.map { slot ->
             val formId = slot.formId
-            if (formId != null && slot.abilityId == null) {
+            if (formId != null) {
                 val onlyAbility = catalog.observeAbilitiesForForm(formId).first().singleOrNull()
-                if (onlyAbility != null) slot.copy(abilityId = onlyAbility.abilityId) else slot
+                if (onlyAbility != null && slot.abilityId != onlyAbility.abilityId) {
+                    slot.copy(abilityId = onlyAbility.abilityId)
+                } else {
+                    slot
+                }
             } else {
                 slot
             }
