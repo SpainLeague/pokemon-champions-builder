@@ -2749,6 +2749,7 @@ private fun VrPastesGeneratorScreen(
 ) {
     var status by remember { mutableStateOf("Abriendo VRPastes y preparando el equipo…") }
     var generatedUrl by remember { mutableStateOf<String?>(null) }
+    var showReturnToBuilder by remember { mutableStateOf(false) }
 
     BackHandler(onBack = onDismiss)
 
@@ -2780,11 +2781,13 @@ private fun VrPastesGeneratorScreen(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        status,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    if (status.isNotBlank()) {
+                        Text(
+                            status,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     generatedUrl?.let { url ->
                         Text(
                             url,
@@ -2793,11 +2796,13 @@ private fun VrPastesGeneratorScreen(
                             maxLines = 2
                         )
                     }
-                    if (generatedUrl != null) {
+                    if (generatedUrl != null || showReturnToBuilder) {
                         Button(
                             onClick = onDismiss,
                             modifier = Modifier.fillMaxWidth()
-                        ) { Text("Listo") }
+                        ) {
+                            Text(if (generatedUrl != null) "Listo" else "Volver al constructor")
+                        }
                     }
                 }
             }
@@ -2814,7 +2819,14 @@ private fun VrPastesGeneratorScreen(
                     settings.loadWithOverviewMode = true
                     addJavascriptInterface(
                         VrPastesJsBridge(
-                            onStatus = { status = it },
+                            onStatus = { message ->
+                                if (message.startsWith("Equipo preparado. No he encontrado la opción exacta")) {
+                                    status = ""
+                                    showReturnToBuilder = true
+                                } else {
+                                    status = message
+                                }
+                            },
                             onGenerated = { url ->
                                 generatedUrl = url
                                 status = "¡VRpaste generado correctamente!"
