@@ -98,11 +98,11 @@ fun ResultsScreen(padding:PaddingValues) {
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-        tournamentPlayers.take(2).forEach { PlayerCard(it,true) }
+        tournamentPlayers.take(2).forEach { PlayerCard(it,true,sprites) }
         Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
        }
       }
-      items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,false) }
+      items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,false,sprites) }
      }
     }
    }
@@ -111,7 +111,7 @@ fun ResultsScreen(padding:PaddingValues) {
 }
 
 @Composable
-private fun PlayerCard(player:TournamentPlayer,finalist:Boolean) {
+private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObject) {
  val context=LocalContext.current
  val accent=when(player.position){1->MaterialTheme.colorScheme.tertiary;2->MaterialTheme.colorScheme.secondary;else->MaterialTheme.colorScheme.outline}
  Card(Modifier.fillMaxWidth().clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) },
@@ -129,7 +129,7 @@ private fun PlayerCard(player:TournamentPlayer,finalist:Boolean) {
     player.team.forEachIndexed { index,pokemon ->
      Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
       RemoteSprite(
-       urls = remember(pokemon) { SpriteUrlResolver.pokemonUrls(context, pokemon) },
+       urls = remember(pokemon, sprites) {\n         val resultUrl = sprites.optString(pokemon).takeIf { it.startsWith(\"http\") }\n         (listOfNotNull(resultUrl) + SpriteUrlResolver.pokemonUrls(context, pokemon)).distinct()\n        },
        contentDescription = pokemon,
        modifier = Modifier.size(if(finalist)53.dp else 45.dp)
       )
