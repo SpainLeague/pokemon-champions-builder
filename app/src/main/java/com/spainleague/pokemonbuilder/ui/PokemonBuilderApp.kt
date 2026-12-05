@@ -505,6 +505,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var selectingType by remember { mutableStateOf<String?>(null) }
     var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
+    var baseAbilityPicker by remember { mutableStateOf<Triple<Int, String, String>?>(null) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
     var moveSlot by remember { mutableIntStateOf(-1) }
     var itemSlot by remember { mutableIntStateOf(-1) }
@@ -668,7 +669,9 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
             ) { Text("Guardar nombre", style = MaterialTheme.typography.labelMedium, maxLines = 1) }
             OutlinedButton(
-                enabled = legalityIssues.isEmpty(),
+                enabled = legalityIssues.isEmpty() && slots.none { slot ->
+                    slot.formId?.let { formsById[it]?.isMega } == true && slot.baseAbilityId == null
+                },
                 onClick = {
                     scope.launch {
                         val itemById = catalog.observeItems().first().associateBy { it.itemId }
@@ -678,12 +681,15 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             val moves = catalog.observeMovesForForm(form.formId).first().associateBy { it.moveId }
                             val selectedAbility = abilities.firstOrNull { it.abilityId == slot.abilityId }
                                 ?: abilities.firstOrNull()
-                            // VRPastes valida la habilidad de la forma base antes de aplicar la megapiedra.
-                            val baseForm = if (form.isMega) formsById.values.firstOrNull {
-                                it.nationalDex == form.nationalDex && !it.isMega
-                            } else null
-                            val baseAbility = baseForm?.let {
-                                catalog.observeAbilitiesForForm(it.formId).first().firstOrNull()?.nameEn
+                            // Esta habilidad se guarda al elegir la mega y solo se usa en VRPastes.
+                            val baseAbility = slot.baseAbilityId?.let { baseAbilityId ->
+                                val baseForm = formsById.values.firstOrNull {
+                                    it.nationalDex == form.nationalDex && !it.isMega
+                                }
+                                baseForm?.let { base ->
+                                    catalog.observeAbilitiesForForm(base.formId).first()
+                                        .firstOrNull { it.abilityId == baseAbilityId }?.nameEn
+                                }
                             }
                             val selectedMoves = listOfNotNull(slot.move1Id, slot.move2Id, slot.move3Id, slot.move4Id)
                                 .mapNotNull { moves[it]?.nameEn }
@@ -1172,24 +1178,40 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     scope.launch {
                                         // Load the form's actual ability list before deciding whether
                                         // a single defensive ability can be selected automatically.
+                                        val targetSlot = selectingSlot
                                         val availableAbilities = catalog.observeAbilitiesForForm(form.formId).first()
                                         val automaticAbilityId = availableAbilities.singleOrNull()?.abilityId
-                                        val updated = slots.map { slot ->
-                                            if (slot.slotIndex == selectingSlot) slot.copy(
-                                                formId = form.formId,
-                                                abilityId = automaticAbilityId,
-                                                itemId = MegaStoneResolver.itemIdFor(form.formId),
-                                                move1Id = null,
-                                                move2Id = null,
-                                                move3Id = null,
-                                                move4Id = null
-                                            ) else slot
+                                        val baseForm = if (form.isMega) formsById.values.firstOrNull {
+                                            it.nationalDex == form.nationalDex && !it.isMega
+                                        } else null
+                                        val baseAbilities = baseForm?.let {
+                                            catalog.observeAbilitiesForForm(it.formId).first()
+                                        }.orEmpty()
+                                        if (form.isMega && baseForm != null && baseAbilities.size > 1) {
+                                            // Primero se elige la habilidad de la forma base; no cambia
+                                            // la habilidad propia de la mega en el constructor.
+                                            baseAbilityPicker = Triple(targetSlot, form.formId, baseForm.formId)
+                                            selectingSlot = -1
+                                        } else {
+                                            val selectedBaseAbilityId = baseAbilities.singleOrNull()?.abilityId
+                                            val updated = slots.map { slot ->
+                                                if (slot.slotIndex == targetSlot) slot.copy(
+                                                    formId = form.formId,
+                                                    abilityId = automaticAbilityId,
+                                                    baseAbilityId = selectedBaseAbilityId,
+                                                    itemId = MegaStoneResolver.itemIdFor(form.formId),
+                                                    move1Id = null,
+                                                    move2Id = null,
+                                                    move3Id = null,
+                                                    move4Id = null
+                                                ) else slot
+                                            }
+                                            dao.saveTeam(
+                                                team.copy(updatedAtEpochMs = System.currentTimeMillis()),
+                                                updated
+                                            )
+                                            selectingSlot = -1
                                         }
-                                        dao.saveTeam(
-                                            team.copy(updatedAtEpochMs = System.currentTimeMillis()),
-                                            updated
-                                        )
-                                        selectingSlot = -1
                                     }
                                 }.padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -1226,6 +1248,34 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             },
             confirmButton = {
                 TextButton(onClick = { selectingSlot = -1 }) { Text("Cerrar") }
+            }
+        )
+    }
+
+    baseAbilityPicker?.let { (targetSlot, megaFormId, baseFormId) ->
+        BaseAbilityPickerDialog(
+            baseFormId = baseFormId,
+            languageMode = languageMode,
+            onDismiss = { baseAbilityPicker = null },
+            onSelect = { ability ->
+                val selectedMega = formsById[megaFormId]
+                if (selectedMega != null) {
+                    val availableAbilities = catalog.observeAbilitiesForForm(megaFormId).first()
+                    val updated = slots.map { slot ->
+                        if (slot.slotIndex == targetSlot) slot.copy(
+                            formId = megaFormId,
+                            abilityId = availableAbilities.singleOrNull()?.abilityId,
+                            baseAbilityId = ability.abilityId,
+                            itemId = MegaStoneResolver.itemIdFor(megaFormId),
+                            move1Id = null,
+                            move2Id = null,
+                            move3Id = null,
+                            move4Id = null
+                        ) else slot
+                    }
+                    persist(team, updated)
+                }
+                baseAbilityPicker = null
             }
         )
     }
@@ -1706,6 +1756,42 @@ private fun MovePickerDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Cancelar") }
         }
+    )
+}
+
+@Composable
+private fun BaseAbilityPickerDialog(
+    baseFormId: String,
+    languageMode: String,
+    onDismiss: () -> Unit,
+    onSelect: (PokemonAbilityEntity) -> Unit
+) {
+    val context = LocalContext.current
+    val abilities by remember(baseFormId) {
+        DatabaseProvider.get(context).pokemonCatalogDao().observeAbilitiesForForm(baseFormId)
+    }.collectAsState(initial = emptyList())
+    val baseForm by remember(baseFormId) {
+        DatabaseProvider.get(context).pokemonCatalogDao().observeForm(baseFormId)
+    }.collectAsState(initial = null)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Habilidad de ${baseForm?.nameEs ?: "la forma base"}") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    "Esta elección solo se utilizará al generar el VRpaste.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                abilities.forEach { ability ->
+                    TextButton(onClick = { onSelect(ability) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (languageMode == "en") ability.nameEn else ability.nameEs)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
     )
 }
 
