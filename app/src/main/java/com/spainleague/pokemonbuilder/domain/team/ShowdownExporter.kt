@@ -84,7 +84,7 @@ object ShowdownExporter {
 
         append(displayName)
         set.itemEnglishName?.takeIf { it.isNotBlank() }?.let { append(" @ ").append(it) }
-        val exportAbility = if (set.isMega) set.baseAbilityEnglishName?.takeIf { it.isNotBlank() } ?: set.abilityEnglishName else set.abilityEnglishName
+        val exportAbility = if (set.isMega) set.baseAbilityEnglishName?.takeIf { it.isNotBlank() }.orEmpty() else set.abilityEnglishName
         append("\nAbility: ").append(exportAbility)
         append("\nLevel: 50")
 
