@@ -14,7 +14,8 @@ data class ShowdownPokemonSet(
     val speedEv: Int = 0,
     val movesEnglish: List<String>,
     val isMega: Boolean = false,
-    val formId: String? = null
+    val formId: String? = null,
+    val baseAbilityEnglishName: String? = null
 )
 
 object ShowdownExporter {
@@ -83,7 +84,8 @@ object ShowdownExporter {
 
         append(displayName)
         set.itemEnglishName?.takeIf { it.isNotBlank() }?.let { append(" @ ").append(it) }
-        append("\nAbility: ").append(set.abilityEnglishName)
+        val exportAbility = if (set.isMega) set.baseAbilityEnglishName?.takeIf { it.isNotBlank() } ?: set.abilityEnglishName else set.abilityEnglishName
+        append("\nAbility: ").append(exportAbility)
         append("\nLevel: 50")
 
         val evs = listOf(
