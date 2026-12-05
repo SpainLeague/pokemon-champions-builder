@@ -129,7 +129,10 @@ private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObje
     player.team.forEachIndexed { index,pokemon ->
      Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
       RemoteSprite(
-       urls = remember(pokemon, sprites) {\n         val resultUrl = sprites.optString(pokemon).takeIf { it.startsWith(\"http\") }\n         (listOfNotNull(resultUrl) + SpriteUrlResolver.pokemonUrls(context, pokemon)).distinct()\n        },
+       urls = remember(pokemon, sprites) {
+         val resultUrl = sprites.optString(pokemon).takeIf { it.startsWith("http") }
+         (listOfNotNull(resultUrl) + SpriteUrlResolver.pokemonUrls(context, pokemon)).distinct()
+        },
        contentDescription = pokemon,
        modifier = Modifier.size(if(finalist)53.dp else 45.dp)
       )
