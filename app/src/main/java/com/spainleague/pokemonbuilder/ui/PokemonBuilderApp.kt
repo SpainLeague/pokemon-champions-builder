@@ -636,10 +636,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     if (showVrPastesDialog) {
         VrPastesGeneratorScreen(
             teamText = exportText,
-            onDismiss = { showVrPastesDialog = false },
-            onCopyLink = { url ->
-                clipboard.setText(AnnotatedString(url))
-            }
+            onDismiss = { showVrPastesDialog = false }
         )
         return
     }
@@ -2748,8 +2745,7 @@ private class VrPastesJsBridge(
 @Composable
 private fun VrPastesGeneratorScreen(
     teamText: String,
-    onDismiss: () -> Unit,
-    onCopyLink: (String) -> Unit
+    onDismiss: () -> Unit
 ) {
     var status by remember { mutableStateOf("Abriendo VRPastes y preparando el equipo…") }
     var generatedUrl by remember { mutableStateOf<String?>(null) }
@@ -2798,20 +2794,10 @@ private fun VrPastesGeneratorScreen(
                         )
                     }
                     if (generatedUrl != null) {
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            OutlinedButton(
-                                onClick = { generatedUrl?.let(onCopyLink) },
-                                modifier = Modifier.weight(1f)
-                            ) { Text("Copiar enlace") }
-                            Button(
-                                onClick = onDismiss,
-                                modifier = Modifier.weight(1f)
-                            ) { Text("Listo") }
-                        }
+                        Button(
+                            onClick = onDismiss,
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text("Listo") }
                     }
                 }
             }
