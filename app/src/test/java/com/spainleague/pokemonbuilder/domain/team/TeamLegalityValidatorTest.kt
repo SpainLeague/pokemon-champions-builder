@@ -60,6 +60,41 @@ class TeamLegalityValidatorTest {
     }
 
     @Test
+    fun selectedAbilityAndMovesMustBelongToTheForm() {
+        val issues = TeamLegalityValidator.validate(
+            team = listOf(
+                TeamMemberSelection(
+                    formId = "pikachu",
+                    heldItemId = "light-ball",
+                    abilityId = "invalid-ability",
+                    moveIds = listOf("thunderbolt", "not-a-move")
+                )
+            ),
+            regulation = RegulationId.MD,
+            introductionByFormId = mapOf("pikachu" to RegulationId.MA),
+            abilityIdsByForm = mapOf("pikachu" to setOf("static")),
+            moveIdsByForm = mapOf("pikachu" to setOf("thunderbolt"))
+        )
+        assertTrue(issues.any { it.code == TeamIssueCode.INVALID_ABILITY })
+        assertTrue(issues.any { it.code == TeamIssueCode.INVALID_MOVE })
+    }
+
+    @Test
+    fun missingAbilityAndRepeatedMovesAreReported() {
+        val issues = TeamLegalityValidator.validate(
+            team = listOf(
+                TeamMemberSelection("pikachu", abilityId = null, moveIds = listOf("thunderbolt", "thunderbolt"))
+            ),
+            regulation = RegulationId.MD,
+            introductionByFormId = mapOf("pikachu" to RegulationId.MA),
+            abilityIdsByForm = mapOf("pikachu" to setOf("static", "lightning-rod")),
+            moveIdsByForm = mapOf("pikachu" to setOf("thunderbolt"))
+        )
+        assertTrue(issues.any { it.code == TeamIssueCode.MISSING_ABILITY })
+        assertTrue(issues.any { it.code == TeamIssueCode.DUPLICATE_MOVE })
+    }
+
+    @Test
     fun teamCannotExceedSixPokemon() {
         val team = (1..7).map { TeamMemberSelection("form-$it") }
         val issues = TeamLegalityValidator.validate(
