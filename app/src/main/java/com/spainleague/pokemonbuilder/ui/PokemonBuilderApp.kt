@@ -732,14 +732,14 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
+                    Text("Generar", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                    Spacer(Modifier.width(6.dp))
                     AsyncImage(
                         model = "https://www.vrpastes.com/logo_paste.png",
                         contentDescription = "VRPastes",
                         modifier = Modifier.width(76.dp).height(28.dp),
                         contentScale = ContentScale.Fit
                     )
-                    Spacer(Modifier.width(6.dp))
-                    Text("Generar", style = MaterialTheme.typography.labelMedium, maxLines = 1)
                 }
             }
         }
