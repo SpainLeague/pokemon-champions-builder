@@ -2747,6 +2747,7 @@ private fun VrPastesGeneratorScreen(
     teamText: String,
     onDismiss: () -> Unit
 ) {
+    val clipboardManager = LocalClipboardManager.current
     var status by remember { mutableStateOf("Abriendo VRPastes y preparando el equipo…") }
     var generatedUrl by remember { mutableStateOf<String?>(null) }
     var showReturnToBuilder by remember { mutableStateOf(false) }
@@ -2767,7 +2768,7 @@ private fun VrPastesGeneratorScreen(
                     Column(Modifier.weight(1f)) {
                         Text("Generar VRpaste", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            "Open Team Sheet activado",
+                            "Open Team List activado",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -2820,7 +2821,7 @@ private fun VrPastesGeneratorScreen(
                     addJavascriptInterface(
                         VrPastesJsBridge(
                             onStatus = { message ->
-                                if (message.startsWith("Equipo preparado. No he encontrado la opción exacta")) {
+                                if (message.startsWith("No he podido") || message.startsWith("No he encontrado")) {
                                     status = ""
                                     showReturnToBuilder = true
                                 } else {
@@ -2829,7 +2830,8 @@ private fun VrPastesGeneratorScreen(
                             },
                             onGenerated = { url ->
                                 generatedUrl = url
-                                status = "¡VRpaste generado correctamente!"
+                                clipboardManager.setText(AnnotatedString(url))
+                                status = "¡VRpaste generado! Enlace copiado al portapapeles."
                             }
                         ),
                         "SpainLeagueBridge"
@@ -2837,24 +2839,47 @@ private fun VrPastesGeneratorScreen(
                     webViewClient = object : WebViewClient() {
                         override fun onPageFinished(view: WebView, url: String) {
                             super.onPageFinished(view, url)
-                            if (url.startsWith("https://www.vrpastes.com/") &&
-                                !url.removePrefix("https://www.vrpastes.com").trimEnd('/').isEmpty() &&
-                                !url.contains("/create", ignoreCase = true) &&
-                                !url.contains("/new", ignoreCase = true)
-                            ) {
-                                view.evaluateJavascript(
-                                    "window.SpainLeagueBridge && window.SpainLeagueBridge.generated(window.location.href);",
-                                    null
-                                )
-                            }
+                            // Si VRPastes navega a la página del paste, buscar allí el campo Share Link.
                             val quotedTeam = JSONObject.quote(teamText)
                             val script = """
                                 (function () {
+                                  const bridge = window.SpainLeagueBridge;
+                                  const say = (m) => { if (bridge) bridge.status(m); };
+                                  const visible = (el) => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+                                  const extractShareLink = () => {
+                                    const candidates = Array.from(document.querySelectorAll('input,textarea,a,[contenteditable="true"]')).filter(visible);
+                                    for (const el of candidates) {
+                                      const labels = el.labels ? Array.from(el.labels).map(label => label.innerText || label.textContent || '').join(' ') : '';
+                                      const nearby = [el.id, el.name, el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), labels,
+                                        el.closest('div')?.innerText || '', el.parentElement?.innerText || ''].join(' ');
+                                      if (!/share\\s*link/i.test(nearby)) continue;
+                                      const raw = el.value || el.href || el.innerText || el.textContent || '';
+                                      const match = raw.match(/https?:\\/\\/[^\\s"'<>]+/i);
+                                      if (match) return match[0];
+                                    }
+                                    const shareLabel = Array.from(document.querySelectorAll('label,span,div,p')).find(el =>
+                                      visible(el) && (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase() === 'share link');
+                                    const field = shareLabel?.parentElement?.querySelector('input,textarea,a');
+                                    const raw = field?.value || field?.href || field?.innerText || field?.textContent || '';
+                                    return raw.match(/https?:\\/\\/[^\\s"'<>]+/i)?.[0] || null;
+                                  };
+                                  if (window.location.pathname !== '/' && !/create|new/i.test(window.location.pathname)) {
+                                    let linkAttempts = 0;
+                                    const linkTimer = setInterval(() => {
+                                      const link = extractShareLink();
+                                      if (link) {
+                                        clearInterval(linkTimer);
+                                        if (bridge) bridge.generated(link);
+                                      } else if (++linkAttempts >= 80) {
+                                        clearInterval(linkTimer);
+                                        say('No he podido leer la URL del campo Share Link.');
+                                      }
+                                    }, 500);
+                                    return;
+                                  }
                                   if (window.__spainLeaguePasteAutomation) return;
                                   window.__spainLeaguePasteAutomation = true;
                                   const team = $quotedTeam;
-                                  const bridge = window.SpainLeagueBridge;
-                                  const say = (m) => { if (bridge) bridge.status(m); };
                                   let attempts = 0;
                                   let createClicked = false;
                                   const timer = setInterval(() => {
@@ -2914,20 +2939,48 @@ private fun VrPastesGeneratorScreen(
                                       say('No he podido confirmar la selección de Open Team List. Revísala en Paste types.');
                                       return;
                                     }
-                                    const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
-                                      .find(el => visible(el) && /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
-                                    if (!generate) {
-                                      say('Paste introducido y Open Team List activado. Pulsa Generate en la página.');
+                                    const createPastes = Array.from(document.querySelectorAll('button,input[type="submit"],input[type="button"],[role="button"]'))
+                                      .find(el => visible(el) &&
+                                        (el.innerText || el.value || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase() === 'create pastes');
+                                    if (!createPastes) {
+                                      say('No he podido encontrar el botón Create Pastes.');
                                       return;
                                     }
-                                    say('Paste introducido y Open Team List activado. Generando…');
-                                    generate.click();
-                                    setTimeout(() => {
-                                      const path = window.location.pathname;
-                                      if (path !== '/' && !/create|new/i.test(path) && bridge) {
-                                        bridge.generated(window.location.href);
+                                    say('Open Team List activado. Pulsando Create Pastes…');
+                                    createPastes.click();
+                                    let shareAttempts = 0;
+                                    const shareTimer = setInterval(() => {
+                                      shareAttempts++;
+                                      const candidates = Array.from(document.querySelectorAll('input,textarea,a,[contenteditable="true"]')).filter(visible);
+                                      let shareUrl = null;
+                                      for (const el of candidates) {
+                                        const labels = el.labels ? Array.from(el.labels).map(label => label.innerText || label.textContent || '').join(' ') : '';
+                                        const nearby = [el.id, el.name, el.getAttribute('placeholder'), el.getAttribute('aria-label'), el.getAttribute('title'), labels,
+                                          el.closest('div')?.innerText || '', el.parentElement?.innerText || ''].join(' ');
+                                        if (!/share\\s*link/i.test(nearby)) continue;
+                                        const raw = el.value || el.href || el.innerText || el.textContent || '';
+                                        const match = raw.match(/https?:\\/\\/[^\\s"'<>]+/i);
+                                        if (match) { shareUrl = match[0]; break; }
                                       }
-                                    }, 1800);
+                                      if (!shareUrl) {
+                                        const shareLabel = Array.from(document.querySelectorAll('label,span,div,p')).find(el =>
+                                          visible(el) && (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase() === 'share link');
+                                        const container = shareLabel?.parentElement;
+                                        const field = container?.querySelector('input,textarea,a');
+                                        const raw = field?.value || field?.href || field?.innerText || field?.textContent || '';
+                                        const match = raw.match(/https?:\\/\\/[^\\s"'<>]+/i);
+                                        if (match) shareUrl = match[0];
+                                      }
+                                      if (shareUrl && /^https?:\\/\\//i.test(shareUrl)) {
+                                        clearInterval(shareTimer);
+                                        if (bridge) bridge.generated(shareUrl);
+                                        return;
+                                      }
+                                      if (shareAttempts >= 80) {
+                                        clearInterval(shareTimer);
+                                        say('VRPastes creó el paste, pero no he podido leer la URL de Share Link.');
+                                      }
+                                    }, 500);
                                   }, 500);
                                 })();
                             """.trimIndent()
