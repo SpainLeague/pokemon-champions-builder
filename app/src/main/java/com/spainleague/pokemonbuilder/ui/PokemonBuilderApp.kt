@@ -1260,11 +1260,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             onSelect = { ability ->
                 val selectedMega = formsById[megaFormId]
                 if (selectedMega != null) {
-                    val availableAbilities = catalog.observeAbilitiesForForm(megaFormId).first()
                     val updated = slots.map { slot ->
                         if (slot.slotIndex == targetSlot) slot.copy(
                             formId = megaFormId,
-                            abilityId = availableAbilities.singleOrNull()?.abilityId,
+                            // La habilidad propia de la mega sigue siendo independiente.
+                            // Si solo tiene una, la normalización existente la asigna automáticamente.
+                            abilityId = null,
                             baseAbilityId = ability.abilityId,
                             itemId = MegaStoneResolver.itemIdFor(megaFormId),
                             move1Id = null,
