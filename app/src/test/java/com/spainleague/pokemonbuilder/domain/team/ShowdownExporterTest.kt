@@ -49,6 +49,26 @@ class ShowdownExporterTest {
     }
 
     @Test
+    fun exportsBaseAbilityForMegaPokemonWhenProvided() {
+        val text = ShowdownExporter.export(
+            listOf(
+                ShowdownPokemonSet(
+                    speciesEnglishName = "Mega Charizard Y",
+                    itemEnglishName = "Charizardite Y",
+                    abilityEnglishName = "Drought",
+                    baseAbilityEnglishName = "Blaze",
+                    movesEnglish = emptyList(),
+                    isMega = true,
+                    formId = "charizard-mega-y"
+                )
+            )
+        )
+        assertTrue(text.contains("Charizard-Mega-Y @ Charizardite Y"))
+        assertTrue(text.contains("Ability: Blaze"))
+        assertFalse(text.contains("Ability: Drought"))
+    }
+
+    @Test
     fun mapsRegionalAndBreedFormsToShowdownIds() {
         assertTrue(exportSpecies("Tauros (Paldean Form (Combat Breed))", "tauros-paldea") == "Tauros-Paldea-Combat")
         assertTrue(exportSpecies("Tauros (Paldean Form (Blaze Breed))", "tauros-paldea-fire") == "Tauros-Paldea-Blaze")
