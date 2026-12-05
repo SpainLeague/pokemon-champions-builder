@@ -2537,7 +2537,7 @@ private fun PokemonTypeBadge(type: String, uniformSize: Boolean = false) {
         PokemonType.BUG -> Color(0xFFA6B91A)
         PokemonType.ROCK -> Color(0xFFB6A136)
         PokemonType.GHOST -> Color(0xFF735797)
-        PokemonType.DRAGON -> Color(0xFF6F35FC)
+        PokemonType.DRAGON -> Color(0xFF5060E1)
         PokemonType.DARK -> Color(0xFF705746)
         PokemonType.STEEL -> Color(0xFFB7B7CE)
         PokemonType.FAIRY -> Color(0xFFD685AD)
