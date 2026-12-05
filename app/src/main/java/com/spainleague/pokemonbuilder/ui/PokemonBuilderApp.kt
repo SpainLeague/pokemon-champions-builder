@@ -46,6 +46,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -1872,23 +1873,47 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
     var sortMode by remember { mutableStateOf("dex") }
     var sortAscending by remember { mutableStateOf<Boolean?>(null) }
     var showFilters by remember { mutableStateOf(false) }
-    val forms by database.pokemonCatalogDao().observeForms(
+    var selectedAbilityFilter by remember { mutableStateOf<String?>(null) }
+    var selectedMoveFilters by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var showAbilityFilterDialog by remember { mutableStateOf(false) }
+    var showMoveFilterDialog by remember { mutableStateOf(false) }
+    var abilityFilterSearch by remember { mutableStateOf("") }
+    var moveFilterSearch by remember { mutableStateOf("") }
+    val catalogDao = remember { database.pokemonCatalogDao() }
+    val forms by catalogDao.observeForms(
         regulation = regulation,
         search = search.trim().takeIf { it.isNotEmpty() },
         type = selectedType,
         searchMode = searchMode
     ).collectAsState(initial = emptyList())
-    val sortedForms = remember(forms, sortMode, sortAscending) {
+    val allAbilities by catalogDao.observeAllAbilities().collectAsState(initial = emptyList())
+    val allMoves by catalogDao.observeAllMoves().collectAsState(initial = emptyList())
+    val formAbilities by catalogDao.observeAllFormAbilities().collectAsState(initial = emptyList())
+    val formMoves by catalogDao.observeAllFormMoves().collectAsState(initial = emptyList())
+    val filteredForms = remember(forms, selectedAbilityFilter, selectedMoveFilters, formAbilities, formMoves) {
+        if (selectedAbilityFilter == null && selectedMoveFilters.isEmpty()) forms
+        else {
+            val abilitiesByForm = formAbilities.groupBy { it.formId }
+            val movesByForm = formMoves.groupBy { it.formId }
+            forms.filter { form ->
+                val hasAbility = selectedAbilityFilter == null ||
+                    abilitiesByForm[form.formId].orEmpty().any { it.abilityId == selectedAbilityFilter }
+                val availableMoves = movesByForm[form.formId].orEmpty().mapTo(mutableSetOf()) { it.moveId }
+                hasAbility && selectedMoveFilters.all { it in availableMoves }
+            }
+        }
+    }
+    val sortedForms = remember(filteredForms, sortMode, sortAscending) {
         val ascending = sortAscending ?: (sortMode == "dex" || sortMode == "name")
         when (sortMode) {
             "dex" -> if (ascending) forms.sortedBy { it.nationalDex } else forms.sortedByDescending { it.nationalDex }
             "name" -> if (ascending) forms.sortedBy { it.nameEs.lowercase() } else forms.sortedByDescending { it.nameEs.lowercase() }
-            "hp" -> if (ascending) forms.sortedBy { it.hp } else forms.sortedByDescending { it.hp }
-            "attack" -> if (ascending) forms.sortedBy { it.attack } else forms.sortedByDescending { it.attack }
-            "defense" -> if (ascending) forms.sortedBy { it.defense } else forms.sortedByDescending { it.defense }
-            "specialAttack" -> if (ascending) forms.sortedBy { it.specialAttack } else forms.sortedByDescending { it.specialAttack }
-            "specialDefense" -> if (ascending) forms.sortedBy { it.specialDefense } else forms.sortedByDescending { it.specialDefense }
-            "speed" -> if (ascending) forms.sortedBy { it.speed } else forms.sortedByDescending { it.speed }
+            "hp" -> if (ascending) filteredForms.sortedBy { it.hp } else filteredForms.sortedByDescending { it.hp }
+            "attack" -> if (ascending) filteredForms.sortedBy { it.attack } else filteredForms.sortedByDescending { it.attack }
+            "defense" -> if (ascending) filteredForms.sortedBy { it.defense } else filteredForms.sortedByDescending { it.defense }
+            "specialAttack" -> if (ascending) filteredForms.sortedBy { it.specialAttack } else filteredForms.sortedByDescending { it.specialAttack }
+            "specialDefense" -> if (ascending) filteredForms.sortedBy { it.specialDefense } else filteredForms.sortedByDescending { it.specialDefense }
+            "speed" -> if (ascending) filteredForms.sortedBy { it.speed } else filteredForms.sortedByDescending { it.speed }
             else -> forms
         }
     }
@@ -1931,6 +1956,37 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                             onClick = { scope.launch { settings.setActiveRegulation(option) } },
                             label = { Text(option) }
                         )
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { abilityFilterSearch = ""; showAbilityFilterDialog = true }) {
+                        val abilityName = allAbilities.firstOrNull { it.abilityId == selectedAbilityFilter }
+                            ?.let { if (languageMode == "en") it.nameEn else it.nameEs }
+                        Text(abilityName?.let { "Habilidad: $it" } ?: "Filtrar habilidad")
+                    }
+                    OutlinedButton(onClick = { moveFilterSearch = ""; showMoveFilterDialog = true }) {
+                        Text(if (selectedMoveFilters.isEmpty()) "Añadir movimientos" else "Movimientos (${selectedMoveFilters.size})")
+                    }
+                }
+                if (selectedMoveFilters.isNotEmpty() || selectedAbilityFilter != null) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        selectedAbilityFilter?.let { abilityId ->
+                            val abilityName = allAbilities.firstOrNull { it.abilityId == abilityId }
+                                ?.let { if (languageMode == "en") it.nameEn else it.nameEs } ?: abilityId
+                            FilterChip(selected = true, onClick = { selectedAbilityFilter = null },
+                                label = { Text("Habilidad: $abilityName ×") })
+                        }
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            items(selectedMoveFilters.toList(), key = { it }) { moveId ->
+                                val moveName = allMoves.firstOrNull { it.moveId == moveId }
+                                    ?.let { if (languageMode == "en") it.nameEn else it.nameEs } ?: moveId
+                                FilterChip(selected = true, onClick = { selectedMoveFilters = selectedMoveFilters - moveId },
+                                    label = { Text("$moveName ×") })
+                            }
+                        }
+                        TextButton(onClick = { selectedAbilityFilter = null; selectedMoveFilters = emptySet() }) {
+                            Text("Limpiar filtros de habilidad y movimientos")
+                        }
                     }
                 }
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1984,9 +2040,9 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                 }
             }
         }
-        if (forms.isEmpty()) {
+        if (sortedForms.isEmpty()) {
             Text(
-                if (search.isBlank()) {
+                if (search.isBlank() && selectedAbilityFilter == null && selectedMoveFilters.isEmpty()) {
                     "El catálogo verificado todavía no se ha importado. No se muestran Pokémon incompletos o inventados."
                 } else {
                     "No hay coincidencias en los datos de catálogo cargados."
@@ -2022,6 +2078,77 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
                 }
             }
         }
+    }
+
+    if (showAbilityFilterDialog) {
+        val filteredAbilities = allAbilities.filter { ability ->
+            abilityFilterSearch.isBlank() || ability.nameEs.contains(abilityFilterSearch, ignoreCase = true) ||
+                ability.nameEn.contains(abilityFilterSearch, ignoreCase = true)
+        }.sortedBy { if (languageMode == "en") it.nameEn.lowercase() else it.nameEs.lowercase() }
+        AlertDialog(
+            onDismissRequest = { showAbilityFilterDialog = false },
+            title = { Text("Filtrar por habilidad") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(value = abilityFilterSearch, onValueChange = { abilityFilterSearch = it },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Buscar habilidad") })
+                    TextButton(onClick = { selectedAbilityFilter = null; showAbilityFilterDialog = false }) {
+                        Text("Cualquier habilidad")
+                    }
+                    LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        items(filteredAbilities, key = { it.abilityId }) { ability ->
+                            val name = if (languageMode == "en") ability.nameEn else ability.nameEs
+                            Row(Modifier.fillMaxWidth().clickable {
+                                selectedAbilityFilter = ability.abilityId; showAbilityFilterDialog = false
+                            }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(selected = selectedAbilityFilter == ability.abilityId, onClick = {
+                                    selectedAbilityFilter = ability.abilityId; showAbilityFilterDialog = false
+                                })
+                                Text(name)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showAbilityFilterDialog = false }) { Text("Cerrar") } }
+        )
+    }
+    if (showMoveFilterDialog) {
+        val filteredMoves = allMoves.filter { move ->
+            moveFilterSearch.isBlank() || move.nameEs.contains(moveFilterSearch, ignoreCase = true) ||
+                move.nameEn.contains(moveFilterSearch, ignoreCase = true)
+        }.sortedBy { if (languageMode == "en") it.nameEn.lowercase() else it.nameEs.lowercase() }
+        AlertDialog(
+            onDismissRequest = { showMoveFilterDialog = false },
+            title = { Text("Filtrar por movimientos") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(value = moveFilterSearch, onValueChange = { moveFilterSearch = it },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Buscar movimiento") })
+                    Text("Selecciona todos los movimientos que quieras exigir. Los resultados deberán aprenderlos todos.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        items(filteredMoves, key = { it.moveId }) { move ->
+                            val name = if (languageMode == "en") move.nameEn else move.nameEs
+                            Row(Modifier.fillMaxWidth().clickable {
+                                selectedMoveFilters = if (move.moveId in selectedMoveFilters) selectedMoveFilters - move.moveId
+                                    else selectedMoveFilters + move.moveId
+                            }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(checked = move.moveId in selectedMoveFilters, onCheckedChange = { checked ->
+                                    selectedMoveFilters = if (checked) selectedMoveFilters + move.moveId
+                                        else selectedMoveFilters - move.moveId
+                                })
+                                Text(name)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showMoveFilterDialog = false }) { Text("Aplicar") } },
+            dismissButton = { TextButton(onClick = {
+                selectedMoveFilters = emptySet(); showMoveFilterDialog = false
+            }) { Text("Limpiar movimientos") } }
+        )
     }
 
     detailFormId?.let { formId ->
