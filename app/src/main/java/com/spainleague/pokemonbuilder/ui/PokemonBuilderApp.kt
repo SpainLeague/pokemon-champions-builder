@@ -486,6 +486,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var search by remember { mutableStateOf("") }
     var searchMode by remember { mutableStateOf("pokemon") }
     var selectingType by remember { mutableStateOf<String?>(null) }
+    var builderAbilityFilter by remember { mutableStateOf<String?>(null) }
+    var builderMoveFilters by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var showBuilderAbilityDialog by remember { mutableStateOf(false) }
+    var showBuilderMoveDialog by remember { mutableStateOf(false) }
+    var builderAbilitySearch by remember { mutableStateOf("") }
+    var builderMoveSearch by remember { mutableStateOf("") }
     var sortMode by remember { mutableStateOf("dex") }
     var selectingSlot by remember { mutableIntStateOf(-1) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
@@ -500,18 +506,30 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     }
 
     val team = teamWithSlots?.team
+    val allBuilderAbilities by catalog.observeAllAbilities().collectAsState(initial = emptyList())
+    val allBuilderMoves by catalog.observeAllMoves().collectAsState(initial = emptyList())
+    val allBuilderFormAbilities by catalog.observeAllFormAbilities().collectAsState(initial = emptyList())
+    val allBuilderFormMoves by catalog.observeAllFormMoves().collectAsState(initial = emptyList())
     val eligibleForms by catalog.observeForms(
         regulation = team?.regulationId ?: "M-D",
         search = search.trim().takeIf { it.isNotEmpty() },
         type = selectingType,
         searchMode = searchMode
     ).collectAsState(initial = emptyList())
-    val sortedEligibleForms = remember(eligibleForms, sortMode) {
+    val filteredEligibleForms = remember(eligibleForms, builderAbilityFilter, builderMoveFilters, allBuilderFormAbilities, allBuilderFormMoves) {
+        val abilitiesByForm = allBuilderFormAbilities.groupBy { it.formId }
+        val movesByForm = allBuilderFormMoves.groupBy { it.formId }
+        eligibleForms.filter { form ->
+            (builderAbilityFilter == null || abilitiesByForm[form.formId].orEmpty().any { it.abilityId == builderAbilityFilter }) &&
+                builderMoveFilters.all { moveId -> movesByForm[form.formId].orEmpty().any { it.moveId == moveId } }
+        }
+    }
+    val sortedEligibleForms = remember(filteredEligibleForms, sortMode) {
         when (sortMode) {
-            "name" -> eligibleForms.sortedBy { it.nameEs }
-            "hp" -> eligibleForms.sortedByDescending { it.hp }
-            "speed" -> eligibleForms.sortedByDescending { it.speed }
-            else -> eligibleForms
+            "name" -> filteredEligibleForms.sortedBy { it.nameEs }
+            "hp" -> filteredEligibleForms.sortedByDescending { it.hp }
+            "speed" -> filteredEligibleForms.sortedByDescending { it.speed }
+            else -> filteredEligibleForms
         }
     }
     val formsById = allForms.associateBy { it.formId }
@@ -1073,6 +1091,66 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         )
     }
 
+    if (showBuilderAbilityDialog) {
+        val options = allBuilderAbilities.filter { builderAbilitySearch.isBlank() ||
+            it.nameEs.contains(builderAbilitySearch, true) || it.nameEn.contains(builderAbilitySearch, true) }
+            .sortedBy { it.nameEs.lowercase() }
+        AlertDialog(onDismissRequest = { showBuilderAbilityDialog = false },
+            title = { Text("Filtrar por habilidad") },
+            text = {
+                Column {
+                    OutlinedTextField(value = builderAbilitySearch, onValueChange = { builderAbilitySearch = it },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Buscar habilidad") })
+                    TextButton(onClick = { builderAbilityFilter = null; showBuilderAbilityDialog = false }) {
+                        Text("Cualquier habilidad")
+                    }
+                    LazyColumn(Modifier.heightIn(max = 340.dp)) {
+                        items(options, key = { it.abilityId }) { ability ->
+                            Row(Modifier.fillMaxWidth().clickable {
+                                builderAbilityFilter = ability.abilityId; showBuilderAbilityDialog = false
+                            }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(builderAbilityFilter == ability.abilityId, onClick = {
+                                    builderAbilityFilter = ability.abilityId; showBuilderAbilityDialog = false
+                                })
+                                Text(ability.nameEs)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showBuilderAbilityDialog = false }) { Text("Cerrar") } })
+    }
+    if (showBuilderMoveDialog) {
+        val options = allBuilderMoves.filter { builderMoveSearch.isBlank() ||
+            it.nameEs.contains(builderMoveSearch, true) || it.nameEn.contains(builderMoveSearch, true) }
+            .sortedBy { it.nameEs.lowercase() }
+        AlertDialog(onDismissRequest = { showBuilderMoveDialog = false },
+            title = { Text("Filtrar por movimientos") },
+            text = {
+                Column {
+                    OutlinedTextField(value = builderMoveSearch, onValueChange = { builderMoveSearch = it },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Buscar movimiento") })
+                    Text("Se exigirán todos los movimientos seleccionados.", style = MaterialTheme.typography.bodySmall)
+                    LazyColumn(Modifier.heightIn(max = 340.dp)) {
+                        items(options, key = { it.moveId }) { move ->
+                            Row(Modifier.fillMaxWidth().clickable {
+                                builderMoveFilters = if (move.moveId in builderMoveFilters) builderMoveFilters - move.moveId
+                                    else builderMoveFilters + move.moveId
+                            }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(builderMoveFilters.contains(move.moveId), onCheckedChange = { checked ->
+                                    builderMoveFilters = if (checked) builderMoveFilters + move.moveId
+                                        else builderMoveFilters - move.moveId
+                                })
+                                Text(move.nameEs)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showBuilderMoveDialog = false }) { Text("Aplicar") } },
+            dismissButton = { TextButton(onClick = { builderMoveFilters = emptySet(); showBuilderMoveDialog = false }) { Text("Limpiar") } })
+    }
+
     if (selectingSlot >= 0) {
         AlertDialog(
             onDismissRequest = { selectingSlot = -1 },
@@ -1095,6 +1173,34 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                         label = { Text("Buscar " + when (searchMode) { "ability" -> "habilidad"; "move" -> "movimiento"; else -> "Pokémon" }) },
                         singleLine = true
                     )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { builderAbilitySearch = ""; showBuilderAbilityDialog = true }) {
+                            val label = allBuilderAbilities.firstOrNull { it.abilityId == builderAbilityFilter }?.nameEs
+                            Text(label?.let { "Habilidad: $it" } ?: "Filtrar habilidad")
+                        }
+                        OutlinedButton(onClick = { builderMoveSearch = ""; showBuilderMoveDialog = true }) {
+                            Text(if (builderMoveFilters.isEmpty()) "Filtrar movimientos" else "Movimientos (${builderMoveFilters.size})")
+                        }
+                    }
+                    if (builderAbilityFilter != null || builderMoveFilters.isNotEmpty()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            builderAbilityFilter?.let { id ->
+                                val name = allBuilderAbilities.firstOrNull { it.abilityId == id }?.nameEs ?: id
+                                FilterChip(selected = true, onClick = { builderAbilityFilter = null },
+                                    label = { Text("Habilidad: $name ×") })
+                            }
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                items(builderMoveFilters.toList(), key = { it }) { id ->
+                                    val name = allBuilderMoves.firstOrNull { it.moveId == id }?.nameEs ?: id
+                                    FilterChip(selected = true, onClick = { builderMoveFilters = builderMoveFilters - id },
+                                        label = { Text("$name ×") })
+                                }
+                            }
+                            TextButton(onClick = { builderAbilityFilter = null; builderMoveFilters = emptySet() }) {
+                                Text("Limpiar filtros")
+                            }
+                        }
+                    }
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         item {
                             FilterChip(
