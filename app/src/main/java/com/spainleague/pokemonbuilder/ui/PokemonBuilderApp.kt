@@ -639,9 +639,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
             onDismiss = { showVrPastesDialog = false },
             onCopyLink = { url ->
                 clipboard.setText(AnnotatedString(url))
-                showVrPastesDialog = false
-            },
-            onCopyTeam = { clipboard.setText(AnnotatedString(exportText)) }
+            }
         )
         return
     }
