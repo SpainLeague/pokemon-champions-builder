@@ -14,7 +14,7 @@
     "mDConfirmedAdditionsIncluded": true,
     "mDComplete": true,
     "legalRosterVerifiedInGame": false,
-    "notes": "Catálogo acumulativo M-A a M-D. Incluye las especies nuevas confirmadas del roster M-D y las cuatro líneas de Mega Evolución nuevas (Mega-Heatran, Mega-Latias, Mega-Latios y Mega-Tatsugiri en sus tres formas). Greninja se representa en una sola entrada y Fuerte Afecto figura como habilidad adicional. Los learnsets de las 31 entradas M-D que estaban vacías se han completado desde los datos de Pokémon Champions v1.3.0 publicados por ProjectPokemon/champout (masterdata/personal.json, masterdata/waza_learn.json y masterdata/waza.json; commit 55b49cda58cd0c5eab6cac63e65c472d519c3355). Solo se incluyen movimientos marcados como disponibles en el juego. Dondozo tiene 40 movimientos y no aprende Fisura ni Bostezo según el volcado."
+    "notes": "Catálogo acumulativo M-A a M-D. Incluye las especies nuevas confirmadas del roster M-D y las cuatro líneas de Mega Evolución nuevas (Mega-Heatran, Mega-Latias, Mega-Latios y Mega-Tatsugiri en sus tres formas). Greninja se representa en una sola entrada y Fuerte Afecto figura como habilidad adicional. Los learnsets de las 31 entradas M-D que estaban vacías se han completado desde los datos de Pokémon Champions v1.3.0 publicados por ProjectPokemon/champout (masterdata/personal.json, masterdata/waza_learn.json y masterdata/waza.json; commit 55b49cda58cd0c5eab6cac63e65c472d519c3355). Solo se incluyen movimientos marcados como disponibles en el juego. Dondozo tiene 40 movimientos y no aprende Fisura ni Bostezo según el volcado. El catálogo de objetos incluye las ocho incorporaciones confirmadas de M-D (Cinta Elección, Toxisfera, Llamasfera, Gafas Elección, Seguro de Debilidad, Chaleco Asalto, Nerviosfera y Hierba Copia), además de las cuatro megapiedras habilitadas."
   },
   "pokemon": [
     {
@@ -40309,1162 +40309,1162 @@
   "items": [
     {
       "itemId": "cheriberry",
-      "nameEs": "Cheri Berry",
+      "nameEs": "Baya Zreza",
       "nameEn": "Cheri Berry",
       "descriptionEs": null,
       "spriteKey": "cheriberry"
     },
     {
       "itemId": "chestoberry",
-      "nameEs": "Chesto Berry",
+      "nameEs": "Baya Atania",
       "nameEn": "Chesto Berry",
       "descriptionEs": null,
       "spriteKey": "chestoberry"
     },
     {
       "itemId": "pechaberry",
-      "nameEs": "Pecha Berry",
+      "nameEs": "Baya Meloc",
       "nameEn": "Pecha Berry",
       "descriptionEs": null,
       "spriteKey": "pechaberry"
     },
     {
       "itemId": "rawstberry",
-      "nameEs": "Rawst Berry",
+      "nameEs": "Baya Safre",
       "nameEn": "Rawst Berry",
       "descriptionEs": null,
       "spriteKey": "rawstberry"
     },
     {
       "itemId": "aspearberry",
-      "nameEs": "Aspear Berry",
+      "nameEs": "Baya Perasi",
       "nameEn": "Aspear Berry",
       "descriptionEs": null,
       "spriteKey": "aspearberry"
     },
     {
       "itemId": "leppaberry",
-      "nameEs": "Leppa Berry",
+      "nameEs": "Baya Zanama",
       "nameEn": "Leppa Berry",
       "descriptionEs": null,
       "spriteKey": "leppaberry"
     },
     {
       "itemId": "oranberry",
-      "nameEs": "Oran Berry",
+      "nameEs": "Baya Aranja",
       "nameEn": "Oran Berry",
       "descriptionEs": null,
       "spriteKey": "oranberry"
     },
     {
       "itemId": "persimberry",
-      "nameEs": "Persim Berry",
+      "nameEs": "Baya Caquic",
       "nameEn": "Persim Berry",
       "descriptionEs": null,
       "spriteKey": "persimberry"
     },
     {
       "itemId": "lumberry",
-      "nameEs": "Lum Berry",
+      "nameEs": "Baya Ziuela",
       "nameEn": "Lum Berry",
       "descriptionEs": null,
       "spriteKey": "lumberry"
     },
     {
       "itemId": "sitrusberry",
-      "nameEs": "Sitrus Berry",
+      "nameEs": "Baya Zidra",
       "nameEn": "Sitrus Berry",
       "descriptionEs": null,
       "spriteKey": "sitrusberry"
     },
     {
       "itemId": "occaberry",
-      "nameEs": "Occa Berry",
+      "nameEs": "Baya Caoca",
       "nameEn": "Occa Berry",
       "descriptionEs": null,
       "spriteKey": "occaberry"
     },
     {
       "itemId": "passhoberry",
-      "nameEs": "Passho Berry",
+      "nameEs": "Baya Pasio",
       "nameEn": "Passho Berry",
       "descriptionEs": null,
       "spriteKey": "passhoberry"
     },
     {
       "itemId": "wacanberry",
-      "nameEs": "Wacan Berry",
+      "nameEs": "Baya Gualot",
       "nameEn": "Wacan Berry",
       "descriptionEs": null,
       "spriteKey": "wacanberry"
     },
     {
       "itemId": "rindoberry",
-      "nameEs": "Rindo Berry",
+      "nameEs": "Baya Tamar",
       "nameEn": "Rindo Berry",
       "descriptionEs": null,
       "spriteKey": "rindoberry"
     },
     {
       "itemId": "yacheberry",
-      "nameEs": "Yache Berry",
+      "nameEs": "Baya Rimoya",
       "nameEn": "Yache Berry",
       "descriptionEs": null,
       "spriteKey": "yacheberry"
     },
     {
       "itemId": "chopleberry",
-      "nameEs": "Chople Berry",
+      "nameEs": "Baya Pomaro",
       "nameEn": "Chople Berry",
       "descriptionEs": null,
       "spriteKey": "chopleberry"
     },
     {
       "itemId": "kebiaberry",
-      "nameEs": "Kebia Berry",
+      "nameEs": "Baya Kebia",
       "nameEn": "Kebia Berry",
       "descriptionEs": null,
       "spriteKey": "kebiaberry"
     },
     {
       "itemId": "shucaberry",
-      "nameEs": "Shuca Berry",
+      "nameEs": "Baya Acardo",
       "nameEn": "Shuca Berry",
       "descriptionEs": null,
       "spriteKey": "shucaberry"
     },
     {
       "itemId": "cobaberry",
-      "nameEs": "Coba Berry",
+      "nameEs": "Baya Kouba",
       "nameEn": "Coba Berry",
       "descriptionEs": null,
       "spriteKey": "cobaberry"
     },
     {
       "itemId": "payapaberry",
-      "nameEs": "Payapa Berry",
+      "nameEs": "Baya Payapa",
       "nameEn": "Payapa Berry",
       "descriptionEs": null,
       "spriteKey": "payapaberry"
     },
     {
       "itemId": "tangaberry",
-      "nameEs": "Tanga Berry",
+      "nameEs": "Baya Yecana",
       "nameEn": "Tanga Berry",
       "descriptionEs": null,
       "spriteKey": "tangaberry"
     },
     {
       "itemId": "chartiberry",
-      "nameEs": "Charti Berry",
+      "nameEs": "Baya Alcho",
       "nameEn": "Charti Berry",
       "descriptionEs": null,
       "spriteKey": "chartiberry"
     },
     {
       "itemId": "kasibberry",
-      "nameEs": "Kasib Berry",
+      "nameEs": "Baya Drasi",
       "nameEn": "Kasib Berry",
       "descriptionEs": null,
       "spriteKey": "kasibberry"
     },
     {
       "itemId": "habanberry",
-      "nameEs": "Haban Berry",
+      "nameEs": "Baya Anjiro",
       "nameEn": "Haban Berry",
       "descriptionEs": null,
       "spriteKey": "habanberry"
     },
     {
       "itemId": "colburberry",
-      "nameEs": "Colbur Berry",
+      "nameEs": "Baya Dillo",
       "nameEn": "Colbur Berry",
       "descriptionEs": null,
       "spriteKey": "colburberry"
     },
     {
       "itemId": "babiriberry",
-      "nameEs": "Babiri Berry",
+      "nameEs": "Baya Baribá",
       "nameEn": "Babiri Berry",
       "descriptionEs": null,
       "spriteKey": "babiriberry"
     },
     {
       "itemId": "chilanberry",
-      "nameEs": "Chilan Berry",
+      "nameEs": "Baya Chilan",
       "nameEn": "Chilan Berry",
       "descriptionEs": null,
       "spriteKey": "chilanberry"
     },
     {
       "itemId": "brightpowder",
-      "nameEs": "Bright Powder",
+      "nameEs": "Polvo Brillo",
       "nameEn": "Bright Powder",
       "descriptionEs": null,
       "spriteKey": "brightpowder"
     },
     {
       "itemId": "whiteherb",
-      "nameEs": "White Herb",
+      "nameEs": "Hierba Blanca",
       "nameEn": "White Herb",
       "descriptionEs": null,
       "spriteKey": "whiteherb"
     },
     {
       "itemId": "quickclaw",
-      "nameEs": "Quick Claw",
+      "nameEs": "Garra Rápida",
       "nameEn": "Quick Claw",
       "descriptionEs": null,
       "spriteKey": "quickclaw"
     },
     {
       "itemId": "mentalherb",
-      "nameEs": "Mental Herb",
+      "nameEs": "Hierba Mental",
       "nameEn": "Mental Herb",
       "descriptionEs": null,
       "spriteKey": "mentalherb"
     },
     {
       "itemId": "kingsrock",
-      "nameEs": "King's Rock",
+      "nameEs": "Roca del Rey",
       "nameEn": "King's Rock",
       "descriptionEs": null,
       "spriteKey": "kingsrock"
     },
     {
       "itemId": "silverpowder",
-      "nameEs": "Silver Powder",
+      "nameEs": "Polvo Plata",
       "nameEn": "Silver Powder",
       "descriptionEs": null,
       "spriteKey": "silverpowder"
     },
     {
       "itemId": "focusband",
-      "nameEs": "Focus Band",
+      "nameEs": "Cinta Aguante",
       "nameEn": "Focus Band",
       "descriptionEs": null,
       "spriteKey": "focusband"
     },
     {
       "itemId": "scopelens",
-      "nameEs": "Scope Lens",
+      "nameEs": "Periscopio",
       "nameEn": "Scope Lens",
       "descriptionEs": null,
       "spriteKey": "scopelens"
     },
     {
       "itemId": "metalcoat",
-      "nameEs": "Metal Coat",
+      "nameEs": "Revest. Metálico",
       "nameEn": "Metal Coat",
       "descriptionEs": null,
       "spriteKey": "metalcoat"
     },
     {
       "itemId": "leftovers",
-      "nameEs": "Leftovers",
+      "nameEs": "Restos",
       "nameEn": "Leftovers",
       "descriptionEs": null,
       "spriteKey": "leftovers"
     },
     {
       "itemId": "lightball",
-      "nameEs": "Light Ball",
+      "nameEs": "Bola Luminosa",
       "nameEn": "Light Ball",
       "descriptionEs": null,
       "spriteKey": "lightball"
     },
     {
       "itemId": "softsand",
-      "nameEs": "Soft Sand",
+      "nameEs": "Arena Fina",
       "nameEn": "Soft Sand",
       "descriptionEs": null,
       "spriteKey": "softsand"
     },
     {
       "itemId": "hardstone",
-      "nameEs": "Hard Stone",
+      "nameEs": "Piedra Dura",
       "nameEn": "Hard Stone",
       "descriptionEs": null,
       "spriteKey": "hardstone"
     },
     {
       "itemId": "miracleseed",
-      "nameEs": "Miracle Seed",
+      "nameEs": "Semilla Milagro",
       "nameEn": "Miracle Seed",
       "descriptionEs": null,
       "spriteKey": "miracleseed"
     },
     {
       "itemId": "blackglasses",
-      "nameEs": "Black Glasses",
+      "nameEs": "Gafas de Sol",
       "nameEn": "Black Glasses",
       "descriptionEs": null,
       "spriteKey": "blackglasses"
     },
     {
       "itemId": "blackbelt",
-      "nameEs": "Black Belt",
+      "nameEs": "Cinturón Negro",
       "nameEn": "Black Belt",
       "descriptionEs": null,
       "spriteKey": "blackbelt"
     },
     {
       "itemId": "magnet",
-      "nameEs": "Magnet",
+      "nameEs": "Imán",
       "nameEn": "Magnet",
       "descriptionEs": null,
       "spriteKey": "magnet"
     },
     {
       "itemId": "mysticwater",
-      "nameEs": "Mystic Water",
+      "nameEs": "Agua Mística",
       "nameEn": "Mystic Water",
       "descriptionEs": null,
       "spriteKey": "mysticwater"
     },
     {
       "itemId": "sharpbeak",
-      "nameEs": "Sharp Beak",
+      "nameEs": "Pico Afilado",
       "nameEn": "Sharp Beak",
       "descriptionEs": null,
       "spriteKey": "sharpbeak"
     },
     {
       "itemId": "poisonbarb",
-      "nameEs": "Poison Barb",
+      "nameEs": "Flecha Venenosa",
       "nameEn": "Poison Barb",
       "descriptionEs": null,
       "spriteKey": "poisonbarb"
     },
     {
       "itemId": "nevermeltice",
-      "nameEs": "Never-Melt Ice",
+      "nameEs": "Hielo Perpetuo",
       "nameEn": "Never-Melt Ice",
       "descriptionEs": null,
       "spriteKey": "nevermeltice"
     },
     {
       "itemId": "spelltag",
-      "nameEs": "Spell Tag",
+      "nameEs": "Hechizo",
       "nameEn": "Spell Tag",
       "descriptionEs": null,
       "spriteKey": "spelltag"
     },
     {
       "itemId": "twistedspoon",
-      "nameEs": "Twisted Spoon",
+      "nameEs": "Cuchara Torcida",
       "nameEn": "Twisted Spoon",
       "descriptionEs": null,
       "spriteKey": "twistedspoon"
     },
     {
       "itemId": "charcoal",
-      "nameEs": "Charcoal",
+      "nameEs": "Carbón",
       "nameEn": "Charcoal",
       "descriptionEs": null,
       "spriteKey": "charcoal"
     },
     {
       "itemId": "dragonfang",
-      "nameEs": "Dragon Fang",
+      "nameEs": "Colmillo de Dragón",
       "nameEn": "Dragon Fang",
       "descriptionEs": null,
       "spriteKey": "dragonfang"
     },
     {
       "itemId": "silkscarf",
-      "nameEs": "Silk Scarf",
+      "nameEs": "Pañuelo de Seda",
       "nameEn": "Silk Scarf",
       "descriptionEs": null,
       "spriteKey": "silkscarf"
     },
     {
       "itemId": "shellbell",
-      "nameEs": "Shell Bell",
+      "nameEs": "Cascabel Concha",
       "nameEn": "Shell Bell",
       "descriptionEs": null,
       "spriteKey": "shellbell"
     },
     {
       "itemId": "leek",
-      "nameEs": "Leek",
+      "nameEs": "Puerro",
       "nameEn": "Leek",
       "descriptionEs": null,
       "spriteKey": "leek"
     },
     {
       "itemId": "widelens",
-      "nameEs": "Wide Lens",
+      "nameEs": "Lupa",
       "nameEn": "Wide Lens",
       "descriptionEs": null,
       "spriteKey": "widelens"
     },
     {
       "itemId": "muscleband",
-      "nameEs": "Muscle Band",
+      "nameEs": "Cinta Fuerte",
       "nameEn": "Muscle Band",
       "descriptionEs": null,
       "spriteKey": "muscleband"
     },
     {
       "itemId": "wiseglasses",
-      "nameEs": "Wise Glasses",
+      "nameEs": "Gafas Especiales",
       "nameEn": "Wise Glasses",
       "descriptionEs": null,
       "spriteKey": "wiseglasses"
     },
     {
       "itemId": "expertbelt",
-      "nameEs": "Expert Belt",
+      "nameEs": "Cinturón de Experto",
       "nameEn": "Expert Belt",
       "descriptionEs": null,
       "spriteKey": "expertbelt"
     },
     {
       "itemId": "lightclay",
-      "nameEs": "Light Clay",
+      "nameEs": "Refleluz",
       "nameEn": "Light Clay",
       "descriptionEs": null,
       "spriteKey": "lightclay"
     },
     {
       "itemId": "lifeorb",
-      "nameEs": "Life Orb",
+      "nameEs": "Vidasfera",
       "nameEn": "Life Orb",
       "descriptionEs": null,
       "spriteKey": "lifeorb"
     },
     {
       "itemId": "focussash",
-      "nameEs": "Focus Sash",
+      "nameEs": "Banda Aguante",
       "nameEn": "Focus Sash",
       "descriptionEs": null,
       "spriteKey": "focussash"
     },
     {
       "itemId": "zoomlens",
-      "nameEs": "Zoom Lens",
+      "nameEs": "Telescopio",
       "nameEn": "Zoom Lens",
       "descriptionEs": null,
       "spriteKey": "zoomlens"
     },
     {
       "itemId": "metronome",
-      "nameEs": "Metronome",
+      "nameEs": "Metrónomo",
       "nameEn": "Metronome",
       "descriptionEs": null,
       "spriteKey": "metronome"
     },
     {
       "itemId": "ironball",
-      "nameEs": "Iron Ball",
+      "nameEs": "Bola Férrea",
       "nameEn": "Iron Ball",
       "descriptionEs": null,
       "spriteKey": "ironball"
     },
     {
       "itemId": "icyrock",
-      "nameEs": "Icy Rock",
+      "nameEs": "Roca Helada",
       "nameEn": "Icy Rock",
       "descriptionEs": null,
       "spriteKey": "icyrock"
     },
     {
       "itemId": "smoothrock",
-      "nameEs": "Smooth Rock",
+      "nameEs": "Roca Suave",
       "nameEn": "Smooth Rock",
       "descriptionEs": null,
       "spriteKey": "smoothrock"
     },
     {
       "itemId": "heatrock",
-      "nameEs": "Heat Rock",
+      "nameEs": "Roca Calor",
       "nameEn": "Heat Rock",
       "descriptionEs": null,
       "spriteKey": "heatrock"
     },
     {
       "itemId": "damprock",
-      "nameEs": "Damp Rock",
+      "nameEs": "Roca Lluvia",
       "nameEn": "Damp Rock",
       "descriptionEs": null,
       "spriteKey": "damprock"
     },
     {
       "itemId": "choicescarf",
-      "nameEs": "Choice Scarf",
+      "nameEs": "Pañuelo Elección",
       "nameEn": "Choice Scarf",
       "descriptionEs": null,
       "spriteKey": "choicescarf"
     },
     {
       "itemId": "shedshell",
-      "nameEs": "Shed Shell",
+      "nameEs": "Muda Concha",
       "nameEn": "Shed Shell",
       "descriptionEs": null,
       "spriteKey": "shedshell"
     },
     {
       "itemId": "bigroot",
-      "nameEs": "Big Root",
+      "nameEs": "Raíz Grande",
       "nameEn": "Big Root",
       "descriptionEs": null,
       "spriteKey": "bigroot"
     },
     {
       "itemId": "rockyhelmet",
-      "nameEs": "Rocky Helmet",
+      "nameEs": "Casco Dentado",
       "nameEn": "Rocky Helmet",
       "descriptionEs": null,
       "spriteKey": "rockyhelmet"
     },
     {
       "itemId": "airballoon",
-      "nameEs": "Air Balloon",
+      "nameEs": "Globo Helio",
       "nameEn": "Air Balloon",
       "descriptionEs": null,
       "spriteKey": "airballoon"
     },
     {
       "itemId": "redcard",
-      "nameEs": "Red Card",
+      "nameEs": "Tarjeta Roja",
       "nameEn": "Red Card",
       "descriptionEs": null,
       "spriteKey": "redcard"
     },
     {
       "itemId": "bindingband",
-      "nameEs": "Binding Band",
+      "nameEs": "Banda Atadura",
       "nameEn": "Binding Band",
       "descriptionEs": null,
       "spriteKey": "bindingband"
     },
     {
       "itemId": "ejectbutton",
-      "nameEs": "Eject Button",
+      "nameEs": "Botón Escape",
       "nameEn": "Eject Button",
       "descriptionEs": null,
       "spriteKey": "ejectbutton"
     },
     {
       "itemId": "normalgem",
-      "nameEs": "Normal Gem",
+      "nameEs": "Gema Normal",
       "nameEn": "Normal Gem",
       "descriptionEs": null,
       "spriteKey": "normalgem"
     },
     {
       "itemId": "gengarite",
-      "nameEs": "Gengarite",
+      "nameEs": "Gengarita",
       "nameEn": "Gengarite",
       "descriptionEs": null,
       "spriteKey": "gengarite"
     },
     {
       "itemId": "gardevoirite",
-      "nameEs": "Gardevoirite",
+      "nameEs": "Gardevoirita",
       "nameEn": "Gardevoirite",
       "descriptionEs": null,
       "spriteKey": "gardevoirite"
     },
     {
       "itemId": "ampharosite",
-      "nameEs": "Ampharosite",
+      "nameEs": "Ampharosita",
       "nameEn": "Ampharosite",
       "descriptionEs": null,
       "spriteKey": "ampharosite"
     },
     {
       "itemId": "venusaurite",
-      "nameEs": "Venusaurite",
+      "nameEs": "Venusaurita",
       "nameEn": "Venusaurite",
       "descriptionEs": null,
       "spriteKey": "venusaurite"
     },
     {
       "itemId": "charizarditex",
-      "nameEs": "Charizardite X",
+      "nameEs": "Charizardita X",
       "nameEn": "Charizardite X",
       "descriptionEs": null,
       "spriteKey": "charizarditex"
     },
     {
       "itemId": "blastoisinite",
-      "nameEs": "Blastoisinite",
+      "nameEs": "Blastoisita",
       "nameEn": "Blastoisinite",
       "descriptionEs": null,
       "spriteKey": "blastoisinite"
     },
     {
       "itemId": "blazikenite",
-      "nameEs": "Blazikenite",
+      "nameEs": "Blazikenita",
       "nameEn": "Blazikenite",
       "descriptionEs": null,
       "spriteKey": "blazikenite"
     },
     {
       "itemId": "medichamite",
-      "nameEs": "Medichamite",
+      "nameEs": "Medichamita",
       "nameEn": "Medichamite",
       "descriptionEs": null,
       "spriteKey": "medichamite"
     },
     {
       "itemId": "houndoominite",
-      "nameEs": "Houndoominite",
+      "nameEs": "Houndoomita",
       "nameEn": "Houndoominite",
       "descriptionEs": null,
       "spriteKey": "houndoominite"
     },
     {
       "itemId": "aggronite",
-      "nameEs": "Aggronite",
+      "nameEs": "Aggronita",
       "nameEn": "Aggronite",
       "descriptionEs": null,
       "spriteKey": "aggronite"
     },
     {
       "itemId": "banettite",
-      "nameEs": "Banettite",
+      "nameEs": "Banettita",
       "nameEn": "Banettite",
       "descriptionEs": null,
       "spriteKey": "banettite"
     },
     {
       "itemId": "tyranitarite",
-      "nameEs": "Tyranitarite",
+      "nameEs": "Tyranitarita",
       "nameEn": "Tyranitarite",
       "descriptionEs": null,
       "spriteKey": "tyranitarite"
     },
     {
       "itemId": "scizorite",
-      "nameEs": "Scizorite",
+      "nameEs": "Scizorita",
       "nameEn": "Scizorite",
       "descriptionEs": null,
       "spriteKey": "scizorite"
     },
     {
       "itemId": "pinsirite",
-      "nameEs": "Pinsirite",
+      "nameEs": "Pinsirita",
       "nameEn": "Pinsirite",
       "descriptionEs": null,
       "spriteKey": "pinsirite"
     },
     {
       "itemId": "aerodactylite",
-      "nameEs": "Aerodactylite",
+      "nameEs": "Aerodactylita",
       "nameEn": "Aerodactylite",
       "descriptionEs": null,
       "spriteKey": "aerodactylite"
     },
     {
       "itemId": "lucarionite",
-      "nameEs": "Lucarionite",
+      "nameEs": "Lucarita",
       "nameEn": "Lucarionite",
       "descriptionEs": null,
       "spriteKey": "lucarionite"
     },
     {
       "itemId": "abomasite",
-      "nameEs": "Abomasite",
+      "nameEs": "Abomasnowita",
       "nameEn": "Abomasite",
       "descriptionEs": null,
       "spriteKey": "abomasite"
     },
     {
       "itemId": "kangaskhanite",
-      "nameEs": "Kangaskhanite",
+      "nameEs": "Kangaskhanita",
       "nameEn": "Kangaskhanite",
       "descriptionEs": null,
       "spriteKey": "kangaskhanite"
     },
     {
       "itemId": "gyaradosite",
-      "nameEs": "Gyaradosite",
+      "nameEs": "Gyaradosita",
       "nameEn": "Gyaradosite",
       "descriptionEs": null,
       "spriteKey": "gyaradosite"
     },
     {
       "itemId": "absolite",
-      "nameEs": "Absolite",
+      "nameEs": "Absolita",
       "nameEn": "Absolite",
       "descriptionEs": null,
       "spriteKey": "absolite"
     },
     {
       "itemId": "charizarditey",
-      "nameEs": "Charizardite Y",
+      "nameEs": "Charizardita Y",
       "nameEn": "Charizardite Y",
       "descriptionEs": null,
       "spriteKey": "charizarditey"
     },
     {
       "itemId": "alakazite",
-      "nameEs": "Alakazite",
+      "nameEs": "Alakazamita",
       "nameEn": "Alakazite",
       "descriptionEs": null,
       "spriteKey": "alakazite"
     },
     {
       "itemId": "heracronite",
-      "nameEs": "Heracronite",
+      "nameEs": "Heracrossita",
       "nameEn": "Heracronite",
       "descriptionEs": null,
       "spriteKey": "heracronite"
     },
     {
       "itemId": "mawilite",
-      "nameEs": "Mawilite",
+      "nameEs": "Mawilita",
       "nameEn": "Mawilite",
       "descriptionEs": null,
       "spriteKey": "mawilite"
     },
     {
       "itemId": "manectite",
-      "nameEs": "Manectite",
+      "nameEs": "Manectricita",
       "nameEn": "Manectite",
       "descriptionEs": null,
       "spriteKey": "manectite"
     },
     {
       "itemId": "garchompite",
-      "nameEs": "Garchompite",
+      "nameEs": "Garchompita",
       "nameEn": "Garchompite",
       "descriptionEs": null,
       "spriteKey": "garchompite"
     },
     {
       "itemId": "roseliberry",
-      "nameEs": "Roseli Berry",
+      "nameEs": "Baya Hibis",
       "nameEn": "Roseli Berry",
       "descriptionEs": null,
       "spriteKey": "roseliberry"
     },
     {
       "itemId": "swampertite",
-      "nameEs": "Swampertite",
+      "nameEs": "Swampertita",
       "nameEn": "Swampertite",
       "descriptionEs": null,
       "spriteKey": "swampertite"
     },
     {
       "itemId": "sceptilite",
-      "nameEs": "Sceptilite",
+      "nameEs": "Sceptilita",
       "nameEn": "Sceptilite",
       "descriptionEs": null,
       "spriteKey": "sceptilite"
     },
     {
       "itemId": "sablenite",
-      "nameEs": "Sablenite",
+      "nameEs": "Sableynita",
       "nameEn": "Sablenite",
       "descriptionEs": null,
       "spriteKey": "sablenite"
     },
     {
       "itemId": "altarianite",
-      "nameEs": "Altarianite",
+      "nameEs": "Altarianita",
       "nameEn": "Altarianite",
       "descriptionEs": null,
       "spriteKey": "altarianite"
     },
     {
       "itemId": "galladite",
-      "nameEs": "Galladite",
+      "nameEs": "Galladita",
       "nameEn": "Galladite",
       "descriptionEs": null,
       "spriteKey": "galladite"
     },
     {
       "itemId": "audinite",
-      "nameEs": "Audinite",
+      "nameEs": "Audinita",
       "nameEn": "Audinite",
       "descriptionEs": null,
       "spriteKey": "audinite"
     },
     {
       "itemId": "metagrossite",
-      "nameEs": "Metagrossite",
+      "nameEs": "Metagrossita",
       "nameEn": "Metagrossite",
       "descriptionEs": null,
       "spriteKey": "metagrossite"
     },
     {
       "itemId": "sharpedonite",
-      "nameEs": "Sharpedonite",
+      "nameEs": "Sharpedonita",
       "nameEn": "Sharpedonite",
       "descriptionEs": null,
       "spriteKey": "sharpedonite"
     },
     {
       "itemId": "slowbronite",
-      "nameEs": "Slowbronite",
+      "nameEs": "Slowbronita",
       "nameEn": "Slowbronite",
       "descriptionEs": null,
       "spriteKey": "slowbronite"
     },
     {
       "itemId": "steelixite",
-      "nameEs": "Steelixite",
+      "nameEs": "Steelixita",
       "nameEn": "Steelixite",
       "descriptionEs": null,
       "spriteKey": "steelixite"
     },
     {
       "itemId": "pidgeotite",
-      "nameEs": "Pidgeotite",
+      "nameEs": "Pidgeotita",
       "nameEn": "Pidgeotite",
       "descriptionEs": null,
       "spriteKey": "pidgeotite"
     },
     {
       "itemId": "glalitite",
-      "nameEs": "Glalitite",
+      "nameEs": "Glalita",
       "nameEn": "Glalitite",
       "descriptionEs": null,
       "spriteKey": "glalitite"
     },
     {
       "itemId": "cameruptite",
-      "nameEs": "Cameruptite",
+      "nameEs": "Cameruptita",
       "nameEn": "Cameruptite",
       "descriptionEs": null,
       "spriteKey": "cameruptite"
     },
     {
       "itemId": "lopunnite",
-      "nameEs": "Lopunnite",
+      "nameEs": "Lopunnita",
       "nameEn": "Lopunnite",
       "descriptionEs": null,
       "spriteKey": "lopunnite"
     },
     {
       "itemId": "salamencite",
-      "nameEs": "Salamencite",
+      "nameEs": "Salamencita",
       "nameEn": "Salamencite",
       "descriptionEs": null,
       "spriteKey": "salamencite"
     },
     {
       "itemId": "beedrillite",
-      "nameEs": "Beedrillite",
+      "nameEs": "Beedrillita",
       "nameEn": "Beedrillite",
       "descriptionEs": null,
       "spriteKey": "beedrillite"
     },
     {
       "itemId": "terrainextender",
-      "nameEs": "Terrain Extender",
+      "nameEs": "Cubresuelos",
       "nameEn": "Terrain Extender",
       "descriptionEs": null,
       "spriteKey": "terrainextender"
     },
     {
       "itemId": "electricseed",
-      "nameEs": "Electric Seed",
+      "nameEs": "Semilla Electro",
       "nameEn": "Electric Seed",
       "descriptionEs": null,
       "spriteKey": "electricseed"
     },
     {
       "itemId": "psychicseed",
-      "nameEs": "Psychic Seed",
+      "nameEs": "Semilla Psique",
       "nameEn": "Psychic Seed",
       "descriptionEs": null,
       "spriteKey": "psychicseed"
     },
     {
       "itemId": "mistyseed",
-      "nameEs": "Misty Seed",
+      "nameEs": "Semilla Bruma",
       "nameEn": "Misty Seed",
       "descriptionEs": null,
       "spriteKey": "mistyseed"
     },
     {
       "itemId": "grassyseed",
-      "nameEs": "Grassy Seed",
+      "nameEs": "Semilla Hierba",
       "nameEn": "Grassy Seed",
       "descriptionEs": null,
       "spriteKey": "grassyseed"
     },
     {
       "itemId": "fairyfeather",
-      "nameEs": "Fairy Feather",
+      "nameEs": "Pluma Feérica",
       "nameEn": "Fairy Feather",
       "descriptionEs": null,
       "spriteKey": "fairyfeather"
     },
     {
       "itemId": "clefablite",
-      "nameEs": "Clefablite",
+      "nameEs": "Clefablita",
       "nameEn": "Clefablite",
       "descriptionEs": null,
       "spriteKey": "clefablite"
     },
     {
       "itemId": "victreebelite",
-      "nameEs": "Victreebelite",
+      "nameEs": "Victreebelita",
       "nameEn": "Victreebelite",
       "descriptionEs": null,
       "spriteKey": "victreebelite"
     },
     {
       "itemId": "starminite",
-      "nameEs": "Starminite",
+      "nameEs": "Starmita",
       "nameEn": "Starminite",
       "descriptionEs": null,
       "spriteKey": "starminite"
     },
     {
       "itemId": "dragoninite",
-      "nameEs": "Dragoninite",
+      "nameEs": "Dragonitita",
       "nameEn": "Dragoninite",
       "descriptionEs": null,
       "spriteKey": "dragoninite"
     },
     {
       "itemId": "meganiumite",
-      "nameEs": "Meganiumite",
+      "nameEs": "Meganiumita",
       "nameEn": "Meganiumite",
       "descriptionEs": null,
       "spriteKey": "meganiumite"
     },
     {
       "itemId": "feraligite",
-      "nameEs": "Feraligite",
+      "nameEs": "Feraligatrita",
       "nameEn": "Feraligite",
       "descriptionEs": null,
       "spriteKey": "feraligite"
     },
     {
       "itemId": "skarmorite",
-      "nameEs": "Skarmorite",
+      "nameEs": "Skarmorita",
       "nameEn": "Skarmorite",
       "descriptionEs": null,
       "spriteKey": "skarmorite"
     },
     {
       "itemId": "froslassite",
-      "nameEs": "Froslassite",
+      "nameEs": "Froslassita",
       "nameEn": "Froslassite",
       "descriptionEs": null,
       "spriteKey": "froslassite"
     },
     {
       "itemId": "emboarite",
-      "nameEs": "Emboarite",
+      "nameEs": "Emboarita",
       "nameEn": "Emboarite",
       "descriptionEs": null,
       "spriteKey": "emboarite"
     },
     {
       "itemId": "excadrite",
-      "nameEs": "Excadrite",
+      "nameEs": "Excadrillita",
       "nameEn": "Excadrite",
       "descriptionEs": null,
       "spriteKey": "excadrite"
     },
     {
       "itemId": "scolipite",
-      "nameEs": "Scolipite",
+      "nameEs": "Scolipedita",
       "nameEn": "Scolipite",
       "descriptionEs": null,
       "spriteKey": "scolipite"
     },
     {
       "itemId": "scraftinite",
-      "nameEs": "Scraftinite",
+      "nameEs": "Scraftita",
       "nameEn": "Scraftinite",
       "descriptionEs": null,
       "spriteKey": "scraftinite"
     },
     {
       "itemId": "eelektrossite",
-      "nameEs": "Eelektrossite",
+      "nameEs": "Eelektrossita",
       "nameEn": "Eelektrossite",
       "descriptionEs": null,
       "spriteKey": "eelektrossite"
     },
     {
       "itemId": "chandelurite",
-      "nameEs": "Chandelurite",
+      "nameEs": "Chandelurita",
       "nameEn": "Chandelurite",
       "descriptionEs": null,
       "spriteKey": "chandelurite"
     },
     {
       "itemId": "chesnaughtite",
-      "nameEs": "Chesnaughtite",
+      "nameEs": "Chesnaughtita",
       "nameEn": "Chesnaughtite",
       "descriptionEs": null,
       "spriteKey": "chesnaughtite"
     },
     {
       "itemId": "delphoxite",
-      "nameEs": "Delphoxite",
+      "nameEs": "Delphoxita",
       "nameEn": "Delphoxite",
       "descriptionEs": null,
       "spriteKey": "delphoxite"
     },
     {
       "itemId": "greninjite",
-      "nameEs": "Greninjite",
+      "nameEs": "Greninjanita",
       "nameEn": "Greninjite",
       "descriptionEs": null,
       "spriteKey": "greninjite"
     },
     {
       "itemId": "pyroarite",
-      "nameEs": "Pyroarite",
+      "nameEs": "Pyroarita",
       "nameEn": "Pyroarite",
       "descriptionEs": null,
       "spriteKey": "pyroarite"
     },
     {
       "itemId": "floettite",
-      "nameEs": "Floettite",
+      "nameEs": "Floettita",
       "nameEn": "Floettite",
       "descriptionEs": null,
       "spriteKey": "floettite"
     },
     {
       "itemId": "malamarite",
-      "nameEs": "Malamarite",
+      "nameEs": "Malamarita",
       "nameEn": "Malamarite",
       "descriptionEs": null,
       "spriteKey": "malamarite"
     },
     {
       "itemId": "barbaracite",
-      "nameEs": "Barbaracite",
+      "nameEs": "Barbaraclita",
       "nameEn": "Barbaracite",
       "descriptionEs": null,
       "spriteKey": "barbaracite"
     },
     {
       "itemId": "dragalgite",
-      "nameEs": "Dragalgite",
+      "nameEs": "Dragalgita",
       "nameEn": "Dragalgite",
       "descriptionEs": null,
       "spriteKey": "dragalgite"
     },
     {
       "itemId": "hawluchanite",
-      "nameEs": "Hawluchanite",
+      "nameEs": "Hawluchanita",
       "nameEn": "Hawluchanite",
       "descriptionEs": null,
       "spriteKey": "hawluchanite"
     },
     {
       "itemId": "drampanite",
-      "nameEs": "Drampanite",
+      "nameEs": "Drampanita",
       "nameEn": "Drampanite",
       "descriptionEs": null,
       "spriteKey": "drampanite"
     },
     {
       "itemId": "falinksite",
-      "nameEs": "Falinksite",
+      "nameEs": "Falinksita",
       "nameEn": "Falinksite",
       "descriptionEs": null,
       "spriteKey": "falinksite"
     },
     {
       "itemId": "raichunitex",
-      "nameEs": "Raichunite X",
+      "nameEs": "Raichunita X",
       "nameEn": "Raichunite X",
       "descriptionEs": null,
       "spriteKey": "raichunitex"
     },
     {
       "itemId": "raichunitey",
-      "nameEs": "Raichunite Y",
+      "nameEs": "Raichunita Y",
       "nameEn": "Raichunite Y",
       "descriptionEs": null,
       "spriteKey": "raichunitey"
     },
     {
       "itemId": "chimechite",
-      "nameEs": "Chimechite",
+      "nameEs": "Chimechita",
       "nameEn": "Chimechite",
       "descriptionEs": null,
       "spriteKey": "chimechite"
     },
     {
       "itemId": "absolitez",
-      "nameEs": "Absolite Z",
+      "nameEs": "Absolita Z",
       "nameEn": "Absolite Z",
       "descriptionEs": null,
       "spriteKey": "absolitez"
     },
     {
       "itemId": "staraptite",
-      "nameEs": "Staraptite",
+      "nameEs": "Staraptorita",
       "nameEn": "Staraptite",
       "descriptionEs": null,
       "spriteKey": "staraptite"
     },
     {
       "itemId": "garchompitez",
-      "nameEs": "Garchompite Z",
+      "nameEs": "Garchompita Z",
       "nameEn": "Garchompite Z",
       "descriptionEs": null,
       "spriteKey": "garchompitez"
     },
     {
       "itemId": "lucarionitez",
-      "nameEs": "Lucarionite Z",
+      "nameEs": "Lucarita Z",
       "nameEn": "Lucarionite Z",
       "descriptionEs": null,
       "spriteKey": "lucarionitez"
     },
     {
       "itemId": "golurkite",
-      "nameEs": "Golurkite",
+      "nameEs": "Golurkita",
       "nameEn": "Golurkite",
       "descriptionEs": null,
       "spriteKey": "golurkite"
     },
     {
       "itemId": "meowsticite",
-      "nameEs": "Meowsticite",
+      "nameEs": "Meowsticita",
       "nameEn": "Meowsticite",
       "descriptionEs": null,
       "spriteKey": "meowsticite"
     },
     {
       "itemId": "crabominite",
-      "nameEs": "Crabominite",
+      "nameEs": "Crabominablita",
       "nameEn": "Crabominite",
       "descriptionEs": null,
       "spriteKey": "crabominite"
     },
     {
       "itemId": "golisopite",
-      "nameEs": "Golisopite",
+      "nameEs": "Golisopodita",
       "nameEn": "Golisopite",
       "descriptionEs": null,
       "spriteKey": "golisopite"
     },
     {
       "itemId": "scovillainite",
-      "nameEs": "Scovillainite",
+      "nameEs": "Scovillainita",
       "nameEn": "Scovillainite",
       "descriptionEs": null,
       "spriteKey": "scovillainite"
     },
     {
       "itemId": "baxcalibrite",
-      "nameEs": "Baxcalibrite",
+      "nameEs": "Baxcaliburita",
       "nameEn": "Baxcalibrite",
       "descriptionEs": null,
       "spriteKey": "baxcalibrite"
     },
     {
       "itemId": "glimmoranite",
-      "nameEs": "Glimmoranite",
+      "nameEs": "Glimmoranita",
       "nameEn": "Glimmoranite",
       "descriptionEs": null,
       "spriteKey": "glimmoranite"
@@ -41486,16 +41486,72 @@
     {
       "itemId": "latiasite",
       "nameEs": "Latiasita",
-      "nameEn": "Latiasita",
+      "nameEn": "Latiasite",
       "descriptionEs": null,
       "spriteKey": "latiasite"
     },
     {
       "itemId": "latiosite",
       "nameEs": "Latiosita",
-      "nameEn": "Latiosita",
+      "nameEn": "Latiosite",
       "descriptionEs": null,
       "spriteKey": "latiosite"
+    },
+    {
+      "itemId": "choiceband",
+      "nameEs": "Cinta Elección",
+      "nameEn": "Choice Band",
+      "descriptionEs": null,
+      "spriteKey": "choiceband"
+    },
+    {
+      "itemId": "toxicorb",
+      "nameEs": "Toxisfera",
+      "nameEn": "Toxic Orb",
+      "descriptionEs": null,
+      "spriteKey": "toxicorb"
+    },
+    {
+      "itemId": "flameorb",
+      "nameEs": "Llamasfera",
+      "nameEn": "Flame Orb",
+      "descriptionEs": null,
+      "spriteKey": "flameorb"
+    },
+    {
+      "itemId": "choicespecs",
+      "nameEs": "Gafas Elección",
+      "nameEn": "Choice Specs",
+      "descriptionEs": null,
+      "spriteKey": "choicespecs"
+    },
+    {
+      "itemId": "weaknesspolicy",
+      "nameEs": "Seguro de Debilidad",
+      "nameEn": "Weakness Policy",
+      "descriptionEs": null,
+      "spriteKey": "weaknesspolicy"
+    },
+    {
+      "itemId": "assaultvest",
+      "nameEs": "Chaleco Asalto",
+      "nameEn": "Assault Vest",
+      "descriptionEs": null,
+      "spriteKey": "assaultvest"
+    },
+    {
+      "itemId": "adrenalineorb",
+      "nameEs": "Nerviosfera",
+      "nameEn": "Adrenaline Orb",
+      "descriptionEs": null,
+      "spriteKey": "adrenalineorb"
+    },
+    {
+      "itemId": "mirrorherb",
+      "nameEs": "Hierba Copia",
+      "nameEn": "Mirror Herb",
+      "descriptionEs": null,
+      "spriteKey": "mirrorherb"
     }
   ],
   "pendingMdAdditions": []

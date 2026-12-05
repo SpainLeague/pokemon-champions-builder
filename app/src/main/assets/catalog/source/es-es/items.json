@@ -1,500 +1,1804 @@
 {
+  "masterball": {
+    "name": "Master Ball"
+  },
+  "ultraball": {
+    "name": "Ultra Ball"
+  },
+  "greatball": {
+    "name": "Super Ball"
+  },
+  "pokeball": {
+    "name": "Poké Ball"
+  },
+  "safariball": {
+    "name": "Safari Ball"
+  },
+  "netball": {
+    "name": "Malla Ball"
+  },
+  "diveball": {
+    "name": "Buceo Ball"
+  },
+  "nestball": {
+    "name": "Nido Ball"
+  },
+  "repeatball": {
+    "name": "Acopio Ball"
+  },
+  "timerball": {
+    "name": "Turno Ball"
+  },
+  "luxuryball": {
+    "name": "Lujo Ball"
+  },
+  "premierball": {
+    "name": "Honor Ball"
+  },
+  "duskball": {
+    "name": "Ocaso Ball"
+  },
+  "healball": {
+    "name": "Sana Ball"
+  },
+  "quickball": {
+    "name": "Veloz Ball"
+  },
+  "cherishball": {
+    "name": "Gloria Ball"
+  },
+  "berryjuice": {
+    "name": "Zumo de Baya"
+  },
+  "sunstone": {
+    "name": "Piedra Solar"
+  },
+  "moonstone": {
+    "name": "Piedra Lunar"
+  },
+  "firestone": {
+    "name": "Piedra Fuego"
+  },
+  "thunderstone": {
+    "name": "Piedra Trueno"
+  },
+  "waterstone": {
+    "name": "Piedra Agua"
+  },
+  "leafstone": {
+    "name": "Piedra Hoja"
+  },
+  "rootfossil": {
+    "name": "Fósil Raíz"
+  },
+  "clawfossil": {
+    "name": "Fósil Garra"
+  },
+  "helixfossil": {
+    "name": "Fósil Hélix"
+  },
+  "domefossil": {
+    "name": "Fósil Domo"
+  },
+  "oldamber": {
+    "name": "Ámbar Viejo"
+  },
+  "armorfossil": {
+    "name": "Fósil Coraza"
+  },
+  "skullfossil": {
+    "name": "Fósil Cráneo"
+  },
+  "rarebone": {
+    "name": "Hueso Raro"
+  },
+  "shinystone": {
+    "name": "Piedra Día"
+  },
+  "duskstone": {
+    "name": "Piedra Noche"
+  },
+  "dawnstone": {
+    "name": "Piedra Alba"
+  },
+  "ovalstone": {
+    "name": "Piedra Oval"
+  },
+  "griseousorb": {
+    "name": "Griseosfera"
+  },
+  "dousedrive": {
+    "name": "HidroROM"
+  },
+  "shockdrive": {
+    "name": "FulgoROM"
+  },
+  "burndrive": {
+    "name": "PiroROM"
+  },
+  "chilldrive": {
+    "name": "CrioROM"
+  },
+  "adamantorb": {
+    "name": "Diamansfera"
+  },
+  "lustrousorb": {
+    "name": "Lustresfera"
+  },
   "cheriberry": {
+    "name": "Baya Zreza",
+    "pluralName": "Bayas Zreza",
     "desc": "Elimina la parálisis del portador. Puede usarse una vez\npor combate."
   },
   "chestoberry": {
+    "name": "Baya Atania",
+    "pluralName": "Bayas Atania",
     "desc": "Elimina el sueño del portador. Puede usarse una vez por\ncombate."
   },
   "pechaberry": {
+    "name": "Baya Meloc",
+    "pluralName": "Bayas Meloc",
     "desc": "Elimina el envenenamiento y el envenenamiento grave\ndel portador. Puede usarse una vez por combate."
   },
   "rawstberry": {
+    "name": "Baya Safre",
+    "pluralName": "Bayas Safre",
     "desc": "Elimina las quemaduras del portador. Puede usarse\nuna vez por combate."
   },
   "aspearberry": {
+    "name": "Baya Perasi",
+    "pluralName": "Bayas Perasi",
     "desc": "Elimina la congelación del portador. Puede usarse\nuna vez por combate."
   },
   "leppaberry": {
+    "name": "Baya Zanama",
+    "pluralName": "Bayas Zanama",
     "desc": "Restaura 10 PP de un movimiento del portador al que\nno le quedan PP. Puede usarse una vez por combate."
   },
   "oranberry": {
+    "name": "Baya Aranja",
+    "pluralName": "Bayas Aranja",
     "desc": "Restaura 10 PS del portador cuando sus PS máximos\nse ven reducidos a la mitad o menos. Puede usarse\nuna vez por combate."
   },
   "persimberry": {
+    "name": "Baya Caquic",
+    "pluralName": "Bayas Caquic",
     "desc": "Elimina la confusión del portador. Puede usarse una vez\npor combate."
   },
   "lumberry": {
+    "name": "Baya Ziuela",
+    "pluralName": "Bayas Ziuela",
     "desc": "Elimina todos los problemas de estado y la confusión\ndel portador. Puede usarse una vez por combate."
   },
   "sitrusberry": {
+    "name": "Baya Zidra",
+    "pluralName": "Bayas Zidra",
     "desc": "Restaura 1/4 de los PS máximos del portador cuando\nse ven reducidos a la mitad o menos. Puede usarse\nuna vez por combate."
   },
+  "figyberry": {
+    "name": "Baya Higog"
+  },
+  "wikiberry": {
+    "name": "Baya Wiki"
+  },
+  "magoberry": {
+    "name": "Baya Ango"
+  },
+  "aguavberry": {
+    "name": "Baya Guaya"
+  },
+  "iapapaberry": {
+    "name": "Baya Pabaya"
+  },
+  "razzberry": {
+    "name": "Baya Frambu"
+  },
+  "blukberry": {
+    "name": "Baya Oram"
+  },
+  "nanabberry": {
+    "name": "Baya Latano"
+  },
+  "wepearberry": {
+    "name": "Baya Peragu"
+  },
+  "pinapberry": {
+    "name": "Baya Pinia"
+  },
+  "pomegberry": {
+    "name": "Baya Grana"
+  },
+  "kelpsyberry": {
+    "name": "Baya Algama"
+  },
+  "qualotberry": {
+    "name": "Baya Ispero"
+  },
+  "hondewberry": {
+    "name": "Baya Meluce"
+  },
+  "grepaberry": {
+    "name": "Baya Uvav"
+  },
+  "tamatoberry": {
+    "name": "Baya Tamate"
+  },
+  "cornnberry": {
+    "name": "Baya Mais"
+  },
+  "magostberry": {
+    "name": "Baya Aostan"
+  },
+  "rabutaberry": {
+    "name": "Baya Rautan"
+  },
+  "nomelberry": {
+    "name": "Baya Monli"
+  },
+  "spelonberry": {
+    "name": "Baya Wikano"
+  },
+  "pamtreberry": {
+    "name": "Baya Plama"
+  },
+  "watmelberry": {
+    "name": "Baya Sambia"
+  },
+  "durinberry": {
+    "name": "Baya Rudion"
+  },
+  "belueberry": {
+    "name": "Baya Andano"
+  },
   "occaberry": {
+    "name": "Baya Caoca",
+    "pluralName": "Bayas Caoca",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Fuego que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "passhoberry": {
+    "name": "Baya Pasio",
+    "pluralName": "Bayas Pasio",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Agua que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "wacanberry": {
+    "name": "Baya Gualot",
+    "pluralName": "Bayas Gualot",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Eléctrico que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "rindoberry": {
+    "name": "Baya Tamar",
+    "pluralName": "Bayas Tamar",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Planta que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "yacheberry": {
+    "name": "Baya Rimoya",
+    "pluralName": "Bayas Rimoya",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Hielo que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "chopleberry": {
+    "name": "Baya Pomaro",
+    "pluralName": "Bayas Pomaro",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Lucha que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "kebiaberry": {
+    "name": "Baya Kebia",
+    "pluralName": "Bayas Kebia",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Veneno que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "shucaberry": {
+    "name": "Baya Acardo",
+    "pluralName": "Bayas Acardo",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Tierra que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "cobaberry": {
+    "name": "Baya Kouba",
+    "pluralName": "Bayas Kouba",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Volador que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "payapaberry": {
+    "name": "Baya Payapa",
+    "pluralName": "Bayas Payapa",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Psíquico que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "tangaberry": {
+    "name": "Baya Yecana",
+    "pluralName": "Bayas Yecana",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Bicho que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "chartiberry": {
+    "name": "Baya Alcho",
+    "pluralName": "Bayas Alcho",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Roca que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "kasibberry": {
+    "name": "Baya Drasi",
+    "pluralName": "Bayas Drasi",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Fantasma que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "habanberry": {
+    "name": "Baya Anjiro",
+    "pluralName": "Bayas Anjiro",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Dragón que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "colburberry": {
+    "name": "Baya Dillo",
+    "pluralName": "Bayas Dillo",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Siniestro que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "babiriberry": {
+    "name": "Baya Baribá",
+    "pluralName": "Bayas Baribá",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Acero que el portador reciba. Puede usarse\nuna vez por combate."
   },
   "chilanberry": {
+    "name": "Baya Chilan",
+    "pluralName": "Bayas Chilan",
     "desc": "Reduce a la mitad el daño de un ataque de tipo\nNormal que el portador reciba. Puede usarse una\nvez por combate."
   },
+  "liechiberry": {
+    "name": "Baya Lichi"
+  },
+  "ganlonberry": {
+    "name": "Baya Gonlan"
+  },
+  "salacberry": {
+    "name": "Baya Aslac"
+  },
+  "petayaberry": {
+    "name": "Baya Yapati"
+  },
+  "apicotberry": {
+    "name": "Baya Aricoc"
+  },
+  "lansatberry": {
+    "name": "Baya Zonlan"
+  },
+  "starfberry": {
+    "name": "Baya Arabol"
+  },
+  "enigmaberry": {
+    "name": "Baya Enigma"
+  },
+  "micleberry": {
+    "name": "Baya Lagro"
+  },
+  "custapberry": {
+    "name": "Baya Chiri"
+  },
+  "jabocaberry": {
+    "name": "Baya Jaboca"
+  },
+  "rowapberry": {
+    "name": "Baya Magua"
+  },
   "brightpowder": {
+    "name": "Polvo Brillo",
+    "pluralName": "Polvos Brillo",
     "desc": "Reduce un 10% la precisión de los movimientos\nque el rival usa contra el portador."
   },
   "whiteherb": {
+    "name": "Hierba Blanca",
+    "pluralName": "Hierbas Blancas",
     "desc": "Restaura las características del portador que se hayan\nvisto reducidas. Puede usarse una vez por combate."
   },
+  "machobrace": {
+    "name": "Brazal Firme"
+  },
   "quickclaw": {
+    "name": "Garra Rápida",
+    "pluralName": "Garras Rápidas",
     "desc": "Hace que el portador tenga una probabilidad del 20%\nde actuar primero cuando su movimiento tiene la misma\nprioridad que otros."
   },
   "mentalherb": {
+    "name": "Hierba Mental",
+    "pluralName": "Hierbas Mentales",
     "desc": "Elimina los estados Enamorado, Mofa, Repetición\nanulada, Movimiento anulado, Cura anulada y Otra Vez\ndel portador. Puede usarse una vez por combate."
   },
+  "choiceband": {
+    "name": "Cinta Elección"
+  },
   "kingsrock": {
+    "name": "Roca del Rey",
+    "pluralName": "Rocas del Rey",
     "desc": "Hace que el portador tenga una probabilidad del 10%\nde amedrentar al objetivo al infligirle daño con un\nmovimiento."
   },
   "silverpowder": {
+    "name": "Polvo Plata",
+    "pluralName": "Polvos Plata",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nBicho del portador."
   },
+  "souldew": {
+    "name": "Rocío Bondad"
+  },
+  "deepseatooth": {
+    "name": "Diente Marino"
+  },
+  "deepseascale": {
+    "name": "Escama Marina"
+  },
   "focusband": {
+    "name": "Cinta Aguante",
+    "pluralName": "Cintas Aguante",
     "desc": "Hace que el portador tenga una probabilidad del 10%\nde aguantar con 1 PS un movimiento que lo debilitaría."
   },
   "scopelens": {
+    "name": "Periscopio",
+    "pluralName": "Periscopios",
     "desc": "Aumenta un nivel la probabilidad de asestar golpes\ncríticos del portador."
   },
   "metalcoat": {
+    "name": "Revest. Metálico",
+    "pluralName": "Revest. Metálicos",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nAcero del portador."
   },
   "leftovers": {
+    "name": "Restos",
+    "pluralName": "Restos",
     "desc": "Restauran 1/16 de los PS máximos del portador al final\nde cada turno."
   },
+  "dragonscale": {
+    "name": "Escama de Dragón"
+  },
   "lightball": {
+    "name": "Bola Luminosa",
+    "pluralName": "Bolas Luminosas",
     "desc": "Si la lleva Pikachu, le duplica el Ataque\ny el Ataque Especial."
   },
   "softsand": {
+    "name": "Arena Fina",
+    "pluralName": "Arenas Finas",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nTierra del portador."
   },
   "hardstone": {
+    "name": "Piedra Dura",
+    "pluralName": "Piedras Duras",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nRoca del portador."
   },
   "miracleseed": {
+    "name": "Semilla Milagro",
+    "pluralName": "Semillas Milagro",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nPlanta del portador."
   },
   "blackglasses": {
+    "name": "Gafas de Sol",
+    "pluralName": "Gafas de Sol",
     "desc": "Aumentan un 20% la potencia de los movimientos\nde tipo Siniestro del portador."
   },
   "blackbelt": {
+    "name": "Cinturón Negro",
+    "pluralName": "Cinturones Negros",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nLucha del portador."
   },
   "magnet": {
+    "name": "Imán",
+    "pluralName": "Imanes",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nEléctrico del portador."
   },
   "mysticwater": {
+    "name": "Agua Mística",
+    "pluralName": "Aguas Místicas",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nAgua del portador."
   },
   "sharpbeak": {
+    "name": "Pico Afilado",
+    "pluralName": "Picos Afilados",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nVolador del portador."
   },
   "poisonbarb": {
+    "name": "Flecha Venenosa",
+    "pluralName": "Flechas Venenosas",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nVeneno del portador."
   },
   "nevermeltice": {
+    "name": "Hielo Perpetuo",
+    "pluralName": "Hielos Perpetuos",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nHielo del portador."
   },
   "spelltag": {
+    "name": "Hechizo",
+    "pluralName": "Hechizos",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nFantasma del portador."
   },
   "twistedspoon": {
+    "name": "Cuchara Torcida",
+    "pluralName": "Cucharas Torcidas",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nPsíquico del portador."
   },
   "charcoal": {
+    "name": "Carbón",
+    "pluralName": "Carbones",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nFuego del portador."
   },
   "dragonfang": {
+    "name": "Colmillo de Dragón",
+    "pluralName": "Colmillos de Dragón",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nDragón del portador."
   },
   "silkscarf": {
+    "name": "Pañuelo de Seda",
+    "pluralName": "Pañuelos de Seda",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nNormal del portador."
   },
+  "upgrade": {
+    "name": "Mejora"
+  },
   "shellbell": {
+    "name": "Cascabel Concha",
+    "pluralName": "Cascabeles Concha",
     "desc": "Hace que el portador recupere una cantidad de\nPS equivalente a 1/8 del daño que inflija con un\nmovimiento."
   },
+  "seaincense": {
+    "name": "Incienso Marino"
+  },
+  "laxincense": {
+    "name": "Incienso Suave"
+  },
+  "luckypunch": {
+    "name": "Puño Suerte"
+  },
+  "metalpowder": {
+    "name": "Polvo Metálico"
+  },
+  "thickclub": {
+    "name": "Hueso Grueso"
+  },
   "leek": {
+    "name": "Puerro",
+    "pluralName": "Puerros",
     "desc": "Si lo lleva Farfetch'd o Sirfetch'd, le aumenta dos niveles\nla probabilidad de asestar golpes críticos."
   },
+  "stick": {
+    "name": "Puerro"
+  },
   "widelens": {
+    "name": "Lupa",
+    "pluralName": "Lupas",
     "desc": "Aumenta un 10% la precisión de los movimientos\ndel portador."
   },
   "muscleband": {
+    "name": "Cinta Fuerte",
+    "pluralName": "Cintas Fuertes",
     "desc": "Aumenta un 10% la potencia de los ataques físicos\ndel portador."
   },
   "wiseglasses": {
+    "name": "Gafas Especiales",
+    "pluralName": "Gafas Especiales",
     "desc": "Aumentan un 10% la potencia de los ataques especiales\ndel portador."
   },
   "expertbelt": {
+    "name": "Cinturón de Experto",
+    "pluralName": "Cinturones de Experto",
     "desc": "Aumenta un 20% la potencia de los movimientos\nsupereficaces del portador."
   },
   "lightclay": {
+    "name": "Refleluz",
+    "pluralName": "Refleluces",
     "desc": "Prolonga tres turnos la duración de Pantalla de Luz,\nReflejo o Velo Aurora del portador, haciendo que duren\nocho turnos en total."
   },
   "lifeorb": {
+    "name": "Vidasfera",
+    "pluralName": "Vidasferas",
     "desc": "Aumenta un 30% la potencia de los movimientos del\nportador, pero hace que pierda 1/10 de sus PS máximos\ncada vez que un ataque alcanza a su objetivo."
   },
+  "powerherb": {
+    "name": "Hierba Única"
+  },
+  "toxicorb": {
+    "name": "Toxisfera"
+  },
+  "flameorb": {
+    "name": "Llamasfera"
+  },
+  "quickpowder": {
+    "name": "Polvo Veloz"
+  },
   "focussash": {
+    "name": "Banda Aguante",
+    "pluralName": "Bandas Aguante",
     "desc": "Si el portador tiene los PS al máximo, aguanta con\n1 PS un movimiento que lo debilitaría de un golpe.\nPuede usarse una vez por combate."
   },
   "zoomlens": {
+    "name": "Telescopio",
+    "pluralName": "Telescopios",
     "desc": "Aumenta un 20% la precisión de los movimientos\ndel portador si actúa después que el objetivo."
   },
   "metronome": {
+    "name": "Metrónomo",
+    "pluralName": "Metrónomos",
     "desc": "Potencia un movimiento que el portador use de forma\nconsecutiva. Aumenta un 20% adicional la potencia\noriginal del movimiento cada vez que se usa, hasta un\nmáximo de un 100%. El efecto se pierde si se usa otro\nmovimiento."
   },
   "ironball": {
+    "name": "Bola Férrea",
+    "pluralName": "Bolas Férreas",
     "desc": "Reduce a la mitad la Velocidad del portador. Si no está\nen contacto con el suelo, pasará a estarlo y le afectarán\nlos movimientos de tipo Tierra y los estados Púas, Púas\ntóxicas y Red Viscosa."
   },
+  "laggingtail": {
+    "name": "Cola Plúmbea"
+  },
+  "destinyknot": {
+    "name": "Lazo Destino"
+  },
+  "blacksludge": {
+    "name": "Lodo Negro"
+  },
   "icyrock": {
+    "name": "Roca Helada",
+    "pluralName": "Rocas Heladas",
     "desc": "Prolonga tres turnos la duración de las nevadas\nprovocadas por los movimientos o la habilidad del\nportador, haciendo que duren ocho turnos en total."
   },
   "smoothrock": {
+    "name": "Roca Suave",
+    "pluralName": "Rocas Suaves",
     "desc": "Prolonga tres turnos la duración de las tormentas de\narena provocadas por los movimientos o la habilidad\ndel portador, haciendo que duren ocho turnos en total."
   },
   "heatrock": {
+    "name": "Roca Calor",
+    "pluralName": "Rocas Calor",
     "desc": "Prolonga tres turnos la duración del tiempo soleado\nprovocado por los movimientos o la habilidad del\nportador, haciendo que dure ocho turnos en total."
   },
   "damprock": {
+    "name": "Roca Lluvia",
+    "pluralName": "Rocas Lluvia",
     "desc": "Prolonga tres turnos la duración de la lluvia provocada\npor los movimientos o la habilidad del portador,\nhaciendo que dure ocho turnos en total."
   },
+  "gripclaw": {
+    "name": "Garra Garfio"
+  },
   "choicescarf": {
+    "name": "Pañuelo Elección",
+    "pluralName": "Pañuelos Elección",
     "desc": "Aumenta un 50% la Velocidad del portador, pero,\nuna vez que haya utilizado un movimiento, solo podrá\nusar el mismo hasta que sea cambiado por otro\nPokémon."
   },
+  "stickybarb": {
+    "name": "Toxiestrella"
+  },
+  "powerbracer": {
+    "name": "Brazal Recio"
+  },
+  "powerbelt": {
+    "name": "Cinto Recio"
+  },
+  "powerlens": {
+    "name": "Lente Recia"
+  },
+  "powerband": {
+    "name": "Banda Recia"
+  },
+  "poweranklet": {
+    "name": "Tobillera Recia"
+  },
+  "powerweight": {
+    "name": "Pesa Recia"
+  },
   "shedshell": {
+    "name": "Muda Concha",
+    "pluralName": "Mudas Concha",
     "desc": "Permite que el portador pueda cambiarse por otro\nPokémon aunque haya efectos que lo impidan."
   },
   "bigroot": {
+    "name": "Raíz Grande",
+    "pluralName": "Raíces Grandes",
     "desc": "Hace que el portador recupere un 30% más de\nPS al usar movimientos que drenan PS, tales como\nAbsorbefuerza o Arraigo."
   },
+  "choicespecs": {
+    "name": "Gafas Elección"
+  },
+  "blankplate": {
+    "name": "Tabla Neutra"
+  },
+  "flameplate": {
+    "name": "Tabla Llama"
+  },
+  "splashplate": {
+    "name": "Tabla Linfa"
+  },
+  "zapplate": {
+    "name": "Tabla Trueno"
+  },
+  "meadowplate": {
+    "name": "Tabla Pradal"
+  },
+  "icicleplate": {
+    "name": "Tabla Helada"
+  },
+  "fistplate": {
+    "name": "Tabla Fuerte"
+  },
+  "toxicplate": {
+    "name": "Tabla Tóxica"
+  },
+  "earthplate": {
+    "name": "Tabla Terrax"
+  },
+  "skyplate": {
+    "name": "Tabla Cielo"
+  },
+  "mindplate": {
+    "name": "Tabla Mental"
+  },
+  "insectplate": {
+    "name": "Tabla Bicho"
+  },
+  "stoneplate": {
+    "name": "Tabla Pétrea"
+  },
+  "spookyplate": {
+    "name": "Tabla Terror"
+  },
+  "dracoplate": {
+    "name": "Tabla Draco"
+  },
+  "dreadplate": {
+    "name": "Tabla Oscura"
+  },
+  "ironplate": {
+    "name": "Tabla Acero"
+  },
+  "oddincense": {
+    "name": "Incienso Raro"
+  },
+  "rockincense": {
+    "name": "Incienso Roca"
+  },
+  "fullincense": {
+    "name": "Incienso Lento"
+  },
+  "waveincense": {
+    "name": "Incienso Acua"
+  },
+  "roseincense": {
+    "name": "Incienso Floral"
+  },
+  "protector": {
+    "name": "Protector"
+  },
+  "electirizer": {
+    "name": "Electrizador"
+  },
+  "magmarizer": {
+    "name": "Magmatizador"
+  },
+  "dubiousdisc": {
+    "name": "Disco Extraño"
+  },
+  "reapercloth": {
+    "name": "Tela Terrible"
+  },
+  "razorclaw": {
+    "name": "Garra Afilada"
+  },
+  "razorfang": {
+    "name": "Colmillo Agudo"
+  },
+  "fastball": {
+    "name": "Rapid Ball"
+  },
+  "levelball": {
+    "name": "Nivel Ball"
+  },
+  "lureball": {
+    "name": "Cebo Ball"
+  },
+  "heavyball": {
+    "name": "Peso Ball"
+  },
+  "loveball": {
+    "name": "Amor Ball"
+  },
+  "friendball": {
+    "name": "Amigo Ball"
+  },
+  "moonball": {
+    "name": "Luna Ball"
+  },
+  "sportball": {
+    "name": "Competi Ball"
+  },
+  "parkball": {
+    "name": "Parque Ball"
+  },
+  "redorb": {
+    "name": "Prisma Rojo"
+  },
+  "blueorb": {
+    "name": "Prisma Azul"
+  },
+  "prismscale": {
+    "name": "Escama Bella"
+  },
+  "eviolite": {
+    "name": "Mineral Evolutivo"
+  },
+  "floatstone": {
+    "name": "Piedra Pómez"
+  },
   "rockyhelmet": {
+    "name": "Casco Dentado",
+    "pluralName": "Cascos Dentados",
     "desc": "Hace que el atacante pierda 1/6 de sus PS máximos\nsi el portador es alcanzado por un movimiento de\ncontacto."
   },
   "airballoon": {
+    "name": "Globo Helio",
+    "pluralName": "Globos Helio",
     "desc": "Hace que el portador flote y deje de estar en\ncontacto con el suelo, lo que impide que le afecten\nlos movimientos de tipo Tierra y los estados Púas,\nPúas tóxicas y Red Viscosa. Si el portador recibe daño\nde un movimiento, el objeto se pierde durante ese\ncombate."
   },
   "redcard": {
+    "name": "Tarjeta Roja",
+    "pluralName": "Tarjetas Rojas",
     "desc": "Obliga al Pokémon que inflija daño al portador con un\nmovimiento a cambiarse por otro. Puede usarse una vez\npor combate."
   },
+  "ringtarget": {
+    "name": "Blanco"
+  },
   "bindingband": {
+    "name": "Banda Atadura",
+    "pluralName": "Bandas Atadura",
     "desc": "Aumenta el daño que el portador inflige al objetivo con\nel estado Apresado, que pasa de 1/8 a 1/6 de sus PS máximos."
   },
+  "absorbbulb": {
+    "name": "Tubérculo"
+  },
+  "cellbattery": {
+    "name": "Pila"
+  },
   "ejectbutton": {
+    "name": "Botón Escape",
+    "pluralName": "Botones Escape",
     "desc": "Si el portador recibe daño de un movimiento, se retirará\ndel combate. Puede usarse una vez por combate."
   },
+  "firegem": {
+    "name": "Gema Fuego"
+  },
+  "watergem": {
+    "name": "Gema Agua"
+  },
+  "electricgem": {
+    "name": "Gema Eléctrico"
+  },
+  "grassgem": {
+    "name": "Gema Planta"
+  },
+  "icegem": {
+    "name": "Gema Hielo"
+  },
+  "fightinggem": {
+    "name": "Gema Lucha"
+  },
+  "poisongem": {
+    "name": "Gema Veneno"
+  },
+  "groundgem": {
+    "name": "Gema Tierra"
+  },
+  "flyinggem": {
+    "name": "Gema Volador"
+  },
+  "psychicgem": {
+    "name": "Gema Psíquico"
+  },
+  "buggem": {
+    "name": "Gema Bicho"
+  },
+  "rockgem": {
+    "name": "Gema Roca"
+  },
+  "ghostgem": {
+    "name": "Gema Fantasma"
+  },
+  "dragongem": {
+    "name": "Gema Dragón"
+  },
+  "darkgem": {
+    "name": "Gema Siniestro"
+  },
+  "steelgem": {
+    "name": "Gema Acero"
+  },
   "normalgem": {
+    "name": "Gema Normal",
+    "pluralName": "Gemas Normal",
     "desc": "Aumenta un 30% la potencia de un movimiento de tipo\nNormal del portador. Puede usarse una vez por combate."
   },
+  "prettyfeather": {
+    "name": "Pluma Bella"
+  },
+  "coverfossil": {
+    "name": "Fósil Tapa"
+  },
+  "plumefossil": {
+    "name": "Fósil Pluma"
+  },
+  "dreamball": {
+    "name": "Ensueño Ball"
+  },
+  "bignugget": {
+    "name": "Maxipepita de Oro"
+  },
+  "weaknesspolicy": {
+    "name": "Seguro de Debilidad"
+  },
+  "assaultvest": {
+    "name": "Chaleco Asalto"
+  },
+  "pixieplate": {
+    "name": "Tabla Duende"
+  },
+  "whippeddream": {
+    "name": "Dulce de Nata"
+  },
+  "legendplate": {
+    "name": "Tabla Legendaria"
+  },
+  "sachet": {
+    "name": "Saquito Fragante"
+  },
+  "luminousmoss": {
+    "name": "Musgo Brillante"
+  },
+  "snowball": {
+    "name": "Bola de Nieve"
+  },
+  "safetygoggles": {
+    "name": "Gafa Protectora"
+  },
   "gengarite": {
+    "name": "Gengarita",
+    "pluralName": "Gengaritas",
     "desc": "Si la lleva Gengar, le permite megaevolucionar."
   },
   "gardevoirite": {
+    "name": "Gardevoirita",
+    "pluralName": "Gardevoiritas",
     "desc": "Si la lleva Gardevoir, le permite megaevolucionar."
   },
   "ampharosite": {
+    "name": "Ampharosita",
+    "pluralName": "Ampharositas",
     "desc": "Si la lleva Ampharos, le permite megaevolucionar."
   },
   "venusaurite": {
+    "name": "Venusaurita",
+    "pluralName": "Venusauritas",
     "desc": "Si la lleva Venusaur, le permite megaevolucionar."
   },
   "charizarditex": {
+    "name": "Charizardita X",
+    "pluralName": "Charizarditas X",
     "desc": "Si la lleva Charizard, le permite megaevolucionar\na Mega-Charizard X."
   },
   "blastoisinite": {
+    "name": "Blastoisita",
+    "pluralName": "Blastoisitas",
     "desc": "Si la lleva Blastoise, le permite megaevolucionar."
   },
+  "mewtwonitex": {
+    "name": "Mewtwoita X"
+  },
+  "mewtwonitey": {
+    "name": "Mewtwoita Y"
+  },
   "blazikenite": {
+    "name": "Blazikenita",
+    "pluralName": "Blazikenitas",
     "desc": "Si la lleva Blaziken, le permite megaevolucionar."
   },
   "medichamite": {
+    "name": "Medichamita",
+    "pluralName": "Medichamitas",
     "desc": "Si la lleva Medicham, le permite megaevolucionar."
   },
   "houndoominite": {
+    "name": "Houndoomita",
+    "pluralName": "Houndoomitas",
     "desc": "Si la lleva Houndoom, le permite megaevolucionar."
   },
   "aggronite": {
+    "name": "Aggronita",
+    "pluralName": "Aggronitas",
     "desc": "Si la lleva Aggron, le permite megaevolucionar."
   },
   "banettite": {
+    "name": "Banettita",
+    "pluralName": "Banettitas",
     "desc": "Si la lleva Banette, le permite megaevolucionar."
   },
   "tyranitarite": {
+    "name": "Tyranitarita",
+    "pluralName": "Tyranitaritas",
     "desc": "Si la lleva Tyranitar, le permite megaevolucionar."
   },
   "scizorite": {
+    "name": "Scizorita",
+    "pluralName": "Scizoritas",
     "desc": "Si la lleva Scizor, le permite megaevolucionar."
   },
   "pinsirite": {
+    "name": "Pinsirita",
+    "pluralName": "Pinsiritas",
     "desc": "Si la lleva Pinsir, le permite megaevolucionar."
   },
   "aerodactylite": {
+    "name": "Aerodactylita",
+    "pluralName": "Aerodactylitas",
     "desc": "Si la lleva Aerodactyl, le permite megaevolucionar."
   },
   "lucarionite": {
+    "name": "Lucarita",
+    "pluralName": "Lucaritas",
     "desc": "Si la lleva Lucario, le permite megaevolucionar."
   },
   "abomasite": {
+    "name": "Abomasnowita",
+    "pluralName": "Abomasnowitas",
     "desc": "Si la lleva Abomasnow, le permite megaevolucionar."
   },
   "kangaskhanite": {
+    "name": "Kangaskhanita",
+    "pluralName": "Kangaskhanitas",
     "desc": "Si la lleva Kangaskhan, le permite megaevolucionar."
   },
   "gyaradosite": {
+    "name": "Gyaradosita",
+    "pluralName": "Gyaradositas",
     "desc": "Si la lleva Gyarados, le permite megaevolucionar."
   },
   "absolite": {
+    "name": "Absolita",
+    "pluralName": "Absolitas",
     "desc": "Si la lleva Absol, le permite megaevolucionar."
   },
   "charizarditey": {
+    "name": "Charizardita Y",
+    "pluralName": "Charizarditas Y",
     "desc": "Si la lleva Charizard, le permite megaevolucionar\na Mega-Charizard Y."
   },
   "alakazite": {
+    "name": "Alakazamita",
+    "pluralName": "Alakazamitas",
     "desc": "Si la lleva Alakazam, le permite megaevolucionar."
   },
   "heracronite": {
+    "name": "Heracrossita",
+    "pluralName": "Heracrossitas",
     "desc": "Si la lleva Heracross, le permite megaevolucionar."
   },
   "mawilite": {
+    "name": "Mawilita",
+    "pluralName": "Mawilitas",
     "desc": "Si la lleva Mawile, le permite megaevolucionar."
   },
   "manectite": {
+    "name": "Manectricita",
+    "pluralName": "Manectricitas",
     "desc": "Si la lleva Manectric, le permite megaevolucionar."
   },
   "garchompite": {
+    "name": "Garchompita",
+    "pluralName": "Garchompitas",
     "desc": "Si la lleva Garchomp, le permite megaevolucionar."
   },
+  "latiasite": {
+    "name": "Latiasita"
+  },
+  "latiosite": {
+    "name": "Latiosita"
+  },
   "roseliberry": {
+    "name": "Baya Hibis",
+    "pluralName": "Bayas Hibis",
     "desc": "Reduce a la mitad el daño de un ataque supereficaz\nde tipo Hada que el portador reciba. Puede usarse\nuna vez por combate."
   },
+  "keeberry": {
+    "name": "Baya Biglia"
+  },
+  "marangaberry": {
+    "name": "Baya Maranga"
+  },
+  "jawfossil": {
+    "name": "Fósil Mandíbula"
+  },
+  "sailfossil": {
+    "name": "Fósil Aleta"
+  },
+  "fairygem": {
+    "name": "Gema Hada"
+  },
   "swampertite": {
+    "name": "Swampertita",
+    "pluralName": "Swampertitas",
     "desc": "Si la lleva Swampert, le permite megaevolucionar."
   },
   "sceptilite": {
+    "name": "Sceptilita",
+    "pluralName": "Sceptilitas",
     "desc": "Si la lleva Sceptile, le permite megaevolucionar."
   },
   "sablenite": {
+    "name": "Sableynita",
+    "pluralName": "Sableynitas",
     "desc": "Si la lleva Sableye, le permite megaevolucionar."
   },
   "altarianite": {
+    "name": "Altarianita",
+    "pluralName": "Altarianitas",
     "desc": "Si la lleva Altaria, le permite megaevolucionar."
   },
   "galladite": {
+    "name": "Galladita",
+    "pluralName": "Galladitas",
     "desc": "Si la lleva Gallade, le permite megaevolucionar."
   },
   "audinite": {
+    "name": "Audinita",
+    "pluralName": "Audinitas",
     "desc": "Si la lleva Audino, le permite megaevolucionar."
   },
   "metagrossite": {
+    "name": "Metagrossita",
+    "pluralName": "Metagrossitas",
     "desc": "Si la lleva Metagross, le permite megaevolucionar."
   },
   "sharpedonite": {
+    "name": "Sharpedonita",
+    "pluralName": "Sharpedonitas",
     "desc": "Si la lleva Sharpedo, le permite megaevolucionar."
   },
   "slowbronite": {
+    "name": "Slowbronita",
+    "pluralName": "Slowbronitas",
     "desc": "Si la lleva Slowbro, le permite megaevolucionar.\nNo tiene efecto en el Slowbro de Galar."
   },
   "steelixite": {
+    "name": "Steelixita",
+    "pluralName": "Steelixitas",
     "desc": "Si la lleva Steelix, le permite megaevolucionar."
   },
   "pidgeotite": {
+    "name": "Pidgeotita",
+    "pluralName": "Pidgeotitas",
     "desc": "Si la lleva Pidgeot, le permite megaevolucionar."
   },
   "glalitite": {
+    "name": "Glalita",
+    "pluralName": "Glalitas",
     "desc": "Si la lleva Glalie, le permite megaevolucionar."
   },
+  "diancite": {
+    "name": "Diancita"
+  },
   "cameruptite": {
+    "name": "Cameruptita",
+    "pluralName": "Cameruptitas",
     "desc": "Si la lleva Camerupt, le permite megaevolucionar."
   },
   "lopunnite": {
+    "name": "Lopunnita",
+    "pluralName": "Lopunnitas",
     "desc": "Si la lleva Lopunny, le permite megaevolucionar."
   },
   "salamencite": {
+    "name": "Salamencita",
+    "pluralName": "Salamencitas",
     "desc": "Si la lleva Salamence, le permite megaevolucionar."
   },
   "beedrillite": {
+    "name": "Beedrillita",
+    "pluralName": "Beedrillitas",
     "desc": "Si la lleva Beedrill, le permite megaevolucionar."
   },
+  "normaliumz": {
+    "name": "Normastal Z"
+  },
+  "firiumz": {
+    "name": "Pirostal Z"
+  },
+  "wateriumz": {
+    "name": "Hidrostal Z"
+  },
+  "electriumz": {
+    "name": "Electrostal Z"
+  },
+  "grassiumz": {
+    "name": "Fitostal Z"
+  },
+  "iciumz": {
+    "name": "Criostal Z"
+  },
+  "fightiniumz": {
+    "name": "Lizastal Z"
+  },
+  "poisoniumz": {
+    "name": "Toxistal Z"
+  },
+  "groundiumz": {
+    "name": "Geostal Z"
+  },
+  "flyiniumz": {
+    "name": "Aerostal Z"
+  },
+  "psychiumz": {
+    "name": "Psicostal Z"
+  },
+  "buginiumz": {
+    "name": "Insectostal Z"
+  },
+  "rockiumz": {
+    "name": "Litostal Z"
+  },
+  "ghostiumz": {
+    "name": "Espectrostal Z"
+  },
+  "dragoniumz": {
+    "name": "Dracostal Z"
+  },
+  "darkiniumz": {
+    "name": "Nictostal Z"
+  },
+  "steeliumz": {
+    "name": "Metalostal Z"
+  },
+  "fairiumz": {
+    "name": "Feeristal Z"
+  },
+  "pikaniumz": {
+    "name": "Pikastal Z"
+  },
+  "bottlecap": {
+    "name": "Chapa Plateada"
+  },
+  "goldbottlecap": {
+    "name": "Chapa Dorada"
+  },
+  "decidiumz": {
+    "name": "Dueyestal Z"
+  },
+  "inciniumz": {
+    "name": "Incinostal Z"
+  },
+  "primariumz": {
+    "name": "Primastal Z"
+  },
+  "tapuniumz": {
+    "name": "Tapistal Z"
+  },
+  "marshadiumz": {
+    "name": "Marshastal Z"
+  },
+  "aloraichiumz": {
+    "name": "Alo-Raistal Z"
+  },
+  "snorliumz": {
+    "name": "Snorlastal Z"
+  },
+  "eeviumz": {
+    "name": "Eeveestal Z"
+  },
+  "mewniumz": {
+    "name": "Mewstal Z"
+  },
+  "pikashuniumz": {
+    "name": "Ash-Pikastal Z"
+  },
+  "adrenalineorb": {
+    "name": "Nerviosfera"
+  },
+  "icestone": {
+    "name": "Piedra Hielo"
+  },
+  "beastball": {
+    "name": "Ente Ball"
+  },
   "terrainextender": {
+    "name": "Cubresuelos",
+    "pluralName": "Cubresuelos",
     "desc": "Prolonga tres turnos la duración de los campos creados\nen el terreno de combate con los movimientos o la\nhabilidad del portador, haciendo que duren ocho turnos\nen total."
   },
+  "protectivepads": {
+    "name": "Paracontacto"
+  },
   "electricseed": {
+    "name": "Semilla Electro",
+    "pluralName": "Semillas Electro",
     "desc": "Aumenta un nivel la Defensa del portador cuando hay\nun campo eléctrico activo en el terreno de combate.\nPuede usarse una vez por combate."
   },
   "psychicseed": {
+    "name": "Semilla Psique",
+    "pluralName": "Semillas Psique",
     "desc": "Aumenta un nivel la Defensa Especial del portador\ncuando hay un campo psíquico activo en el terreno\nde combate. Puede usarse una vez por combate."
   },
   "mistyseed": {
+    "name": "Semilla Bruma",
+    "pluralName": "Semillas Bruma",
     "desc": "Aumenta un nivel la Defensa Especial del portador\ncuando hay un campo de niebla activo en el terreno\nde combate. Puede usarse una vez por combate."
   },
   "grassyseed": {
+    "name": "Semilla Hierba",
+    "pluralName": "Semillas Hierba",
     "desc": "Aumenta un nivel la Defensa del portador cuando hay\nun campo de hierba activo en el terreno de combate.\nPuede usarse una vez por combate."
   },
+  "fightingmemory": {
+    "name": "Disco Lucha"
+  },
+  "flyingmemory": {
+    "name": "Disco Volador"
+  },
+  "poisonmemory": {
+    "name": "Disco Veneno"
+  },
+  "groundmemory": {
+    "name": "Disco Tierra"
+  },
+  "rockmemory": {
+    "name": "Disco Roca"
+  },
+  "bugmemory": {
+    "name": "Disco Bicho"
+  },
+  "ghostmemory": {
+    "name": "Disco Fantasma"
+  },
+  "steelmemory": {
+    "name": "Disco Acero"
+  },
+  "firememory": {
+    "name": "Disco Fuego"
+  },
+  "watermemory": {
+    "name": "Disco Agua"
+  },
+  "grassmemory": {
+    "name": "Disco Planta"
+  },
+  "electricmemory": {
+    "name": "Disco Eléctrico"
+  },
+  "psychicmemory": {
+    "name": "Disco Psíquico"
+  },
+  "icememory": {
+    "name": "Disco Hielo"
+  },
+  "dragonmemory": {
+    "name": "Disco Dragón"
+  },
+  "darkmemory": {
+    "name": "Disco Siniestro"
+  },
+  "fairymemory": {
+    "name": "Disco Hada"
+  },
+  "solganiumz": {
+    "name": "Solgaleostal Z"
+  },
+  "lunaliumz": {
+    "name": "Lunalastal Z"
+  },
+  "ultranecroziumz": {
+    "name": "Ultranecrostal Z"
+  },
+  "mimikiumz": {
+    "name": "Mimikyustal Z"
+  },
+  "lycaniumz": {
+    "name": "Lycanrostal Z"
+  },
+  "kommoniumz": {
+    "name": "Kommostal Z"
+  },
+  "rustedsword": {
+    "name": "Espada Oxidada"
+  },
+  "rustedshield": {
+    "name": "Escudo Oxidado"
+  },
+  "fossilizedbird": {
+    "name": "Ornitofósil"
+  },
+  "fossilizedfish": {
+    "name": "Ictiofósil"
+  },
+  "fossilizeddrake": {
+    "name": "Dracofósil"
+  },
+  "fossilizeddino": {
+    "name": "Plesiofósil"
+  },
+  "strawberrysweet": {
+    "name": "Confite Fresa"
+  },
+  "lovesweet": {
+    "name": "Confite Corazón"
+  },
+  "berrysweet": {
+    "name": "Confite Fruto"
+  },
+  "cloversweet": {
+    "name": "Confite Trébol"
+  },
+  "flowersweet": {
+    "name": "Confite Flor"
+  },
+  "starsweet": {
+    "name": "Confite Estrella"
+  },
+  "ribbonsweet": {
+    "name": "Confite Lazo"
+  },
+  "sweetapple": {
+    "name": "Manzana Dulce"
+  },
+  "tartapple": {
+    "name": "Manzana Ácida"
+  },
+  "throatspray": {
+    "name": "Espray Bucal"
+  },
+  "ejectpack": {
+    "name": "Mochila Escape"
+  },
+  "heavydutyboots": {
+    "name": "Botas Gruesas"
+  },
+  "blunderpolicy": {
+    "name": "Seguro de Fallo"
+  },
+  "roomservice": {
+    "name": "Servicio Raro"
+  },
+  "utilityumbrella": {
+    "name": "Parasol Multiuso"
+  },
+  "crackedpot": {
+    "name": "Tetera Agrietada"
+  },
+  "chippedpot": {
+    "name": "Tetera Rota"
+  },
+  "galaricacuff": {
+    "name": "Brazal Galanuez"
+  },
+  "galaricawreath": {
+    "name": "Corona Galanuez"
+  },
+  "adamantcrystal": {
+    "name": "Gran Diamansfera"
+  },
+  "lustrousglobe": {
+    "name": "Gran Lustresfera"
+  },
+  "griseouscore": {
+    "name": "Gran Griseosfera"
+  },
+  "strangeball": {
+    "name": "Extraña Ball"
+  },
+  "maliciousarmor": {
+    "name": "Armadura Maldita"
+  },
+  "boosterenergy": {
+    "name": "Energía Potenciadora"
+  },
+  "abilityshield": {
+    "name": "Escudo Habilidad"
+  },
+  "clearamulet": {
+    "name": "Amuleto Puro"
+  },
+  "mirrorherb": {
+    "name": "Hierba Copia"
+  },
+  "punchingglove": {
+    "name": "Guante de Boxeo"
+  },
+  "covertcloak": {
+    "name": "Capa Furtiva"
+  },
+  "loadeddice": {
+    "name": "Dado Trucado"
+  },
+  "auspiciousarmor": {
+    "name": "Armadura Auspiciosa"
+  },
   "fairyfeather": {
+    "name": "Pluma Feérica",
+    "pluralName": "Plumas Feéricas",
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nHada del portador."
   },
+  "syrupyapple": {
+    "name": "Manzana Melosa"
+  },
+  "unremarkableteacup": {
+    "name": "Cuenco Mediocre"
+  },
+  "masterpieceteacup": {
+    "name": "Cuenco Exquisito"
+  },
+  "cornerstonemask": {
+    "name": "Máscara Cimiento"
+  },
+  "wellspringmask": {
+    "name": "Máscara Fuente"
+  },
+  "hearthflamemask": {
+    "name": "Máscara Horno"
+  },
+  "metalalloy": {
+    "name": "Metal Compuesto"
+  },
   "clefablite": {
+    "name": "Clefablita",
+    "pluralName": "Clefablitas",
     "desc": "Si la lleva Clefable, le permite megaevolucionar."
   },
   "victreebelite": {
+    "name": "Victreebelita",
+    "pluralName": "Victreebelitas",
     "desc": "Si la lleva Victreebel, le permite megaevolucionar."
   },
   "starminite": {
+    "name": "Starmita",
+    "pluralName": "Starmitas",
     "desc": "Si la lleva Starmie, le permite megaevolucionar."
   },
   "dragoninite": {
+    "name": "Dragonitita",
+    "pluralName": "Dragonititas",
     "desc": "Si la lleva Dragonite, le permite megaevolucionar."
   },
   "meganiumite": {
+    "name": "Meganiumita",
+    "pluralName": "Meganiumitas",
     "desc": "Si la lleva Meganium, le permite megaevolucionar."
   },
   "feraligite": {
+    "name": "Feraligatrita",
+    "pluralName": "Feraligatritas",
     "desc": "Si la lleva Feraligatr, le permite megaevolucionar."
   },
   "skarmorite": {
+    "name": "Skarmorita",
+    "pluralName": "Skarmoritas",
     "desc": "Si la lleva Skarmory, le permite megaevolucionar."
   },
   "froslassite": {
+    "name": "Froslassita",
+    "pluralName": "Froslassitas",
     "desc": "Si la lleva Froslass, le permite megaevolucionar."
   },
   "emboarite": {
+    "name": "Emboarita",
+    "pluralName": "Emboaritas",
     "desc": "Si la lleva Emboar, le permite megaevolucionar."
   },
   "excadrite": {
+    "name": "Excadrillita",
+    "pluralName": "Excadrillitas",
     "desc": "Si la lleva Excadrill, le permite megaevolucionar."
   },
   "scolipite": {
+    "name": "Scolipedita",
+    "pluralName": "Scolipeditas",
     "desc": "Si la lleva Scolipede, le permite megaevolucionar."
   },
   "scraftinite": {
+    "name": "Scraftita",
+    "pluralName": "Scraftitas",
     "desc": "Si la lleva Scrafty, le permite megaevolucionar."
   },
   "eelektrossite": {
+    "name": "Eelektrossita",
+    "pluralName": "Eelektrossitas",
     "desc": "Si la lleva Eelektross, le permite megaevolucionar."
   },
   "chandelurite": {
+    "name": "Chandelurita",
+    "pluralName": "Chandeluritas",
     "desc": "Si la lleva Chandelure, le permite megaevolucionar."
   },
   "chesnaughtite": {
+    "name": "Chesnaughtita",
+    "pluralName": "Chesnaughtitas",
     "desc": "Si la lleva Chesnaught, le permite megaevolucionar."
   },
   "delphoxite": {
+    "name": "Delphoxita",
+    "pluralName": "Delphoxitas",
     "desc": "Si la lleva Delphox, le permite megaevolucionar."
   },
   "greninjite": {
+    "name": "Greninjanita",
+    "pluralName": "Greninjanitas",
     "desc": "Si la lleva Greninja, le permite megaevolucionar."
   },
   "pyroarite": {
+    "name": "Pyroarita",
+    "pluralName": "Pyroaritas",
     "desc": "Si la lleva Pyroar, le permite megaevolucionar."
   },
   "floettite": {
+    "name": "Floettita",
+    "pluralName": "Floettitas",
     "desc": "Si la lleva Floette Flor Eterna, le permite\nmegaevolucionar."
   },
   "malamarite": {
+    "name": "Malamarita",
+    "pluralName": "Malamaritas",
     "desc": "Si la lleva Malamar, le permite megaevolucionar."
   },
   "barbaracite": {
+    "name": "Barbaraclita",
+    "pluralName": "Barbaraclitas",
     "desc": "Si la lleva Barbaracle, le permite megaevolucionar."
   },
   "dragalgite": {
+    "name": "Dragalgita",
+    "pluralName": "Dragalgitas",
     "desc": "Si la lleva Dragalge, le permite megaevolucionar."
   },
   "hawluchanite": {
+    "name": "Hawluchanita",
+    "pluralName": "Hawluchanitas",
     "desc": "Si la lleva Hawlucha, le permite megaevolucionar."
   },
+  "zygardite": {
+    "name": "Zygardita"
+  },
   "drampanite": {
+    "name": "Drampanita",
+    "pluralName": "Drampanitas",
     "desc": "Si la lleva Drampa, le permite megaevolucionar."
   },
   "falinksite": {
+    "name": "Falinksita",
+    "pluralName": "Falinksitas",
     "desc": "Si la lleva Falinks, le permite megaevolucionar."
   },
+  "heatranite": {
+    "name": "Heatranita"
+  },
+  "darkranite": {
+    "name": "Darkrainita"
+  },
+  "zeraorite": {
+    "name": "Zeraoranita"
+  },
   "raichunitex": {
+    "name": "Raichunita X",
+    "pluralName": "Raichunitas X",
     "desc": "Si la lleva Raichu, le permite megaevolucionar\na Mega-Raichu X. No tiene efecto en el Raichu de Alola."
   },
   "raichunitey": {
+    "name": "Raichunita Y",
+    "pluralName": "Raichunitas Y",
     "desc": "Si la lleva Raichu, le permite megaevolucionar\na Mega-Raichu Y. No tiene efecto en el Raichu de Alola."
   },
   "chimechite": {
+    "name": "Chimechita",
+    "pluralName": "Chimechitas",
     "desc": "Si la lleva Chimecho, le permite megaevolucionar."
   },
   "absolitez": {
+    "name": "Absolita Z",
+    "pluralName": "Absolitas Z",
     "desc": "Si la lleva Absol, le permite megaevolucionar\na Mega-Absol Z."
   },
   "staraptite": {
+    "name": "Staraptorita",
+    "pluralName": "Staraptoritas",
     "desc": "Si la lleva Staraptor, le permite megaevolucionar."
   },
   "garchompitez": {
+    "name": "Garchompita Z",
+    "pluralName": "Garchompitas Z",
     "desc": "Si la lleva Garchomp, le permite megaevolucionar a\nMega-Garchomp Z."
   },
   "lucarionitez": {
+    "name": "Lucarita Z",
+    "pluralName": "Lucaritas Z",
     "desc": "Si la lleva Lucario, le permite megaevolucionar a\nMega-Lucario Z."
   },
   "golurkite": {
+    "name": "Golurkita",
+    "pluralName": "Golurkitas",
     "desc": "Si la lleva Golurk, le permite megaevolucionar."
   },
   "meowsticite": {
+    "name": "Meowsticita",
+    "pluralName": "Meowsticitas",
     "desc": "Si la lleva Meowstic, le permite megaevolucionar."
   },
   "crabominite": {
+    "name": "Crabominablita",
+    "pluralName": "Crabominablitas",
     "desc": "Si la lleva Crabominable, le permite megaevolucionar."
   },
   "golisopite": {
+    "name": "Golisopodita",
+    "pluralName": "Golisopoditas",
     "desc": "Si la lleva Golisopod, le permite megaevolucionar."
   },
+  "magearnite": {
+    "name": "Magearnita"
+  },
   "scovillainite": {
+    "name": "Scovillainita",
+    "pluralName": "Scovillainitas",
     "desc": "Si la lleva Scovillain, le permite megaevolucionar."
   },
   "baxcalibrite": {
+    "name": "Baxcaliburita",
+    "pluralName": "Baxcaliburitas",
     "desc": "Si la lleva Baxcalibur, le permite megaevolucionar."
   },
+  "tatsugirinite": {
+    "name": "Tatsugirita"
+  },
   "glimmoranite": {
+    "name": "Glimmoranita",
+    "pluralName": "Glimmoranitas",
     "desc": "Si la lleva Glimmora, le permite megaevolucionar."
+  },
+  "blackaugurite": {
+    "name": "Mineral Negro"
+  },
+  "peatblock": {
+    "name": "Bloque de Turba"
+  },
+  "scrollofdarkness": {
+    "name": "Manuscrito Sombras"
+  },
+  "scrollofwaters": {
+    "name": "Manuscrito Aguas"
+  },
+  "linkingcord": {
+    "name": "Cordón Unión"
+  },
+  "leaderscrest": {
+    "name": "Distintivo de Líder"
+  },
+  "gimmighoulcoin": {
+    "name": "Moneda de Gimmighoul"
+  },
+  "meteorite": {
+    "name": "Meteorito"
+  },
+  "rotomcatalog": {
+    "name": "Catálogo Rotom"
+  },
+  "gracidea": {
+    "name": "Gracídea"
+  },
+  "revealglass": {
+    "name": "Espejo Veraz"
+  },
+  "dnasplicers": {
+    "name": "Punta ADN"
+  },
+  "reinsofunity": {
+    "name": "Riendas Unión"
+  },
+  "nsolarizer": {
+    "name": "Necrosol"
+  },
+  "nlunarizer": {
+    "name": "Necroluna"
+  },
+  "prisonbottle": {
+    "name": "Vasija de Castigo"
+  },
+  "rednectar": {
+    "name": "Néctar Rojo"
+  },
+  "yellownectar": {
+    "name": "Néctar Amarillo"
+  },
+  "pinknectar": {
+    "name": "Néctar Rosa"
+  },
+  "purplenectar": {
+    "name": "Néctar Violeta"
+  },
+  "zygardecube": {
+    "name": "Arca de Zygarde"
   }
 }

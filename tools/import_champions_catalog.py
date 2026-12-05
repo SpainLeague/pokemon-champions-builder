@@ -53,6 +53,20 @@ MD_FORM_OVERRIDES = {
 }
 MD_FORM_IDS = list(MD_FORM_OVERRIDES.keys())
 
+# Eight held items officially added to the M-D regulation.
+# Keep this list explicit: items present in the generic base-game dataset are not
+# automatically legal in Pokémon Champions.
+MD_ITEM_ADDITIONS = {
+    "choiceband": ("Cinta Elección", "Choice Band"),
+    "toxicorb": ("Toxisfera", "Toxic Orb"),
+    "flameorb": ("Llamasfera", "Flame Orb"),
+    "choicespecs": ("Gafas Elección", "Choice Specs"),
+    "weaknesspolicy": ("Seguro de Debilidad", "Weakness Policy"),
+    "assaultvest": ("Chaleco Asalto", "Assault Vest"),
+    "adrenalineorb": ("Nerviosfera", "Adrenaline Orb"),
+    "mirrorherb": ("Hierba Copia", "Mirror Herb"),
+}
+
 # PokéPC contains simulator forms that are not separate selectable roster entries.
 # Keep genuine battle-selectable forms (regional forms, Rotom appliances, sizes,
 # gender-specific species forms, Tauros breeds, etc.) and omit cosmetic or in-battle-only variants.
@@ -242,12 +256,18 @@ def main():
         })
 
     items = []
-    for item_id in roster["items"]:
+    item_ids = list(dict.fromkeys([*roster["items"], *MD_ITEM_ADDITIONS.keys()]))
+    for item_id in item_ids:
         source = base_items.get(item_id, {})
+        override = MD_ITEM_ADDITIONS.get(item_id)
         items.append({
             "itemId": item_id,
-            "nameEs": translated_name(es_items, item_id, source.get("psName", item_id)),
-            "nameEn": translated_name(en_items, item_id, source.get("psName", item_id)),
+            "nameEs": override[0] if override else translated_name(
+                es_items, item_id, source.get("psName", item_id)
+            ),
+            "nameEn": override[1] if override else translated_name(
+                en_items, item_id, source.get("psName", item_id)
+            ),
             "descriptionEs": None,
             "spriteKey": item_id,
         })
@@ -255,6 +275,8 @@ def main():
     extra_items = {
         "heatranite": ("Heatranita", "Heatranite"),
         "tatsugirinite": ("Tatsugirita", "Tatsugirinite"),
+        "latiasite": ("Latiasita", "Latiasite"),
+        "latiosite": ("Latiosita", "Latiosite"),
     }
     existing_items = {x["itemId"] for x in items}
     for item_id, names in extra_items.items():

@@ -131,6 +131,9 @@ interface PokemonCatalogDao {
     @Query("SELECT * FROM form_abilities")
     fun observeAllFormAbilities(): Flow<List<FormAbilityEntity>>
 
+    @Query("SELECT * FROM form_moves")
+    fun observeAllFormMoves(): Flow<List<FormMoveEntity>>
+
     @Query("""
         SELECT fm.formId AS formId, fm.moveId AS moveId, m.type AS type, m.category AS category
         FROM form_moves fm
