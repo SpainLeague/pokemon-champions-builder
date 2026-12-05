@@ -14,7 +14,7 @@
     "mDConfirmedAdditionsIncluded": true,
     "mDComplete": true,
     "legalRosterVerifiedInGame": false,
-    "notes": "Catálogo acumulativo M-A a M-D. Incluye las especies nuevas confirmadas del roster M-D y las cuatro líneas de Mega Evolución nuevas (Mega-Heatran, Mega-Latias, Mega-Latios y Mega-Tatsugiri en sus tres formas). Greninja se representa en una sola entrada y Fuerte Afecto figura como habilidad adicional. Los learnsets de las 31 entradas M-D que estaban vacías se han completado desde los datos de Pokémon Champions v1.3.0 publicados por ProjectPokemon/champout (masterdata/personal.json, masterdata/waza_learn.json y masterdata/waza.json; commit 55b49cda58cd0c5eab6cac63e65c472d519c3355). Solo se incluyen movimientos marcados como disponibles en el juego. Dondozo tiene 40 movimientos y no aprende Fisura ni Bostezo según el volcado."
+    "notes": "Catálogo acumulativo M-A a M-D. Incluye las especies nuevas confirmadas del roster M-D y las cuatro líneas de Mega Evolución nuevas (Mega-Heatran, Mega-Latias, Mega-Latios y Mega-Tatsugiri en sus tres formas). Greninja se representa en una sola entrada y Fuerte Afecto figura como habilidad adicional. Los learnsets de las 31 entradas M-D que estaban vacías se han completado desde los datos de Pokémon Champions v1.3.0 publicados por ProjectPokemon/champout (masterdata/personal.json, masterdata/waza_learn.json y masterdata/waza.json; commit 55b49cda58cd0c5eab6cac63e65c472d519c3355). Solo se incluyen movimientos marcados como disponibles en el juego. Dondozo tiene 40 movimientos y no aprende Fisura ni Bostezo según el volcado. El catálogo de objetos incluye las ocho incorporaciones confirmadas de M-D (Cinta Elección, Toxisfera, Llamasfera, Gafas Elección, Seguro de Debilidad, Chaleco Asalto, Nerviosfera y Hierba Copia), además de las cuatro megapiedras habilitadas."
   },
   "pokemon": [
     {
@@ -41486,16 +41486,72 @@
     {
       "itemId": "latiasite",
       "nameEs": "Latiasita",
-      "nameEn": "Latiasita",
+      "nameEn": "Latiasite",
       "descriptionEs": null,
       "spriteKey": "latiasite"
     },
     {
       "itemId": "latiosite",
       "nameEs": "Latiosita",
-      "nameEn": "Latiosita",
+      "nameEn": "Latiosite",
       "descriptionEs": null,
       "spriteKey": "latiosite"
+    },
+    {
+      "itemId": "choiceband",
+      "nameEs": "Cinta Elección",
+      "nameEn": "Choice Band",
+      "descriptionEs": null,
+      "spriteKey": "choiceband"
+    },
+    {
+      "itemId": "toxicorb",
+      "nameEs": "Toxisfera",
+      "nameEn": "Toxic Orb",
+      "descriptionEs": null,
+      "spriteKey": "toxicorb"
+    },
+    {
+      "itemId": "flameorb",
+      "nameEs": "Llamasfera",
+      "nameEn": "Flame Orb",
+      "descriptionEs": null,
+      "spriteKey": "flameorb"
+    },
+    {
+      "itemId": "choicespecs",
+      "nameEs": "Gafas Elección",
+      "nameEn": "Choice Specs",
+      "descriptionEs": null,
+      "spriteKey": "choicespecs"
+    },
+    {
+      "itemId": "weaknesspolicy",
+      "nameEs": "Seguro de Debilidad",
+      "nameEn": "Weakness Policy",
+      "descriptionEs": null,
+      "spriteKey": "weaknesspolicy"
+    },
+    {
+      "itemId": "assaultvest",
+      "nameEs": "Chaleco Asalto",
+      "nameEn": "Assault Vest",
+      "descriptionEs": null,
+      "spriteKey": "assaultvest"
+    },
+    {
+      "itemId": "adrenalineorb",
+      "nameEs": "Nerviosfera",
+      "nameEn": "Adrenaline Orb",
+      "descriptionEs": null,
+      "spriteKey": "adrenalineorb"
+    },
+    {
+      "itemId": "mirrorherb",
+      "nameEs": "Hierba Copia",
+      "nameEn": "Mirror Herb",
+      "descriptionEs": null,
+      "spriteKey": "mirrorherb"
     }
   ],
   "pendingMdAdditions": []
