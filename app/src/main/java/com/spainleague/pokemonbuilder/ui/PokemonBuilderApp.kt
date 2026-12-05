@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -345,6 +346,8 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
     val dao = remember { DatabaseProvider.get(context).teamDao() }
     val catalog = remember { DatabaseProvider.get(context).pokemonCatalogDao() }
     val allForms by catalog.observeForms("M-D", null, null).collectAsState(initial = emptyList())
+    val allItems by catalog.observeItems().collectAsState(initial = emptyList())
+    val itemsById = remember(allItems) { allItems.associateBy { it.itemId } }
     val formsById = remember(allForms) { allForms.associateBy { it.formId } }
     val teams by dao.observeTeams().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
@@ -490,6 +493,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     var selectingSlot by remember { mutableIntStateOf(-1) }
     var abilitySlot by remember { mutableIntStateOf(-1) }
     var moveSlot by remember { mutableIntStateOf(-1) }
+    var itemSlot by remember { mutableIntStateOf(-1) }
     var showExportDialog by remember { mutableStateOf(false) }
     var exportText by remember { mutableStateOf("") }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -732,7 +736,9 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             },
                             onAbility = { abilitySlot = index },
                             onMoves = { moveSlot = index },
+                            onItem = { if (form?.isMega != true) itemSlot = index },
                             selectedAbilityId = slot.abilityId,
+                            selectedItem = slot.itemId?.let { itemsById[it] },
                             languageMode = languageMode,
                             modifier = Modifier.weight(1f)
                         )
@@ -1198,6 +1204,27 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         }
     }
 
+    if (itemSlot >= 0) {
+        val slot = slots.firstOrNull { it.slotIndex == itemSlot }
+        val form = slot?.formId?.let { formsById[it] }
+        if (slot != null && form != null && !form.isMega) {
+            ItemPickerDialog(
+                selectedItemId = slot.itemId,
+                languageMode = languageMode,
+                onDismiss = { itemSlot = -1 },
+                onSelect = { selected ->
+                    val updated = slots.map {
+                        if (it.slotIndex == itemSlot) it.copy(itemId = selected) else it
+                    }
+                    persist(team, updated)
+                    itemSlot = -1
+                }
+            )
+        } else {
+            itemSlot = -1
+        }
+    }
+
     if (abilitySlot >= 0) {
         val slot = slots.firstOrNull { it.slotIndex == abilitySlot }
         val formId = slot?.formId
@@ -1233,7 +1260,9 @@ private fun TeamPickCard(
     onRemove: () -> Unit,
     onAbility: () -> Unit,
     onMoves: () -> Unit,
+    onItem: () -> Unit,
     selectedAbilityId: String?,
+    selectedItem: PokemonItemEntity?,
     languageMode: String,
     modifier: Modifier = Modifier
 ) {
@@ -1297,6 +1326,19 @@ private fun TeamPickCard(
                                 alpha = 1f - reveal.value
                             }
                         )
+                        Surface(
+                            modifier = Modifier.align(Alignment.CenterStart).padding(start = 2.dp)
+                                .size(36.dp).clickable(enabled = !form.isMega, onClick = onItem),
+                            shape = androidx.compose.foundation.shape.CircleShape,
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            tonalElevation = 2.dp
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                if (selectedItem != null) ItemSprite(selectedItem, Modifier.size(28.dp))
+                                else Text(if (form.isMega) "M" else "+", style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
                         PokemonSprite(
                             form,
                             Modifier.size(76.dp).clickable(onClick = onMoves).graphicsLayer {
@@ -1450,6 +1492,7 @@ private fun MovePickerDialog(
         DatabaseProvider.get(context).pokemonCatalogDao().observeMovesForForm(formId)
     }.collectAsState(initial = emptyList())
     var selected by remember(formId, selectedMoveIds) { mutableStateOf(selectedMoveIds.take(4)) }
+    var search by remember(formId) { mutableStateOf("") }
     val collator = remember(languageMode) {
         Collator.getInstance(if (languageMode == "en") Locale.ENGLISH else Locale("es", "ES"))
     }
@@ -1489,6 +1532,14 @@ private fun MovePickerDialog(
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = search,
+                    onValueChange = { search = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text("Buscar movimiento") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) }
+                )
                 Text(
                     "Seleccionados: ${selected.size}/4",
                     style = MaterialTheme.typography.labelLarge,
@@ -1501,7 +1552,9 @@ private fun MovePickerDialog(
                         modifier = Modifier.heightIn(max = 460.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        items(sortedMoves, key = { it.moveId }) { move ->
+                        items(sortedMoves.filter { move ->
+                            search.isBlank() || move.nameEs.contains(search, true) || move.nameEn.contains(search, true)
+                        }, key = { it.moveId }) { move ->
                             val checked = move.moveId in selected
                             val canSelect = checked || selected.size < 4
                             Row(
@@ -1603,6 +1656,7 @@ private fun AbilityPickerDialog(
 @Composable
 private fun ItemPickerDialog(
     selectedItemId: String?,
+    languageMode: String,
     onDismiss: () -> Unit,
     onSelect: (String?) -> Unit
 ) {
@@ -1610,16 +1664,31 @@ private fun ItemPickerDialog(
     val availableItems by remember {
         DatabaseProvider.get(context).pokemonCatalogDao().observeItems()
     }.collectAsState(initial = emptyList())
+    var search by remember { mutableStateOf("") }
+    val filteredItems = remember(availableItems, search, languageMode) {
+        availableItems.filter { item ->
+            search.isBlank() || item.nameEs.contains(search, true) || item.nameEn.contains(search, true) || item.itemId.contains(search, true)
+        }.sortedBy { if (languageMode == "en") it.nameEn else it.nameEs }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Seleccionar objeto") },
         text = {
-            LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                item {
-                    TextButton(onClick = { onSelect(null) }) { Text("Sin objeto") }
-                }
-                items(availableItems, key = { it.itemId }) { item ->
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = search,
+                    onValueChange = { search = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text("Buscar objeto") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) }
+                )
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    item {
+                        TextButton(onClick = { onSelect(null) }) { Text("Sin objeto") }
+                    }
+                    items(filteredItems, key = { it.itemId }) { item ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -1632,13 +1701,14 @@ private fun ItemPickerDialog(
                         ) {
                             Text(
                                 (if (item.itemId == selectedItemId) "✓ " else "") +
-                                    "${item.nameEs} (${item.nameEn})"
+                                    (if (languageMode == "en") item.nameEn else item.nameEs)
                             )
                         }
                     }
                 }
-                if (availableItems.isEmpty()) {
-                    item { Text("El catálogo de objetos aún no está importado.") }
+                    if (filteredItems.isEmpty()) {
+                        item { Text(if (availableItems.isEmpty()) "El catálogo de objetos aún no está importado." else "No hay objetos que coincidan con la búsqueda.") }
+                    }
                 }
             }
         },
