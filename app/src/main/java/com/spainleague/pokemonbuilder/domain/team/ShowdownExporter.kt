@@ -13,7 +13,8 @@ data class ShowdownPokemonSet(
     val specialDefenseEv: Int = 0,
     val speedEv: Int = 0,
     val movesEnglish: List<String>,
-    val isMega: Boolean = false
+    val isMega: Boolean = false,
+    val formId: String? = null
 )
 
 object ShowdownExporter {
@@ -23,15 +24,54 @@ object ShowdownExporter {
             .joinToString("\n\n") { set -> format(set) }
 
     private fun showdownSpeciesName(set: ShowdownPokemonSet): String {
+        val id = set.formId?.trim()?.lowercase().orEmpty()
+        if (id.isNotEmpty()) {
+            if (set.isMega) {
+                // Las variantes X/Y/Z forman parte del identificador y no deben perderse.
+                val xyz = Regex("^(.+)-mega-([xyz])$").matchEntire(id)
+                if (xyz != null) {
+                    return "${toShowdownSpecies(xyz.groupValues[1])}-Mega-${xyz.groupValues[2].uppercase()}"
+                }
+                val base = id.removeSuffix("-mega")
+                return "${toShowdownSpecies(base)}-Mega"
+            }
+
+            val knownAliases = mapOf(
+                "tauros-paldea" to "Tauros-Paldea-Combat",
+                "tauros-paldea-fire" to "Tauros-Paldea-Blaze",
+                "tauros-paldea-water" to "Tauros-Paldea-Aqua",
+                "rotom-fan" to "Rotom-Fan",
+                "rotom-frost" to "Rotom-Frost",
+                "rotom-heat" to "Rotom-Heat",
+                "rotom-mow" to "Rotom-Mow",
+                "rotom-wash" to "Rotom-Wash",
+                "floette-eternal" to "Floette-Eternal",
+                "meowstic-f" to "Meowstic-F",
+                "indeedee-f" to "Indeedee-F",
+                "basculegion-f" to "Basculegion-F"
+            )
+            knownAliases[id]?.let { return it }
+
+            // Los IDs de formas del catálogo siguen el formato de Showdown:
+            // raichu-alola, arcanine-hisui, lycanroc-dusk, tatsugiri-droopy, etc.
+            if (id.contains('-')) return toShowdownSpecies(id)
+        }
+
         val raw = set.speciesEnglishName.trim()
         if (!set.isMega) return raw
-        // Showdown identifica las megaevoluciones con el sufijo -Mega.
-        val base = raw
-            .replace(Regex("^Mega\\s+", RegexOption.IGNORE_CASE), "")
-            .replace(Regex("\\s+Mega$", RegexOption.IGNORE_CASE), "")
-            .replace(Regex("-Mega$", RegexOption.IGNORE_CASE), "")
-        return "${base}-Mega"
+        val normalized = raw.replace(Regex("^Mega\\s+", RegexOption.IGNORE_CASE), "")
+        val xyz = Regex("^(.+?)\\s+([XYZ])$", RegexOption.IGNORE_CASE).matchEntire(normalized)
+        return if (xyz != null) "${xyz.groupValues[1]}-Mega-${xyz.groupValues[2].uppercase()}"
+        else "${normalized.replace(Regex("\\s+Mega$", RegexOption.IGNORE_CASE), "")}-Mega"
     }
+
+    private fun toShowdownSpecies(id: String): String =
+        id.split('-').joinToString("-") { part ->
+            when (part) {
+                "x", "y", "z", "f" -> part.uppercase()
+                else -> part.replaceFirstChar { it.uppercase() }
+            }
+        }
 
     private fun format(set: ShowdownPokemonSet): String = buildString {
         val species = showdownSpeciesName(set)
