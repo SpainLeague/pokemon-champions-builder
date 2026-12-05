@@ -700,7 +700,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                     }
                 }
                 Text(
-                    "La comprobación cubre seis puestos, objetos repetidos y disponibilidad por regulación. " +
+                    "Se comprueban la disponibilidad por regulación, objetos repetidos, megapiedras, habilidades y movimientos. " +
                         "No sustituye la comprobación final dentro de Pokémon Champions.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
