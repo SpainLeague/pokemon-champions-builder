@@ -33,14 +33,16 @@ fun ResultsScreen(padding:PaddingValues) {
  val raw=remember { context.assets.open("results-2026.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }
  val data=remember { JSONObject(raw) }
  val sprites=remember { data.optJSONObject("sprites") ?: JSONObject() }
- val players=remember {
-  val a=data.getJSONArray("participants")
+ fun readPlayers(key:String)=run {
+  val a=data.getJSONArray(key)
   (0 until a.length()).map { i ->
    val p=a.getJSONObject(i); val t=p.getJSONArray("team"); val itemArray=p.optJSONArray("items")
    TournamentPlayer(p.getInt("position"),p.getString("name"),p.getString("record"),p.getString("paste"),
     (0 until t.length()).map { t.getString(it) },if(itemArray==null) emptyList() else (0 until itemArray.length()).map { itemIndex -> itemArray.getString(itemIndex) })
   }
  }
+ val players=remember { readPlayers("participants") }
+ val regMcPlayers=remember { readPlayers("regMcParticipants") }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
   Row(verticalAlignment=Alignment.CenterVertically) {
    if(selectedYear!=null) TextButton(onClick={selectedTournament=null;selectedYear=null}) { Text("‹ Años") }
@@ -73,6 +75,13 @@ fun ResultsScreen(padding:PaddingValues) {
       Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
      }
     }
+    Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
+     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+      Text("🏆  REG. MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+      Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     }
+    }
    }
    else -> {
     if(selectedTournament=="reg-md") {
@@ -84,15 +93,17 @@ fun ResultsScreen(padding:PaddingValues) {
       }
      }
     } else {
-     Text("Offmeta 0% MC · Clasificación final",style=MaterialTheme.typography.titleMedium)
+     val tournamentPlayers=if(selectedTournament=="reg-mc") regMcPlayers else players
+     val tournamentTitle=if(selectedTournament=="reg-mc") "REG. MC" else "Offmeta 0% MC"
+     Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium)
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-        players.take(2).forEach { PlayerCard(it,sprites,true) }
+        tournamentPlayers.take(2).forEach { PlayerCard(it,sprites,true) }
         Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
        }
       }
-      items(players.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
+      items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
      }
     }
    }
