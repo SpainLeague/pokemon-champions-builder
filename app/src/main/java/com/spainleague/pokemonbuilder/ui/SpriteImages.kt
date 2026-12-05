@@ -76,60 +76,50 @@ object SpriteUrlResolver {
      * by the Pokédex and team builder. Results data stores display names rather
      * than catalogue item IDs, so normalize the name to the manifest key.
      */
+    /** PokeAPI and PokéSprite use display-name slugs; the catalog uses compact Showdown IDs. */
+    internal fun itemSpriteSlug(itemId: String, englishName: String): String = when (normalize(itemId)) {
+        "kingsrock" -> "kings-rock"
+        "leek" -> "stick"
+        "latiasite", "latiasita" -> "latiasite"
+        "latiosite", "latiosita" -> "latiosite"
+        else -> slug(englishName).ifBlank { slug(itemId) }
+    }
+
+    private fun isMegaStone(itemId: String, itemSlug: String): Boolean =
+        normalize(itemId) != "eviolite" && itemSlug.contains("ite")
+
     fun itemUrls(context: Context, itemName: String): List<String> {
         val root = manifest(context)
         val stones = root.optJSONObject("megaStones") ?: JSONObject()
         val regularItems = root.optJSONObject("items") ?: JSONObject()
-        val itemSlug = slug(itemName)
+        val itemSlug = itemSpriteSlug(itemName, itemName)
         val mapped = stones.optString(itemSlug, "").takeIf(String::isNotBlank)
             ?: regularItems.optString(itemSlug, "").takeIf(String::isNotBlank)
-        val isMegaStone = itemSlug != "eviolite" &&
-            (itemSlug.endsWith("ite") || itemSlug.endsWith("inite"))
-        return if (isMegaStone) {
-            listOfNotNull(
-                mapped,
-                "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$itemSlug.png",
-                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
-            ).distinct()
-        } else {
-            listOfNotNull(
-                mapped,
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$itemSlug.png",
-                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
-            ).distinct()
-        }
+        val mega = isMegaStone(itemName, itemSlug)
+        val pokeApi = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/" + itemSlug + ".png"
+        val pokeSpritePath = if (mega) "mega-stone" else "hold-item"
+        val pokeSprite = "https://raw.githubusercontent.com/msikma/pokesprite/master/items/" + pokeSpritePath + "/" + itemSlug + ".png"
+        val showdown = "https://play.pokemonshowdown.com/sprites/itemicons/" + normalize(itemName) + ".png"
+        return listOfNotNull(if (mega) mapped else null, pokeApi, mapped, pokeSprite, showdown).distinct()
     }
 
     fun itemUrls(context: Context, item: PokemonItemEntity): List<String> {
         val root = manifest(context)
         val regularItems = root.optJSONObject("items") ?: JSONObject()
         val stones = root.optJSONObject("megaStones") ?: JSONObject()
-        // Mega stones are keyed by their stable catalog ID, not by localized labels.
-        // Check the exact ID first, then normalized English/Spanish display names.
-        val keys = listOf(item.itemId, item.nameEn, item.nameEs)
-            .filter(String::isNotBlank)
+        val keys = listOf(item.itemId, item.nameEn, item.nameEs).filter(String::isNotBlank)
         val mapped = keys.firstNotNullOfOrNull { key ->
             val canonical = slug(key)
             stones.optString(canonical, "").takeIf(String::isNotBlank)
-                ?: regularItems.optString(key, "").takeIf(String::isNotBlank)
+                ?: regularItems.optString(canonical, "").takeIf(String::isNotBlank)
         }
-        val itemSlug = slug(item.itemId.ifBlank { item.nameEn.ifBlank { item.nameEs } })
-        val isMegaStone = item.itemId != "eviolite" &&
-            (item.itemId.endsWith("ite") || item.itemId.endsWith("inite"))
-        val urls = if (isMegaStone) {
-            listOfNotNull(
-                mapped,
-                "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/$itemSlug.png",
-                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
-            )
-        } else {
-            listOfNotNull(
-                mapped,
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/$itemSlug.png",
-                "https://play.pokemonshowdown.com/sprites/itemicons/$itemSlug.png"
-            )
-        }
-        return urls.distinct()
+        val itemSlug = itemSpriteSlug(item.itemId, item.nameEn.ifBlank { item.nameEs })
+        val mega = isMegaStone(item.itemId, itemSlug)
+        val pokeApi = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/" + itemSlug + ".png"
+        val pokeSpritePath = if (mega) "mega-stone" else "hold-item"
+        val pokeSprite = "https://raw.githubusercontent.com/msikma/pokesprite/master/items/" + pokeSpritePath + "/" + slug(item.itemId) + ".png"
+        val showdown = "https://play.pokemonshowdown.com/sprites/itemicons/" + normalize(item.itemId) + ".png"
+        return listOfNotNull(if (mega) mapped else null, pokeApi, mapped, pokeSprite, showdown).distinct()
     }
 }
 
