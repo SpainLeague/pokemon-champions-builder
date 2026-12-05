@@ -1331,7 +1331,7 @@ private fun TeamPickCard(
         }
     }
     Card(
-        modifier = modifier.height(190.dp).clickable(enabled = form == null, onClick = onClick)
+        modifier = modifier.height(198.dp).clickable(enabled = form == null, onClick = onClick)
     ) {
         Box(
             modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 7.dp),
@@ -1418,6 +1418,14 @@ private fun TeamPickCard(
                         listOfNotNull(form.primaryType, form.secondaryType).forEach {
                             PokemonTypeBadge(it, uniformSize = true)
                         }
+                    }
+                    selectedItem?.let { item ->
+                        Text(
+                            if (languageMode == "en") item.nameEn else item.nameEs,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
                     }
                     TextButton(
                         onClick = onAbility,
