@@ -550,6 +550,12 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
     }
 
     val slots = teamWithSlots!!.slots.sortedBy { it.slotIndex }
+    val selectableForms = sortedEligibleForms.filter { candidate ->
+        slots.none { slot ->
+            slot.slotIndex != selectingSlot &&
+                slot.formId?.let { formsById[it]?.nationalDex } == candidate.nationalDex
+        }
+    }
 
     // Completa también equipos ya guardados o importados: si una forma solo
     // tiene una habilidad disponible, esa habilidad queda asignada de forma fija.
@@ -620,7 +626,8 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
         regulation = selectedRegulation,
         introductionByFormId = introductionByFormId,
         abilityIdsByForm = abilityIdsByForm,
-        moveIdsByForm = moveIdsByForm
+        moveIdsByForm = moveIdsByForm,
+        nationalDexByFormId = formsById.mapValues { (_, form) -> form.nationalDex }
     )
 
     Column(
@@ -707,7 +714,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                     }
                 }
                 Text(
-                    "Se comprueban la disponibilidad por regulación, objetos repetidos, megapiedras, habilidades y movimientos. " +
+                    "Se comprueban la disponibilidad por regulación, números de Pokédex repetidos, objetos repetidos, megapiedras, habilidades y movimientos. " +
                         "No sustituye la comprobación final dentro de Pokémon Champions.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1048,9 +1055,18 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                                     )
                                 }
                             }
-                            if (importedSlots.isNotEmpty()) {
+                            val uniqueImportedSlots = importedSlots.distinctBy { slot ->
+                                allFormsForImport.firstOrNull { it.formId == slot.formId }?.nationalDex ?: -1
+                            }
+                            if (uniqueImportedSlots.size != importedSlots.size) {
+                                val duplicateDexNumbers = importedSlots.groupBy { slot ->
+                                    allFormsForImport.firstOrNull { it.formId == slot.formId }?.nationalDex ?: -1
+                                }.filterValues { it.size > 1 }.keys
+                                errors += "El equipo repite números de Pokédex: " + duplicateDexNumbers.joinToString(", ") { "#$it" } + ". Se conserva solo la primera forma de cada número."
+                            }
+                            if (uniqueImportedSlots.isNotEmpty()) {
                                 val completeSlots = (0 until 6).map { index ->
-                                    importedSlots.getOrNull(index)
+                                    uniqueImportedSlots.getOrNull(index)?.copy(slotIndex = index)
                                         ?: TeamSlotEntity(teamId = teamId, slotIndex = index)
                                 }
                                 dao.saveTeam(team.copy(updatedAtEpochMs = System.currentTimeMillis()), completeSlots)
@@ -1147,7 +1163,7 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                         }
                     }
                     LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                        items(sortedEligibleForms, key = { it.formId }) { form ->
+                        items(selectableForms, key = { it.formId }) { form ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().clickable {
                                     scope.launch {
@@ -1188,8 +1204,14 @@ private fun TeamEditorScreen(teamId: Long, languageMode: String, onBack: () -> U
                             }
                         }
                     }
-                    if (eligibleForms.isEmpty()) {
-                        Text("No hay datos cargados para esta búsqueda. El catálogo debe importarse antes de mostrar resultados.")
+                    if (selectableForms.isEmpty()) {
+                        Text(
+                            if (eligibleForms.isNotEmpty()) {
+                                "Los resultados comparten número de Pokédex con un Pokémon que ya está en el equipo."
+                            } else {
+                                "No hay datos cargados para esta búsqueda. El catálogo debe importarse antes de mostrar resultados."
+                            }
+                        )
                     }
                 }
             },
