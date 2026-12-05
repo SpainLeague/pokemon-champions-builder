@@ -1478,7 +1478,7 @@ private fun MovePickerDialog(
             ) {
                 PokemonSprite(form, Modifier.size(52.dp))
                 Column {
-                    Text(form.nameEs, style = MaterialTheme.typography.titleMedium)
+                    Text(if (languageMode == "en") form.nameEn else form.nameEs, style = MaterialTheme.typography.titleMedium)
                     Text(
                         "Seleccionar movimientos",
                         style = MaterialTheme.typography.bodySmall,
@@ -1639,44 +1639,6 @@ private fun ItemPickerDialog(
                 }
                 if (availableItems.isEmpty()) {
                     item { Text("El catálogo de objetos aún no está importado.") }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } }
-    )
-}
-
-@Composable
-private fun MovePickerDialog(
-    formId: String,
-    selectedMoveId: String?,
-    languageMode: String,
-    onDismiss: () -> Unit,
-    onSelect: (String) -> Unit
-) {
-    val context = LocalContext.current
-    val moves by remember(formId) {
-        DatabaseProvider.get(context).pokemonCatalogDao().observeMovesForForm(formId)
-    }.collectAsState(initial = emptyList())
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Seleccionar movimiento") },
-        text = {
-            LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                items(moves, key = { it.moveId }) { move ->
-                    TextButton(
-                        onClick = { onSelect(move.moveId) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            (if (move.moveId == selectedMoveId) "✓ " else "") +
-                                "${if (languageMode == "en") move.nameEn else move.nameEs} · ${move.type} · ${move.category}"
-                        )
-                    }
-                }
-                if (moves.isEmpty()) {
-                    item { Text("El catálogo aún no contiene movimientos verificados para esta forma.") }
                 }
             }
         },
