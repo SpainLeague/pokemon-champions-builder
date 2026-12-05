@@ -17,6 +17,31 @@ class TeamLegalityValidatorTest {
     }
 
     @Test
+    fun formsSharingNationalDexNumberCannotBeOnSameTeam() {
+        val team = listOf(TeamMemberSelection("blastoise"), TeamMemberSelection("blastoise-mega"))
+        val issues = TeamLegalityValidator.validate(
+            team = team,
+            regulation = RegulationId.MD,
+            introductionByFormId = mapOf("blastoise" to RegulationId.MA, "blastoise-mega" to RegulationId.MA),
+            nationalDexByFormId = mapOf("blastoise" to 9, "blastoise-mega" to 9)
+        )
+        val duplicate = issues.single { it.code == TeamIssueCode.DUPLICATE_POKEDEX_NUMBER }
+        assertEquals(listOf("blastoise", "blastoise-mega"), duplicate.affectedFormIds)
+        assertTrue(duplicate.detail.contains("#9"))
+    }
+
+    @Test
+    fun differentNationalDexNumbersCanShareTeam() {
+        val issues = TeamLegalityValidator.validate(
+            team = listOf(TeamMemberSelection("blastoise"), TeamMemberSelection("venusaur-mega")),
+            regulation = RegulationId.MD,
+            introductionByFormId = mapOf("blastoise" to RegulationId.MA, "venusaur-mega" to RegulationId.MA),
+            nationalDexByFormId = mapOf("blastoise" to 9, "venusaur-mega" to 3)
+        )
+        assertTrue(issues.none { it.code == TeamIssueCode.DUPLICATE_POKEDEX_NUMBER })
+    }
+
+    @Test
     fun duplicateHeldItemsAreReported() {
         val issues = TeamLegalityValidator.validate(
             team = listOf(
