@@ -106,6 +106,16 @@ def main() -> None:
         if item_id not in item_ids:
             raise SystemExit(f"Missing M-D Mega Stone: {item_id}")
 
+    expected_md_items = {
+        "choiceband", "toxicorb", "flameorb", "choicespecs",
+        "weaknesspolicy", "assaultvest", "adrenalineorb", "mirrorherb",
+    }
+    missing_md_items = expected_md_items - item_ids
+    if missing_md_items:
+        raise SystemExit(f"Missing confirmed M-D held items: {sorted(missing_md_items)}")
+    if len(catalog["items"]) != 178:
+        raise SystemExit(f"Expected 178 items (166 M-C + 8 M-D + 4 Mega Stones), found {len(catalog['items'])}")
+
     if catalog.get("status", {}).get("mDComplete") is not True:
         raise SystemExit("M-D must be marked complete once all confirmed roster forms are included")
 
