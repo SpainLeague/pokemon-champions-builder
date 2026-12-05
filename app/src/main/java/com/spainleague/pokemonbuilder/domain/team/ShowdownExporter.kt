@@ -12,7 +12,8 @@ data class ShowdownPokemonSet(
     val specialAttackEv: Int = 0,
     val specialDefenseEv: Int = 0,
     val speedEv: Int = 0,
-    val movesEnglish: List<String>
+    val movesEnglish: List<String>,
+    val isMega: Boolean = false
 )
 
 object ShowdownExporter {
@@ -21,11 +22,23 @@ object ShowdownExporter {
             .take(6)
             .joinToString("\n\n") { set -> format(set) }
 
+    private fun showdownSpeciesName(set: ShowdownPokemonSet): String {
+        val raw = set.speciesEnglishName.trim()
+        if (!set.isMega) return raw
+        // Showdown identifica las megaevoluciones con el sufijo -Mega.
+        val base = raw
+            .replace(Regex("^Mega\\s+", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("\\s+Mega$", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("-Mega$", RegexOption.IGNORE_CASE), "")
+        return "${base}-Mega"
+    }
+
     private fun format(set: ShowdownPokemonSet): String = buildString {
+        val species = showdownSpeciesName(set)
         val displayName = set.nickname
             ?.takeIf { it.isNotBlank() }
-            ?.let { "$it (${set.speciesEnglishName})" }
-            ?: set.speciesEnglishName
+            ?.let { "$it ($species)" }
+            ?: species
 
         append(displayName)
         set.itemEnglishName?.takeIf { it.isNotBlank() }?.let { append(" @ ").append(it) }
