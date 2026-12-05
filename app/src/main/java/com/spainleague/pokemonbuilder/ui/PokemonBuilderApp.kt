@@ -2850,58 +2850,76 @@ private fun VrPastesGeneratorScreen(
                             val quotedTeam = JSONObject.quote(teamText)
                             val script = """
                                 (function () {
+                                  if (window.__spainLeaguePasteAutomation) return;
+                                  window.__spainLeaguePasteAutomation = true;
                                   const team = $quotedTeam;
                                   const bridge = window.SpainLeagueBridge;
                                   const say = (m) => { if (bridge) bridge.status(m); };
-                                  const setValue = (el, value) => {
-                                    const setter = Object.getOwnPropertyDescriptor(
-                                      Object.getPrototypeOf(el), 'value'
-                                    )?.set;
-                                    if (setter) setter.call(el, value); else el.value = value;
-                                    el.dispatchEvent(new Event('input', { bubbles: true }));
-                                    el.dispatchEvent(new Event('change', { bubbles: true }));
-                                  };
-                                  const areas = Array.from(document.querySelectorAll('textarea'));
-                                  if (!areas.length) {
-                                    const createLink = Array.from(document.querySelectorAll('a,button'))
-                                      .find(el => /create paste|create/i.test((el.innerText || el.textContent || '').trim()));
-                                    if (createLink) {
-                                      say('Abriendo el formulario de creación…');
-                                      createLink.click();
-                                    } else {
-                                      say('Esperando al formulario de creación de VRPastes…');
+                                  let attempts = 0;
+                                  let createClicked = false;
+                                  const timer = setInterval(() => {
+                                    attempts++;
+                                    const visible = (el) => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+                                    const areas = Array.from(document.querySelectorAll('textarea')).filter(visible);
+                                    if (!areas.length) {
+                                      if (!createClicked) {
+                                        const createLink = Array.from(document.querySelectorAll('a,button,[role="button"]'))
+                                          .find(el => visible(el) && /create paste|create/i.test((el.innerText || el.textContent || '').trim()));
+                                        if (createLink) {
+                                          createClicked = true;
+                                          say('Abriendo el formulario de creación…');
+                                          createLink.click();
+                                        } else {
+                                          say('Esperando al formulario de creación de VRPastes…');
+                                        }
+                                      }
+                                      if (attempts > 60) {
+                                        clearInterval(timer);
+                                        say('No he podido localizar el campo del equipo en VRPastes.');
+                                      }
+                                      return;
                                     }
-                                    return;
-                                  }
-                                  setValue(areas[0], team);
-                                  const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
-                                  const openSheet = inputs.find(input => {
-                                    const labelText = [
-                                      input.labels ? Array.from(input.labels).map(l => l.innerText).join(' ') : '',
-                                      input.closest('label')?.innerText || '',
-                                      input.parentElement?.innerText || ''
-                                    ].join(' ').toLowerCase();
-                                    return labelText.includes('open team sheet');
-                                  });
-                                  if (!openSheet) {
-                                    say('Equipo preparado. No he encontrado la opción exacta “Open Team Sheet”; selecciónala en la página antes de generar.');
-                                    return;
-                                  }
-                                  if (!openSheet.checked) openSheet.click();
-                                  const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
-                                    .find(el => /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
-                                  if (!generate) {
-                                    say('Equipo y Open Team Sheet preparados. Pulsa Generate en la página.');
-                                    return;
-                                  }
-                                  say('Equipo preparado con Open Team Sheet. Generando…');
-                                  generate.click();
-                                  setTimeout(() => {
-                                    const path = window.location.pathname;
-                                    if (path !== '/' && !/create|new/i.test(path) && bridge) {
-                                      bridge.generated(window.location.href);
+                                    const area = areas.find(el => !el.disabled && !el.readOnly) || areas[0];
+                                    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+                                    if (setter) setter.call(area, team); else area.value = team;
+                                    area.dispatchEvent(new Event('input', { bubbles: true }));
+                                    area.dispatchEvent(new Event('change', { bubbles: true }));
+                                    area.dispatchEvent(new Event('blur', { bubbles: true }));
+                                    if (area.value !== team) {
+                                      say('VRPastes no ha aceptado el contenido del equipo; reintentando…');
+                                      return;
                                     }
-                                  }, 1800);
+                                    clearInterval(timer);
+                                    say('Paste del equipo introducido automáticamente.');
+                                    const inputs = Array.from(document.querySelectorAll('input[type="checkbox"],input[type="radio"]'));
+                                    const openSheet = inputs.find(input => {
+                                      const labelText = [
+                                        input.labels ? Array.from(input.labels).map(l => l.innerText).join(' ') : '',
+                                        input.closest('label')?.innerText || '',
+                                        input.parentElement?.innerText || ''
+                                      ].join(' ').toLowerCase();
+                                      return labelText.includes('open team sheet');
+                                    });
+                                    if (!openSheet) {
+                                      say('Equipo preparado. No he encontrado la opción exacta “Open Team Sheet”; selecciónala en la página antes de generar.');
+                                      return;
+                                    }
+                                    if (!openSheet.checked) openSheet.click();
+                                    const generate = Array.from(document.querySelectorAll('button,input[type="submit"]'))
+                                      .find(el => visible(el) && /generate/i.test((el.innerText || el.value || el.textContent || '').trim()));
+                                    if (!generate) {
+                                      say('Paste introducido y Open Team Sheet activado. Pulsa Generate en la página.');
+                                      return;
+                                    }
+                                    say('Paste introducido y Open Team Sheet activado. Generando…');
+                                    generate.click();
+                                    setTimeout(() => {
+                                      const path = window.location.pathname;
+                                      if (path !== '/' && !/create|new/i.test(path) && bridge) {
+                                        bridge.generated(window.location.href);
+                                      }
+                                    }, 1800);
+                                  }, 500);
                                 })();
                             """.trimIndent()
                             view.evaluateJavascript(script, null)
