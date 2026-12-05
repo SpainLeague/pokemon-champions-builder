@@ -7,6 +7,16 @@ import org.junit.Test
 
 class TeamLegalityValidatorTest {
     @Test
+    fun emptyTeamCannotBeExported() {
+        val issues = TeamLegalityValidator.validate(
+            team = emptyList(),
+            regulation = RegulationId.MD,
+            introductionByFormId = emptyMap()
+        )
+        assertTrue(issues.any { it.code == TeamIssueCode.EMPTY_TEAM })
+    }
+
+    @Test
     fun duplicateHeldItemsAreReported() {
         val issues = TeamLegalityValidator.validate(
             team = listOf(
