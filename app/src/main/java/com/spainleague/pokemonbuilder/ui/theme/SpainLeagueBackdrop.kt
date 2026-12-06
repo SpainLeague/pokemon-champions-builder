@@ -80,20 +80,54 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                     drawCircle(Color(0xFFFFD928).copy(alpha=0.10f),short*0.34f,Offset(size.width*0.84f,size.height*0.78f),style=Stroke(2.dp.toPx()))
                 }
                 "safari" -> {
-                    val tree=if(isLight) Color(0xFF557B3D) else Color(0xFF8DA66A)
-                    val leaves=if(isLight) Color(0xFF789653) else Color(0xFF536F43)
-                    val soil=if(isLight) Color(0xFFB58B5B) else Color(0xFF806345)
-                    val water=if(isLight) Color(0xFF77AFA5) else Color(0xFF3D7770)
-                    drawCircle(leaves.copy(alpha=0.24f),short*0.30f,Offset(size.width*0.12f,size.height*0.16f))
-                    drawCircle(tree.copy(alpha=0.20f),short*0.34f,Offset(size.width*0.92f,size.height*0.28f))
-                    drawCircle(leaves.copy(alpha=0.18f),short*0.25f,Offset(size.width*0.75f,size.height*0.66f))
-                    drawRect(soil.copy(alpha=0.13f),Offset(0f,size.height*0.72f),Size(size.width,size.height*0.28f))
-                    drawOval(water.copy(alpha=0.20f),Offset(size.width*0.30f,size.height*0.72f),Size(size.width*0.52f,size.height*0.17f))
-                    listOf(0.08f,0.30f,0.66f,0.90f).forEach { x ->
-                        drawRect(soil.copy(alpha=0.20f),Offset(size.width*x,size.height*0.23f),Size(short*0.025f,short*0.25f))
-                        drawCircle(tree.copy(alpha=0.18f),short*0.11f,Offset(size.width*x+short*0.012f,size.height*0.20f))
+                    // Layered Safari landscape: distant hills, dense canopy, a winding pond and tall grass.
+                    val canopy = if (isLight) Color(0xFF547B3D) else Color(0xFF78945D)
+                    val deepLeaf = if (isLight) Color(0xFF385C32) else Color(0xFF405C3B)
+                    val freshLeaf = if (isLight) Color(0xFF91A95A) else Color(0xFF617D49)
+                    val trunk = if (isLight) Color(0xFF987044) else Color(0xFF76583D)
+                    val earth = if (isLight) Color(0xFFC0A071) else Color(0xFF786044)
+                    val pond = if (isLight) Color(0xFF70AAA4) else Color(0xFF397B78)
+                    val sky = if (isLight) Color(0xFFB9D2B0) else Color(0xFF314A3B)
+                    // Hazy distant clearing and rolling hills.
+                    drawRect(sky.copy(alpha=0.16f), Offset(0f, size.height*0.30f), Size(size.width, size.height*0.42f))
+                    val hills = Path().apply {
+                        moveTo(0f, size.height*0.58f)
+                        cubicTo(size.width*0.22f,size.height*0.39f,size.width*0.34f,size.height*0.57f,size.width*0.52f,size.height*0.48f)
+                        cubicTo(size.width*0.72f,size.height*0.37f,size.width*0.82f,size.height*0.54f,size.width,size.height*0.43f)
+                        lineTo(size.width,size.height*0.78f); lineTo(0f,size.height*0.78f); close()
                     }
-                    for (i in 0..22) { val x=size.width*i/22f; drawLine(tree.copy(alpha=0.15f),Offset(x,size.height*0.92f),Offset(x+short*0.025f,size.height*0.82f),1.4.dp.toPx()) }
+                    drawPath(hills, freshLeaf.copy(alpha=0.15f))
+                    // Tree trunks and broad overlapping crowns frame the scene.
+                    listOf(0.04f,0.22f,0.78f,0.96f).forEachIndexed { i,x ->
+                        val trunkW=short*(if(i%2==0) 0.055f else 0.038f)
+                        drawRect(trunk.copy(alpha=0.22f), Offset(size.width*x, size.height*(0.12f+(i%2)*0.07f)), Size(trunkW,size.height*0.58f))
+                        val cx=size.width*x+trunkW*0.5f
+                        drawCircle(deepLeaf.copy(alpha=0.20f),short*(if(i%2==0) 0.24f else 0.19f),Offset(cx,size.height*0.13f))
+                        drawCircle(canopy.copy(alpha=0.19f),short*0.20f,Offset(cx+short*0.10f,size.height*0.19f))
+                        drawCircle(freshLeaf.copy(alpha=0.16f),short*0.16f,Offset(cx-short*0.09f,size.height*0.23f))
+                    }
+                    // Low foreground earth and a calm, curved water feature.
+                    drawRect(earth.copy(alpha=0.14f),Offset(0f,size.height*0.76f),Size(size.width,size.height*0.24f))
+                    val waterPath=Path().apply {
+                        moveTo(size.width*0.28f,size.height*0.80f)
+                        cubicTo(size.width*0.42f,size.height*0.68f,size.width*0.57f,size.height*0.91f,size.width*0.75f,size.height*0.77f)
+                        cubicTo(size.width*0.83f,size.height*0.73f,size.width*0.87f,size.height*0.82f,size.width*0.92f,size.height*0.87f)
+                        cubicTo(size.width*0.70f,size.height*0.99f,size.width*0.43f,size.height*0.91f,size.width*0.28f,size.height*0.80f)
+                        close()
+                    }
+                    drawPath(waterPath,pond.copy(alpha=0.20f))
+                    drawLine(Color.White.copy(alpha=0.10f),Offset(size.width*0.40f,size.height*0.81f),Offset(size.width*0.61f,size.height*0.82f),2.dp.toPx())
+                    drawLine(Color.White.copy(alpha=0.08f),Offset(size.width*0.57f,size.height*0.86f),Offset(size.width*0.73f,size.height*0.84f),1.4.dp.toPx())
+                    // Tall grass blades across the lower edge.
+                    for(i in 0..34) {
+                        val x=size.width*i/34f
+                        val h=short*(0.045f+((i*7)%5)*0.012f)
+                        drawLine(deepLeaf.copy(alpha=0.18f),Offset(x,size.height),Offset(x-short*0.018f,size.height-h),1.5.dp.toPx())
+                        drawLine(canopy.copy(alpha=0.16f),Offset(x+short*0.012f,size.height),Offset(x+short*0.025f,size.height-h*0.72f),1.2.dp.toPx())
+                    }
+                    // A few soft foliage silhouettes in the foreground corners.
+                    drawCircle(deepLeaf.copy(alpha=0.12f),short*0.23f,Offset(-short*0.06f,size.height*0.72f))
+                    drawCircle(canopy.copy(alpha=0.12f),short*0.25f,Offset(size.width+short*0.07f,size.height*0.72f))
                 }
                 "gaming" -> {
                     val grid=if(isLight) Color(0xFF7951B8) else Color(0xFF9A72E8); val step=30.dp.toPx()
