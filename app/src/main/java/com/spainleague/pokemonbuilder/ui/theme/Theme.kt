@@ -89,6 +89,21 @@ private fun palette(theme: String, dark: Boolean): ColorScheme = when (theme) {
         surfaceVariant = Color(0xFFECE4F6), onSurfaceVariant = Color(0xFF58486D),
         outline = Color(0xFF9382A8)
     )
+    "neon" -> darkColorScheme(
+        primary = Color(0xFFFF334F), onPrimary = Color(0xFF260008),
+        primaryContainer = Color(0xFF7F1025), onPrimaryContainer = Color(0xFFFFDCE1),
+        secondary = Color(0xFF27C9FF), onSecondary = Color(0xFF001C28),
+        secondaryContainer = Color(0xFF07516B), onSecondaryContainer = Color(0xFFBDEEFF),
+        tertiary = Color(0xFFFF526D), onTertiary = Color(0xFF31000A),
+        background = Color(0xFF070A12), onBackground = Color(0xFFF4F7FF),
+        surface = Color(0xFF0D1220), onSurface = Color(0xFFF4F7FF),
+        surfaceVariant = Color(0xFF171F30), onSurfaceVariant = Color(0xFFC5D4E8),
+        outline = Color(0xFF42627E), outlineVariant = Color(0xFF263B52),
+        surfaceContainerLowest = Color(0xFF080D17), surfaceContainerLow = Color(0xFF0D1524),
+        surfaceContainer = Color(0xFF111B2C), surfaceContainerHigh = Color(0xFF172338),
+        surfaceContainerHighest = Color(0xFF1E2C43),
+        scrim = Color(0xFF000000)
+    )
     "pastel" -> if (dark) darkColorScheme(
         primary = Color(0xFFE4B6D0), onPrimary = Color(0xFF48283D),
         primaryContainer = Color(0xFF69445B), onPrimaryContainer = Color(0xFFFFE5F3),
@@ -124,6 +139,11 @@ private fun shapesFor(theme: String) = when (theme) {
         small = RoundedCornerShape(4.dp),
         medium = RoundedCornerShape(9.dp),
         large = RoundedCornerShape(14.dp)
+    )
+    "neon" -> Shapes(
+        small = RoundedCornerShape(5.dp),
+        medium = RoundedCornerShape(10.dp),
+        large = RoundedCornerShape(16.dp)
     )
     "pastel" -> Shapes(
         small = RoundedCornerShape(16.dp),
