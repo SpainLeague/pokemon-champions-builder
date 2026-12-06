@@ -104,17 +104,6 @@ private fun palette(theme: String, dark: Boolean): ColorScheme = when (theme) {
         surfaceContainerHighest = Color(0xFF1E2C43),
         scrim = Color(0xFF000000)
     )
-    "pokemon" -> if (dark) darkColorScheme(
-        primary = Color(0xFFFFD83D), onPrimary = Color(0xFF342600), primaryContainer = Color(0xFF735A08), onPrimaryContainer = Color(0xFFFFF1B8),
-        secondary = Color(0xFF4D9DE0), onSecondary = Color(0xFF062B4D), secondaryContainer = Color(0xFF245A88), onSecondaryContainer = Color(0xFFD8ECFF),
-        tertiary = Color(0xFFE94B55), onTertiary = Color.White, background = Color(0xFF101A2B), onBackground = Color(0xFFF8F4E8),
-        surface = Color(0xFF17243A), onSurface = Color(0xFFF8F4E8), surfaceVariant = Color(0xFF263750), onSurfaceVariant = Color(0xFFD5E0ED), outline = Color(0xFF7189A4)
-    ) else lightColorScheme(
-        primary = Color(0xFFE2A900), onPrimary = Color(0xFF261B00), primaryContainer = Color(0xFFFFE28A), onPrimaryContainer = Color(0xFF493500),
-        secondary = Color(0xFF286CA8), onSecondary = Color.White, secondaryContainer = Color(0xFFD6EAFE), onSecondaryContainer = Color(0xFF123A60),
-        tertiary = Color(0xFFD83D49), onTertiary = Color.White, background = Color(0xFFFFF8E7), onBackground = Color(0xFF29251A),
-        surface = Color(0xFFFFFDF7), onSurface = Color(0xFF29251A), surfaceVariant = Color(0xFFF4EBD1), onSurfaceVariant = Color(0xFF5F563E), outline = Color(0xFFAA986B)
-    )
     "pikachu" -> if (dark) darkColorScheme(
         primary = Color(0xFFFFD928), onPrimary = Color(0xFF332800), primaryContainer = Color(0xFF725A00), onPrimaryContainer = Color(0xFFFFF0A8),
         secondary = Color(0xFFE94B4B), onSecondary = Color.White, secondaryContainer = Color(0xFF762727), onSecondaryContainer = Color(0xFFFFDAD6),
@@ -178,7 +167,6 @@ private fun shapesFor(theme: String) = when (theme) {
         medium = RoundedCornerShape(10.dp),
         large = RoundedCornerShape(16.dp)
     )
-    "pokemon" -> Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(20.dp))
     "pikachu" -> Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(26.dp))
     "safari" -> Shapes(small = RoundedCornerShape(7.dp), medium = RoundedCornerShape(13.dp), large = RoundedCornerShape(19.dp))
     "pastel" -> Shapes(
@@ -203,12 +191,11 @@ fun PokemonBuilderTheme(
         colorScheme = palette(visualTheme, darkTheme),
         shapes = shapesFor(visualTheme),
         typography = androidx.compose.material3.Typography().let { base ->
-            val pokemonStyle = visualTheme == "pokemon"
             base.copy(
-                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Black, letterSpacing = if (pokemonStyle) 0.7.sp else (-0.8).sp),
-                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = if (pokemonStyle) 0.45.sp else (-0.55).sp),
-                headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = if (pokemonStyle) 0.3.sp else (-0.35).sp),
-                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = if (pokemonStyle) 0.25.sp else (-0.25).sp),
+                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp),
+                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.55).sp),
+                headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.35).sp),
+                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.25).sp),
                 titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold)
             )
         },
