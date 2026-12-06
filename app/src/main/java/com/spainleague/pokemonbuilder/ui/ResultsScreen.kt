@@ -63,54 +63,76 @@ fun ResultsScreen(padding:PaddingValues) {
     }
    }
    selectedTournament==null -> {
-    Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge)
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  REG. MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Primer Torneo Regulación MD",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Consultar torneo  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+    LazyColumn(
+     Modifier.weight(1f).fillMaxWidth(),
+     verticalArrangement=Arrangement.spacedBy(12.dp),
+     contentPadding=PaddingValues(bottom=20.dp)
+    ) {
+     item {
+      Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge)
      }
-    }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Clasificación final · 17 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  REG. MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Primer Torneo Regulación MD",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Consultar torneo  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
      }
-    }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  REG. MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 17 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
      }
-    }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="ii-reg-mb" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  II REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Clasificación final · 4 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  REG. MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
      }
-    }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="aniversario-oscar" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  ANIVERSARIO ÓSCAR",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Clasificación final · 13 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="ii-reg-mb" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  II REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 4 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
      }
-    }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  I REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="aniversario-oscar" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  ANIVERSARIO ÓSCAR",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 13 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
      }
-    }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-ma" }) {
-     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  REG. MA",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-      Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  I REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-ma" }) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  REG. MA",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+       }
+      }
      }
     }
    }
