@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Champions Builder">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="./assets/icon.webp">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Pokémon Champions Builder</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><img src="./assets/icon.webp" alt=""><div><strong>Champions Builder</strong><small>Spain League</small></div></div>
+      <button class="theme-button" id="themeToggle" aria-label="Cambiar tema">☼</button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow">POKÉMON CHAMPIONS</span><h1>Construye tu próximo equipo.</h1><p>Tu espacio para preparar equipos, consultar Pokémon y revisar torneos.</p></div>
+        <img class="splash" src="./assets/splash.webp" alt="">
+      </section>
+      <section class="install-hint" id="installHint">
+        <div><strong>Instálala en tu iPhone</strong><p>En Safari, pulsa Compartir y después «Añadir a pantalla de inicio».</p></div>
+        <span class="share-icon">↑</span>
+      </section>
+      <section class="section-head"><div><span class="eyebrow">TU ESPACIO</span><h2>¿Qué quieres hacer?</h2></div></section>
+      <div class="feature-grid">
+        <button class="feature-card primary" data-page="builder"><span class="feature-icon">⚔</span><strong>Constructor</strong><small>Prepara tus equipos</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-page="pokedex"><span class="feature-icon">◉</span><strong>Pokédex</strong><small>Consulta Pokémon</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-page="results"><span class="feature-icon">🏆</span><strong>Resultados</strong><small>Clasificaciones y torneos</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-page="about"><span class="feature-icon">✦</span><strong>Acerca de</strong><small>Spain League</small><span class="card-arrow">↗</span></button>
+      </div>
+      <section class="content-panel" id="pagePanel" hidden>
+        <button class="back-link" id="backHome">← Inicio</button>
+        <span class="eyebrow" id="pageEyebrow">SPAIN LEAGUE</span>
+        <h2 id="pageTitle">Sección</h2>
+        <p id="pageDescription"></p>
+        <div class="coming-soon"><span>✦</span><div><strong>Versión web en preparación</strong><p>Esta primera entrega es la base instalable. La lógica y los datos de la aplicación Android se incorporarán en las siguientes fases.</p></div></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-page="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item" data-page="builder"><span>⚔</span>Equipo</button>
+      <button class="nav-item" data-page="pokedex"><span>◉</span>Pokédex</button>
+      <button class="nav-item" data-page="results"><span>🏆</span>Resultados</button>
+    </nav>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
