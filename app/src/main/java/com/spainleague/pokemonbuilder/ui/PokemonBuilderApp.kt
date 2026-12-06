@@ -358,7 +358,7 @@ private fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text("Ajustes", style = MaterialTheme.typography.headlineMedium)
-        Text("Tema de diseño", style = MaterialTheme.typography.titleMedium)
+        Text("Tema", style = MaterialTheme.typography.titleMedium)
         Text(
             "Personaliza los colores y el aspecto general. La distribución y las funciones serán las mismas.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
