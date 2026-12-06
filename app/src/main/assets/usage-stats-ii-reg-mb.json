@@ -309,6 +309,391 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Astano",
+      "members": [
+        {
+          "name": "Mega Swampert",
+          "item": "Swampertite",
+          "ability": "Torrent",
+          "nature": "Adamant",
+          "moves": [
+            "Protect",
+            "Wave Crash",
+            "Earthquake",
+            "High Horsepower"
+          ]
+        },
+        {
+          "name": "Sableye",
+          "item": "Light Clay",
+          "ability": "Prankster",
+          "nature": "Bold",
+          "moves": [
+            "Encore",
+            "Reflect",
+            "Light Screen",
+            "Rain Dance"
+          ]
+        },
+        {
+          "name": "Archaludon",
+          "item": "Leftovers",
+          "ability": "Stamina",
+          "nature": "Modest",
+          "moves": [
+            "Protect",
+            "Dragon Pulse",
+            "Flash Cannon",
+            "Electro Shot"
+          ]
+        },
+        {
+          "name": "Pelipper",
+          "item": "Sitrus Berry",
+          "ability": "Drizzle",
+          "nature": "Bold",
+          "moves": [
+            "Protect",
+            "Weather Ball",
+            "Hurricane",
+            "Tailwind"
+          ]
+        },
+        {
+          "name": "Sylveon",
+          "item": "Fairy Feather",
+          "ability": "Pixilate",
+          "nature": "Modest",
+          "moves": [
+            "Detect",
+            "Hyper Voice",
+            "Moonblast",
+            "Quick Attack"
+          ]
+        },
+        {
+          "name": "Mega Venusaur",
+          "item": "Venusaurite",
+          "ability": "Overgrow",
+          "nature": "Modest",
+          "moves": [
+            "Protect",
+            "Giga Drain",
+            "Sludge Bomb",
+            "Earth Power"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gaby",
+      "members": [
+        {
+          "name": "Grimmsnarl",
+          "item": "Light Clay",
+          "ability": "Prankster",
+          "nature": "Calm",
+          "moves": [
+            "Foul Play",
+            "Parting Shot",
+            "Reflect",
+            "Light Screen"
+          ]
+        },
+        {
+          "name": "Mega Swampert",
+          "item": "Swampertite",
+          "ability": "Torrent",
+          "nature": "Adamant",
+          "moves": [
+            "Wave Crash",
+            "Earthquake",
+            "Ice Punch",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Pelipper",
+          "item": "Sitrus Berry",
+          "ability": "Drizzle",
+          "nature": "Modest",
+          "moves": [
+            "Hurricane",
+            "Weather Ball",
+            "Tailwind",
+            "Wide Guard"
+          ]
+        },
+        {
+          "name": "Archaludon",
+          "item": "Leftovers",
+          "ability": "Stamina",
+          "nature": "Modest",
+          "moves": [
+            "Electro Shot",
+            "Dragon Pulse",
+            "Flash Cannon",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Sinistcha",
+          "item": "Coba Berry",
+          "ability": "Hospitality",
+          "nature": "Relaxed",
+          "moves": [
+            "Matcha Gotcha",
+            "Rage Powder",
+            "Trick Room",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Mega Metagross",
+          "item": "Metagrossite",
+          "ability": "Clear Body",
+          "nature": "Jolly",
+          "moves": [
+            "Iron Head",
+            "Psychic Fangs",
+            "Ice Punch",
+            "Protect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Soda",
+      "members": [
+        {
+          "name": "Mega Charizard Y",
+          "item": "Charizardite Y",
+          "ability": "Solar Power",
+          "nature": "Modest",
+          "moves": [
+            "Heat Wave",
+            "Protect",
+            "Weather Ball",
+            "Solar Beam"
+          ]
+        },
+        {
+          "name": "Whimsicott",
+          "item": "Fairy Feather",
+          "ability": "Prankster",
+          "nature": "Timid",
+          "moves": [
+            "Moonblast",
+            "Protect",
+            "Encore",
+            "Tailwind"
+          ]
+        },
+        {
+          "name": "Tyranitar",
+          "item": "Focus Sash",
+          "ability": "Sand Stream",
+          "nature": "Adamant",
+          "moves": [
+            "Rock Slide",
+            "Protect",
+            "Knock Off",
+            "Earthquake"
+          ]
+        },
+        {
+          "name": "Venusaur",
+          "item": "Life Orb",
+          "ability": "Chlorophyll",
+          "nature": "Modest",
+          "moves": [
+            "Sludge Bomb",
+            "Protect",
+            "Energy Ball",
+            "Sleep Powder"
+          ]
+        },
+        {
+          "name": "Mega Raichu Y",
+          "item": "Raichunite Y",
+          "ability": "Lightning Rod",
+          "nature": "Timid",
+          "moves": [
+            "Fake Out",
+            "Protect",
+            "Zap Cannon",
+            "Focus Blast"
+          ]
+        },
+        {
+          "name": "Basculegion",
+          "item": "Choice Scarf",
+          "ability": "Adaptability",
+          "nature": "Jolly",
+          "moves": [
+            "Wave Crash",
+            "Last Respects",
+            "Ice Fang",
+            "Flip Turn"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jose",
+      "members": [
+        {
+          "name": "Mega Floette",
+          "item": "Floettite",
+          "ability": "Fairy Aura",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Moonblast",
+            "Dazzling Gleam",
+            "Calm Mind"
+          ]
+        },
+        {
+          "name": "Whimsicott",
+          "item": "Focus Sash",
+          "ability": "Prankster",
+          "nature": "",
+          "moves": [
+            "Moonblast",
+            "Encore",
+            "Protect",
+            "Tailwind"
+          ]
+        },
+        {
+          "name": "Toxapex",
+          "item": "Leftovers",
+          "ability": "Regenerator",
+          "nature": "",
+          "moves": [
+            "Baneful Bunker",
+            "Toxic",
+            "Wide Guard",
+            "Infestation"
+          ]
+        },
+        {
+          "name": "Annihilape",
+          "item": "Roseli Berry",
+          "ability": "Defiant",
+          "nature": "",
+          "moves": [
+            "Rage Fist",
+            "Bulk Up",
+            "Drain Punch",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Incineroar",
+          "item": "Sitrus Berry",
+          "ability": "Intimidate",
+          "nature": "",
+          "moves": [
+            "Flare Blitz",
+            "Throat Chop",
+            "Fake Out",
+            "Parting Shot"
+          ]
+        },
+        {
+          "name": "Mega Metagross",
+          "item": "Metagrossite",
+          "ability": "Tough Claws",
+          "nature": "",
+          "moves": [
+            "Iron Head",
+            "Stomping Tantrum",
+            "Psychic Fangs",
+            "Protect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ivo",
+      "members": [
+        {
+          "name": "Mega Froslass",
+          "item": "Froslassite",
+          "ability": "Cursed Body",
+          "nature": "Modest",
+          "moves": [
+            "Blizzard",
+            "Thunderbolt",
+            "Shadow Ball",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Kingambit",
+          "item": "Focus Sash",
+          "ability": "Defiant",
+          "nature": "Adamant",
+          "moves": [
+            "Kowtow Cleave",
+            "Sucker Punch",
+            "Iron Head",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Sneasler",
+          "item": "White Herb",
+          "ability": "Unburden",
+          "nature": "Adamant",
+          "moves": [
+            "Dire Claw",
+            "Close Combat",
+            "Fake Out",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Hydreigon",
+          "item": "Choice Scarf",
+          "ability": "Levitate",
+          "nature": "Modest",
+          "moves": [
+            "Draco Meteor",
+            "Earth Power",
+            "Snarl",
+            "Dark Pulse"
+          ]
+        },
+        {
+          "name": "Whimsicott",
+          "item": "Fairy Feather",
+          "ability": "Prankster",
+          "nature": "Timid",
+          "moves": [
+            "Moonblast",
+            "Encore",
+            "Tailwind",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Arcanine Hisui",
+          "item": "Life Orb",
+          "ability": "Rock Head",
+          "nature": "Jolly",
+          "moves": [
+            "Head Smash",
+            "Flare Blitz",
+            "Extreme Speed",
+            "Protect"
+          ]
+        }
+      ]
     }
   ]
 }
