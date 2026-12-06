@@ -35,6 +35,7 @@ fun ResultsScreen(padding:PaddingValues) {
  val context= LocalContext.current
  var selectedYear by remember { mutableStateOf<Int?>(null) }
  var selectedTournament by remember { mutableStateOf<String?>(null) }
+ var selectedTournamentTab by remember(selectedTournament) { mutableIntStateOf(0) }
  BackHandler(enabled = selectedTournament != null || selectedYear != null) {
   if (selectedTournament != null) selectedTournament = null else selectedYear = null
  }
@@ -234,19 +235,31 @@ fun ResultsScreen(padding:PaddingValues) {
     }
    }
    else -> {
+    val tournamentPlayers=when(selectedTournament) { "reg-mc" -> regMcPlayers; "ii-reg-mb" -> iiRegMbPlayers; "aniversario-oscar" -> anniversaryOscarPlayers; "i-reg-mb" -> iRegMbPlayers; "reg-ma" -> regMaPlayers; else -> players }
+    val tournamentTitle=when(selectedTournament) { "reg-mc" -> "REG. MC"; "ii-reg-mb" -> "II REG. MB"; "aniversario-oscar" -> "Aniversario Óscar"; "i-reg-mb" -> "I REG. MB"; "reg-ma" -> "REG. MA"; else -> "Offmeta 0% MC" }
+    if(selectedTournament!="annual-general") {
+     TabRow(selectedTabIndex=selectedTournamentTab) {
+      Tab(selected=selectedTournamentTab==0,onClick={selectedTournamentTab=0},text={Text("Resultados")})
+      Tab(selected=selectedTournamentTab==1,onClick={selectedTournamentTab=1},text={Text("Estadísticas de uso")})
+     }
+    }
     if(selectedTournament=="annual-general") {
      AnnualStandingsScreen(annualStandings)
     } else if(selectedTournament=="reg-md") {
-     Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
-     Card(Modifier.fillMaxWidth()) {
-      Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-       Text("Primer Torneo Regulación MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-       Text("La clasificación y los resultados se mostrarán aquí cuando estén disponibles.",color=MaterialTheme.colorScheme.onSurfaceVariant)
+     if(selectedTournamentTab==0) {
+      Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
+      Card(Modifier.fillMaxWidth()) {
+       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("Primer Torneo Regulación MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("La clasificación y los resultados se mostrarán aquí cuando estén disponibles.",color=MaterialTheme.colorScheme.onSurfaceVariant)
+       }
       }
+     } else {
+      TournamentUsageScreen(emptyList())
      }
+    } else if(selectedTournamentTab==1) {
+     TournamentUsageScreen(tournamentPlayers)
     } else {
-     val tournamentPlayers=when(selectedTournament) { "reg-mc" -> regMcPlayers; "ii-reg-mb" -> iiRegMbPlayers; "aniversario-oscar" -> anniversaryOscarPlayers; "i-reg-mb" -> iRegMbPlayers; "reg-ma" -> regMaPlayers; else -> players }
-     val tournamentTitle=when(selectedTournament) { "reg-mc" -> "REG. MC"; "ii-reg-mb" -> "II REG. MB"; "aniversario-oscar" -> "Aniversario Óscar"; "i-reg-mb" -> "I REG. MB"; "reg-ma" -> "REG. MA"; else -> "Offmeta 0% MC" }
      Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
@@ -332,6 +345,75 @@ private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObje
     }
    }
    if(player.paste.isNotBlank()) Text("Toca para abrir el equipo en VRPaste ↗",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+ }
+}
+
+
+private data class TournamentUsageRow(val name:String,val teams:Int)
+
+@Composable
+private fun TournamentUsageScreen(players:List<TournamentPlayer>) {
+ if(players.isEmpty()) {
+  Card(Modifier.fillMaxWidth()) {
+   Text("Todavía no hay equipos registrados para calcular las estadísticas de este torneo.",Modifier.padding(18.dp),color=MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+  return
+ }
+ val pokemonRows=remember(players) {
+  val counts=linkedMapOf<String,Int>()
+  players.forEach { player -> player.team.distinct().forEach { name -> counts[name]=(counts[name]?:0)+1 } }
+  counts.map { TournamentUsageRow(it.key,it.value) }.sortedWith(compareByDescending<TournamentUsageRow>{it.teams}.thenBy{it.name})
+ }
+ val itemRows=remember(players) {
+  val counts=linkedMapOf<String,Int>()
+  players.forEach { player -> player.itemNames.filter{it.isNotBlank()}.distinct().forEach { name -> counts[name]=(counts[name]?:0)+1 } }
+  counts.map { TournamentUsageRow(it.key,it.value) }.sortedWith(compareByDescending<TournamentUsageRow>{it.teams}.thenBy{it.name})
+ }
+ LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(bottom=24.dp)) {
+  item {
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+    UsageSummaryCard("Equipos",players.size.toString(),Modifier.weight(1f))
+    UsageSummaryCard("Pokémon registrados",(players.size*6).toString(),Modifier.weight(1f))
+   }
+  }
+  item { UsageRankingSection("Pokémon más utilizados",pokemonRows,players.size) }
+  item { UsageRankingSection("Objetos más utilizados",itemRows,players.size) }
+  item {
+   Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
+    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+     Text("Datos disponibles",fontWeight=FontWeight.Bold)
+     Text("Estas estadísticas se calculan exclusivamente con los equipos de este torneo. Los registros actuales incluyen Pokémon y objetos; movimientos, habilidades y naturalezas todavía no están disponibles en todos los equipos, así que no se muestran porcentajes incompletos ni se mezclan datos de otros torneos.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+   }
+  }
+ }
+}
+
+@Composable
+private fun UsageSummaryCard(title:String,value:String,modifier:Modifier=Modifier) {
+ Card(modifier) {
+  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+   Text(value,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary)
+   Text(title,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+ }
+}
+
+@Composable
+private fun UsageRankingSection(title:String,rows:List<TournamentUsageRow>,totalTeams:Int) {
+ Card(Modifier.fillMaxWidth()) {
+  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   Text(title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+   rows.forEachIndexed { index,row ->
+    Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
+     Row(verticalAlignment=Alignment.CenterVertically) {
+      Text("${index+1}. ${row.name}",Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium,fontWeight=FontWeight.SemiBold)
+      Text(String.format(java.util.Locale("es","ES"),"%.1f%% · %d/%d",row.teams*100f/totalTeams,row.teams,totalTeams),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     }
+     LinearProgressIndicator(progress={row.teams.toFloat()/totalTeams.coerceAtLeast(1)},modifier=Modifier.fillMaxWidth().height(6.dp),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)
+    }
+   }
   }
  }
 }
