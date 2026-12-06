@@ -44,6 +44,8 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -219,13 +221,29 @@ fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: Stri
             }
         }
     ) { padding ->
-        when (tabs[selectedTab]) {
-            MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it })
-            MainTab.Advice -> AdviceScreen(padding)
-            MainTab.Pokedex -> PokedexScreen(padding, languageMode)
-            MainTab.Results -> ResultsScreen(padding)
-            MainTab.Battlefy -> BattlefyScreen(padding)
-            MainTab.Settings -> SettingsScreen(padding, themeMode, visualTheme, languageMode, onThemeModeChange, onVisualThemeChange, onLanguageModeChange)
+        val isBattlefyTab = tabs[selectedTab] == MainTab.Battlefy
+        val pagePadding = if (isBattlefyTab) padding else PaddingValues(0.dp)
+        val pageContent: @Composable () -> Unit = {
+            when (tabs[selectedTab]) {
+                MainTab.Teams -> TeamsScreen(pagePadding, onOpenTeam = { editingTeamId = it })
+                MainTab.Advice -> AdviceScreen(pagePadding)
+                MainTab.Pokedex -> PokedexScreen(pagePadding, languageMode)
+                MainTab.Results -> ResultsScreen(pagePadding)
+                MainTab.Battlefy -> BattlefyScreen(pagePadding)
+                MainTab.Settings -> SettingsScreen(pagePadding, themeMode, visualTheme, languageMode, onThemeModeChange, onVisualThemeChange, onLanguageModeChange)
+            }
+        }
+        if (!isBattlefyTab) {
+            Surface(
+                modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 10.dp, vertical = 8.dp),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.60f),
+                tonalElevation = 0.dp
+            ) {
+                pageContent()
+            }
+        } else {
+            pageContent()
         }
             }
         }
@@ -343,43 +361,73 @@ private fun SettingsScreen(
         Triple("classic", "Clásico", listOf(Color(0xFF0B4F86), Color(0xFF087F83), Color(0xFFE9F0F7))),
         Triple("minimal", "Minimalista", listOf(Color(0xFF394553), Color(0xFF89919A), Color(0xFFF4F5F6))),
         Triple("gaming", "Gaming", listOf(Color(0xFF6235A0), Color(0xFF087F83), Color(0xFFB52D70))),
-        Triple("pastel", "Pastel", listOf(Color(0xFF9B5D82), Color(0xFF527F9F), Color(0xFF64865A)))
+        Triple("pastel", "Pastel", listOf(Color(0xFF9B5D82), Color(0xFF527F9F), Color(0xFF64865A))),
+        Triple("neon", "Neon", listOf(Color(0xFFFF1744), Color(0xFF00B8FF), Color(0xFF090E19))),
+        Triple("pikachu", "Pikachu", listOf(Color(0xFFFFD928), Color(0xFFE94B4B), Color(0xFF302A19))),
+        Triple("safari", "Zona Safari", listOf(Color(0xFF54783A), Color(0xFF91663A), Color(0xFF3E806D)))
     )
+    var themeMenuExpanded by remember { mutableStateOf(false) }
+    val selectedTheme = themeOptions.firstOrNull { it.first == visualTheme } ?: themeOptions.first()
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text("Ajustes", style = MaterialTheme.typography.headlineMedium)
-        Text("Tema de diseño", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Personaliza los colores y el aspecto general. La distribución y las funciones serán las mismas.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodySmall
-        )
-        themeOptions.forEach { (value, label, swatches) ->
-            Card(
-                modifier = Modifier.fillMaxWidth().clickable { onVisualThemeChange(value) }
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(
-                        selected = visualTheme == value,
-                        onClick = { onVisualThemeChange(value) }
-                    )
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text(label, style = MaterialTheme.typography.titleSmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            swatches.forEach { color ->
-                                Box(
-                                    modifier = Modifier.size(16.dp).background(color, RoundedCornerShape(50))
-                                )
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Tema", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Personaliza los colores y el aspecto general. La distribución y las funciones serán las mismas.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { themeMenuExpanded = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                selectedTheme.third.forEach { color ->
+                                    Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
+                                }
+                                Text(selectedTheme.second, style = MaterialTheme.typography.titleSmall)
                             }
+                            Text("▾", style = MaterialTheme.typography.titleMedium)
                         }
                     }
-                    if (visualTheme == value) {
-                        Text("Seleccionado", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall)
+                    DropdownMenu(
+                        expanded = themeMenuExpanded,
+                        onDismissRequest = { themeMenuExpanded = false },
+                        modifier = Modifier.fillMaxWidth(0.92f)
+                    ) {
+                        themeOptions.forEach { (value, label, swatches) ->
+                            DropdownMenuItem(
+                                text = {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            swatches.forEach { color ->
+                                                Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
+                                            }
+                                            Text(label)
+                                        }
+                                        if (visualTheme == value) Text("✓", color = MaterialTheme.colorScheme.primary)
+                                    }
+                                },
+                                onClick = {
+                                    onVisualThemeChange(value)
+                                    themeMenuExpanded = false
+                                }
+                            )
+                        }
                     }
                 }
             }

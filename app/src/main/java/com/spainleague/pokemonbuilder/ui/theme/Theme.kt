@@ -89,6 +89,43 @@ private fun palette(theme: String, dark: Boolean): ColorScheme = when (theme) {
         surfaceVariant = Color(0xFFECE4F6), onSurfaceVariant = Color(0xFF58486D),
         outline = Color(0xFF9382A8)
     )
+    "neon" -> darkColorScheme(
+        primary = Color(0xFFFF334F), onPrimary = Color(0xFF260008),
+        primaryContainer = Color(0xFF7F1025), onPrimaryContainer = Color(0xFFFFDCE1),
+        secondary = Color(0xFF27C9FF), onSecondary = Color(0xFF001C28),
+        secondaryContainer = Color(0xFF07516B), onSecondaryContainer = Color(0xFFBDEEFF),
+        tertiary = Color(0xFFFF526D), onTertiary = Color(0xFF31000A),
+        background = Color(0xFF070A12), onBackground = Color(0xFFF4F7FF),
+        surface = Color(0xFF0D1220), onSurface = Color(0xFFF4F7FF),
+        surfaceVariant = Color(0xFF171F30), onSurfaceVariant = Color(0xFFC5D4E8),
+        outline = Color(0xFF42627E), outlineVariant = Color(0xFF263B52),
+        surfaceContainerLowest = Color(0xFF080D17), surfaceContainerLow = Color(0xFF0D1524),
+        surfaceContainer = Color(0xFF111B2C), surfaceContainerHigh = Color(0xFF172338),
+        surfaceContainerHighest = Color(0xFF1E2C43),
+        scrim = Color(0xFF000000)
+    )
+    "pikachu" -> if (dark) darkColorScheme(
+        primary = Color(0xFFFFD928), onPrimary = Color(0xFF332800), primaryContainer = Color(0xFF725A00), onPrimaryContainer = Color(0xFFFFF0A8),
+        secondary = Color(0xFFE94B4B), onSecondary = Color.White, secondaryContainer = Color(0xFF762727), onSecondaryContainer = Color(0xFFFFDAD6),
+        tertiary = Color(0xFFFFB52E), onTertiary = Color(0xFF3D2500), background = Color(0xFF211D12), onBackground = Color(0xFFFFF8E5),
+        surface = Color(0xFF302A19), onSurface = Color(0xFFFFF8E5), surfaceVariant = Color(0xFF48402A), onSurfaceVariant = Color(0xFFE9DDB8), outline = Color(0xFF9B8750)
+    ) else lightColorScheme(
+        primary = Color(0xFFE8B900), onPrimary = Color(0xFF2C2200), primaryContainer = Color(0xFFFFE36E), onPrimaryContainer = Color(0xFF453400),
+        secondary = Color(0xFFD83D42), onSecondary = Color.White, secondaryContainer = Color(0xFFFFDAD8), onSecondaryContainer = Color(0xFF5F1118),
+        tertiary = Color(0xFFB66A00), onTertiary = Color.White, background = Color(0xFFFFF7D8), onBackground = Color(0xFF2A2516),
+        surface = Color(0xFFFFFDF3), onSurface = Color(0xFF2A2516), surfaceVariant = Color(0xFFF4E9BD), onSurfaceVariant = Color(0xFF5E5432), outline = Color(0xFFAA9550)
+    )
+    "safari" -> if (dark) darkColorScheme(
+        primary = Color(0xFFA8C66C), onPrimary = Color(0xFF1E3210), primaryContainer = Color(0xFF40582A), onPrimaryContainer = Color(0xFFE0F0BE),
+        secondary = Color(0xFFC69B63), onSecondary = Color(0xFF39240A), secondaryContainer = Color(0xFF5B4224), onSecondaryContainer = Color(0xFFF3DDBB),
+        tertiary = Color(0xFF75B8A0), onTertiary = Color(0xFF07382C), background = Color(0xFF18251A), onBackground = Color(0xFFF0EBDD),
+        surface = Color(0xFF243426), onSurface = Color(0xFFF0EBDD), surfaceVariant = Color(0xFF394A38), onSurfaceVariant = Color(0xFFD7DDC8), outline = Color(0xFF829477)
+    ) else lightColorScheme(
+        primary = Color(0xFF54783A), onPrimary = Color.White, primaryContainer = Color(0xFFD8E8B9), onPrimaryContainer = Color(0xFF263D16),
+        secondary = Color(0xFF91663A), onSecondary = Color.White, secondaryContainer = Color(0xFFF1DFC4), onSecondaryContainer = Color(0xFF3B2813),
+        tertiary = Color(0xFF3E806D), onTertiary = Color.White, background = Color(0xFFF0EEDC), onBackground = Color(0xFF292D20),
+        surface = Color(0xFFFFFDF3), onSurface = Color(0xFF292D20), surfaceVariant = Color(0xFFE2E5D0), onSurfaceVariant = Color(0xFF4F5944), outline = Color(0xFF899574)
+    )
     "pastel" -> if (dark) darkColorScheme(
         primary = Color(0xFFE4B6D0), onPrimary = Color(0xFF48283D),
         primaryContainer = Color(0xFF69445B), onPrimaryContainer = Color(0xFFFFE5F3),
@@ -125,6 +162,13 @@ private fun shapesFor(theme: String) = when (theme) {
         medium = RoundedCornerShape(9.dp),
         large = RoundedCornerShape(14.dp)
     )
+    "neon" -> Shapes(
+        small = RoundedCornerShape(5.dp),
+        medium = RoundedCornerShape(10.dp),
+        large = RoundedCornerShape(16.dp)
+    )
+    "pikachu" -> Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(26.dp))
+    "safari" -> Shapes(small = RoundedCornerShape(7.dp), medium = RoundedCornerShape(13.dp), large = RoundedCornerShape(19.dp))
     "pastel" -> Shapes(
         small = RoundedCornerShape(16.dp),
         medium = RoundedCornerShape(22.dp),
@@ -148,10 +192,10 @@ fun PokemonBuilderTheme(
         shapes = shapesFor(visualTheme),
         typography = androidx.compose.material3.Typography().let { base ->
             base.copy(
-                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.8).sp),
-                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.55).sp),
+                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp),
+                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.55).sp),
                 headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.35).sp),
-                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.25).sp),
+                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.25).sp),
                 titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold)
             )
         },
