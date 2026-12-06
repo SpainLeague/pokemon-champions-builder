@@ -71,7 +71,7 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                         drawRect(soil.copy(alpha=0.20f),Offset(size.width*x,size.height*0.23f),Size(short*0.025f,short*0.25f))
                         drawCircle(tree.copy(alpha=0.18f),short*0.11f,Offset(size.width*x+short*0.012f,size.height*0.20f))
                     }
-                    for(i in 0.0.22) { val x=size.width*i/22f; drawLine(tree.copy(alpha=0.15f),Offset(x,size.height*0.92f),Offset(x+short*0.025f,size.height*0.82f),1.4.dp.toPx()) }
+                    for (i in 0..22) { val x=size.width*i/22f; drawLine(tree.copy(alpha=0.15f),Offset(x,size.height*0.92f),Offset(x+short*0.025f,size.height*0.82f),1.4.dp.toPx()) }
                 }
                 "gaming" -> {
                     val grid=if(isLight) Color(0xFF7951B8) else Color(0xFF9A72E8); val step=30.dp.toPx()
