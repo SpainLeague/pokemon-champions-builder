@@ -164,7 +164,7 @@ fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: Stri
     // Mantiene toda la interfaz dentro del área segura del sistema:
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
     Box(modifier = Modifier.fillMaxSize()) {
-        SpainLeagueBackdrop()
+        SpainLeagueBackdrop(visualTheme)
         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
         if (editingTeamId != 0L) {
             Surface(
