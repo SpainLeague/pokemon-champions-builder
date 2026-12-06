@@ -4,7 +4,11 @@ import android.content.Intent
 import androidx.activity.compose.BackHandler
 import android.net.Uri
 import androidx.compose.foundation.clickable
-import coil.compose.AsyncImage
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -33,27 +37,41 @@ fun ResultsScreen(padding:PaddingValues) {
  val raw=remember { context.assets.open("results-2026.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }
  val data=remember { JSONObject(raw) }
  val sprites=remember { data.optJSONObject("sprites") ?: JSONObject() }
- val players=remember {
-  val a=data.getJSONArray("participants")
+ fun readPlayers(key:String)=run {
+  val a=data.getJSONArray(key)
   (0 until a.length()).map { i ->
    val p=a.getJSONObject(i); val t=p.getJSONArray("team"); val itemArray=p.optJSONArray("items")
    TournamentPlayer(p.getInt("position"),p.getString("name"),p.getString("record"),p.getString("paste"),
     (0 until t.length()).map { t.getString(it) },if(itemArray==null) emptyList() else (0 until itemArray.length()).map { itemIndex -> itemArray.getString(itemIndex) })
   }
  }
+ val players=remember { readPlayers("participants") }
+ val regMcPlayers=remember { readPlayers("regMcParticipants") }
+ val iiRegMbPlayers=remember { readPlayers("iiRegMbParticipants") }
+ val anniversaryOscarPlayers=remember { readPlayers("anniversaryOscarParticipants") }
+ val iRegMbPlayers=remember { readPlayers("iRegMbParticipants") }
+ val regMaPlayers=remember { readPlayers("regMaParticipants") }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
   Row(verticalAlignment=Alignment.CenterVertically) {
    if(selectedYear!=null) TextButton(onClick={selectedTournament=null;selectedYear=null}) { Text("‹ Años") }
    else if(selectedTournament!=null) TextButton(onClick={selectedTournament=null}) { Text("‹ Torneos") }
-   Text("Resultados",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+   Text("Resultados",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onBackground)
   }
   when {
    selectedYear==null -> {
     Text("Consulta las clasificaciones de cada temporada.",color=MaterialTheme.colorScheme.onSurfaceVariant)
     Card(Modifier.fillMaxWidth().clickable { selectedYear=2026 }) {
-     Row(Modifier.padding(20.dp),verticalAlignment=Alignment.CenterVertically) {
-      Text("2026",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
-      Spacer(Modifier.weight(1f)); Text("Ver torneos  ›",color=MaterialTheme.colorScheme.primary)
+     Box(Modifier.fillMaxWidth()) {
+      Icon(Icons.Filled.CalendarMonth,contentDescription=null,
+       modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(104.dp).rotate(-9f).alpha(0.13f),
+       tint=MaterialTheme.colorScheme.primary)
+      Icon(Icons.Filled.CalendarMonth,contentDescription=null,
+       modifier=Modifier.align(Alignment.CenterEnd).padding(end=34.dp).size(82.dp).rotate(8f).alpha(0.07f),
+       tint=MaterialTheme.colorScheme.tertiary)
+      Row(Modifier.padding(20.dp),verticalAlignment=Alignment.CenterVertically) {
+       Text("2026",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
+       Spacer(Modifier.weight(1f)); Text("Ver torneos  ›",color=MaterialTheme.colorScheme.primary)
+      }
      }
     }
    }
@@ -64,23 +82,103 @@ fun ResultsScreen(padding:PaddingValues) {
      contentPadding=PaddingValues(bottom=20.dp)
     ) {
      item {
-      Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge)
+      Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onBackground)
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Primer Torneo Regulación MD",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Consultar torneo  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 17 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
+       }
+      }
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  REG. MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
+       }
+      }
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="ii-reg-mb" }) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  II REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 4 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
+       }
+      }
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="aniversario-oscar" }) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  ANIVERSARIO ÓSCAR",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 13 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
+       }
+      }
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  I REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
+       }
+      }
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-ma" }) {
+       Box(Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Text("🏆  REG. MA",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+        Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
@@ -88,7 +186,7 @@ fun ResultsScreen(padding:PaddingValues) {
    }
    else -> {
     if(selectedTournament=="reg-md") {
-     Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium)
+     Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      Card(Modifier.fillMaxWidth()) {
       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
        Text("Primer Torneo Regulación MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -96,15 +194,17 @@ fun ResultsScreen(padding:PaddingValues) {
       }
      }
     } else {
-     Text("Offmeta 0% MC · Clasificación final",style=MaterialTheme.typography.titleMedium)
+     val tournamentPlayers=when(selectedTournament) { "reg-mc" -> regMcPlayers; "ii-reg-mb" -> iiRegMbPlayers; "aniversario-oscar" -> anniversaryOscarPlayers; "i-reg-mb" -> iRegMbPlayers; "reg-ma" -> regMaPlayers; else -> players }
+     val tournamentTitle=when(selectedTournament) { "reg-mc" -> "REG. MC"; "ii-reg-mb" -> "II REG. MB"; "aniversario-oscar" -> "Aniversario Óscar"; "i-reg-mb" -> "I REG. MB"; "reg-ma" -> "REG. MA"; else -> "Offmeta 0% MC" }
+     Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-        players.take(2).forEach { PlayerCard(it,sprites,true) }
+        tournamentPlayers.take(2).forEach { PlayerCard(it,true,sprites) }
         Text("Resto de la clasificación",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=8.dp))
        }
       }
-      items(players.drop(2),key={it.position}) { PlayerCard(it,sprites,false) }
+      items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,false,sprites) }
      }
     }
    }
@@ -113,10 +213,10 @@ fun ResultsScreen(padding:PaddingValues) {
 }
 
 @Composable
-private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boolean) {
+private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObject) {
  val context=LocalContext.current
  val accent=when(player.position){1->MaterialTheme.colorScheme.tertiary;2->MaterialTheme.colorScheme.secondary;else->MaterialTheme.colorScheme.outline}
- Card(Modifier.fillMaxWidth().clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) },
+ Card(Modifier.fillMaxWidth().then(if(player.paste.isNotBlank()) Modifier.clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) } else Modifier),
   shape=RoundedCornerShape(15.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
   Column(Modifier.padding(if(finalist)15.dp else 11.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
    Row(verticalAlignment=Alignment.CenterVertically) {
@@ -130,9 +230,14 @@ private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boole
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
     player.team.forEachIndexed { index,pokemon ->
      Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
-      val sprite=sprites.optString(pokemon).takeIf { it.isNotBlank() }
-      if(sprite!=null) AsyncImage(model=sprite,contentDescription=pokemon,modifier=Modifier.size(if(finalist)53.dp else 45.dp))
-      else Spacer(Modifier.size(if(finalist)53.dp else 45.dp))
+      RemoteSprite(
+       urls = remember(pokemon, sprites) {
+         val resultUrl = sprites.optString(pokemon).takeIf { it.startsWith("http") }
+         (listOfNotNull(resultUrl) + SpriteUrlResolver.pokemonUrls(context, pokemon)).distinct()
+        },
+       contentDescription = pokemon,
+       modifier = Modifier.size(if(finalist)53.dp else 45.dp)
+      )
       val item=player.itemNames.getOrNull(index).orEmpty()
       if(item.isNotBlank()) {
        RemoteSprite(
@@ -144,7 +249,7 @@ private fun PlayerCard(player:TournamentPlayer,sprites:JSONObject,finalist:Boole
      }
     }
    }
-   Text("Toca para abrir el equipo en VRPaste ↗",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   if(player.paste.isNotBlank()) Text("Toca para abrir el equipo en VRPaste ↗",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
   }
  }
 }

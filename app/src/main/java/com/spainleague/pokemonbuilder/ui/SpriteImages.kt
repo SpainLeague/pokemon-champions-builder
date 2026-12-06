@@ -46,6 +46,17 @@ object SpriteUrlResolver {
             .replace("[^a-z0-9]+".toRegex(), "-")
             .trim('-')
 
+    /** Resolve a result-card display name through the same curated sprite manifest. */
+    fun pokemonUrls(context: Context, pokemonName: String): List<String> {
+        val sprites = manifest(context).optJSONObject("pokemon") ?: JSONObject()
+        val wanted = normalize(pokemonName)
+        val mapped = sprites.keys().asSequence()
+            .firstOrNull { normalize(it) == wanted }
+            ?.let { sprites.optString(it).takeIf(String::isNotBlank) }
+        val fallback = "https://play.pokemonshowdown.com/sprites/dex/${slug(pokemonName)}.png"
+        return listOfNotNull(mapped, fallback).distinct()
+    }
+
     fun pokemonUrls(context: Context, form: PokemonFormEntity): List<String> {
         val sprites = manifest(context).optJSONObject("pokemon") ?: JSONObject()
         val keys = buildList {
@@ -93,7 +104,12 @@ object SpriteUrlResolver {
         val stones = root.optJSONObject("megaStones") ?: JSONObject()
         val regularItems = root.optJSONObject("items") ?: JSONObject()
         val itemSlug = itemSpriteSlug(itemName, itemName)
-        val mapped = stones.optString(itemSlug, "").takeIf(String::isNotBlank)
+        val wantedItem = normalize(itemName)
+        val mappedKey = (stones.keys().asSequence() + regularItems.keys().asSequence())
+            .firstOrNull { normalize(it) == wantedItem }
+        val mapped = mappedKey?.let { stones.optString(it, "").takeIf(String::isNotBlank)
+            ?: regularItems.optString(it, "").takeIf(String::isNotBlank) }
+            ?: stones.optString(itemSlug, "").takeIf(String::isNotBlank)
             ?: regularItems.optString(itemSlug, "").takeIf(String::isNotBlank)
         val mega = isMegaStone(itemName, itemSlug)
         val pokeApi = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/" + itemSlug + ".png"
