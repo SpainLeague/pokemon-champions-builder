@@ -378,7 +378,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
   return counts.map { UsageRank(it.key,it.value,sample) }.sortedWith(compareByDescending<UsageRank>{it.teams}.thenBy{it.name})
  }
  val pokemon=remember(teams) { rank { listOf(it.name) } }
- val items=remember(teams) { rank { listOf(it.item) } }
+ val itemRanks=remember(teams) { rank { listOf(it.item) } }
  val abilities=remember(teams) { rank { listOf(it.ability) } }
  val natures=remember(teams) { rank { listOf(it.nature) } }
  val moves=remember(teams) { rank { it.moves } }
@@ -438,7 +438,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
   }
   Text("Estadísticas generales",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
   LazyColumn(Modifier.weight(1f,false),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-   item { UsageRankingSection("Objetos",items,teams.size) }
+   item { UsageRankingSection("Objetos",itemRanks,teams.size) }
    item { UsageRankingSection("Habilidades",abilities,teams.size) }
    item { UsageRankingSection("Naturalezas",natures,teams.size) }
    item { UsageRankingSection("Movimientos",moves,teams.size) }
