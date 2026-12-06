@@ -4,6 +4,11 @@ import android.content.Intent
 import androidx.activity.compose.BackHandler
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -56,9 +61,17 @@ fun ResultsScreen(padding:PaddingValues) {
    selectedYear==null -> {
     Text("Consulta las clasificaciones de cada temporada.",color=MaterialTheme.colorScheme.onSurfaceVariant)
     Card(Modifier.fillMaxWidth().clickable { selectedYear=2026 }) {
-     Row(Modifier.padding(20.dp),verticalAlignment=Alignment.CenterVertically) {
-      Text("2026",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
-      Spacer(Modifier.weight(1f)); Text("Ver torneos  ›",color=MaterialTheme.colorScheme.primary)
+     Box {
+      Icon(Icons.Filled.CalendarMonth,contentDescription=null,
+       modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(104.dp).rotate(-9f).alpha(0.13f),
+       tint=MaterialTheme.colorScheme.primary)
+      Icon(Icons.Filled.CalendarMonth,contentDescription=null,
+       modifier=Modifier.align(Alignment.CenterEnd).padding(end=34.dp).size(82.dp).rotate(8f).alpha(0.07f),
+       tint=MaterialTheme.colorScheme.tertiary)
+      Row(Modifier.padding(20.dp),verticalAlignment=Alignment.CenterVertically) {
+       Text("2026",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
+       Spacer(Modifier.weight(1f)); Text("Ver torneos  ›",color=MaterialTheme.colorScheme.primary)
+      }
      }
     }
    }
@@ -73,64 +86,99 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Primer Torneo Regulación MD",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Consultar torneo  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 17 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="ii-reg-mb" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  II REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 4 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="aniversario-oscar" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  ANIVERSARIO ÓSCAR",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 13 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  I REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-ma" }) {
-       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+       Box {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,
+         modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         tint=MaterialTheme.colorScheme.tertiary)
+        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MA",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
+        }
        }
       }
      }
