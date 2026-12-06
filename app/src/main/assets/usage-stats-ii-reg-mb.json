@@ -21,7 +21,7 @@
           "name": "Pelipper",
           "item": "Focus Sash",
           "ability": "Drizzle",
-          "nature": "Modest",
+          "nature": "Timid",
           "moves": [
             "Hurricane",
             "Weather Ball",
@@ -33,7 +33,7 @@
           "name": "Basculegion",
           "item": "Choice Scarf",
           "ability": "Adaptability",
-          "nature": "Jolly",
+          "nature": "Adamant",
           "moves": [
             "Wave Crash",
             "Aqua Jet",
@@ -57,7 +57,7 @@
           "name": "Mega Scovillain",
           "item": "Scovillainite",
           "ability": "Moody",
-          "nature": "Calm",
+          "nature": "Bold",
           "moves": [
             "Leech Seed",
             "Flamethrower",
