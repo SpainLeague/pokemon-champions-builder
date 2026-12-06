@@ -88,7 +88,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -102,7 +102,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  OFFMETA 0% MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -116,7 +116,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MC",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -130,7 +130,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="ii-reg-mb" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  II REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -144,7 +144,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="aniversario-oscar" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  ANIVERSARIO ÓSCAR",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -158,7 +158,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  I REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -172,7 +172,7 @@ fun ResultsScreen(padding:PaddingValues) {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-ma" }) {
        Box {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
-         modifier=Modifier.align(Alignment.TopEnd).padding(top=14.dp,end=18.dp).size(112.dp).rotate(-8f).alpha(0.11f),
+         modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text("🏆  REG. MA",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
