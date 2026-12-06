@@ -13,8 +13,8 @@ android {
         applicationId = "com.spainleague.pokemonbuilder"
         minSdk = 26
         targetSdk = 36
-        versionCode = 39
-        versionName = "0.1.38"
+        versionCode = 43
+        versionName = "0.1.42"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

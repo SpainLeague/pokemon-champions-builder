@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -19,11 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import java.text.Normalizer
 
 private data class TournamentPlayer(val position:Int,val name:String,val record:String,val paste:String,val team:List<String>,val itemNames:List<String>)
+private data class AnnualStanding(val position:Int,val name:String,val points:Int,val finishes:IntArray)
+private data class MutableAnnualStanding(val name:String,var points:Int,val finishes:IntArray = IntArray(4))
 private fun resultSlug(value:String)=Normalizer.normalize(value,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().replace("[^a-z0-9]+".toRegex(),"-").trim('-')
 
 @Composable
@@ -51,6 +55,41 @@ fun ResultsScreen(padding:PaddingValues) {
  val anniversaryOscarPlayers=remember { readPlayers("anniversaryOscarParticipants") }
  val iRegMbPlayers=remember { readPlayers("iRegMbParticipants") }
  val regMaPlayers=remember { readPlayers("regMaParticipants") }
+ val annualStandings=remember(players,regMcPlayers,iiRegMbPlayers,anniversaryOscarPlayers,iRegMbPlayers,regMaPlayers) {
+  val totals=linkedMapOf<String,MutableAnnualStanding>()
+  listOf(players,regMcPlayers,iiRegMbPlayers,anniversaryOscarPlayers,iRegMbPlayers,regMaPlayers).forEach { tournament ->
+   tournament.forEach { player ->
+    if(player.position in 1..8) {
+     val key=Normalizer.normalize(player.name,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().trim()
+     val standing=totals.getOrPut(key) { MutableAnnualStanding(player.name,0) }
+     when(player.position) {
+      1 -> { standing.points += 12; standing.finishes[0]++ }
+      2 -> { standing.points += 8; standing.finishes[1]++ }
+      3,4 -> { standing.points += 5; standing.finishes[2]++ }
+      5,6,7,8 -> { standing.points += 2; standing.finishes[3]++ }
+     }
+    }
+   }
+  }
+  val sorted=totals.values.sortedWith(
+   compareByDescending<MutableAnnualStanding>{it.points}
+    .thenByDescending{it.finishes[0]}
+    .thenByDescending{it.finishes[1]}
+    .thenByDescending{it.finishes[2]}
+    .thenByDescending{it.finishes[3]}
+    .thenBy{it.name.lowercase()}
+  )
+  var lastPosition=0
+  sorted.mapIndexed { index, standing ->
+   val previous=sorted.getOrNull(index-1)
+   val tied=previous!=null &&
+    standing.points==previous.points &&
+    standing.finishes.contentEquals(previous.finishes)
+   val position=if(tied) lastPosition else index+1
+   lastPosition=position
+   AnnualStanding(position,standing.name,standing.points,standing.finishes.copyOf())
+  }
+ }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
   Row(verticalAlignment=Alignment.CenterVertically) {
    if(selectedYear!=null) TextButton(onClick={selectedTournament=null;selectedYear=null}) { Text("‹ Años") }
@@ -83,6 +122,16 @@ fun ResultsScreen(padding:PaddingValues) {
     ) {
      item {
       Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onBackground)
+     }
+     item {
+      Card(Modifier.fillMaxWidth().clickable { selectedTournament="annual-general" },
+       colors=CardDefaults.cardColors(containerColor=Color(0xFF9B7625),contentColor=Color(0xFFFFF4D1))) {
+       Row(Modifier.fillMaxWidth().padding(20.dp),verticalAlignment=Alignment.CenterVertically) {
+        Icon(Icons.Filled.EmojiEvents,contentDescription=null,tint=Color(0xFFFFE6A0),modifier=Modifier.size(34.dp))
+        Spacer(Modifier.width(14.dp))
+        Text("Clasificación General $selectedYear",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,color=Color(0xFFFFF4D1))
+       }
+      }
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
@@ -185,7 +234,9 @@ fun ResultsScreen(padding:PaddingValues) {
     }
    }
    else -> {
-    if(selectedTournament=="reg-md") {
+    if(selectedTournament=="annual-general") {
+     AnnualStandingsScreen(annualStandings)
+    } else if(selectedTournament=="reg-md") {
      Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      Card(Modifier.fillMaxWidth()) {
       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -205,6 +256,37 @@ fun ResultsScreen(padding:PaddingValues) {
        }
       }
       items(tournamentPlayers.drop(2),key={it.position}) { PlayerCard(it,false,sprites) }
+     }
+    }
+   }
+  }
+ }
+}
+
+@Composable
+private fun AnnualStandingsScreen(standings:List<AnnualStanding>) {
+ Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+  Text("Clasificación General 2026",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onBackground)
+  Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically) {
+   Text("POS.",Modifier.width(54.dp),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,fontWeight=FontWeight.Bold)
+   Text("JUGADOR",Modifier.weight(1f),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,fontWeight=FontWeight.Bold)
+   Text("PUNTOS",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,fontWeight=FontWeight.Bold)
+  }
+  LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(7.dp),contentPadding=PaddingValues(bottom=20.dp)) {
+   items(standings,key={it.name}) { standing ->
+    Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
+     Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically) {
+      Text("${standing.position}.",Modifier.width(54.dp),fontWeight=FontWeight.Bold,color=when(standing.position){1->Color(0xFFC49A35);2->MaterialTheme.colorScheme.secondary;3->Color(0xFFB87948);else->MaterialTheme.colorScheme.onSurfaceVariant})
+      Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+       Text(standing.name,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
+       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+        listOf("🥇" to standing.finishes[0],"🥈" to standing.finishes[1],"🥉" to standing.finishes[2],"🎖️" to standing.finishes[3]).forEach { (medal,count) ->
+         Text("$medal $count",Modifier.weight(1f),style=MaterialTheme.typography.labelSmall,
+          color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=TextAlign.Center,maxLines=1)
+        }
+       }
+      }
+      Text(standing.points.toString(),fontWeight=FontWeight.ExtraBold,color=MaterialTheme.colorScheme.primary)
      }
     }
    }
