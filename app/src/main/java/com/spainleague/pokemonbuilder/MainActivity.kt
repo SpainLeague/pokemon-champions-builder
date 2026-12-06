@@ -12,6 +12,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.SideEffect
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,6 +53,15 @@ class MainActivity : ComponentActivity() {
                 else -> systemDark
             }
             PokemonBuilderTheme(darkTheme = darkTheme) {
+                SideEffect {
+                    val systemBarColor = if (darkTheme) android.graphics.Color.rgb(7, 17, 31) else android.graphics.Color.rgb(233, 240, 247)
+                    window.statusBarColor = systemBarColor
+                    window.navigationBarColor = systemBarColor
+                    WindowInsetsControllerCompat(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !darkTheme
+                        isAppearanceLightNavigationBars = !darkTheme
+                    }
+                }
                 if (showSplash) {
                     Box(
                         modifier = Modifier
