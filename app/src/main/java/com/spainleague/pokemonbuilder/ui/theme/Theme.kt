@@ -114,11 +114,28 @@ private fun palette(theme: String, dark: Boolean): ColorScheme = when (theme) {
     else -> if (dark) ClassicDark else ClassicLight
 }
 
-private val AppShapes = Shapes(
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp)
-)
+private fun shapesFor(theme: String) = when (theme) {
+    "minimal" -> Shapes(
+        small = RoundedCornerShape(4.dp),
+        medium = RoundedCornerShape(8.dp),
+        large = RoundedCornerShape(10.dp)
+    )
+    "gaming" -> Shapes(
+        small = RoundedCornerShape(4.dp),
+        medium = RoundedCornerShape(9.dp),
+        large = RoundedCornerShape(14.dp)
+    )
+    "pastel" -> Shapes(
+        small = RoundedCornerShape(16.dp),
+        medium = RoundedCornerShape(22.dp),
+        large = RoundedCornerShape(30.dp)
+    )
+    else -> Shapes(
+        small = RoundedCornerShape(10.dp),
+        medium = RoundedCornerShape(18.dp),
+        large = RoundedCornerShape(24.dp)
+    )
+}
 
 @Composable
 fun PokemonBuilderTheme(
@@ -128,7 +145,7 @@ fun PokemonBuilderTheme(
 ) {
     MaterialTheme(
         colorScheme = palette(visualTheme, darkTheme),
-        shapes = AppShapes,
+        shapes = shapesFor(visualTheme),
         typography = androidx.compose.material3.Typography().let { base ->
             base.copy(
                 headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.8).sp),
