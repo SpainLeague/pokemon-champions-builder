@@ -42,7 +42,7 @@ fun ResultsScreen(padding:PaddingValues) {
  }
  val players=remember { readPlayers("participants") }
  val regMcPlayers=remember { readPlayers("regMcParticipants") }
- val regMbPlayers=remember { readPlayers("regMbParticipants") }
+ val iRegMbPlayers=remember { readPlayers("iRegMbParticipants") }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
   Row(verticalAlignment=Alignment.CenterVertically) {
    if(selectedYear!=null) TextButton(onClick={selectedTournament=null;selectedYear=null}) { Text("‹ Años") }
@@ -82,9 +82,9 @@ fun ResultsScreen(padding:PaddingValues) {
       Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
      }
     }
-    Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mb" }) {
+    Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
      Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-      Text("🏆  II REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+      Text("🏆  I REG. MB",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
       Text("Clasificación final · 8 participantes",color=MaterialTheme.colorScheme.onSurfaceVariant)
       Text("Ver clasificación  ›",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
      }
@@ -100,8 +100,8 @@ fun ResultsScreen(padding:PaddingValues) {
       }
      }
     } else {
-     val tournamentPlayers=when(selectedTournament) { "reg-mc" -> regMcPlayers; "reg-mb" -> regMbPlayers; else -> players }
-     val tournamentTitle=when(selectedTournament) { "reg-mc" -> "REG. MC"; "reg-mb" -> "II REG. MB"; else -> "Offmeta 0% MC" }
+     val tournamentPlayers=when(selectedTournament) { "reg-mc" -> regMcPlayers; "i-reg-mb" -> iRegMbPlayers; else -> players }
+     val tournamentTitle=when(selectedTournament) { "reg-mc" -> "REG. MC"; "i-reg-mb" -> "I REG. MB"; else -> "Offmeta 0% MC" }
      Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium)
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
