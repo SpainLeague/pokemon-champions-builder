@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
 @Composable
+// Decorative backgrounds for the selectable visual themes.
 fun SpainLeagueBackdrop(visualTheme: String = "classic") {
     val colors = androidx.compose.material3.MaterialTheme.colorScheme
     val isLight = colors.background.luminance() > 0.5f
