@@ -464,7 +464,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
    item { UsageComboList(teams,2) }
    item { UsageComboList(teams,3) }
   }
-  Text(if(detailedTeams.isEmpty()) "Este torneo tiene registrados Pokémon y objetos. Los demás datos se mostrarán cuando estén disponibles en los equipos." else "Datos completos del torneo: Pokémon, objetos, habilidades, naturalezas y movimientos.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  Text(if(detailedTeams.isEmpty()) "Este torneo tiene registrados Pokémon y objetos. Los demás datos se mostrarán cuando estén disponibles en los equipos." else "Datos importados de los equipos compartidos. Los campos que no aparecen en los pastes originales no se contabilizan.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  }
 }
 
