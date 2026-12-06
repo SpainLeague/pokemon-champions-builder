@@ -354,8 +354,6 @@ private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObje
 }
 
 
-private data class TournamentUsageRow(val name:String,val teams:Int)
-
 @Composable
 private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:List<UsageTeam> = emptyList()) {
  val teams=remember(players,detailedTeams) {
@@ -494,7 +492,7 @@ private fun UsageSummaryCard(title:String,value:String,modifier:Modifier=Modifie
 }
 
 @Composable
-private fun UsageRankingSection(title:String,rows:List<TournamentUsageRow>,totalTeams:Int) {
+private fun UsageRankingSection(title:String,rows:List<UsageRank>,totalTeams:Int) {
  Card(Modifier.fillMaxWidth()) {
   Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
    Text(title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
@@ -502,9 +500,9 @@ private fun UsageRankingSection(title:String,rows:List<TournamentUsageRow>,total
     Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
      Row(verticalAlignment=Alignment.CenterVertically) {
       Text("${index+1}. ${row.name}",Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium,fontWeight=FontWeight.SemiBold)
-      Text(String.format(java.util.Locale("es","ES"),"%.1f%% · %d/%d",row.teams*100f/totalTeams,row.teams,totalTeams),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      Text(String.format(java.util.Locale("es","ES"),"%.1f%% · %d/%d",row.teams*100f/row.sample.coerceAtLeast(1),row.teams,row.sample),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
      }
-     LinearProgressIndicator(progress={row.teams.toFloat()/totalTeams.coerceAtLeast(1)},modifier=Modifier.fillMaxWidth().height(6.dp),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)
+     LinearProgressIndicator(progress={row.teams.toFloat()/row.sample.coerceAtLeast(1)},modifier=Modifier.fillMaxWidth().height(6.dp),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)
     }
    }
   }
