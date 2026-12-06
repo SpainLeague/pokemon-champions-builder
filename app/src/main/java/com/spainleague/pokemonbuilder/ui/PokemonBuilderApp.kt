@@ -344,6 +344,7 @@ private fun SettingsScreen(
         Triple("minimal", "Minimalista", listOf(Color(0xFF394553), Color(0xFF89919A), Color(0xFFF4F5F6))),
         Triple("gaming", "Gaming", listOf(Color(0xFF6235A0), Color(0xFF087F83), Color(0xFFB52D70))),
         Triple("pastel", "Pastel", listOf(Color(0xFF9B5D82), Color(0xFF527F9F), Color(0xFF64865A)))
+        Triple("neon", "Neón", listOf(Color(0xFFFF1744), Color(0xFF00B8FF), Color(0xFF070A12)))
     )
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),

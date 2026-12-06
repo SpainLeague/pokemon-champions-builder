@@ -111,6 +111,24 @@ private fun palette(theme: String, dark: Boolean): ColorScheme = when (theme) {
         surfaceVariant = Color(0xFFF6E8EF), onSurfaceVariant = Color(0xFF66515E),
         outline = Color(0xFFB69AAA)
     )
+    "neon" -> darkColorScheme(
+        primary = Color(0xFFFF1744), onPrimary = Color(0xFF260008),
+        primaryContainer = Color(0xFF690D25), onPrimaryContainer = Color(0xFFFFD9E0),
+        secondary = Color(0xFF00B8FF), onSecondary = Color(0xFF001D2A),
+        secondaryContainer = Color(0xFF004B68), onSecondaryContainer = Color(0xFFBDEBFF),
+        tertiary = Color(0xFFFF4D8D), onTertiary = Color(0xFF350018),
+        tertiaryContainer = Color(0xFF681A3B), onTertiaryContainer = Color(0xFFFFD9E7),
+        background = Color(0xFF070A12), onBackground = Color(0xFFEAF4FF),
+        surface = Color(0xFF0D1320), onSurface = Color(0xFFEAF4FF),
+        surfaceDim = Color(0xFF05070D), surfaceBright = Color(0xFF202C40),
+        surfaceContainerLowest = Color(0xFF080D17), surfaceContainerLow = Color(0xFF0D1523),
+        surfaceContainer = Color(0xFF111C2D), surfaceContainerHigh = Color(0xFF17253A),
+        surfaceContainerHighest = Color(0xFF203149), surfaceVariant = Color(0xFF17243A),
+        onSurfaceVariant = Color(0xFFC0D9EF), outline = Color(0xFF3C7899),
+        outlineVariant = Color(0xFF263D58), inverseSurface = Color(0xFFEAF4FF),
+        inverseOnSurface = Color(0xFF132033), inversePrimary = Color(0xFFB0002C),
+        scrim = Color(0xFF000000)
+    )
     else -> if (dark) ClassicDark else ClassicLight
 }
 
@@ -129,6 +147,11 @@ private fun shapesFor(theme: String) = when (theme) {
         small = RoundedCornerShape(16.dp),
         medium = RoundedCornerShape(22.dp),
         large = RoundedCornerShape(30.dp)
+    )
+    "neon" -> Shapes(
+        small = RoundedCornerShape(4.dp),
+        medium = RoundedCornerShape(9.dp),
+        large = RoundedCornerShape(14.dp)
     )
     else -> Shapes(
         small = RoundedCornerShape(10.dp),

@@ -31,6 +31,9 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                     listOf(if (isLight) Color(0xFFFFEAF2) else Color(0xFF302532), base,
                         if (isLight) Color(0xFFE9F4FF) else Color(0xFF252A38))
                 )
+                "neon" -> Brush.linearGradient(
+                    listOf(Color(0xFF080B16), Color(0xFF0B1020), Color(0xFF100914))
+                )
                 else -> Brush.verticalGradient(listOf(base, base, base))
             }
         )
@@ -52,6 +55,23 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                             Offset(size.width * 1.02f, size.height * 0.08f), style = Stroke(2.dp.toPx()))
                         drawCircle(Color(0xFF40DDE4).copy(alpha = 0.08f), short * 0.38f,
                             Offset(-size.width * 0.10f, size.height * 0.90f), style = Stroke(2.dp.toPx()))
+                    }
+                    "neon" -> {
+                        val red = Color(0xFFFF1744)
+                        val blue = Color(0xFF00B8FF)
+                        val step = 34.dp.toPx()
+                        for (x in 0..(size.width / step).toInt()) {
+                            drawLine(blue.copy(alpha = 0.055f), Offset(x * step, 0f), Offset(x * step, size.height), 0.8.dp.toPx())
+                        }
+                        for (y in 0..(size.height / step).toInt()) {
+                            drawLine(red.copy(alpha = 0.045f), Offset(0f, y * step), Offset(size.width, y * step), 0.8.dp.toPx())
+                        }
+                        drawCircle(red.copy(alpha = 0.10f), short * 0.58f,
+                            Offset(size.width * 1.02f, size.height * 0.08f), style = Stroke(3.dp.toPx()))
+                        drawCircle(blue.copy(alpha = 0.11f), short * 0.48f,
+                            Offset(-size.width * 0.12f, size.height * 0.88f), style = Stroke(3.dp.toPx()))
+                        drawCircle(red.copy(alpha = 0.035f), short * 0.32f,
+                            Offset(size.width * 0.95f, size.height * 0.78f))
                     }
                     "pastel" -> {
                         val pink = if (isLight) Color(0xFFF2BBD2) else Color(0xFF79516A)
