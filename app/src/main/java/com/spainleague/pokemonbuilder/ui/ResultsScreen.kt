@@ -62,9 +62,9 @@ fun ResultsScreen(padding:PaddingValues) {
      val key=Normalizer.normalize(player.name,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().trim()
      val standing=totals.getOrPut(key) { MutableAnnualStanding(player.name,0) }
      when(player.position) {
-      1 -> { standing.points += 10; standing.finishes[0]++ }
-      2 -> { standing.points += 7; standing.finishes[1]++ }
-      3,4 -> { standing.points += 4; standing.finishes[2]++ }
+      1 -> { standing.points += 12; standing.finishes[0]++ }
+      2 -> { standing.points += 8; standing.finishes[1]++ }
+      3,4 -> { standing.points += 5; standing.finishes[2]++ }
       5,6,7,8 -> { standing.points += 2; standing.finishes[3]++ }
      }
     }
