@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -33,6 +34,8 @@ private val SplashBackground = Color(0xFF07385A)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
         lifecycleScope.launch {
             CatalogAssetImporter.importCatalog(this@MainActivity, DatabaseProvider.get(this@MainActivity))
         }
@@ -55,7 +58,7 @@ class MainActivity : ComponentActivity() {
             PokemonBuilderTheme(darkTheme = darkTheme) {
                 SideEffect {
                     val systemBarColor = if (darkTheme) android.graphics.Color.rgb(7, 17, 31) else android.graphics.Color.rgb(233, 240, 247)
-                    window.statusBarColor = systemBarColor
+                    window.statusBarColor = android.graphics.Color.TRANSPARENT
                     window.navigationBarColor = systemBarColor
                     WindowInsetsControllerCompat(window, window.decorView).apply {
                         isAppearanceLightStatusBars = !darkTheme
