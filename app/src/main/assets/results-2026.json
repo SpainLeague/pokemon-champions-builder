@@ -617,28 +617,28 @@
     "Mega Gardevoir": "https://play.pokemonshowdown.com/sprites/dex/gardevoir-mega.png",
     "Indeedee-F": "https://play.pokemonshowdown.com/sprites/dex/indeedee-f.png",
     "Kingambit": "https://play.pokemonshowdown.com/sprites/dex/kingambit.png",
-    "Mega Charizard Y": "https://www.serebii.net/legendsz-a/pokemon/006-my.png",
+    "Mega Charizard Y": "https://play.pokemonshowdown.com/sprites/dex/charizard-mega-y.png",
     "Farigiraf": "https://play.pokemonshowdown.com/sprites/dex/farigiraf.png",
     "Arcanine Hisui": "https://play.pokemonshowdown.com/sprites/dex/arcanine-hisui.png",
     "Rillaboom": "https://play.pokemonshowdown.com/sprites/dex/rillaboom.png",
     "Annihilape": "https://play.pokemonshowdown.com/sprites/dex/annihilape.png",
     "Incineroar": "https://play.pokemonshowdown.com/sprites/dex/incineroar.png",
-    "Mega Metagross": "https://play.pokemonshowdown.com/sprites/dex/metagross-mega.png",
+    "Mega Metagross": "https://www.serebii.net/legendsz-a/pokemon/376-m.png",
     "Indeedee": "https://play.pokemonshowdown.com/sprites/dex/indeedee.png",
     "Mega Salamence": "https://play.pokemonshowdown.com/sprites/dex/salamence-mega.png",
-    "Mega Raichu Y": "https://www.serebii.net/legendsz-a/pokemon/026-my.png",
+    "Mega Raichu Y": "https://www.serebii.net/legendsz-a/pokemon/026-m2.png",
     "Volcarona": "https://play.pokemonshowdown.com/sprites/dex/volcarona.png",
     "Mega Blastoise": "https://play.pokemonshowdown.com/sprites/dex/blastoise-mega.png",
     "Kangaskhan": "https://play.pokemonshowdown.com/sprites/dex/kangaskhan.png",
     "Vivillon Archipelago": "https://play.pokemonshowdown.com/sprites/dex/vivillon-archipelago.png",
     "Torkoal": "https://play.pokemonshowdown.com/sprites/dex/torkoal.png",
-    "Mega Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png",
+    "Mega Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora-mega.png",
     "Milotic": "https://play.pokemonshowdown.com/sprites/dex/milotic.png",
-    "Mega Floette": "https://play.pokemonshowdown.com/sprites/dex/floette-eternal.png",
+    "Mega Floette": "https://www.serebii.net/legendsz-a/pokemon/670-m.png",
     "Archaludon": "https://play.pokemonshowdown.com/sprites/dex/archaludon.png",
     "Mega Swampert": "https://play.pokemonshowdown.com/sprites/dex/swampert-mega.png",
     "Swampert": "https://play.pokemonshowdown.com/sprites/dex/swampert.png",
-    "Mega Raichu X": "https://www.serebii.net/legendsz-a/pokemon/026-mx.png",
+    "Mega Raichu X": "https://www.serebii.net/legendsz-a/pokemon/026-m1.png",
     "Raichu": "https://play.pokemonshowdown.com/sprites/dex/raichu.png",
     "Sinistcha": "https://play.pokemonshowdown.com/sprites/dex/sinistcha.png",
     "Grimmsnarl": "https://play.pokemonshowdown.com/sprites/dex/grimmsnarl.png",
@@ -657,7 +657,16 @@
     "Mega Tyranitar": "https://play.pokemonshowdown.com/sprites/dex/tyranitar-mega.png",
     "Mega Venusaur": "https://play.pokemonshowdown.com/sprites/dex/venusaur-mega.png",
     "Gallade": "https://play.pokemonshowdown.com/sprites/dex/gallade.png",
-    "Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png"
+    "Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png",
+    "Sableye": "https://play.pokemonshowdown.com/sprites/dex/sableye.png",
+    "Ninetales Alola": "https://play.pokemonshowdown.com/sprites/dex/ninetales-alola.png",
+    "Kommo-o": "https://play.pokemonshowdown.com/sprites/dex/kommo-o.png",
+    "Vivillon": "https://play.pokemonshowdown.com/sprites/dex/vivillon.png",
+    "Mega Froslass": "https://www.serebii.net/legendsz-a/pokemon/478-m.png",
+    "Mega Camerupt": "https://www.serebii.net/legendsz-a/pokemon/323-m.png",
+    "Staraptor": "https://play.pokemonshowdown.com/sprites/dex/staraptor.png",
+    "Aerodactyl": "https://play.pokemonshowdown.com/sprites/dex/aerodactyl.png",
+    "Venusaur": "https://play.pokemonshowdown.com/sprites/dex/venusaur.png"
   },
   "regMcParticipants": [
     {
@@ -1102,6 +1111,294 @@
         "Sitrus Berry",
         "Life Orb",
         "Leftovers"
+      ]
+    }
+  ],
+  "anniversaryOscarParticipants": [
+    {
+      "position": 1,
+      "name": "Astano",
+      "record": "6-0",
+      "paste": "https://pokepast.es/b5391e16190063c4",
+      "team": [
+        "Mega Swampert",
+        "Sableye",
+        "Archaludon",
+        "Pelipper",
+        "Sylveon",
+        "Mega Venusaur"
+      ],
+      "items": [
+        "Swampertite",
+        "Light Clay",
+        "Leftovers",
+        "Sitrus Berry",
+        "Fairy Feather",
+        "Venusaurite"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "Forcho",
+      "record": "4-2",
+      "paste": "https://pokepast.es/cd1166151a7de5e2",
+      "team": [
+        "Mega Glimmora",
+        "Whimsicott",
+        "Ninetales Alola",
+        "Kingambit",
+        "Kommo-o",
+        "Mega Charizard Y"
+      ],
+      "items": [
+        "Glimmoranite",
+        "Focus Sash",
+        "Never-Melt Ice",
+        "Black Glasses",
+        "Life Orb",
+        "Charizardite Y"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "Tongo",
+      "record": "3-2",
+      "paste": "https://pokepast.es/78c2db0d5e8ecc2b",
+      "team": [
+        "Mawile",
+        "Mega Raichu Y",
+        "Farigiraf",
+        "Garchomp",
+        "Torkoal",
+        "Vivillon"
+      ],
+      "items": [
+        "Mawilite",
+        "Raichunite Y",
+        "Sitrus Berry",
+        "Life Orb",
+        "Charcoal",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 4,
+      "name": "Óscar Vilella",
+      "record": "3-2",
+      "paste": "",
+      "team": [
+        "Archaludon",
+        "Pelipper",
+        "Venusaur",
+        "Grimmsnarl",
+        "Basculegion",
+        "Mega Charizard Y"
+      ],
+      "items": [
+        "Leftovers",
+        "Sitrus Berry",
+        "Focus Sash",
+        "Light Clay",
+        "Choice Scarf",
+        "Charizardite Y"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "David",
+      "record": "—",
+      "paste": "https://pokepast.es/9d7962d8ec45532d",
+      "team": [
+        "Mega Kangaskhan",
+        "Farigiraf",
+        "Torkoal",
+        "Kingambit",
+        "Sylveon",
+        "Basculegion"
+      ],
+      "items": [
+        "Kangaskhanite",
+        "Sitrus Berry",
+        "Charcoal",
+        "Focus Sash",
+        "Fairy Feather",
+        "Choice Scarf"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "Demoledor",
+      "record": "—",
+      "paste": "https://pokepast.es/ad8a21f054b56279",
+      "team": [
+        "Mega Froslass",
+        "Incineroar",
+        "Basculegion",
+        "Arcanine Hisui",
+        "Kingambit",
+        "Gholdengo"
+      ],
+      "items": [
+        "Froslassite",
+        "Sitrus Berry",
+        "Choice Scarf",
+        "Focus Sash",
+        "Black Glasses",
+        "Life Orb"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "Markusme",
+      "record": "—",
+      "paste": "https://pokepast.es/1898dfa1de0f2826",
+      "team": [
+        "Farigiraf",
+        "Mega Blastoise",
+        "Mega Kangaskhan",
+        "Vivillon",
+        "Torkoal",
+        "Basculegion"
+      ],
+      "items": [
+        "Sitrus Berry",
+        "Blastoisinite",
+        "Kangaskhanite",
+        "Choice Scarf",
+        "Charcoal",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 8,
+      "name": "Marifacha",
+      "record": "—",
+      "paste": "https://pokepast.es/1a5dbfbf841e2c01",
+      "team": [
+        "Raichu",
+        "Mega Gyarados",
+        "Sinistcha",
+        "Sylveon",
+        "Garchomp",
+        "Sneasler"
+      ],
+      "items": [
+        "Focus Sash",
+        "Gyaradosite",
+        "Coba Berry",
+        "Fairy Feather",
+        "Life Orb",
+        "White Herb"
+      ]
+    },
+    {
+      "position": 9,
+      "name": "Janusai",
+      "record": "—",
+      "paste": "https://pokepast.es/935e8da950697930",
+      "team": [
+        "Archaludon",
+        "Pelipper",
+        "Basculegion",
+        "Sneasler",
+        "Mega Scovillain",
+        "Mega Aerodactyl"
+      ],
+      "items": [
+        "Leftovers",
+        "Focus Sash",
+        "Choice Scarf",
+        "White Herb",
+        "Scovillainite",
+        "Aerodactylite"
+      ]
+    },
+    {
+      "position": 10,
+      "name": "Slam",
+      "record": "—",
+      "paste": "https://pokepast.es/aa11d53647d2f652",
+      "team": [
+        "Farigiraf",
+        "Mega Camerupt",
+        "Mega Blastoise",
+        "Kingambit",
+        "Vanilluxe",
+        "Staraptor"
+      ],
+      "items": [
+        "Sitrus Berry",
+        "Cameruptite",
+        "Blastoisinite",
+        "Life Orb",
+        "Never-Melt Ice",
+        "Choice Scarf"
+      ]
+    },
+    {
+      "position": 11,
+      "name": "Gaby",
+      "record": "—",
+      "paste": "https://pokepast.es/7fd88e2ccb3c40d3",
+      "team": [
+        "Grimmsnarl",
+        "Mega Swampert",
+        "Pelipper",
+        "Archaludon",
+        "Sinistcha",
+        "Mega Metagross"
+      ],
+      "items": [
+        "Light Clay",
+        "Swampertite",
+        "Sitrus Berry",
+        "Leftovers",
+        "Coba Berry",
+        "Metagrossite"
+      ]
+    },
+    {
+      "position": 12,
+      "name": "Luty",
+      "record": "—",
+      "paste": "https://pokepast.es/0a857eddc8f6b606",
+      "team": [
+        "Archaludon",
+        "Pelipper",
+        "Weavile",
+        "Mega Swampert",
+        "Sinistcha",
+        "Mega Raichu X"
+      ],
+      "items": [
+        "Leftovers",
+        "Sitrus Berry",
+        "Focus Sash",
+        "Swampertite",
+        "Kasib Berry",
+        "Raichunite X"
+      ]
+    },
+    {
+      "position": 13,
+      "name": "Exotiix",
+      "record": "—",
+      "paste": "https://pokepast.es/fbba360ada6ab244",
+      "team": [
+        "Mega Sceptile",
+        "Aerodactyl",
+        "Rotom Heat",
+        "Garchomp",
+        "Mega Floette",
+        "Basculegion"
+      ],
+      "items": [
+        "Sceptilite",
+        "Focus Sash",
+        "Choice Scarf",
+        "Life Orb",
+        "Floettite",
+        "Sitrus Berry"
       ]
     }
   ]
