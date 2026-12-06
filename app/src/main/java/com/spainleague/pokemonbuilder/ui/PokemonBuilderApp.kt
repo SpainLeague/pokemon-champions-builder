@@ -383,7 +383,7 @@ private fun TeamsScreen(padding: PaddingValues, onOpenTeam: (Long) -> Unit) {
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Tus equipos", style = MaterialTheme.typography.headlineMedium)
+        Text("Tus equipos", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onBackground)
         Text(
             "Cada equipo conserva su propia regulación. Pulsa uno para editar sus seis puestos.",
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2366,7 +2366,7 @@ private fun PokedexScreen(padding: PaddingValues, languageMode: String) {
         modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Pokédex", style = MaterialTheme.typography.headlineMedium)
+        Text("Pokédex", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onBackground)
         TextButton(
             onClick = { showFilters = !showFilters },
             modifier = Modifier.fillMaxWidth()
