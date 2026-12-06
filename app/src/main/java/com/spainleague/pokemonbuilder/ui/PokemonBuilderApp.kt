@@ -143,7 +143,7 @@ private enum class MainTab(val label: String) {
 }
 
 @Composable
-fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange: (String) -> Unit, onLanguageModeChange: (String) -> Unit) {
+fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: String, onThemeModeChange: (String) -> Unit, onVisualThemeChange: (String) -> Unit, onLanguageModeChange: (String) -> Unit) {
     var selectedTab by remember { mutableIntStateOf(0) }
     var editingTeamId by remember { mutableLongStateOf(0L) }
     var showExitDialog by remember { mutableStateOf(false) }
@@ -225,7 +225,7 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
             MainTab.Pokedex -> PokedexScreen(padding, languageMode)
             MainTab.Results -> ResultsScreen(padding)
             MainTab.Battlefy -> BattlefyScreen(padding)
-            MainTab.Settings -> SettingsScreen(padding, themeMode, languageMode, onThemeModeChange, onLanguageModeChange)
+            MainTab.Settings -> SettingsScreen(padding, themeMode, visualTheme, languageMode, onThemeModeChange, onVisualThemeChange, onLanguageModeChange)
         }
             }
         }
@@ -333,19 +333,65 @@ private fun BattlefyScreen(padding: PaddingValues) {
 private fun SettingsScreen(
     padding: PaddingValues,
     themeMode: String,
+    visualTheme: String,
     languageMode: String,
     onThemeModeChange: (String) -> Unit,
+    onVisualThemeChange: (String) -> Unit,
     onLanguageModeChange: (String) -> Unit
 ) {
+    val themeOptions = listOf(
+        Triple("classic", "Clásico", listOf(Color(0xFF0B4F86), Color(0xFF087F83), Color(0xFFE9F0F7))),
+        Triple("minimal", "Minimalista", listOf(Color(0xFF394553), Color(0xFF89919A), Color(0xFFF4F5F6))),
+        Triple("gaming", "Gaming", listOf(Color(0xFF6235A0), Color(0xFF087F83), Color(0xFFB52D70))),
+        Triple("pastel", "Pastel", listOf(Color(0xFF9B5D82), Color(0xFF527F9F), Color(0xFF64865A)))
+    )
     Column(
-        modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text("Ajustes", style = MaterialTheme.typography.headlineMedium)
+        Text("Tema de diseño", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Personaliza los colores y el aspecto general. La distribución y las funciones serán las mismas.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodySmall
+        )
+        themeOptions.forEach { (value, label, swatches) ->
+            Card(
+                modifier = Modifier.fillMaxWidth().clickable { onVisualThemeChange(value) }
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(
+                        selected = visualTheme == value,
+                        onClick = { onVisualThemeChange(value) }
+                    )
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(label, style = MaterialTheme.typography.titleSmall)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            swatches.forEach { color ->
+                                Box(
+                                    modifier = Modifier.size(16.dp).background(color, RoundedCornerShape(50))
+                                )
+                            }
+                        }
+                    }
+                    if (visualTheme == value) {
+                        Text("Seleccionado", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+        }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Apariencia", style = MaterialTheme.typography.titleMedium)
-                Text("Elige cómo se muestra la aplicación.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                Text("Modo de color", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Elige si quieres usar la versión clara u oscura del tema.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
                 listOf("light" to "Claro", "dark" to "Oscuro", "system" to "Automático (según el móvil)").forEach { (value, label) ->
                     Row(Modifier.fillMaxWidth().clickable { onThemeModeChange(value) }, verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(selected = themeMode == value, onClick = { onThemeModeChange(value) })
