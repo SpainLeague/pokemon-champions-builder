@@ -27,6 +27,11 @@ class SpriteUrlResolverTest {
     }
 
     @Test
+    fun kommoOUsesShowdownCanonicalSpriteSlug() {
+        assertEquals(listOf("kommoo"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Kommo-o"))
+    }
+
+    @Test
     fun maleDisplayMarkersDoNotBecomePartOfSpriteSlug() {
         assertEquals(listOf("basculegion"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Basculegion (M)"))
         assertEquals(listOf("gallade"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Gallade (M)"))
