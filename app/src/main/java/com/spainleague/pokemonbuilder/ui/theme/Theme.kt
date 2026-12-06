@@ -1,10 +1,13 @@
 package com.spainleague.pokemonbuilder.ui.theme
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 
 // Spain League palette: deep navy surfaces, clear blue accents and a restrained teal secondary.
 private val LightColors = lightColorScheme(
@@ -58,10 +61,17 @@ private val DarkColors = darkColorScheme(
     scrim = Color(0xFF000000)
 )
 
+private val SpainLeagueShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(18.dp)
+)
+
 @Composable
 fun PokemonBuilderTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
+        shapes = SpainLeagueShapes,
         // Keep the existing type scale so the redesign does not shift screen layouts.
         typography = androidx.compose.material3.Typography(),
         content = content
