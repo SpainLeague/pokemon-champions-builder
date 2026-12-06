@@ -221,7 +221,8 @@ fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: Stri
             }
         }
     ) { padding ->
-        val pagePadding = if (visualTheme == "pikachu") PaddingValues(0.dp) else padding
+        val isBattlefyTab = tabs[selectedTab] == MainTab.Battlefy
+        val pagePadding = if (isBattlefyTab) padding else PaddingValues(0.dp)
         val pageContent: @Composable () -> Unit = {
             when (tabs[selectedTab]) {
                 MainTab.Teams -> TeamsScreen(pagePadding, onOpenTeam = { editingTeamId = it })
@@ -232,7 +233,7 @@ fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: Stri
                 MainTab.Settings -> SettingsScreen(pagePadding, themeMode, visualTheme, languageMode, onThemeModeChange, onVisualThemeChange, onLanguageModeChange)
             }
         }
-        if (visualTheme == "pikachu") {
+        if (!isBattlefyTab) {
             Surface(
                 modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 10.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(20.dp),
