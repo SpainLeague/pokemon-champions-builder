@@ -666,7 +666,8 @@
     "Mega Camerupt": "https://www.serebii.net/legendsz-a/pokemon/323-m.png",
     "Staraptor": "https://play.pokemonshowdown.com/sprites/dex/staraptor.png",
     "Aerodactyl": "https://play.pokemonshowdown.com/sprites/dex/aerodactyl.png",
-    "Venusaur": "https://play.pokemonshowdown.com/sprites/dex/venusaur.png"
+    "Venusaur": "https://play.pokemonshowdown.com/sprites/dex/venusaur.png",
+    "Mega Gengar": "https://play.pokemonshowdown.com/sprites/dex/gengar-mega.png"
   },
   "regMcParticipants": [
     {
@@ -1399,6 +1400,184 @@
         "Life Orb",
         "Floettite",
         "Sitrus Berry"
+      ]
+    }
+  ],
+  "regMaParticipants": [
+    {
+      "position": 1,
+      "name": "Rojo",
+      "record": "10-1",
+      "paste": "https://drive.google.com/file/d/1lDoTKZP1gJVYDKSiRmJtfMo5wA0ND-xh/view?usp=drivesdk",
+      "team": [
+        "Mega Delphox",
+        "Mega Meganium",
+        "Hydreigon",
+        "Sneasler",
+        "Kingambit",
+        "Farigiraf"
+      ],
+      "items": [
+        "Delphoxite",
+        "Meganiumite",
+        "Dragon Fang",
+        "Focus Sash",
+        "Black Glasses",
+        "Sitrus Berry"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "Rturn_",
+      "record": "8-3",
+      "paste": "https://drive.google.com/file/d/1hehvnPVU9PVRrs8tzxlurkHOZ8-Df-4U/view?usp=drivesdk",
+      "team": [
+        "Mega Gengar",
+        "Mega Hawlucha",
+        "Politoed",
+        "Incineroar",
+        "Snorlax",
+        "Sinistcha"
+      ],
+      "items": [
+        "Gengarite",
+        "Hawluchanite",
+        "Sitrus Berry",
+        "Passho Berry",
+        "Leftovers",
+        "Drash Berry"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "Janusai",
+      "record": "8-2",
+      "paste": "https://drive.google.com/file/d/1pi18QzboRelZGHYCE9CxAxWwHsvKEuKi/view?usp=drivesdk",
+      "team": [
+        "Archaludon",
+        "Pelipper",
+        "Basculegion",
+        "Sneasler",
+        "Mega Scovillain",
+        "Mega Aerodactyl"
+      ],
+      "items": [
+        "Leftovers",
+        "Focus Sash",
+        "Choice Scarf",
+        "White Herb",
+        "Scovillainite",
+        "Aerodactylite"
+      ]
+    },
+    {
+      "position": 4,
+      "name": "Slam",
+      "record": "6-4",
+      "paste": "https://drive.google.com/file/d/1s2v5DoMleJhdhYRFipkRXZ8HL0MgbnOH/view?usp=drivesdk",
+      "team": [
+        "Mega Kangaskhan",
+        "Mega Blastoise",
+        "Farigiraf",
+        "Torkoal",
+        "Vivillon",
+        "Basculegion"
+      ],
+      "items": [
+        "Kangaskhanite",
+        "Blastoisinite",
+        "Sitrus Berry",
+        "Charcoal",
+        "Choice Scarf",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "Astano",
+      "record": "5-4",
+      "paste": "https://drive.google.com/file/d/1z_wB2NTyY0OoLHUctoIHs4PZnpJti0cX/view?usp=drivesdk",
+      "team": [
+        "Mega Charizard Y",
+        "Gardevoir",
+        "Garchomp",
+        "Incineroar",
+        "Milotic",
+        "Venusaur"
+      ],
+      "items": [
+        "Charizardite Y",
+        "Choice Scarf",
+        "White Herb",
+        "Sitrus Berry",
+        "Leftovers",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "David",
+      "record": "5-4",
+      "paste": "https://drive.google.com/file/d/13H5LP7yv9vuJJSEnxbbRP9Up--oyieor/view?usp=drivesdk",
+      "team": [
+        "Mega Kangaskhan",
+        "Sylveon",
+        "Basculegion",
+        "Torkoal",
+        "Kingambit",
+        "Farigiraf"
+      ],
+      "items": [
+        "Kangaskhanite",
+        "Fairy Feather",
+        "Choice Scarf",
+        "Charcoal",
+        "Focus Sash",
+        "Sitrus Berry"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "Exotiix",
+      "record": "7-2",
+      "paste": "https://drive.google.com/file/d/1_9mpyILNlwi-EKoeaRNfGZKKV8iMTzuO/view?usp=drivesdk",
+      "team": [
+        "Mega Gardevoir",
+        "Talonflame",
+        "Basculegion",
+        "Garchomp",
+        "Kingambit",
+        "Maushold"
+      ],
+      "items": [
+        "Gardevoirite",
+        "Sharp Beak",
+        "Sitrus Berry",
+        "White Herb",
+        "Roseli Berry",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 8,
+      "name": "Iván",
+      "record": "6-3",
+      "paste": "https://drive.google.com/file/d/1G6xgfjXdFYM-utxFGYVAT7S88zfLaSEk/view?usp=drivesdk",
+      "team": [
+        "Mega Aggron",
+        "Mega Tyranitar",
+        "Incineroar",
+        "Sinistcha",
+        "Primarina",
+        "Gallade"
+      ],
+      "items": [
+        "Aggronite",
+        "Tyranitarite",
+        "Sitrus Berry",
+        "Leftovers",
+        "Mystic Water",
+        "Focus Sash"
       ]
     }
   ]
