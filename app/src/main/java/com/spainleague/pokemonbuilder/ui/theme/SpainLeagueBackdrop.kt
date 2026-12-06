@@ -36,18 +36,38 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
             val short = size.minDimension
             when (visualTheme) {
                 "pokemon" -> {
+                    // Original retro monster sprites: a dense, subdued 8-bit collage.
                     val sprites = listOf(
-                        listOf("...YY....", "..YYYY...", ".YBYYY...", "YYYYYYYY.", ".YYYYYY..", "..Y..Y...", ".Y....Y.."),
-                        listOf("..GGG....", ".GGGGG...", "GGWGGGG..", "GGGGGGG..", ".GGGGG...", "..GGG....", ".G...G..."),
-                        listOf("...RR....", "..RRRR...", ".RWWRR...", "RRRRRRR..", ".RRRRR...", "..R.R....", ".R...R..."),
-                        listOf("..BBBB...", ".BBBBBB..", "BBWWBBB..", "BBBBBBBB.", ".BBBBBB..", "..B..B...")
+                        listOf("....YY....", "...YYYY...", "..YBYYBY..", ".YYYYYYYY.", "YYYYYYYYYY", "YYWYYYYWYY", ".YYYYYYYY.", "..YYYYYY..", "...Y..Y...", "..YY..YY.."),
+                        listOf("...GGG....", "..GGGGG...", ".GGWGGGW..", "GGGGGGGGG.", "GGGGGGGGGG", ".GGGGGGGG.", "..GGGGGG..", "...GGGG...", "..GG..GG..."),
+                        listOf("....RR....", "...RRRR...", "..RWRRRW..", ".RRRRRRRR.", "RRRRRRRRRR", ".RRRRRRRR.", "..RRRRRR..", "...R..R...", "..RR..RR..."),
+                        listOf("...BBBB...", "..BBBBBB..", ".BBWWWWBB.", "BBBBBBBBBB", "BBBWBBBWBB", ".BBBBBBBB.", "..BBBBBB..", "...BB.BB..."),
+                        listOf("....GG....", "..GGGGGG..", ".GGGGGGGG.", "GGGWWGGGGG", "GGGGGGGGGG", "..GGGGGG..", "...GGGG...", "..GG..GG..."),
+                        listOf("..RR..RR..", ".RRRRRRRR.", "RRWWRRWWRR", "RRRRRRRRRR", ".RRRRRRRR.", "..RRRRRR..", "...RRRR...", "..RR..RR..."),
+                        listOf("...BBBB...", "..BBBBBBB.", ".BBWWWWBB.", "BBBBBBBBBB", "BBBWWWWBBB", ".BBBBBBBB.", "..BBBBBB..", "...BB.BB..."),
+                        listOf("....YYYY..", "...YYYYYY.", "..YYYYYYYY", ".YYBYYYYYY.", "YYYYYYYYYY", ".YYYYYYYY.", "..YYYYYY..", "...YY.YY...")
+                    )
+                    val places = listOf(
+                        Triple(0.03f,0.06f,0.105f), Triple(0.35f,0.04f,0.082f), Triple(0.72f,0.09f,0.10f),
+                        Triple(0.15f,0.24f,0.082f), Triple(0.52f,0.22f,0.105f), Triple(0.84f,0.30f,0.078f),
+                        Triple(0.02f,0.43f,0.09f), Triple(0.32f,0.39f,0.105f), Triple(0.68f,0.46f,0.09f),
+                        Triple(0.88f,0.55f,0.105f), Triple(0.12f,0.64f,0.10f), Triple(0.43f,0.62f,0.08f),
+                        Triple(0.72f,0.70f,0.105f), Triple(0.02f,0.83f,0.085f), Triple(0.32f,0.86f,0.10f),
+                        Triple(0.57f,0.90f,0.082f), Triple(0.84f,0.88f,0.09f)
                     )
                     val shades = listOf(Color(0xFFFFD83D), Color(0xFF4D9DE0), Color(0xFFE94B55), Color(0xFF62B85A))
-                    val places = listOf(Triple(0.04f,0.12f,0.18f), Triple(0.68f,0.25f,0.15f), Triple(0.18f,0.66f,0.16f), Triple(0.72f,0.78f,0.20f), Triple(0.47f,0.43f,0.11f))
-                    places.forEachIndexed { i, p -> drawPixelSprite(sprites[i % sprites.size], size.width*p.first, size.height*p.second, short*p.third/9f, shades[i % shades.size].copy(alpha=0.20f)) }
-                    val step=22.dp.toPx()
-                    for (x in 0..(size.width/step).toInt()) drawLine(Color(0xFF55799D).copy(alpha=0.035f), Offset(x*step,0f), Offset(x*step,size.height), 0.7.dp.toPx())
-                    for (y in 0..(size.height/step).toInt()) drawLine(Color(0xFF55799D).copy(alpha=0.035f), Offset(0f,y*step), Offset(size.width,y*step), 0.7.dp.toPx())
+                    places.forEachIndexed { i, p ->
+                        drawPixelSprite(sprites[i % sprites.size], size.width*p.first, size.height*p.second, short*p.third/10f, shades[i % shades.size].copy(alpha=0.23f))
+                    }
+                    val step=24.dp.toPx()
+                    for (x in 0..(size.width/step).toInt()) drawLine(Color(0xFF7895B8).copy(alpha=0.025f), Offset(x*step,0f), Offset(x*step,size.height), 0.6.dp.toPx())
+                    for (y in 0..(size.height/step).toInt()) drawLine(Color(0xFF7895B8).copy(alpha=0.025f), Offset(0f,y*step), Offset(size.width,y*step), 0.6.dp.toPx())
+                    // Small, quiet corner mark; not a claim of ownership over Pokémon IP.
+                    drawContext.canvas.nativeCanvas.drawText("©", size.width-18.dp.toPx(), size.height-12.dp.toPx(), android.graphics.Paint().apply {
+                        color = android.graphics.Color.argb(75, 190, 205, 225)
+                        textSize = 10.dp.toPx()
+                        isAntiAlias = true
+                    })
                 }
                 "pikachu" -> {
                     val pikachu=listOf("....Y...Y....","...YY...YY...","...YY...YY...","..YYYYYYYYY..",".YYYYYYYYYYY.",".YBYYYYYYYBY.",".YYYYYYYYYYY.","..YYYYYYYYY..","...YYYYYYY....","....YYYYY.....","...YY.YY......","..YY...YY.....")
