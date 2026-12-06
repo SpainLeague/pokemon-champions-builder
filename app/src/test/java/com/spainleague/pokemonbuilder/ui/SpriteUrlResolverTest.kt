@@ -19,4 +19,17 @@ class SpriteUrlResolverTest {
         assertEquals("latiasite", SpriteUrlResolver.itemSpriteSlug("latiasite", "Latiasita"))
         assertEquals("latiosite", SpriteUrlResolver.itemSpriteSlug("latiosite", "Latiosita"))
     }
+    @Test
+    fun megaSpritesUseShowdownSpeciesMegaOrder() {
+        assertEquals(listOf("blastoise-mega", "mega-blastoise"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Mega Blastoise"))
+        assertEquals(listOf("swampert-mega", "mega-swampert"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Mega Swampert"))
+        assertEquals(listOf("absol-mega-z", "mega-absol-z", "absol-z-mega"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Mega Absol Z"))
+    }
+
+    @Test
+    fun maleDisplayMarkersDoNotBecomePartOfSpriteSlug() {
+        assertEquals(listOf("basculegion"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Basculegion (M)"))
+        assertEquals(listOf("gallade"), SpriteUrlResolver.pokemonSpriteSlugCandidates("Gallade (M)"))
+    }
+
 }
