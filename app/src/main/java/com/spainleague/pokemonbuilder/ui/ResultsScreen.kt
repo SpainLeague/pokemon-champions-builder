@@ -20,12 +20,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import java.text.Normalizer
 
 private data class TournamentPlayer(val position:Int,val name:String,val record:String,val paste:String,val team:List<String>,val itemNames:List<String>)
-private data class AnnualStanding(val position:Int,val name:String,val points:Int)
+private data class AnnualStanding(val position:Int,val name:String,val points:Int,val finishes:IntArray)
 private data class MutableAnnualStanding(val name:String,var points:Int,val finishes:IntArray = IntArray(4))
 private fun resultSlug(value:String)=Normalizer.normalize(value,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().replace("[^a-z0-9]+".toRegex(),"-").trim('-')
 
@@ -83,7 +84,7 @@ fun ResultsScreen(padding:PaddingValues) {
    val tied=previous!=null &&
     standing.points==previous.points &&
     standing.finishes.contentEquals(previous.finishes)
-   AnnualStanding(if(tied) index else index+1,standing.name,standing.points)
+   AnnualStanding(if(tied) previous!!.position else index+1,standing.name,standing.points,standing.finishes.copyOf())
   }
  }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
@@ -273,7 +274,15 @@ private fun AnnualStandingsScreen(standings:List<AnnualStanding>) {
     Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
      Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically) {
       Text("${standing.position}.",Modifier.width(54.dp),fontWeight=FontWeight.Bold,color=when(standing.position){1->Color(0xFFC49A35);2->MaterialTheme.colorScheme.secondary;3->Color(0xFFB87948);else->MaterialTheme.colorScheme.onSurfaceVariant})
-      Text(standing.name,Modifier.weight(1f),fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
+      Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+       Text(standing.name,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
+       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+        listOf("🥇" to standing.finishes[0],"🥈" to standing.finishes[1],"🥉" to standing.finishes[2],"🎖️" to standing.finishes[3]).forEach { (medal,count) ->
+         Text("$medal $count",Modifier.weight(1f),style=MaterialTheme.typography.labelSmall,
+          color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=TextAlign.Center,maxLines=1)
+        }
+       }
+      }
       Text(standing.points.toString(),fontWeight=FontWeight.ExtraBold,color=MaterialTheme.colorScheme.primary)
      }
     }
