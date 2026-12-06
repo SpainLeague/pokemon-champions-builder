@@ -452,7 +452,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
    item { UsageDetailSection("Objetos",members,"item",context) }
    item { UsageDetailSection("Habilidades",members,"ability") }
    item { UsageDetailSection("Naturalezas",members,"nature") }
-   item { UsageCompanionsSection(teams,selected,usage,aliases,poolSprites,context) }
+   item { UsageCompanionsSection(teams,selected,usage,aliases,poolSprites,context,onSelect={ selectedPokemon=it }) }
   }
   return
  }
@@ -601,7 +601,7 @@ private fun natureDisplay(name:String):String {
 
 @Composable
 private fun UsageCompanionsSection(
- teams:List<UsageTeam>,requested:String,usage:Int,aliases:JSONObject,sprites:JSONObject,context:android.content.Context
+ teams:List<UsageTeam>,requested:String,usage:Int,aliases:JSONObject,sprites:JSONObject,context:android.content.Context,onSelect:(String)->Unit
 ) {
  val counts=linkedMapOf<String,Int>()
  teams.forEach { team ->
@@ -613,7 +613,7 @@ private fun UsageCompanionsSection(
    Text("Acompañantes",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
    if(counts.isEmpty()) Text("No hay acompañantes registrados todavía.",color=Color(0xFFA9B8CC))
    counts.entries.sortedWith(compareByDescending<Map.Entry<String,Int>>{it.value}.thenBy{it.key}).forEach { entry ->
-    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().clickable { onSelect(entry.key) },verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
      val sprite=sprites.optString(entry.key).takeIf { it.startsWith("http") }
      RemoteSprite(
       urls=remember(entry.key,sprite){(listOfNotNull(sprite)+SpriteUrlResolver.pokemonUrls(context,entry.key)).distinct()},
