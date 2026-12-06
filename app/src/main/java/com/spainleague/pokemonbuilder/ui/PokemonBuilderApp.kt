@@ -237,7 +237,7 @@ fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: Stri
             Surface(
                 modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 10.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.80f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.40f),
                 tonalElevation = 0.dp
             ) {
                 pageContent()
