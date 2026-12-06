@@ -123,6 +123,7 @@ import com.spainleague.pokemonbuilder.domain.team.NatureCatalog
 import com.spainleague.pokemonbuilder.domain.team.PokemonNature
 import com.spainleague.pokemonbuilder.domain.team.TeamMemberSelection
 import com.spainleague.pokemonbuilder.domain.regulation.RegulationId
+import com.spainleague.pokemonbuilder.ui.theme.SpainLeagueBackdrop
 import com.spainleague.pokemonbuilder.ui.ItemSprite
 import com.spainleague.pokemonbuilder.ui.PokemonSprite
 import kotlinx.coroutines.launch
@@ -161,7 +162,8 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
 
     // Mantiene toda la interfaz dentro del área segura del sistema:
     // barra de estado, navegación de tres botones, gestos y recortes de pantalla.
-    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
+    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+        SpainLeagueBackdrop()
         if (editingTeamId != 0L) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
@@ -176,9 +178,13 @@ fun PokemonBuilderApp(themeMode: String, languageMode: String, onThemeModeChange
             }
         } else {
             Scaffold(
+        containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            NavigationBar {
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                tonalElevation = 0.dp
+            ) {
                 tabs.forEachIndexed { index, tab ->
                     NavigationBarItem(
                         selected = selectedTab == index,
