@@ -635,7 +635,21 @@
     "Mega Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png",
     "Milotic": "https://play.pokemonshowdown.com/sprites/dex/milotic.png",
     "Mega Floette": "https://play.pokemonshowdown.com/sprites/dex/floette-eternal.png",
-    "Archaludon": "https://play.pokemonshowdown.com/sprites/dex/archaludon.png"
+    "Archaludon": "https://play.pokemonshowdown.com/sprites/dex/archaludon.png",
+    "Mega Swampert": "https://play.pokemonshowdown.com/sprites/dex/swampert-mega.png",
+    "Swampert": "https://play.pokemonshowdown.com/sprites/dex/swampert.png",
+    "Mega Raichu X": "https://www.serebii.net/legendsz-a/pokemon/026-mx.png",
+    "Raichu": "https://play.pokemonshowdown.com/sprites/dex/raichu.png",
+    "Sinistcha": "https://play.pokemonshowdown.com/sprites/dex/sinistcha.png",
+    "Grimmsnarl": "https://play.pokemonshowdown.com/sprites/dex/grimmsnarl.png",
+    "Whimsicott": "https://play.pokemonshowdown.com/sprites/dex/whimsicott.png",
+    "Mega Kangaskhan": "https://play.pokemonshowdown.com/sprites/dex/kangaskhan-mega.png",
+    "Mega Staraptor": "https://www.serebii.net/legendsz-a/pokemon/398-m.png",
+    "Garchomp": "https://play.pokemonshowdown.com/sprites/dex/garchomp.png",
+    "Gholdengo": "https://play.pokemonshowdown.com/sprites/dex/gholdengo.png",
+    "Sylveon": "https://play.pokemonshowdown.com/sprites/dex/sylveon.png",
+    "Hydreigon": "https://play.pokemonshowdown.com/sprites/dex/hydreigon.png",
+    "Toxapex": "https://play.pokemonshowdown.com/sprites/dex/toxapex.png"
   },
   "regMcParticipants": [
     {
@@ -812,6 +826,184 @@
         "Raichunite Y",
         "Grassy Seed",
         "Floettite"
+      ]
+    }
+  ],
+  "regMbParticipants": [
+    {
+      "position": 1,
+      "name": "Sangy",
+      "record": "6-2",
+      "paste": "https://www.vrpastes.com/MMoUX2h8",
+      "team": [
+        "Mega Swampert",
+        "Pelipper",
+        "Archaludon",
+        "Mega Raichu X",
+        "Sinistcha",
+        "Sneasler"
+      ],
+      "items": [
+        "Swampertite",
+        "Focus Sash",
+        "Leftovers",
+        "Raichunite X",
+        "Coba Berry",
+        "White Herb"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "Gaby",
+      "record": "5-3",
+      "paste": "https://pokepast.es/b148acb697262f3e",
+      "team": [
+        "Grimmsnarl",
+        "Mega Swampert",
+        "Pelipper",
+        "Archaludon",
+        "Sinistcha",
+        "Mega Metagross"
+      ],
+      "items": [
+        "Light Clay",
+        "Swampertite",
+        "Focus Sash",
+        "Leftovers",
+        "Coba Berry",
+        "Metagrossite"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "David",
+      "record": "4-3",
+      "paste": "https://pokepast.es/c5fa532d3f801cd3",
+      "team": [
+        "Mega Pyroar",
+        "Torkoal",
+        "Whimsicott",
+        "Farigiraf",
+        "Basculegion",
+        "Mega Kangaskhan"
+      ],
+      "items": [
+        "Pyroarite",
+        "Charcoal",
+        "Focus Sash",
+        "Sitrus Berry",
+        "Life Orb",
+        "Kangaskhanite"
+      ]
+    },
+    {
+      "position": 4,
+      "name": "Boti",
+      "record": "4-3",
+      "paste": "https://www.vrpastes.com/MD5l8GbX",
+      "team": [
+        "Mega Staraptor",
+        "Raichu",
+        "Garchomp",
+        "Gholdengo",
+        "Sylveon",
+        "Mega Charizard Y"
+      ],
+      "items": [
+        "Staraptite",
+        "Focus Sash",
+        "Life Orb",
+        "Choice Scarf",
+        "Fairy Feather",
+        "Charizardite Y"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "MVic1ous",
+      "record": "4-2",
+      "paste": "https://www.vrpastes.com/BlvWCpae",
+      "team": [
+        "Hydreigon",
+        "Garchomp",
+        "Mega Metagross",
+        "Mega Charizard Y",
+        "Grimmsnarl",
+        "Toxapex"
+      ],
+      "items": [
+        "Choice Scarf",
+        "Sitrus Berry",
+        "Metagrossite",
+        "Charizardite Y",
+        "Roseli Berry",
+        "Leftovers"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "Slam",
+      "record": "3-3",
+      "paste": "https://pokepast.es/1faaa93f6919d3ed",
+      "team": [
+        "Hydreigon",
+        "Garchomp",
+        "Mega Metagross",
+        "Mega Charizard Y",
+        "Grimmsnarl",
+        "Toxapex"
+      ],
+      "items": [
+        "Choice Scarf",
+        "Sitrus Berry",
+        "Metagrossite",
+        "Charizardite Y",
+        "Roseli Berry",
+        "Leftovers"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "Markusme",
+      "record": "4-2",
+      "paste": "https://pokepast.es/70b69bb83f58c64d",
+      "team": [
+        "Farigiraf",
+        "Mega Blastoise",
+        "Mega Kangaskhan",
+        "Vivillon Archipelago",
+        "Torkoal",
+        "Basculegion"
+      ],
+      "items": [
+        "Sitrus Berry",
+        "Blastoisinite",
+        "Kangaskhanite",
+        "Choice Scarf",
+        "Charcoal",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 8,
+      "name": "Rule",
+      "record": "3-3",
+      "paste": "https://www.vrpastes.com/OV67kZlB",
+      "team": [
+        "Mawile",
+        "Incineroar",
+        "Mega Swampert",
+        "Farigiraf",
+        "Pelipper",
+        "Archaludon"
+      ],
+      "items": [
+        "Mawilite",
+        "Shuca Berry",
+        "Swampertite",
+        "Sitrus Berry",
+        "Life Orb",
+        "Leftovers"
       ]
     }
   ]
