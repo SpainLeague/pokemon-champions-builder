@@ -61,7 +61,7 @@ fun ResultsScreen(padding:PaddingValues) {
    selectedYear==null -> {
     Text("Consulta las clasificaciones de cada temporada.",color=MaterialTheme.colorScheme.onSurfaceVariant)
     Card(Modifier.fillMaxWidth().clickable { selectedYear=2026 }) {
-     Box {
+     Box(Modifier.fillMaxWidth()) {
       Icon(Icons.Filled.CalendarMonth,contentDescription=null,
        modifier=Modifier.align(Alignment.CenterEnd).padding(end=18.dp).size(104.dp).rotate(-9f).alpha(0.13f),
        tint=MaterialTheme.colorScheme.primary)
@@ -86,7 +86,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
@@ -100,7 +100,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="offmeta-0-mc" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
@@ -114,7 +114,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-mc" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
@@ -128,7 +128,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="ii-reg-mb" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
@@ -142,7 +142,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="aniversario-oscar" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
@@ -156,7 +156,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="i-reg-mb" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
@@ -170,7 +170,7 @@ fun ResultsScreen(padding:PaddingValues) {
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-ma" }) {
-       Box {
+       Box(Modifier.fillMaxWidth()) {
         Icon(Icons.Filled.EmojiEvents,contentDescription=null,
          modifier=Modifier.align(Alignment.TopEnd).offset(x = (-18).dp, y = 14.dp).size(112.dp).rotate(-8f).alpha(0.11f),
          tint=MaterialTheme.colorScheme.tertiary)
