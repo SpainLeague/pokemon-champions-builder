@@ -1,0 +1,622 @@
+{
+  "tournament": "REG. MA",
+  "teams": [
+    {
+      "name": "Exotiix",
+      "members": [
+        {
+          "name": "Mega Gardevoir",
+          "item": "Gardevoirite",
+          "ability": "Telepathy",
+          "nature": "",
+          "moves": [
+            "Hyper Voice",
+            "Psyshock",
+            "Trick Room",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Talonflame",
+          "item": "Sharp Beak",
+          "ability": "Gale Wings",
+          "nature": "",
+          "moves": [
+            "Acrobatics",
+            "Tailwind",
+            "Will-O-Wisp",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Basculegion (M)",
+          "item": "Sitrus Berry",
+          "ability": "Adaptability",
+          "nature": "",
+          "moves": [
+            "Wave Crash",
+            "Last Respects",
+            "Aqua Jet",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Garchomp",
+          "item": "White Herb",
+          "ability": "Rough Skin",
+          "nature": "",
+          "moves": [
+            "Dragon Claw",
+            "Rock Slide",
+            "Earthquake",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Kingambit",
+          "item": "Chople Berry",
+          "ability": "Defiant",
+          "nature": "",
+          "moves": [
+            "Kowtow Cleave",
+            "Iron Head",
+            "Sucker Punch",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Maushold",
+          "item": "Focus Sash",
+          "ability": "Friend Guard",
+          "nature": "",
+          "moves": [
+            "Super Fang",
+            "Encore",
+            "Follow Me",
+            "Protect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Astano",
+      "members": [
+        {
+          "name": "Mega Charizard Y",
+          "item": "Charizardite Y",
+          "ability": "Solar Power",
+          "nature": "",
+          "moves": [
+            "Overheat",
+            "Solar Beam",
+            "Heat Wave",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Gardevoir",
+          "item": "Choice Scarf",
+          "ability": "Trace",
+          "nature": "",
+          "moves": [
+            "Moonblast",
+            "Psyshock",
+            "Dazzling Gleam",
+            "Icy Wind"
+          ]
+        },
+        {
+          "name": "Garchomp",
+          "item": "White Herb",
+          "ability": "Rough Skin",
+          "nature": "",
+          "moves": [
+            "Earthquake",
+            "Stone Edge",
+            "Dragon Claw",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Incineroar",
+          "item": "Sitrus Berry",
+          "ability": "Intimidate",
+          "nature": "",
+          "moves": [
+            "Fake Out",
+            "Throat Chop",
+            "Parting Shot",
+            "Flare Blitz"
+          ]
+        },
+        {
+          "name": "Milotic",
+          "item": "Leftovers",
+          "ability": "Competitive",
+          "nature": "",
+          "moves": [
+            "Scald",
+            "Life Dew",
+            "Icy Wind",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Venusaur",
+          "item": "Focus Sash",
+          "ability": "Chlorophyll",
+          "nature": "",
+          "moves": [
+            "Leaf Storm",
+            "Sleep Powder",
+            "Sludge Bomb",
+            "Protect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Iván",
+      "members": [
+        {
+          "name": "Mega Aggron",
+          "item": "Aggronite",
+          "ability": "Sturdy",
+          "nature": "",
+          "moves": [
+            "Body Press",
+            "Heavy Slam",
+            "Iron Defense",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Mega Tyranitar",
+          "item": "Tyranitarite",
+          "ability": "Sand Stream",
+          "nature": "",
+          "moves": [
+            "Rock Slide",
+            "Knock Off",
+            "Ice Punch",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Incineroar",
+          "item": "Sitrus Berry",
+          "ability": "Intimidate",
+          "nature": "",
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Parting Shot",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Sinistcha",
+          "item": "Leftovers",
+          "ability": "Hospitality",
+          "nature": "",
+          "moves": [
+            "Matcha Gotcha",
+            "Trick Room",
+            "Rage Powder",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Primarina",
+          "item": "Mystic Water",
+          "ability": "Liquid Voice",
+          "nature": "",
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Calm Mind",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Gallade (M)",
+          "item": "Focus Sash",
+          "ability": "Sharpness",
+          "nature": "",
+          "moves": [
+            "Sacred Sword",
+            "Psycho Cut",
+            "Leaf Blade",
+            "Protect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "David",
+      "members": [
+        {
+          "name": "Mega Kangaskhan",
+          "item": "Kangaskhanite",
+          "ability": "Scrappy",
+          "nature": "",
+          "moves": [
+            "Fake Out",
+            "Double-Edge",
+            "Crunch",
+            "Hammer Arm"
+          ]
+        },
+        {
+          "name": "Sylveon",
+          "item": "Fairy Feather",
+          "ability": "Pixilate",
+          "nature": "",
+          "moves": [
+            "Hyper Voice",
+            "Quick Attack",
+            "Hyper Beam",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Basculegion (M)",
+          "item": "Choice Scarf",
+          "ability": "Adaptability",
+          "nature": "",
+          "moves": [
+            "Wave Crash",
+            "Last Respects",
+            "Aqua Jet",
+            "Fling"
+          ]
+        },
+        {
+          "name": "Torkoal",
+          "item": "Charcoal",
+          "ability": "Drought",
+          "nature": "",
+          "moves": [
+            "Eruption",
+            "Solar Beam",
+            "Heat Wave",
+            "Protect"
+          ]
+        },
+        {
+          "name": "Kingambit",
+          "item": "Focus Sash",
+          "ability": "Defiant",
+          "nature": "",
+          "moves": [
+            "Kowtow Cleave",
+            "Iron Head",
+            "Sucker Punch",
+            "Low Kick"
+          ]
+        },
+        {
+          "name": "Farigiraf",
+          "item": "Sitrus Berry",
+          "ability": "Armor Tail",
+          "nature": "",
+          "moves": [
+            "Psyshock",
+            "Foul Play",
+            "Helping Hand",
+            "Trick Room"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rojo",
+      "members": [
+        {
+          "name": "Mega Delphox",
+          "item": "Delphoxite",
+          "ability": "Blaze",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Heat Wave",
+            "Psychic",
+            "Shadow Ball"
+          ]
+        },
+        {
+          "name": "Mega Meganium",
+          "item": "Meganiumite",
+          "ability": "Overgrow",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Solar Beam",
+            "Dazzling Gleam",
+            "Weather Ball"
+          ]
+        },
+        {
+          "name": "Farigiraf",
+          "item": "Sitrus Berry",
+          "ability": "Armor Tail",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Twin Beam",
+            "Hyper Voice",
+            "Trick Room"
+          ]
+        },
+        {
+          "name": "Kingambit",
+          "item": "Black Glasses",
+          "ability": "Defiant",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Kowtow Cleave",
+            "Sucker Punch",
+            "Iron Head"
+          ]
+        },
+        {
+          "name": "Hydreigon",
+          "item": "Dragon Fang",
+          "ability": "Levitate",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Draco Meteor",
+            "Snarl",
+            "Tailwind"
+          ]
+        },
+        {
+          "name": "Sneasler",
+          "item": "Focus Sash",
+          "ability": "Unburden",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Dire Claw",
+            "Close Combat",
+            "Fake Out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rturn_",
+      "members": [
+        {
+          "name": "Mega Hawlucha",
+          "item": "Hawluchanite",
+          "ability": "Limber",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Entrainment",
+            "Close Combat",
+            "Brave Bird"
+          ]
+        },
+        {
+          "name": "Snorlax",
+          "item": "Leftovers",
+          "ability": "Immunity",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Stockpile",
+            "Fissure",
+            "Body Press"
+          ]
+        },
+        {
+          "name": "Politoed",
+          "item": "Sitrus Berry",
+          "ability": "Water Absorb",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Weather Ball",
+            "Perish Song",
+            "Encore"
+          ]
+        },
+        {
+          "name": "Sinistcha",
+          "item": "Kasib Berry",
+          "ability": "Hospitality",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Rage Powder",
+            "Matcha Gotcha",
+            "Trick Room"
+          ]
+        },
+        {
+          "name": "Incineroar",
+          "item": "Passho Berry",
+          "ability": "Blaze",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Fake Out",
+            "Parting Shot",
+            "Throat Chop"
+          ]
+        },
+        {
+          "name": "Mega Gengar",
+          "item": "Gengarite",
+          "ability": "Shadow Tag",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Shadow Ball",
+            "Disable",
+            "Perish Song"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Janusai",
+      "members": [
+        {
+          "name": "Archaludon",
+          "item": "Leftovers",
+          "ability": "Stamina",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Electro Shot",
+            "Dragon Pulse",
+            "Flash Cannon"
+          ]
+        },
+        {
+          "name": "Pelipper",
+          "item": "Focus Sash",
+          "ability": "Keen Eye",
+          "nature": "",
+          "moves": [
+            "Weather Ball",
+            "Hurricane",
+            "Protect",
+            "Tailwind"
+          ]
+        },
+        {
+          "name": "Basculegion (M)",
+          "item": "Choice Scarf",
+          "ability": "Swift Swim",
+          "nature": "",
+          "moves": [
+            "Flip Turn",
+            "Wave Crash",
+            "Last Respects",
+            "Aqua Jet"
+          ]
+        },
+        {
+          "name": "Mega Scovillain",
+          "item": "Scovillainite",
+          "ability": "Moody",
+          "nature": "",
+          "moves": [
+            "Leech Seed",
+            "Protect",
+            "Flamethrower",
+            "Rage Powder"
+          ]
+        },
+        {
+          "name": "Mega Aerodactyl",
+          "item": "Aerodactylite",
+          "ability": "Rock Head",
+          "nature": "",
+          "moves": [
+            "Ice Fang",
+            "Tailwind",
+            "Rock Slide",
+            "Dual Wingbeat"
+          ]
+        },
+        {
+          "name": "Sneasler",
+          "item": "White Herb",
+          "ability": "Unburden",
+          "nature": "",
+          "moves": [
+            "Fake Out",
+            "Protect",
+            "Close Combat",
+            "Dire Claw"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Slam",
+      "members": [
+        {
+          "name": "Mega Kangaskhan",
+          "item": "Kangaskhanite",
+          "ability": "Scrappy",
+          "nature": "",
+          "moves": [
+            "Fake Out",
+            "Double-Edge",
+            "Ice Punch",
+            "Low Kick"
+          ]
+        },
+        {
+          "name": "Mega Blastoise",
+          "item": "Blastoisinite",
+          "ability": "Rain Dish",
+          "nature": "",
+          "moves": [
+            "Water Spout",
+            "Protect",
+            "Shell Smash",
+            "Fake Out"
+          ]
+        },
+        {
+          "name": "Farigiraf",
+          "item": "Sitrus Berry",
+          "ability": "Armor Tail",
+          "nature": "",
+          "moves": [
+            "Psychic",
+            "Thunderbolt",
+            "Trick Room",
+            "Helping Hand"
+          ]
+        },
+        {
+          "name": "Vivillon",
+          "item": "Choice Scarf",
+          "ability": "Shield Dust",
+          "nature": "",
+          "moves": [
+            "Sleep Powder",
+            "Rain Dance",
+            "Rage Powder",
+            "Hurricane"
+          ]
+        },
+        {
+          "name": "Torkoal",
+          "item": "Charcoal",
+          "ability": "Drought",
+          "nature": "",
+          "moves": [
+            "Eruption",
+            "Heat Wave",
+            "Protect",
+            "Weather Ball"
+          ]
+        },
+        {
+          "name": "Basculegion",
+          "item": "Focus Sash",
+          "ability": "Swift Swim",
+          "nature": "",
+          "moves": [
+            "Protect",
+            "Liquidation",
+            "Aqua Jet",
+            "Last Respects"
+          ]
+        }
+      ]
+    }
+  ],
+  "trackNatures": false
+}

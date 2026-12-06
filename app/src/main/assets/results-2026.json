@@ -1113,6 +1113,116 @@
         "Life Orb",
         "Leftovers"
       ]
+    },
+    {
+      "position": 5,
+      "name": "Astano",
+      "record": "3-2",
+      "paste": "https://pokepast.es/b5391e16190063c4",
+      "team": [
+        "Mega Swampert",
+        "Sableye",
+        "Archaludon",
+        "Pelipper",
+        "Sylveon",
+        "Mega Venusaur"
+      ],
+      "items": [
+        "Swampertite",
+        "Light Clay",
+        "Leftovers",
+        "Sitrus Berry",
+        "Fairy Feather",
+        "Venusaurite"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "Gaby",
+      "record": "3-2",
+      "paste": "https://www.vrpastes.com/DDcZK2O4",
+      "team": [
+        "Grimmsnarl",
+        "Mega Swampert",
+        "Pelipper",
+        "Archaludon",
+        "Sinistcha",
+        "Mega Metagross"
+      ],
+      "items": [
+        "Light Clay",
+        "Swampertite",
+        "Sitrus Berry",
+        "Leftovers",
+        "Coba Berry",
+        "Metagrossite"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "Soda",
+      "record": "2-3",
+      "paste": "https://pokepast.es/08f05413091a4e40",
+      "team": [
+        "Mega Charizard Y",
+        "Whimsicott",
+        "Tyranitar",
+        "Venusaur",
+        "Mega Raichu Y",
+        "Basculegion"
+      ],
+      "items": [
+        "Charizardite Y",
+        "Fairy Feather",
+        "Focus Sash",
+        "Life Orb",
+        "Raichunite Y",
+        "Choice Scarf"
+      ]
+    },
+    {
+      "position": 8,
+      "name": "Jose",
+      "record": "1-3",
+      "paste": "https://pokepast.es/94a6f881fb8cf308",
+      "team": [
+        "Mega Floette",
+        "Whimsicott",
+        "Toxapex",
+        "Annihilape",
+        "Incineroar",
+        "Mega Metagross"
+      ],
+      "items": [
+        "Floettite",
+        "Focus Sash",
+        "Leftovers",
+        "Roseli Berry",
+        "Sitrus Berry",
+        "Metagrossite"
+      ]
+    },
+    {
+      "position": 9,
+      "name": "Ivo",
+      "record": "1-3",
+      "paste": "https://pokepast.es/5ca20bd35e304c3e",
+      "team": [
+        "Mega Froslass",
+        "Kingambit",
+        "Sneasler",
+        "Hydreigon",
+        "Whimsicott",
+        "Arcanine Hisui"
+      ],
+      "items": [
+        "Froslassite",
+        "Focus Sash",
+        "White Herb",
+        "Choice Scarf",
+        "Fairy Feather",
+        "Life Orb"
+      ]
     }
   ],
   "anniversaryOscarParticipants": [
@@ -1554,7 +1664,7 @@
         "Sharp Beak",
         "Sitrus Berry",
         "White Herb",
-        "Roseli Berry",
+        "Chople Berry",
         "Focus Sash"
       ]
     },

@@ -46,15 +46,40 @@ object SpriteUrlResolver {
             .replace("[^a-z0-9]+".toRegex(), "-")
             .trim('-')
 
+    /**
+     * Showdown uses the base species name for gendered variants and puts the
+     * Mega suffix after the species (e.g. blastoise-mega.png), not before it.
+     * Keep the old prefix form as a final compatibility fallback.
+     */
+    internal fun pokemonSpriteSlugCandidates(pokemonName: String): List<String> {
+        val cleanName = pokemonName.replace(Regex("\\s*\\([MF]\\)$", RegexOption.IGNORE_CASE), "").trim()
+        val normalizedName = cleanName.removePrefix("Mega ").removePrefix("mega ")
+        if (!cleanName.startsWith("Mega ", ignoreCase = true)) {
+            // Showdown's dex uses "kommoo.png" rather than "kommo-o.png".
+            val baseSlug = slug(cleanName)
+            return listOf(if (baseSlug == "kommo-o") "kommoo" else baseSlug)
+        }
+        val zVariant = normalizedName.endsWith(" Z", ignoreCase = true)
+        val base = if (zVariant) normalizedName.dropLast(2).trim() else normalizedName
+        val baseSlug = slug(base)
+        val megaSlug = if (zVariant) "${baseSlug}-mega-z" else "${baseSlug}-mega"
+        return listOf(megaSlug, slug(cleanName))
+            .plus(if (zVariant) listOf("${baseSlug}-z-mega") else emptyList())
+            .distinct()
+    }
+
     /** Resolve a result-card display name through the same curated sprite manifest. */
     fun pokemonUrls(context: Context, pokemonName: String): List<String> {
         val sprites = manifest(context).optJSONObject("pokemon") ?: JSONObject()
-        val wanted = normalize(pokemonName)
+        val cleanName = pokemonName.replace(Regex("\\s*\\([MF]\\)$", RegexOption.IGNORE_CASE), "").trim()
+        val wanted = normalize(cleanName)
         val mapped = sprites.keys().asSequence()
             .firstOrNull { normalize(it) == wanted }
             ?.let { sprites.optString(it).takeIf(String::isNotBlank) }
-        val fallback = "https://play.pokemonshowdown.com/sprites/dex/${slug(pokemonName)}.png"
-        return listOfNotNull(mapped, fallback).distinct()
+        val fallbacks = pokemonSpriteSlugCandidates(cleanName).map {
+            "https://play.pokemonshowdown.com/sprites/dex/$it.png"
+        }
+        return (listOfNotNull(mapped) + fallbacks).distinct()
     }
 
     fun pokemonUrls(context: Context, form: PokemonFormEntity): List<String> {
