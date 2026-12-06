@@ -357,38 +357,127 @@ private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObje
 private data class TournamentUsageRow(val name:String,val teams:Int)
 
 @Composable
-private fun TournamentUsageScreen(players:List<TournamentPlayer>) {
- if(players.isEmpty()) {
-  Card(Modifier.fillMaxWidth()) {
-   Text("Todavía no hay equipos registrados para calcular las estadísticas de este torneo.",Modifier.padding(18.dp),color=MaterialTheme.colorScheme.onSurfaceVariant)
-  }
+private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:List<UsageTeam> = emptyList()) {
+ val teams=remember(players,detailedTeams) {
+  if(detailedTeams.isNotEmpty()) detailedTeams else players.map { p -> UsageTeam(p.name,p.team.mapIndexed { i,n -> UsageMember(n,p.itemNames.getOrNull(i).orEmpty()) }) }
+ }
+ var search by remember(teams) { mutableStateOf("") }
+ var filter by remember(teams) { mutableStateOf("Todas") }
+ var sort by remember(teams) { mutableStateOf("Uso") }
+ var selected by remember(teams) { mutableStateOf<String?>(null) }
+ if(teams.isEmpty()) {
+  Card(Modifier.fillMaxWidth()) { Text("Todavía no hay equipos registrados para calcular estadísticas.",Modifier.padding(18.dp)) }
   return
  }
- val pokemonRows=remember(players) {
-  val counts=linkedMapOf<String,Int>()
-  players.forEach { player -> player.team.distinct().forEach { name -> counts[name]=(counts[name]?:0)+1 } }
-  counts.map { TournamentUsageRow(it.key,it.value) }.sortedWith(compareByDescending<TournamentUsageRow>{it.teams}.thenBy{it.name})
+ val all=remember(teams) { teams.flatMap { it.members } }
+ fun rank(selector:(UsageMember)->List<String>):List<UsageRank> {
+  val counts=linkedMapOf<String,Int>(); var sample=0
+  teams.forEach { team ->
+   val values=team.members.flatMap(selector).filter{it.isNotBlank()}.distinct()
+   if(values.isNotEmpty()) sample++
+   values.forEach { counts[it]=(counts[it]?:0)+1 }
+  }
+  return counts.map { UsageRank(it.key,it.value,sample) }.sortedWith(compareByDescending<UsageRank>{it.teams}.thenBy{it.name})
  }
- val itemRows=remember(players) {
-  val counts=linkedMapOf<String,Int>()
-  players.forEach { player -> player.itemNames.filter{it.isNotBlank()}.distinct().forEach { name -> counts[name]=(counts[name]?:0)+1 } }
-  counts.map { TournamentUsageRow(it.key,it.value) }.sortedWith(compareByDescending<TournamentUsageRow>{it.teams}.thenBy{it.name})
- }
- LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(bottom=24.dp)) {
-  item {
-   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-    UsageSummaryCard("Equipos",players.size.toString(),Modifier.weight(1f))
-    UsageSummaryCard("Pokémon registrados",(players.size*6).toString(),Modifier.weight(1f))
+ val pokemon=remember(teams) { rank { listOf(it.name) } }
+ val items=remember(teams) { rank { listOf(it.item) } }
+ val abilities=remember(teams) { rank { listOf(it.ability) } }
+ val natures=remember(teams) { rank { listOf(it.nature) } }
+ val moves=remember(teams) { rank { it.moves } }
+ val visible=pokemon.filter { it.name.contains(search,true) && (filter=="Todas" || (filter=="Megas" && it.name.startsWith("Mega ")) || (filter=="Base" && !it.name.startsWith("Mega "))) }
+  .let { if(sort=="Nombre") it.sortedBy{r->r.name.lowercase()} else it }
+ val detail=selected?.let { name -> all.filter { it.name==name } }.orEmpty()
+ Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+   UsageSummaryCard("Equipos",teams.size.toString(),Modifier.weight(1f))
+   UsageSummaryCard("Pokémon",(all.size).toString(),Modifier.weight(1f))
+  }
+  Text("Pokémon participantes",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+  OutlinedTextField(search,{search=it},Modifier.fillMaxWidth(),singleLine=true,label={Text("Buscar Pokémon")})
+  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+   var fOpen by remember { mutableStateOf(false) }
+   Box(Modifier.weight(1f)) {
+    OutlinedButton(onClick={fOpen=true},modifier=Modifier.fillMaxWidth()) { Text(filter) }
+    DropdownMenu(expanded=fOpen,onDismissRequest={fOpen=false}) {
+     listOf("Todas","Megas","Base").forEach { v -> DropdownMenuItem(text={Text(v)},onClick={filter=v;fOpen=false}) }
+    }
+   }
+   var sOpen by remember { mutableStateOf(false) }
+   Box(Modifier.weight(1f)) {
+    OutlinedButton(onClick={sOpen=true},modifier=Modifier.fillMaxWidth()) { Text(sort) }
+    DropdownMenu(expanded=sOpen,onDismissRequest={sOpen=false}) {
+     listOf("Uso","Nombre").forEach { v -> DropdownMenuItem(text={Text(v)},onClick={sort=v;sOpen=false}) }
+    }
    }
   }
-  item { UsageRankingSection("Pokémon más utilizados",pokemonRows,players.size) }
-  item { UsageRankingSection("Objetos más utilizados",itemRows,players.size) }
-  item {
-   Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
-    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
-     Text("Datos disponibles",fontWeight=FontWeight.Bold)
-     Text("Estas estadísticas se calculan exclusivamente con los equipos de este torneo. Los registros actuales incluyen Pokémon y objetos; movimientos, habilidades y naturalezas todavía no están disponibles en todos los equipos, así que no se muestran porcentajes incompletos ni se mezclan datos de otros torneos.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  LazyColumn(Modifier.weight(1f,false),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+   items(visible,key={it.name}) { row ->
+    Card(Modifier.fillMaxWidth().clickable { selected=if(selected==row.name)null else row.name },
+     colors=CardDefaults.cardColors(containerColor=if(selected==row.name) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant)) {
+     Row(Modifier.fillMaxWidth().padding(11.dp),verticalAlignment=Alignment.CenterVertically) {
+      Column(Modifier.weight(1f)) {
+       Text(row.name,fontWeight=FontWeight.SemiBold)
+       Text("${row.teams} equipos",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+      Text(String.format(java.util.Locale("es","ES"),"%.1f%%",row.teams*100f/teams.size),fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary)
+     }
     }
+   }
+  }
+  if(selected!=null) {
+   Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
+    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+     Row(verticalAlignment=Alignment.CenterVertically) {
+      Text(selected!!,Modifier.weight(1f),fontWeight=FontWeight.Bold,style=MaterialTheme.typography.titleMedium)
+      TextButton(onClick={selected=null}) { Text("Cerrar") }
+     }
+     UsageDistribution("Objetos",detail.map{it.item})
+     UsageDistribution("Habilidades",detail.map{it.ability})
+     UsageDistribution("Naturalezas",detail.map{it.nature})
+     UsageDistribution("Movimientos",detail.flatMap{it.moves})
+    }
+   }
+  }
+  Text("Estadísticas generales",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+  LazyColumn(Modifier.weight(1f,false),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+   item { UsageRankingSection("Objetos",items,teams.size) }
+   item { UsageRankingSection("Habilidades",abilities,teams.size) }
+   item { UsageRankingSection("Naturalezas",natures,teams.size) }
+   item { UsageRankingSection("Movimientos",moves,teams.size) }
+   item { UsageComboList(teams,2) }
+   item { UsageComboList(teams,3) }
+  }
+  Text(if(detailedTeams.isEmpty()) "Este torneo tiene registrados Pokémon y objetos. Los demás datos se mostrarán cuando estén disponibles en los equipos." else "Datos completos del torneo: Pokémon, objetos, habilidades, naturalezas y movimientos.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ }
+}
+
+@Composable
+private fun UsageDistribution(title:String,values:List<String>) {
+ val known=values.filter{it.isNotBlank()}
+ val rows=known.groupingBy{it}.eachCount().entries.sortedWith(compareByDescending<Map.Entry<String,Int>>{it.value}.thenBy{it.key})
+ Column(verticalArrangement=Arrangement.spacedBy(2.dp)) {
+  Text("$title · ${known.size}/${values.size}",style=MaterialTheme.typography.labelMedium,fontWeight=FontWeight.Bold)
+  if(rows.isEmpty()) Text("Sin datos",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  rows.forEach { Text("${it.key}: ${it.value} (${String.format(java.util.Locale("es","ES"),"%.1f",it.value*100f/known.size.coerceAtLeast(1))}%)",style=MaterialTheme.typography.bodySmall) }
+ }
+}
+
+@Composable
+private fun UsageComboList(teams:List<UsageTeam>,size:Int) {
+ val counts=linkedMapOf<String,Int>()
+ teams.forEach { team ->
+  val values=team.members.map{it.name}.distinct().sorted()
+  fun choose(start:Int,picked:List<String>) {
+   if(picked.size==size) { val key=picked.joinToString(" + "); counts[key]=(counts[key]?:0)+1; return }
+   for(i in start until values.size) choose(i+1,picked+values[i])
+  }
+  choose(0,emptyList())
+ }
+ Card(Modifier.fillMaxWidth()) {
+  Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+   Text(if(size==2) "Parejas de Pokémon" else "Tríos de Pokémon",fontWeight=FontWeight.Bold)
+   counts.entries.sortedWith(compareByDescending<Map.Entry<String,Int>>{it.value}.thenBy{it.key}).take(10).forEachIndexed { i,e ->
+    Text("${i+1}. ${e.key} · ${String.format(java.util.Locale("es","ES"),"%.1f",e.value*100f/teams.size)}% (${e.value}/${teams.size})",style=MaterialTheme.typography.bodySmall)
    }
   }
  }
