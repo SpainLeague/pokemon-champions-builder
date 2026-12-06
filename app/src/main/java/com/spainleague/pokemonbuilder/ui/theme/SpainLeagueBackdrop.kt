@@ -42,63 +42,63 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                         listOf("..BBBB...", ".BBBBBB..", "BBWWBBB..", "BBBBBBBB.", ".BBBBBB..", "..B..B...")
                     )
                     val shades = listOf(Color(0xFFFFD83D), Color(0xFF4D9DE0), Color(0xFFE94B55), Color(0xFF62B85A))
-                    val places = listOf(Triple(.04f,.12f,.18f), Triple(.68f,.25f,.15f), Triple(.18f,.66f,.16f), Triple(.72f,.78f,.20f), Triple(.47f,.43f,.11f))
-                    places.forEachIndexed { i, p -> drawPixelSprite(sprites[i % sprites.size], size.width*p.first, size.height*p.second, short*p.third/9f, shades[i % shades.size].copy(alpha=.20f)) }
+                    val places = listOf(Triple(0.04f,0.12f,0.18f), Triple(0.68f,0.25f,0.15f), Triple(0.18f,0.66f,0.16f), Triple(0.72f,0.78f,0.20f), Triple(0.47f,0.43f,0.11f))
+                    places.forEachIndexed { i, p -> drawPixelSprite(sprites[i % sprites.size], size.width*p.first, size.height*p.second, short*p.third/9f, shades[i % shades.size].copy(alpha=0.20f)) }
                     val step=22.dp.toPx()
-                    for (x in 0..(size.width/step).toInt()) drawLine(Color(0xFF55799D).copy(alpha=.035f), Offset(x*step,0f), Offset(x*step,size.height), .7.dp.toPx())
-                    for (y in 0..(size.height/step).toInt()) drawLine(Color(0xFF55799D).copy(alpha=.035f), Offset(0f,y*step), Offset(size.width,y*step), .7.dp.toPx())
+                    for (x in 0..(size.width/step).toInt()) drawLine(Color(0xFF55799D).copy(alpha=0.035f), Offset(x*step,0f), Offset(x*step,size.height), 0.7.dp.toPx())
+                    for (y in 0..(size.height/step).toInt()) drawLine(Color(0xFF55799D).copy(alpha=0.035f), Offset(0f,y*step), Offset(size.width,y*step), 0.7.dp.toPx())
                 }
                 "pikachu" -> {
                     val pikachu=listOf("....Y...Y....","...YY...YY...","...YY...YY...","..YYYYYYYYY..",".YYYYYYYYYYY.",".YBYYYYYYYBY.",".YYYYYYYYYYY.","..YYYYYYYYY..","...YYYYYYY....","....YYYYY.....","...YY.YY......","..YY...YY.....")
-                    drawPixelSprite(pikachu,size.width*.60f,size.height*.10f,short*.032f,Color(0xFFFFD928).copy(alpha=.24f))
-                    drawCircle(Color(0xFFE94B4B).copy(alpha=.18f),short*.07f,Offset(size.width*.70f,size.height*.31f))
-                    drawCircle(Color(0xFFE94B4B).copy(alpha=.18f),short*.07f,Offset(size.width*.88f,size.height*.31f))
-                    val bolt=Path().apply { moveTo(size.width*.12f,size.height*.12f); lineTo(size.width*.22f,size.height*.12f); lineTo(size.width*.16f,size.height*.25f); lineTo(size.width*.25f,size.height*.25f); lineTo(size.width*.08f,size.height*.48f); lineTo(size.width*.13f,size.height*.30f); lineTo(size.width*.05f,size.height*.30f); close() }
-                    drawPath(bolt,Color(0xFFFFD928).copy(alpha=.22f))
-                    drawCircle(Color(0xFFFFD928).copy(alpha=.10f),short*.34f,Offset(size.width*.84f,size.height*.78f),style=Stroke(2.dp.toPx()))
+                    drawPixelSprite(pikachu,size.width*0.60f,size.height*0.10f,short*0.032f,Color(0xFFFFD928).copy(alpha=0.24f))
+                    drawCircle(Color(0xFFE94B4B).copy(alpha=0.18f),short*0.07f,Offset(size.width*0.70f,size.height*0.31f))
+                    drawCircle(Color(0xFFE94B4B).copy(alpha=0.18f),short*0.07f,Offset(size.width*0.88f,size.height*0.31f))
+                    val bolt=Path().apply { moveTo(size.width*0.12f,size.height*0.12f); lineTo(size.width*0.22f,size.height*0.12f); lineTo(size.width*0.16f,size.height*0.25f); lineTo(size.width*0.25f,size.height*0.25f); lineTo(size.width*0.08f,size.height*0.48f); lineTo(size.width*0.13f,size.height*0.30f); lineTo(size.width*0.05f,size.height*0.30f); close() }
+                    drawPath(bolt,Color(0xFFFFD928).copy(alpha=0.22f))
+                    drawCircle(Color(0xFFFFD928).copy(alpha=0.10f),short*0.34f,Offset(size.width*0.84f,size.height*0.78f),style=Stroke(2.dp.toPx()))
                 }
                 "safari" -> {
                     val tree=if(isLight) Color(0xFF557B3D) else Color(0xFF8DA66A)
                     val leaves=if(isLight) Color(0xFF789653) else Color(0xFF536F43)
                     val soil=if(isLight) Color(0xFFB58B5B) else Color(0xFF806345)
                     val water=if(isLight) Color(0xFF77AFA5) else Color(0xFF3D7770)
-                    drawCircle(leaves.copy(alpha=.24f),short*.30f,Offset(size.width*.12f,size.height*.16f))
-                    drawCircle(tree.copy(alpha=.20f),short*.34f,Offset(size.width*.92f,size.height*.28f))
-                    drawCircle(leaves.copy(alpha=.18f),short*.25f,Offset(size.width*.75f,size.height*.66f))
-                    drawRect(soil.copy(alpha=.13f),Offset(0f,size.height*.72f),Size(size.width,size.height*.28f))
-                    drawOval(water.copy(alpha=.20f),Offset(size.width*.30f,size.height*.72f),Size(size.width*.52f,size.height*.17f))
-                    listOf(.08f,.30f,.66f,.90f).forEach { x ->
-                        drawRect(soil.copy(alpha=.20f),Offset(size.width*x,size.height*.23f),Size(short*.025f,short*.25f))
-                        drawCircle(tree.copy(alpha=.18f),short*.11f,Offset(size.width*x+short*.012f,size.height*.20f))
+                    drawCircle(leaves.copy(alpha=0.24f),short*0.30f,Offset(size.width*0.12f,size.height*0.16f))
+                    drawCircle(tree.copy(alpha=0.20f),short*0.34f,Offset(size.width*0.92f,size.height*0.28f))
+                    drawCircle(leaves.copy(alpha=0.18f),short*0.25f,Offset(size.width*0.75f,size.height*0.66f))
+                    drawRect(soil.copy(alpha=0.13f),Offset(0f,size.height*0.72f),Size(size.width,size.height*0.28f))
+                    drawOval(water.copy(alpha=0.20f),Offset(size.width*0.30f,size.height*0.72f),Size(size.width*0.52f,size.height*0.17f))
+                    listOf(0.08f,0.30f,0.66f,0.90f).forEach { x ->
+                        drawRect(soil.copy(alpha=0.20f),Offset(size.width*x,size.height*0.23f),Size(short*0.025f,short*0.25f))
+                        drawCircle(tree.copy(alpha=0.18f),short*0.11f,Offset(size.width*x+short*0.012f,size.height*0.20f))
                     }
-                    for(i in 0..22) { val x=size.width*i/22f; drawLine(tree.copy(alpha=.15f),Offset(x,size.height*.92f),Offset(x+short*.025f,size.height*.82f),1.4.dp.toPx()) }
+                    for(i in 0.0.22) { val x=size.width*i/22f; drawLine(tree.copy(alpha=0.15f),Offset(x,size.height*0.92f),Offset(x+short*0.025f,size.height*0.82f),1.4.dp.toPx()) }
                 }
                 "gaming" -> {
                     val grid=if(isLight) Color(0xFF7951B8) else Color(0xFF9A72E8); val step=30.dp.toPx()
-                    for(x in 0..(size.width/step).toInt()) drawLine(grid.copy(alpha=.10f),Offset(x*step,0f),Offset(x*step,size.height),1.dp.toPx())
-                    for(y in 0..(size.height/step).toInt()) drawLine(grid.copy(alpha=.10f),Offset(0f,y*step),Offset(size.width,y*step),1.dp.toPx())
-                    drawCircle(Color(0xFFB05CFF).copy(alpha=.10f),short*.55f,Offset(size.width*1.02f,size.height*.08f),style=Stroke(2.dp.toPx()))
-                    drawCircle(Color(0xFF40DDE4).copy(alpha=.08f),short*.38f,Offset(-size.width*.10f,size.height*.90f),style=Stroke(2.dp.toPx()))
+                    for(x in 0..(size.width/step).toInt()) drawLine(grid.copy(alpha=0.10f),Offset(x*step,0f),Offset(x*step,size.height),1.dp.toPx())
+                    for(y in 0..(size.height/step).toInt()) drawLine(grid.copy(alpha=0.10f),Offset(0f,y*step),Offset(size.width,y*step),1.dp.toPx())
+                    drawCircle(Color(0xFFB05CFF).copy(alpha=0.10f),short*0.55f,Offset(size.width*1.02f,size.height*0.08f),style=Stroke(2.dp.toPx()))
+                    drawCircle(Color(0xFF40DDE4).copy(alpha=0.08f),short*0.38f,Offset(-size.width*0.10f,size.height*0.90f),style=Stroke(2.dp.toPx()))
                 }
                 "neon" -> {
                     val red=Color(0xFFFF1744); val blue=Color(0xFF00B8FF); val step=34.dp.toPx()
-                    for(x in 0..(size.width/step).toInt()) drawLine(blue.copy(alpha=.045f),Offset(x*step,0f),Offset(x*step,size.height),.8.dp.toPx())
-                    for(y in 0..(size.height/step).toInt()) drawLine(red.copy(alpha=.035f),Offset(0f,y*step),Offset(size.width,y*step),.8.dp.toPx())
-                    drawCircle(red.copy(alpha=.10f),short*.58f,Offset(size.width*1.04f,size.height*.08f),style=Stroke(2.4.dp.toPx()))
-                    drawCircle(blue.copy(alpha=.11f),short*.46f,Offset(-size.width*.12f,size.height*.88f),style=Stroke(2.4.dp.toPx()))
-                    drawCircle(red.copy(alpha=.055f),short*.24f,Offset(size.width*.82f,size.height*.66f),style=Stroke(1.2.dp.toPx()))
+                    for(x in 0..(size.width/step).toInt()) drawLine(blue.copy(alpha=0.045f),Offset(x*step,0f),Offset(x*step,size.height),0.8.dp.toPx())
+                    for(y in 0..(size.height/step).toInt()) drawLine(red.copy(alpha=0.035f),Offset(0f,y*step),Offset(size.width,y*step),0.8.dp.toPx())
+                    drawCircle(red.copy(alpha=0.10f),short*0.58f,Offset(size.width*1.04f,size.height*0.08f),style=Stroke(2.4.dp.toPx()))
+                    drawCircle(blue.copy(alpha=0.11f),short*0.46f,Offset(-size.width*0.12f,size.height*0.88f),style=Stroke(2.4.dp.toPx()))
+                    drawCircle(red.copy(alpha=0.055f),short*0.24f,Offset(size.width*0.82f,size.height*0.66f),style=Stroke(1.2.dp.toPx()))
                 }
                 "pastel" -> {
                     val pink=if(isLight) Color(0xFFF2BBD2) else Color(0xFF79516A); val blue=if(isLight) Color(0xFFB9DDF3) else Color(0xFF465E78)
-                    drawCircle(pink.copy(alpha=.30f),short*.48f,Offset(size.width*1.02f,size.height*.05f))
-                    drawCircle(blue.copy(alpha=.27f),short*.42f,Offset(-size.width*.10f,size.height*.88f))
-                    drawCircle(Color.White.copy(alpha=if (isLight) .42f else .035f),short*.18f,Offset(size.width*.94f,size.height*.72f))
+                    drawCircle(pink.copy(alpha=0.30f),short*0.48f,Offset(size.width*1.02f,size.height*0.05f))
+                    drawCircle(blue.copy(alpha=0.27f),short*0.42f,Offset(-size.width*0.10f,size.height*0.88f))
+                    drawCircle(Color.White.copy(alpha=if (isLight) 0.42f else 0.035f),short*0.18f,Offset(size.width*0.94f,size.height*0.72f))
                 }
                 else -> {
                     val upper=if(isLight) Color(0xFFD49A52) else Color(0xFF542B50); val lower=if(isLight) Color(0xFFB97855) else Color(0xFF38234F)
-                    drawCircle(upper.copy(alpha=if (isLight) .22f else .56f),short*.62f,Offset(size.width*1.04f,size.height*.06f))
-                    drawCircle(lower.copy(alpha=if (isLight) .18f else .48f),short*.48f,Offset(-size.width*.12f,size.height*.86f))
-                    drawCircle((if(isLight) Color(0xFFB77D38) else Color(0xFF21152F)).copy(alpha=.20f),short*.76f,Offset(size.width*.98f,size.height*.98f),style=Stroke(1.2.dp.toPx()))
+                    drawCircle(upper.copy(alpha=if (isLight) 0.22f else 0.56f),short*0.62f,Offset(size.width*1.04f,size.height*0.06f))
+                    drawCircle(lower.copy(alpha=if (isLight) 0.18f else 0.48f),short*0.48f,Offset(-size.width*0.12f,size.height*0.86f))
+                    drawCircle((if(isLight) Color(0xFFB77D38) else Color(0xFF21152F)).copy(alpha=0.20f),short*0.76f,Offset(size.width*0.98f,size.height*0.98f),style=Stroke(1.2.dp.toPx()))
                 }
             }
         }
