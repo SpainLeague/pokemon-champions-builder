@@ -138,7 +138,7 @@ fun ResultsScreen(padding:PaddingValues) {
 private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObject) {
  val context=LocalContext.current
  val accent=when(player.position){1->MaterialTheme.colorScheme.tertiary;2->MaterialTheme.colorScheme.secondary;else->MaterialTheme.colorScheme.outline}
- Card(Modifier.fillMaxWidth().clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) },
+ Card(Modifier.fillMaxWidth().then(if(player.paste.isNotBlank()) Modifier.clickable { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(player.paste))) } else Modifier),
   shape=RoundedCornerShape(15.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
   Column(Modifier.padding(if(finalist)15.dp else 11.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
    Row(verticalAlignment=Alignment.CenterVertically) {
@@ -171,7 +171,7 @@ private fun PlayerCard(player:TournamentPlayer,finalist:Boolean,sprites:JSONObje
      }
     }
    }
-   Text("Toca para abrir el equipo en VRPaste ↗",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   if(player.paste.isNotBlank()) Text("Toca para abrir el equipo en VRPaste ↗",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
   }
  }
 }
