@@ -54,7 +54,11 @@ object SpriteUrlResolver {
     internal fun pokemonSpriteSlugCandidates(pokemonName: String): List<String> {
         val cleanName = pokemonName.replace(Regex("\\s*\\([MF]\\)$", RegexOption.IGNORE_CASE), "").trim()
         val normalizedName = cleanName.removePrefix("Mega ").removePrefix("mega ")
-        if (!cleanName.startsWith("Mega ", ignoreCase = true)) return listOf(slug(cleanName))
+        if (!cleanName.startsWith("Mega ", ignoreCase = true)) {
+            // Showdown's dex uses "kommoo.png" rather than "kommo-o.png".
+            val baseSlug = slug(cleanName)
+            return listOf(if (baseSlug == "kommo-o") "kommoo" else baseSlug)
+        }
         val zVariant = normalizedName.endsWith(" Z", ignoreCase = true)
         val base = if (zVariant) normalizedName.dropLast(2).trim() else normalizedName
         val baseSlug = slug(base)
