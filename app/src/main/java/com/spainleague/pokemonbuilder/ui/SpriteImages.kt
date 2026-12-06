@@ -46,6 +46,17 @@ object SpriteUrlResolver {
             .replace("[^a-z0-9]+".toRegex(), "-")
             .trim('-')
 
+    /** Resolve a result-card display name through the same curated sprite manifest. */
+    fun pokemonUrls(context: Context, pokemonName: String): List<String> {
+        val sprites = manifest(context).optJSONObject("pokemon") ?: JSONObject()
+        val wanted = normalize(pokemonName)
+        val mapped = sprites.keys().asSequence()
+            .firstOrNull { normalize(it) == wanted }
+            ?.let { sprites.optString(it).takeIf(String::isNotBlank) }
+        val fallback = "https://play.pokemonshowdown.com/sprites/dex/${slug(pokemonName)}.png"
+        return listOfNotNull(mapped, fallback).distinct()
+    }
+
     fun pokemonUrls(context: Context, form: PokemonFormEntity): List<String> {
         val sprites = manifest(context).optJSONObject("pokemon") ?: JSONObject()
         val keys = buildList {
