@@ -62,7 +62,8 @@ fun ResultsScreen(padding:PaddingValues) {
    "reg-mc" to readUsageTeams("usage-stats-reg-mc.json"),
    "i-reg-mb" to readUsageTeams("usage-stats-i-reg-mb.json"),
    "ii-reg-mb" to readUsageTeams("usage-stats-ii-reg-mb.json"),
-   "aniversario-oscar" to readUsageTeams("usage-stats-aniversario-oscar.json")
+   "aniversario-oscar" to readUsageTeams("usage-stats-aniversario-oscar.json"),
+   "reg-ma" to readUsageTeams("usage-stats-reg-ma.json")
   )
  }
  fun readPlayers(key:String)=run {
@@ -389,18 +390,14 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
   runCatching { JSONObject(context.assets.open("usage-stats-pool.json").bufferedReader(Charsets.UTF_8).use { it.readText() }) }
    .getOrElse { JSONObject() }
  }
- val poolNames=remember(pool) {
-  val a=pool.optJSONArray("names") ?: org.json.JSONArray()
-  (0 until a.length()).map { a.getString(it) }
- }
  val aliases=remember(pool) { pool.optJSONObject("aliases") ?: JSONObject() }
  val poolSprites=remember(pool) { pool.optJSONObject("sprites") ?: JSONObject() }
  fun canonical(name:String)=aliases.optString(name,name)
  val totalPokemon=teams.sumOf { it.members.size }
- val pokemonRows=remember(teams,poolNames,aliases) {
-  poolNames.mapNotNull { name ->
+ val pokemonRows=remember(teams,aliases) {
+  teams.flatMap { team -> team.members.map { canonical(it.name) } }.distinct().map { name ->
    val count=teams.count { team -> team.members.any { canonical(it.name)==name } }
-   if(count>0) UsagePokemonRow(name,count) else null
+   UsagePokemonRow(name,count)
   }
  }
  var search by remember(teams) { mutableStateOf("") }
@@ -412,8 +409,8 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
  BackHandler(enabled=selectedPokemon!=null) { selectedPokemon=null }
 
  if(teams.isEmpty()) {
-  Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFF151F30))) {
-   Text("Todavía no hay equipos registrados para calcular estadísticas.",Modifier.padding(18.dp),color=Color(0xFFEEF4FF))
+  Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
+   Text("Todavía no hay equipos registrados para calcular estadísticas.",Modifier.padding(18.dp),color=MaterialTheme.colorScheme.onSurface)
   }
   return
  }
@@ -431,7 +428,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
    item {
     Row(verticalAlignment=Alignment.CenterVertically) {
      TextButton(onClick={selectedPokemon=null},contentPadding=PaddingValues(horizontal=0.dp,vertical=4.dp)) {
-      Text("← Volver a estadísticas",color=Color(0xFF79AAFF))
+      Text("← Volver a estadísticas",color=MaterialTheme.colorScheme.primary)
      }
     }
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {
@@ -442,10 +439,10 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
       contentDescription=selected,
       modifier=Modifier.size(88.dp)
      )
-     Text(selected,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
+     Text(selected,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface)
     }
-    Surface(shape=RoundedCornerShape(50),color=Color(0xFF21354A)) {
-     Text("${formatUsagePercent(usage,teams.size)} de uso",Modifier.padding(horizontal=12.dp,vertical=7.dp),fontWeight=FontWeight.Bold,color=Color(0xFFBFE8D7))
+    Surface(shape=RoundedCornerShape(50),color=MaterialTheme.colorScheme.secondaryContainer) {
+     Text("${formatUsagePercent(usage,teams.size)} de uso",Modifier.padding(horizontal=12.dp,vertical=7.dp),fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSecondaryContainer)
     }
    }
    item { UsageDetailSection("Movimientos",members,"moves") }
@@ -467,18 +464,21 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
   if(sort=="Nombre") rows.sortedBy { it.name.lowercase(java.util.Locale("es","ES")) }
   else rows.sortedWith(compareByDescending<UsagePokemonRow>{it.usage}.thenBy{it.name})
  }
- val unknownNature=teams.flatMap { it.members }.count { it.nature.isBlank() }
- val unknownItem=teams.flatMap { it.members }.count { it.item.isBlank() }
+ val allMembers=teams.flatMap { it.members }
+ val unknownNature=allMembers.count { it.nature.isBlank() }
+ val unknownItem=allMembers.count { it.item.isBlank() }
+ val unknownAbility=allMembers.count { it.ability.isBlank() }
+ val unknownMoves=allMembers.count { it.moves.size < 4 }
  Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-  Text("Pokémon participantes",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
-  Text("Selecciona un Pokémon para consultar sus estadísticas individuales.",style=MaterialTheme.typography.bodyMedium,color=Color(0xFFA9B8CC))
+  Text("Pokémon participantes",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface)
+  Text("Selecciona un Pokémon para consultar sus estadísticas individuales.",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   OutlinedTextField(
    value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),
    singleLine=true,placeholder={Text("Buscar Pokémon…")},
    colors=OutlinedTextFieldDefaults.colors(
-    focusedTextColor=Color(0xFFEEF4FF),unfocusedTextColor=Color(0xFFEEF4FF),
-    focusedBorderColor=Color(0xFF62D6A5),unfocusedBorderColor=Color(0xFF2A3A52),
-    cursorColor=Color(0xFF62D6A5),focusedPlaceholderColor=Color(0xFFA9B8CC),unfocusedPlaceholderColor=Color(0xFFA9B8CC)
+    focusedTextColor=MaterialTheme.colorScheme.onSurface,unfocusedTextColor=MaterialTheme.colorScheme.onSurface,
+    focusedBorderColor=MaterialTheme.colorScheme.primary,unfocusedBorderColor=MaterialTheme.colorScheme.outline,
+    cursorColor=MaterialTheme.colorScheme.primary,focusedPlaceholderColor=MaterialTheme.colorScheme.onSurfaceVariant,unfocusedPlaceholderColor=MaterialTheme.colorScheme.onSurfaceVariant
    )
   )
   Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
@@ -503,7 +503,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
    if(visible.isEmpty()) {
     item {
      Box(Modifier.fillMaxWidth().padding(24.dp),contentAlignment=Alignment.Center) {
-      Text("No hay Pokémon que coincidan con la búsqueda.",color=Color(0xFFA9B8CC),textAlign=TextAlign.Center)
+      Text("No hay Pokémon que coincidan con la búsqueda.",color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=TextAlign.Center)
      }
     }
    }
@@ -511,7 +511,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
     Card(
      Modifier.fillMaxWidth().clickable { selectedPokemon=row.name },
      shape=RoundedCornerShape(16.dp),
-     colors=CardDefaults.cardColors(containerColor=Color(0xFF151F30))
+     colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)
     ) {
      Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
       val sprite=poolSprites.optString(row.name).takeIf { it.startsWith("http") }
@@ -522,17 +522,17 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
        contentDescription=row.name,
        modifier=Modifier.size(42.dp)
       )
-      Text(row.name,Modifier.weight(1f),fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF),maxLines=2)
-      Surface(shape=RoundedCornerShape(50),color=Color(0xFF21354A)) {
-       Text(formatUsagePercent(row.usage,teams.size),Modifier.padding(horizontal=10.dp,vertical=5.dp),fontWeight=FontWeight.Bold,color=Color(0xFFBFE8D7))
+      Text(row.name,Modifier.weight(1f),fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface,maxLines=2)
+      Surface(shape=RoundedCornerShape(50),color=MaterialTheme.colorScheme.secondaryContainer) {
+       Text(formatUsagePercent(row.usage,teams.size),Modifier.padding(horizontal=10.dp,vertical=5.dp),fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSecondaryContainer)
       }
      }
     }
    }
    item {
     Text(
-     "Datos de ${teams.size} equipos. Las estadísticas individuales se consultan al seleccionar cada Pokémon. Pendientes: ${unknownNature} naturalezas y ${unknownItem} objetos sin confirmar.",
-     style=MaterialTheme.typography.bodySmall,color=Color(0xFFA9B8CC),modifier=Modifier.padding(top=10.dp)
+     "Datos de ${teams.size} equipos. Pendientes de confirmar: ${unknownItem} objetos, ${unknownAbility} habilidades, ${unknownNature} naturalezas y ${unknownMoves} listas de movimientos.",
+     style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=10.dp)
     )
    }
   }
@@ -562,12 +562,12 @@ private fun UsageDetailSection(title:String,members:List<UsageMember>,key:String
    else listOf(when(key){"item"->member.item;"ability"->member.ability;else->member.nature}.trim()).filter { it.isNotBlank() }
   values.forEach { value -> counts[value]=(counts[value]?:0)+1 }
  }
- Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFF151F30))) {
+ Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
   Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-   Text(title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
-   Text("muestra ${known.size}/${members.size}",style=MaterialTheme.typography.labelSmall,color=Color(0xFFA9B8CC))
+   Text(title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface)
+   Text("muestra ${known.size}/${members.size}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
    if(counts.isEmpty()) {
-    Text(if(members.isEmpty()) "Sin datos registrados todavía" else "Pendiente de comunicar",color=Color(0xFFA9B8CC))
+    Text(if(members.isEmpty()) "Sin datos registrados todavía" else "Pendiente de comunicar",color=MaterialTheme.colorScheme.onSurfaceVariant)
    } else {
     counts.entries.sortedWith(compareByDescending<Map.Entry<String,Int>>{it.value}.thenBy{it.key}).forEach { entry ->
      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -576,11 +576,11 @@ private fun UsageDetailSection(title:String,members:List<UsageMember>,key:String
       }
       Column(Modifier.weight(1f)) {
        if(key=="nature") {
-        Text(natureDisplay(entry.key),color=Color(0xFFEEF4FF))
-       } else Text(entry.key,color=Color(0xFFEEF4FF))
-       Text("${entry.value}/${known.size} Pokémon",style=MaterialTheme.typography.labelSmall,color=Color(0xFFA9B8CC))
+        Text(natureDisplay(entry.key),color=MaterialTheme.colorScheme.onSurface)
+       } else Text(entry.key,color=MaterialTheme.colorScheme.onSurface)
+       Text("${entry.value}/${known.size} Pokémon",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
       }
-      Text(formatUsagePercent(entry.value,known.size),fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
+      Text(formatUsagePercent(entry.value,known.size),fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface)
      }
     }
    }
@@ -608,10 +608,10 @@ private fun UsageCompanionsSection(
   val names=team.members.map { aliases.optString(it.name,it.name) }
   if(names.contains(requested)) names.distinct().filter { it!=requested }.forEach { name -> counts[name]=(counts[name]?:0)+1 }
  }
- Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFF151F30))) {
+ Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-   Text("Acompañantes",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
-   if(counts.isEmpty()) Text("No hay acompañantes registrados todavía.",color=Color(0xFFA9B8CC))
+   Text("Acompañantes",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface)
+   if(counts.isEmpty()) Text("No hay acompañantes registrados todavía.",color=MaterialTheme.colorScheme.onSurfaceVariant)
    counts.entries.sortedWith(compareByDescending<Map.Entry<String,Int>>{it.value}.thenBy{it.key}).forEach { entry ->
     Row(Modifier.fillMaxWidth().clickable { onSelect(entry.key) },verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
      val sprite=sprites.optString(entry.key).takeIf { it.startsWith("http") }
@@ -619,8 +619,8 @@ private fun UsageCompanionsSection(
       urls=remember(entry.key,sprite){(listOfNotNull(sprite)+SpriteUrlResolver.pokemonUrls(context,entry.key)).distinct()},
       contentDescription=entry.key,modifier=Modifier.size(32.dp)
      )
-     Text(entry.key,Modifier.weight(1f),color=Color(0xFFEEF4FF))
-     Text(formatUsagePercent(entry.value,usage),fontWeight=FontWeight.Bold,color=Color(0xFFEEF4FF))
+     Text(entry.key,Modifier.weight(1f),color=MaterialTheme.colorScheme.onSurface)
+     Text(formatUsagePercent(entry.value,usage),fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onSurface)
     }
    }
   }
