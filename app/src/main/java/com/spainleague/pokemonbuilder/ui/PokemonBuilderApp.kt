@@ -44,6 +44,8 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -349,6 +351,8 @@ private fun SettingsScreen(
         Triple("pikachu", "Pikachu", listOf(Color(0xFFFFD928), Color(0xFFE94B4B), Color(0xFF302A19))),
         Triple("safari", "Zona Safari", listOf(Color(0xFF54783A), Color(0xFF91663A), Color(0xFF3E806D)))
     )
+    var themeMenuExpanded by remember { mutableStateOf(false) }
+    val selectedTheme = themeOptions.firstOrNull { it.first == visualTheme } ?: themeOptions.first()
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -360,31 +364,52 @@ private fun SettingsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodySmall
         )
-        themeOptions.forEach { (value, label, swatches) ->
-            Card(
-                modifier = Modifier.fillMaxWidth().clickable { onVisualThemeChange(value) }
+        Box(modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(
+                onClick = { themeMenuExpanded = true },
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    RadioButton(
-                        selected = visualTheme == value,
-                        onClick = { onVisualThemeChange(value) }
-                    )
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text(label, style = MaterialTheme.typography.titleSmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            swatches.forEach { color ->
-                                Box(
-                                    modifier = Modifier.size(16.dp).background(color, RoundedCornerShape(50))
-                                )
-                            }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        selectedTheme.third.forEach { color ->
+                            Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
                         }
+                        Text(selectedTheme.second, style = MaterialTheme.typography.titleSmall)
                     }
-                    if (visualTheme == value) {
-                        Text("Seleccionado", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall)
-                    }
+                    Text("▾", style = MaterialTheme.typography.titleMedium)
+                }
+            }
+            DropdownMenu(
+                expanded = themeMenuExpanded,
+                onDismissRequest = { themeMenuExpanded = false },
+                modifier = Modifier.fillMaxWidth(0.92f)
+            ) {
+                themeOptions.forEach { (value, label, swatches) ->
+                    DropdownMenuItem(
+                        text = {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    swatches.forEach { color ->
+                                        Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
+                                    }
+                                    Text(label)
+                                }
+                                if (visualTheme == value) Text("✓", color = MaterialTheme.colorScheme.primary)
+                            }
+                        },
+                        onClick = {
+                            onVisualThemeChange(value)
+                            themeMenuExpanded = false
+                        }
+                    )
                 }
             }
         }
