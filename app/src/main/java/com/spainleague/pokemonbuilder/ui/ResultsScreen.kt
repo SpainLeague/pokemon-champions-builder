@@ -45,7 +45,23 @@ fun ResultsScreen(padding:PaddingValues) {
  val raw=remember { context.assets.open("results-2026.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }
  val data=remember { JSONObject(raw) }
  val sprites=remember { data.optJSONObject("sprites") ?: JSONObject() }
- val detailedUsageTeams=remember { runCatching { val stats=JSONObject(context.assets.open("usage-stats-offmeta.json").bufferedReader(Charsets.UTF_8).use { it.readText() }); val source=stats.getJSONArray("teams"); (0 until source.length()).map { i -> val team=source.getJSONObject(i); val members=team.getJSONArray("members"); UsageTeam(team.optString("name","Equipo ${i+1}"),(0 until members.length()).map { m -> val member=members.getJSONObject(m); val moves=member.optJSONArray("moves"); UsageMember(member.optString("name"),member.optString("item"),member.optString("ability"),member.optString("nature"),if(moves==null) emptyList() else (0 until moves.length()).map { moves.getString(it) }) }) } }.getOrDefault(emptyList()) }
+ fun readUsageTeams(assetName:String):List<UsageTeam> = runCatching {
+  val stats=JSONObject(context.assets.open(assetName).bufferedReader(Charsets.UTF_8).use { it.readText() })
+  val source=stats.getJSONArray("teams")
+  (0 until source.length()).map { i ->
+   val team=source.getJSONObject(i); val members=team.getJSONArray("members")
+   UsageTeam(team.optString("name","Equipo ${i+1}"),(0 until members.length()).map { m ->
+    val member=members.getJSONObject(m); val moves=member.optJSONArray("moves")
+    UsageMember(member.optString("name"),member.optString("item"),member.optString("ability"),member.optString("nature"),if(moves==null) emptyList() else (0 until moves.length()).map { moves.getString(it) })
+   })
+  }
+ }.getOrDefault(emptyList())
+ val detailedUsageByTournament=remember {
+  mapOf(
+   "offmeta-0-mc" to readUsageTeams("usage-stats-offmeta.json"),
+   "reg-mc" to readUsageTeams("usage-stats-reg-mc.json")
+  )
+ }
  fun readPlayers(key:String)=run {
   val a=data.getJSONArray(key)
   (0 until a.length()).map { i ->
@@ -262,7 +278,7 @@ fun ResultsScreen(padding:PaddingValues) {
       TournamentUsageScreen(emptyList())
      }
     } else if(selectedTournamentTab==1) {
-     TournamentUsageScreen(tournamentPlayers, if(selectedTournament=="offmeta-0-mc") detailedUsageTeams else emptyList())
+     TournamentUsageScreen(tournamentPlayers, selectedTournament?.let { detailedUsageByTournament[it] }.orEmpty())
     } else {
      Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
