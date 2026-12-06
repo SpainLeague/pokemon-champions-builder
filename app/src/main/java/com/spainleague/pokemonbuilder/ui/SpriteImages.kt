@@ -100,6 +100,10 @@ object SpriteUrlResolver {
         normalize(itemId) != "eviolite" && itemSlug.contains("ite")
 
     fun itemUrls(context: Context, itemName: String): List<String> {
+        // Drash Berry is an e-Reader-only berry without a regular item icon; use a generic berry marker so its held item is still visible in tournament results.
+        if (normalize(itemName) == "drashberry") {
+            return listOf("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cheriberry.png")
+        }
         val root = manifest(context)
         val stones = root.optJSONObject("megaStones") ?: JSONObject()
         val regularItems = root.optJSONObject("items") ?: JSONObject()
