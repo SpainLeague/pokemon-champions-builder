@@ -100,15 +100,16 @@ object SpriteUrlResolver {
         normalize(itemId) != "eviolite" && itemSlug.contains("ite")
 
     fun itemUrls(context: Context, itemName: String): List<String> {
-        // Drash Berry is an e-Reader-only berry without a regular item icon; use a generic berry marker so its held item is still visible in tournament results.
-        if (normalize(itemName) == "drashberry") {
-            return listOf("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cheriberry.png")
-        }
         val root = manifest(context)
         val stones = root.optJSONObject("megaStones") ?: JSONObject()
         val regularItems = root.optJSONObject("items") ?: JSONObject()
         val itemSlug = itemSpriteSlug(itemName, itemName)
-        val mapped = stones.optString(itemSlug, "").takeIf(String::isNotBlank)
+        val wantedItem = normalize(itemName)
+        val mappedKey = (stones.keys().asSequence() + regularItems.keys().asSequence())
+            .firstOrNull { normalize(it) == wantedItem }
+        val mapped = mappedKey?.let { stones.optString(it, "").takeIf(String::isNotBlank)
+            ?: regularItems.optString(it, "").takeIf(String::isNotBlank) }
+            ?: stones.optString(itemSlug, "").takeIf(String::isNotBlank)
             ?: regularItems.optString(itemSlug, "").takeIf(String::isNotBlank)
         val mega = isMegaStone(itemName, itemSlug)
         val pokeApi = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/" + itemSlug + ".png"
