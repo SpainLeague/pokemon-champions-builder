@@ -79,12 +79,15 @@ fun ResultsScreen(padding:PaddingValues) {
     .thenByDescending{it.finishes[3]}
     .thenBy{it.name.lowercase()}
   )
+  var lastPosition=0
   sorted.mapIndexed { index, standing ->
    val previous=sorted.getOrNull(index-1)
    val tied=previous!=null &&
     standing.points==previous.points &&
     standing.finishes.contentEquals(previous.finishes)
-   AnnualStanding(if(tied) previous!!.position else index+1,standing.name,standing.points,standing.finishes.copyOf())
+   val position=if(tied) lastPosition else index+1
+   lastPosition=position
+   AnnualStanding(position,standing.name,standing.points,standing.finishes.copyOf())
   }
  }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
