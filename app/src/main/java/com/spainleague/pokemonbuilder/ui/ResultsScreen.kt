@@ -27,7 +27,7 @@ import java.text.Normalizer
 
 private data class TournamentPlayer(val position:Int,val name:String,val record:String,val paste:String,val team:List<String>,val itemNames:List<String>)
 private data class UsageMember(val name:String,val item:String="",val ability:String="",val nature:String="",val moves:List<String> = emptyList())
-private data class UsageTeam(val name:String,val members:List<UsageMember>)
+private data class UsageTeam(val name:String,val members:List<UsageMember>,val trackNatures:Boolean=true)
 private data class UsageRank(val name:String,val teams:Int,val sample:Int)
 private data class AnnualStanding(val position:Int,val name:String,val points:Int,val finishes:IntArray)
 private data class MutableAnnualStanding(val name:String,var points:Int,val finishes:IntArray = IntArray(4))
@@ -53,7 +53,7 @@ fun ResultsScreen(padding:PaddingValues) {
    UsageTeam(team.optString("name","Equipo ${i+1}"),(0 until members.length()).map { m ->
     val member=members.getJSONObject(m); val moves=member.optJSONArray("moves")
     UsageMember(member.optString("name"),member.optString("item"),member.optString("ability"),member.optString("nature"),if(moves==null) emptyList() else (0 until moves.length()).map { moves.getString(it) })
-   })
+   },team.optBoolean("trackNatures",true))
   }
  }.getOrDefault(emptyList())
  val detailedUsageByTournament=remember {
@@ -448,7 +448,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
    item { UsageDetailSection("Movimientos",members,"moves") }
    item { UsageDetailSection("Objetos",members,"item",context) }
    item { UsageDetailSection("Habilidades",members,"ability") }
-   item { UsageDetailSection("Naturalezas",members,"nature") }
+   if(teams.all { it.trackNatures }) item { UsageDetailSection("Naturalezas",members,"nature") }
    item { UsageCompanionsSection(teams,selected,usage,aliases,poolSprites,context,onSelect={ selectedPokemon=it }) }
   }
   return
@@ -465,7 +465,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
   else rows.sortedWith(compareByDescending<UsagePokemonRow>{it.usage}.thenBy{it.name})
  }
  val allMembers=teams.flatMap { it.members }
- val unknownNature=allMembers.count { it.nature.isBlank() }
+ val unknownNature=if(teams.all { it.trackNatures }) allMembers.count { it.nature.isBlank() } else 0
  val unknownItem=allMembers.count { it.item.isBlank() }
  val unknownAbility=allMembers.count { it.ability.isBlank() }
  val unknownMoves=allMembers.count { it.moves.size < 4 }
@@ -530,8 +530,9 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
     }
    }
    item {
-    Text(
-     "Datos de ${teams.size} equipos. Pendientes de confirmar: ${unknownItem} objetos, ${unknownAbility} habilidades, ${unknownNature} naturalezas y ${unknownMoves} listas de movimientos.",
+    val pendingNatureText=if(teams.all { it.trackNatures }) ", ${unknownNature} naturalezas" else ""
+  Text(
+     "Datos de ${teams.size} equipos. Pendientes de confirmar: ${unknownItem} objetos, ${unknownAbility} habilidades${pendingNatureText} y ${unknownMoves} listas de movimientos.",
      style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=10.dp)
     )
    }
