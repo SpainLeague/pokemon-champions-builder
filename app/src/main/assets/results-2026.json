@@ -649,7 +649,15 @@
     "Gholdengo": "https://play.pokemonshowdown.com/sprites/dex/gholdengo.png",
     "Sylveon": "https://play.pokemonshowdown.com/sprites/dex/sylveon.png",
     "Hydreigon": "https://play.pokemonshowdown.com/sprites/dex/hydreigon.png",
-    "Toxapex": "https://play.pokemonshowdown.com/sprites/dex/toxapex.png"
+    "Toxapex": "https://play.pokemonshowdown.com/sprites/dex/toxapex.png",
+    "Mega Scovillain": "https://play.pokemonshowdown.com/sprites/dex/scovillain-mega.png",
+    "Mega Aerodactyl": "https://play.pokemonshowdown.com/sprites/dex/aerodactyl-mega.png",
+    "Mega Delphox": "https://play.pokemonshowdown.com/sprites/dex/delphox-mega.png",
+    "Mega Mawile": "https://play.pokemonshowdown.com/sprites/dex/mawile-mega.png",
+    "Mega Tyranitar": "https://play.pokemonshowdown.com/sprites/dex/tyranitar-mega.png",
+    "Mega Venusaur": "https://play.pokemonshowdown.com/sprites/dex/venusaur-mega.png",
+    "Gallade": "https://play.pokemonshowdown.com/sprites/dex/gallade.png",
+    "Glimmora": "https://play.pokemonshowdown.com/sprites/dex/glimmora.png"
   },
   "regMcParticipants": [
     {
@@ -1001,6 +1009,96 @@
         "Mawilite",
         "Shuca Berry",
         "Swampertite",
+        "Sitrus Berry",
+        "Life Orb",
+        "Leftovers"
+      ]
+    }
+  ],
+  "iiRegMbParticipants": [
+    {
+      "position": 1,
+      "name": "Janusai",
+      "record": "6-1",
+      "paste": "https://www.vrpastes.com/odCTfNBL",
+      "team": [
+        "Archaludon",
+        "Pelipper",
+        "Basculegion",
+        "Sneasler",
+        "Mega Scovillain",
+        "Mega Aerodactyl"
+      ],
+      "items": [
+        "Leftovers",
+        "Focus Sash",
+        "Choice Scarf",
+        "White Herb",
+        "Scovillainite",
+        "Aerodactylite"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "Slam",
+      "record": "5-2",
+      "paste": "https://pokepast.es/149e0d66b797cbb4",
+      "team": [
+        "Mega Staraptor",
+        "Mega Delphox",
+        "Whimsicott",
+        "Glimmora",
+        "Garchomp",
+        "Kingambit"
+      ],
+      "items": [
+        "Staraptite",
+        "Delphoxite",
+        "Occa Berry",
+        "Focus Sash",
+        "Life Orb",
+        "Chople Berry"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "David",
+      "record": "3-3",
+      "paste": "https://pokepast.es/be47bc7419d62a53",
+      "team": [
+        "Mega Mawile",
+        "Incineroar",
+        "Milotic",
+        "Sinistcha",
+        "Mega Tyranitar",
+        "Gallade"
+      ],
+      "items": [
+        "Mawilite",
+        "Sitrus Berry",
+        "Leftovers",
+        "Occa Berry",
+        "Tyranitarite",
+        "Focus Sash"
+      ]
+    },
+    {
+      "position": 4,
+      "name": "Rule",
+      "record": "3-3",
+      "paste": "https://www.vrpastes.com/zBSJDCbN",
+      "team": [
+        "Mawile",
+        "Incineroar",
+        "Mega Venusaur",
+        "Farigiraf",
+        "Pelipper",
+        "Archaludon"
+      ],
+      "items": [
+        "Mawilite",
+        "Shuca Berry",
+        "Venusaurite",
         "Sitrus Berry",
         "Life Orb",
         "Leftovers"
