@@ -9,62 +9,63 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
-// Spain League palette: deep navy surfaces, clear blue accents and a restrained teal secondary.
+// Spain League visual identity: crisp navy surfaces, brighter blue actions and a clear teal accent.
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF174A7A),
+    primary = Color(0xFF0B4F86),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFD4E7FF),
-    onPrimaryContainer = Color(0xFF092E50),
-    secondary = Color(0xFF42617D),
+    primaryContainer = Color(0xFFCDE6FF),
+    onPrimaryContainer = Color(0xFF062E50),
+    secondary = Color(0xFF365B7B),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFDCE9F5),
-    onSecondaryContainer = Color(0xFF1D354B),
-    tertiary = Color(0xFF276B70),
+    secondaryContainer = Color(0xFFD5E5F3),
+    onSecondaryContainer = Color(0xFF18354E),
+    tertiary = Color(0xFF087F83),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFCDEDEA),
-    onTertiaryContainer = Color(0xFF073B3E),
-    background = Color(0xFFF4F7FB),
-    onBackground = Color(0xFF172536),
+    tertiaryContainer = Color(0xFFC5F0EC),
+    onTertiaryContainer = Color(0xFF003B3D),
+    background = Color(0xFFE9F0F7),
+    onBackground = Color(0xFF132A40),
     surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF172536),
-    surfaceVariant = Color(0xFFE8EEF5),
-    onSurfaceVariant = Color(0xFF46576A),
-    outline = Color(0xFF77889A),
-    outlineVariant = Color(0xFFC9D4DF),
+    onSurface = Color(0xFF132A40),
+    surfaceVariant = Color(0xFFDCE7F2),
+    onSurfaceVariant = Color(0xFF405A72),
+    outline = Color(0xFF718BA3),
+    outlineVariant = Color(0xFFBCCDDD),
     scrim = Color(0xFF000000)
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFFA9CFFF),
-    onPrimary = Color(0xFF06365C),
-    primaryContainer = Color(0xFF174D78),
-    onPrimaryContainer = Color(0xFFD7EAFF),
-    secondary = Color(0xFFB6CBE0),
-    onSecondary = Color(0xFF20394F),
-    secondaryContainer = Color(0xFF344F68),
-    onSecondaryContainer = Color(0xFFD8E8F7),
-    tertiary = Color(0xFF91D4D0),
-    onTertiary = Color(0xFF003738),
-    tertiaryContainer = Color(0xFF15575A),
-    onTertiaryContainer = Color(0xFFB1EFEB),
-    background = Color(0xFF0A111B),
-    onBackground = Color(0xFFE4EDF7),
-    surface = Color(0xFF101B29),
-    onSurface = Color(0xFFE4EDF7),
-    surfaceVariant = Color(0xFF253447),
-    onSurfaceVariant = Color(0xFFC0CEDD),
-    outline = Color(0xFF8295A9),
-    outlineVariant = Color(0xFF3B4D61),
-    inverseSurface = Color(0xFFE4EDF7),
-    inverseOnSurface = Color(0xFF172536),
-    inversePrimary = Color(0xFF315F8A),
+    primary = Color(0xFF8CC8FF),
+    onPrimary = Color(0xFF00365D),
+    primaryContainer = Color(0xFF075184),
+    onPrimaryContainer = Color(0xFFD5EAFF),
+    secondary = Color(0xFFB5CDE5),
+    onSecondary = Color(0xFF203A52),
+    secondaryContainer = Color(0xFF304B65),
+    onSecondaryContainer = Color(0xFFD8E9F8),
+    tertiary = Color(0xFF75D7CE),
+    onTertiary = Color(0xFF003735),
+    tertiaryContainer = Color(0xFF075B59),
+    onTertiaryContainer = Color(0xFFB5F2EB),
+    background = Color(0xFF07111F),
+    onBackground = Color(0xFFE8F2FC),
+    surface = Color(0xFF0E1D2E),
+    onSurface = Color(0xFFE8F2FC),
+    surfaceVariant = Color(0xFF1B3046),
+    onSurfaceVariant = Color(0xFFC0D2E3),
+    outline = Color(0xFF829CB5),
+    outlineVariant = Color(0xFF344C64),
+    inverseSurface = Color(0xFFE8F2FC),
+    inverseOnSurface = Color(0xFF132A40),
+    inversePrimary = Color(0xFF285F8C),
     scrim = Color(0xFF000000)
 )
 
+// More deliberate corner radii make cards, fields and controls feel like one finished design system.
 private val SpainLeagueShapes = Shapes(
     small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(18.dp)
+    medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(24.dp)
 )
 
 @Composable
