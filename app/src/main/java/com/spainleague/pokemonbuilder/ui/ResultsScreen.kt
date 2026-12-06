@@ -392,7 +392,10 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
  }
  val aliases=remember(pool) { pool.optJSONObject("aliases") ?: JSONObject() }
  val poolSprites=remember(pool) { pool.optJSONObject("sprites") ?: JSONObject() }
- fun canonical(name:String)=aliases.optString(name,name)
+ fun canonical(name:String):String {
+  val withoutMaleMarker=name.replace(Regex("\\s*\\(M\\)$",RegexOption.IGNORE_CASE),"").trim()
+  return aliases.optString(withoutMaleMarker,withoutMaleMarker)
+ }
  val totalPokemon=teams.sumOf { it.members.size }
  val pokemonRows=remember(teams,aliases) {
   teams.flatMap { team -> team.members.map { canonical(it.name) } }.distinct().map { name ->
@@ -606,7 +609,10 @@ private fun UsageCompanionsSection(
 ) {
  val counts=linkedMapOf<String,Int>()
  teams.forEach { team ->
-  val names=team.members.map { aliases.optString(it.name,it.name) }
+  val names=team.members.map { member ->
+   val withoutMaleMarker=member.name.replace(Regex("\\s*\\(M\\)$",RegexOption.IGNORE_CASE),"").trim()
+   aliases.optString(withoutMaleMarker,withoutMaleMarker)
+  }
   if(names.contains(requested)) names.distinct().filter { it!=requested }.forEach { name -> counts[name]=(counts[name]?:0)+1 }
  }
  Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
