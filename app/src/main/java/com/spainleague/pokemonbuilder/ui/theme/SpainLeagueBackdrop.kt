@@ -92,12 +92,12 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                     val pink=if(isLight) Color(0xFFF2BBD2) else Color(0xFF79516A); val blue=if(isLight) Color(0xFFB9DDF3) else Color(0xFF465E78)
                     drawCircle(pink.copy(alpha=.30f),short*.48f,Offset(size.width*1.02f,size.height*.05f))
                     drawCircle(blue.copy(alpha=.27f),short*.42f,Offset(-size.width*.10f,size.height*.88f))
-                    drawCircle(Color.White.copy(alpha=if(isLight).42f else .035f),short*.18f,Offset(size.width*.94f,size.height*.72f))
+                    drawCircle(Color.White.copy(alpha=if (isLight) .42f else .035f),short*.18f,Offset(size.width*.94f,size.height*.72f))
                 }
                 else -> {
                     val upper=if(isLight) Color(0xFFD49A52) else Color(0xFF542B50); val lower=if(isLight) Color(0xFFB97855) else Color(0xFF38234F)
-                    drawCircle(upper.copy(alpha=if(isLight).22f else .56f),short*.62f,Offset(size.width*1.04f,size.height*.06f))
-                    drawCircle(lower.copy(alpha=if(isLight).18f else .48f),short*.48f,Offset(-size.width*.12f,size.height*.86f))
+                    drawCircle(upper.copy(alpha=if (isLight) .22f else .56f),short*.62f,Offset(size.width*1.04f,size.height*.06f))
+                    drawCircle(lower.copy(alpha=if (isLight) .18f else .48f),short*.48f,Offset(-size.width*.12f,size.height*.86f))
                     drawCircle((if(isLight) Color(0xFFB77D38) else Color(0xFF21152F)).copy(alpha=.20f),short*.76f,Offset(size.width*.98f,size.height*.98f),style=Stroke(1.2.dp.toPx()))
                 }
             }
