@@ -27,6 +27,9 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                     listOf(if (isLight) Color(0xFFF0EAFB) else Color(0xFF090912), base,
                         if (isLight) Color(0xFFE9E4F6) else Color(0xFF12101E))
                 )
+                "neon" -> Brush.verticalGradient(
+                    listOf(Color(0xFF05070D), Color(0xFF090E19), Color(0xFF100914))
+                )
                 "pastel" -> Brush.linearGradient(
                     listOf(if (isLight) Color(0xFFFFEAF2) else Color(0xFF302532), base,
                         if (isLight) Color(0xFFE9F4FF) else Color(0xFF252A38))
@@ -52,6 +55,23 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                             Offset(size.width * 1.02f, size.height * 0.08f), style = Stroke(2.dp.toPx()))
                         drawCircle(Color(0xFF40DDE4).copy(alpha = 0.08f), short * 0.38f,
                             Offset(-size.width * 0.10f, size.height * 0.90f), style = Stroke(2.dp.toPx()))
+                    }
+                    "neon" -> {
+                        val red = Color(0xFFFF1744)
+                        val blue = Color(0xFF00B8FF)
+                        val step = 34.dp.toPx()
+                        for (x in 0..(size.width / step).toInt()) {
+                            drawLine(blue.copy(alpha = 0.045f), Offset(x * step, 0f), Offset(x * step, size.height), 0.8.dp.toPx())
+                        }
+                        for (y in 0..(size.height / step).toInt()) {
+                            drawLine(red.copy(alpha = 0.035f), Offset(0f, y * step), Offset(size.width, y * step), 0.8.dp.toPx())
+                        }
+                        drawCircle(red.copy(alpha = 0.10f), short * 0.58f,
+                            Offset(size.width * 1.04f, size.height * 0.08f), style = Stroke(2.4.dp.toPx()))
+                        drawCircle(blue.copy(alpha = 0.11f), short * 0.46f,
+                            Offset(-size.width * 0.12f, size.height * 0.88f), style = Stroke(2.4.dp.toPx()))
+                        drawCircle(red.copy(alpha = 0.055f), short * 0.24f,
+                            Offset(size.width * 0.82f, size.height * 0.66f), style = Stroke(1.2.dp.toPx()))
                     }
                     "pastel" -> {
                         val pink = if (isLight) Color(0xFFF2BBD2) else Color(0xFF79516A)
