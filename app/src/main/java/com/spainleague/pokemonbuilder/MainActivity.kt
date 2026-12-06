@@ -16,7 +16,9 @@ import androidx.compose.runtime.SideEffect
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -48,6 +50,7 @@ class MainActivity : ComponentActivity() {
 
             val preferences = remember { getSharedPreferences("app_preferences", MODE_PRIVATE) }
             var themeMode by remember { mutableStateOf(preferences.getString("theme_mode", "system") ?: "system") }
+            var visualTheme by remember { mutableStateOf(preferences.getString("visual_theme", "classic") ?: "classic") }
             var languageMode by remember { mutableStateOf(preferences.getString("ability_move_language", "es") ?: "es") }
             val systemDark = isSystemInDarkTheme()
             val darkTheme = when (themeMode) {
@@ -55,9 +58,9 @@ class MainActivity : ComponentActivity() {
                 "light" -> false
                 else -> systemDark
             }
-            PokemonBuilderTheme(darkTheme = darkTheme) {
+            PokemonBuilderTheme(darkTheme = darkTheme, visualTheme = visualTheme) {
+                val systemBarColor = MaterialTheme.colorScheme.background.toArgb()
                 SideEffect {
-                    val systemBarColor = if (darkTheme) android.graphics.Color.rgb(7, 17, 31) else android.graphics.Color.rgb(233, 240, 247)
                     window.statusBarColor = android.graphics.Color.TRANSPARENT
                     window.navigationBarColor = systemBarColor
                     WindowInsetsControllerCompat(window, window.decorView).apply {
@@ -81,10 +84,15 @@ class MainActivity : ComponentActivity() {
                 } else {
                     PokemonBuilderApp(
                         themeMode = themeMode,
+                        visualTheme = visualTheme,
                         languageMode = languageMode,
                         onThemeModeChange = { mode ->
                             themeMode = mode
                             preferences.edit().putString("theme_mode", mode).apply()
+                        },
+                        onVisualThemeChange = { selected ->
+                            visualTheme = selected
+                            preferences.edit().putString("visual_theme", selected).apply()
                         },
                         onLanguageModeChange = { language ->
                             languageMode = language
