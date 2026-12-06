@@ -221,13 +221,28 @@ fun PokemonBuilderApp(themeMode: String, visualTheme: String, languageMode: Stri
             }
         }
     ) { padding ->
-        when (tabs[selectedTab]) {
-            MainTab.Teams -> TeamsScreen(padding, onOpenTeam = { editingTeamId = it })
-            MainTab.Advice -> AdviceScreen(padding)
-            MainTab.Pokedex -> PokedexScreen(padding, languageMode)
-            MainTab.Results -> ResultsScreen(padding)
-            MainTab.Battlefy -> BattlefyScreen(padding)
-            MainTab.Settings -> SettingsScreen(padding, themeMode, visualTheme, languageMode, onThemeModeChange, onVisualThemeChange, onLanguageModeChange)
+        val pagePadding = if (visualTheme == "pikachu") PaddingValues(0.dp) else padding
+        val pageContent: @Composable () -> Unit = {
+            when (tabs[selectedTab]) {
+                MainTab.Teams -> TeamsScreen(pagePadding, onOpenTeam = { editingTeamId = it })
+                MainTab.Advice -> AdviceScreen(pagePadding)
+                MainTab.Pokedex -> PokedexScreen(pagePadding, languageMode)
+                MainTab.Results -> ResultsScreen(pagePadding)
+                MainTab.Battlefy -> BattlefyScreen(pagePadding)
+                MainTab.Settings -> SettingsScreen(pagePadding, themeMode, visualTheme, languageMode, onThemeModeChange, onVisualThemeChange, onLanguageModeChange)
+            }
+        }
+        if (visualTheme == "pikachu") {
+            Surface(
+                modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 10.dp, vertical = 8.dp),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.90f),
+                tonalElevation = 0.dp
+            ) {
+                pageContent()
+            }
+        } else {
+            pageContent()
         }
             }
         }
