@@ -347,7 +347,6 @@ private fun SettingsScreen(
         Triple("gaming", "Gaming", listOf(Color(0xFF6235A0), Color(0xFF087F83), Color(0xFFB52D70))),
         Triple("pastel", "Pastel", listOf(Color(0xFF9B5D82), Color(0xFF527F9F), Color(0xFF64865A))),
         Triple("neon", "Neon", listOf(Color(0xFFFF1744), Color(0xFF00B8FF), Color(0xFF090E19))),
-        Triple("pokemon", "Pokémon", listOf(Color(0xFFFFD83D), Color(0xFF4D9DE0), Color(0xFFE94B55))),
         Triple("pikachu", "Pikachu", listOf(Color(0xFFFFD928), Color(0xFFE94B4B), Color(0xFF302A19))),
         Triple("safari", "Zona Safari", listOf(Color(0xFF54783A), Color(0xFF91663A), Color(0xFF3E806D)))
     )
@@ -358,58 +357,62 @@ private fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text("Ajustes", style = MaterialTheme.typography.headlineMedium)
-        Text("Tema", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Personaliza los colores y el aspecto general. La distribución y las funciones serán las mismas.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodySmall
-        )
-        Box(modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
-                onClick = { themeMenuExpanded = true },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        selectedTheme.third.forEach { color ->
-                            Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
-                        }
-                        Text(selectedTheme.second, style = MaterialTheme.typography.titleSmall)
-                    }
-                    Text("▾", style = MaterialTheme.typography.titleMedium)
-                }
-            }
-            DropdownMenu(
-                expanded = themeMenuExpanded,
-                onDismissRequest = { themeMenuExpanded = false },
-                modifier = Modifier.fillMaxWidth(0.92f)
-            ) {
-                themeOptions.forEach { (value, label, swatches) ->
-                    DropdownMenuItem(
-                        text = {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    swatches.forEach { color ->
-                                        Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
-                                    }
-                                    Text(label)
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Tema", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Personaliza los colores y el aspecto general. La distribución y las funciones serán las mismas.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { themeMenuExpanded = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                selectedTheme.third.forEach { color ->
+                                    Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
                                 }
-                                if (visualTheme == value) Text("✓", color = MaterialTheme.colorScheme.primary)
+                                Text(selectedTheme.second, style = MaterialTheme.typography.titleSmall)
                             }
-                        },
-                        onClick = {
-                            onVisualThemeChange(value)
-                            themeMenuExpanded = false
+                            Text("▾", style = MaterialTheme.typography.titleMedium)
                         }
-                    )
+                    }
+                    DropdownMenu(
+                        expanded = themeMenuExpanded,
+                        onDismissRequest = { themeMenuExpanded = false },
+                        modifier = Modifier.fillMaxWidth(0.92f)
+                    ) {
+                        themeOptions.forEach { (value, label, swatches) ->
+                            DropdownMenuItem(
+                                text = {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            swatches.forEach { color ->
+                                                Box(Modifier.size(13.dp).background(color, RoundedCornerShape(50)))
+                                            }
+                                            Text(label)
+                                        }
+                                        if (visualTheme == value) Text("✓", color = MaterialTheme.colorScheme.primary)
+                                    }
+                                },
+                                onClick = {
+                                    onVisualThemeChange(value)
+                                    themeMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
                 }
             }
         }
