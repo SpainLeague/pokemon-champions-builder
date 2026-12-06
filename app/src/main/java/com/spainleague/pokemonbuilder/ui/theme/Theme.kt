@@ -8,6 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 
 // Spain League visual identity: crisp navy surfaces, brighter blue actions and a clear teal accent.
 private val LightColors = lightColorScheme(
@@ -88,7 +90,15 @@ fun PokemonBuilderTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
         colorScheme = if (darkTheme) DarkColors else LightColors,
         shapes = SpainLeagueShapes,
         // Keep the existing type scale so the redesign does not shift screen layouts.
-        typography = androidx.compose.material3.Typography(),
+        typography = androidx.compose.material3.Typography().let { base ->
+            base.copy(
+                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.8).sp),
+                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.55).sp),
+                headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.35).sp),
+                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.25).sp),
+                titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+            )
+        },
         content = content
     )
 }
