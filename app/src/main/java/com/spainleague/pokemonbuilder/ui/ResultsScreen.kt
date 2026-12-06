@@ -59,7 +59,10 @@ fun ResultsScreen(padding:PaddingValues) {
  val detailedUsageByTournament=remember {
   mapOf(
    "offmeta-0-mc" to readUsageTeams("usage-stats-offmeta.json"),
-   "reg-mc" to readUsageTeams("usage-stats-reg-mc.json")
+   "reg-mc" to readUsageTeams("usage-stats-reg-mc.json"),
+   "i-reg-mb" to readUsageTeams("usage-stats-i-reg-mb.json"),
+   "ii-reg-mb" to readUsageTeams("usage-stats-ii-reg-mb.json"),
+   "aniversario-oscar" to readUsageTeams("usage-stats-aniversario-oscar.json")
   )
  }
  fun readPlayers(key:String)=run {
