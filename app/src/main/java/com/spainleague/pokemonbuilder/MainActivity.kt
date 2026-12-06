@@ -59,8 +59,8 @@ class MainActivity : ComponentActivity() {
                 else -> systemDark
             }
             PokemonBuilderTheme(darkTheme = darkTheme, visualTheme = visualTheme) {
+                val systemBarColor = MaterialTheme.colorScheme.background.toArgb()
                 SideEffect {
-                    val systemBarColor = MaterialTheme.colorScheme.background.toArgb()
                     window.statusBarColor = android.graphics.Color.TRANSPARENT
                     window.navigationBarColor = systemBarColor
                     WindowInsetsControllerCompat(window, window.decorView).apply {
