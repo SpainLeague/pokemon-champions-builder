@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.FilterQuality
 import coil.compose.rememberAsyncImagePainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -40,8 +39,7 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                 ),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
-                filterQuality = FilterQuality.High
+                contentScale = ContentScale.Crop
             )
         }
         if (visualTheme != "minimal" && visualTheme != "pikachu") Canvas(Modifier.fillMaxSize()) {
