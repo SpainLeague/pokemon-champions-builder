@@ -50,7 +50,7 @@ fun ResultsScreen(padding:PaddingValues) {
   Row(verticalAlignment=Alignment.CenterVertically) {
    if(selectedYear!=null) TextButton(onClick={selectedTournament=null;selectedYear=null}) { Text("‹ Años") }
    else if(selectedTournament!=null) TextButton(onClick={selectedTournament=null}) { Text("‹ Torneos") }
-   Text("Resultados",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+   Text("Resultados",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onBackground)
   }
   when {
    selectedYear==null -> {
@@ -69,7 +69,7 @@ fun ResultsScreen(padding:PaddingValues) {
      contentPadding=PaddingValues(bottom=20.dp)
     ) {
      item {
-      Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge)
+      Text("Temporada $selectedYear",style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onBackground)
      }
      item {
       Card(Modifier.fillMaxWidth().clickable { selectedTournament="reg-md" }) {
@@ -138,7 +138,7 @@ fun ResultsScreen(padding:PaddingValues) {
    }
    else -> {
     if(selectedTournament=="reg-md") {
-     Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium)
+     Text("Reg. MD · Clasificación",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      Card(Modifier.fillMaxWidth()) {
       Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
        Text("Primer Torneo Regulación MD",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -148,7 +148,7 @@ fun ResultsScreen(padding:PaddingValues) {
     } else {
      val tournamentPlayers=when(selectedTournament) { "reg-mc" -> regMcPlayers; "ii-reg-mb" -> iiRegMbPlayers; "aniversario-oscar" -> anniversaryOscarPlayers; "i-reg-mb" -> iRegMbPlayers; "reg-ma" -> regMaPlayers; else -> players }
      val tournamentTitle=when(selectedTournament) { "reg-mc" -> "REG. MC"; "ii-reg-mb" -> "II REG. MB"; "aniversario-oscar" -> "Aniversario Óscar"; "i-reg-mb" -> "I REG. MB"; "reg-ma" -> "REG. MA"; else -> "Offmeta 0% MC" }
-     Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium)
+     Text("$tournamentTitle · Clasificación final",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onBackground)
      LazyColumn(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(9.dp),contentPadding=PaddingValues(bottom=20.dp)) {
       item {
        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
