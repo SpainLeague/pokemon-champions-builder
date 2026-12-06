@@ -26,7 +26,7 @@ import java.text.Normalizer
 
 private data class TournamentPlayer(val position:Int,val name:String,val record:String,val paste:String,val team:List<String>,val itemNames:List<String>)
 private data class AnnualStanding(val position:Int,val name:String,val points:Int)
-private data class MutableAnnualStanding(val name:String,var points:Int,val finishes:IntArray = IntArray(8))
+private data class MutableAnnualStanding(val name:String,var points:Int,val finishes:IntArray = IntArray(4))
 private fun resultSlug(value:String)=Normalizer.normalize(value,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().replace("[^a-z0-9]+".toRegex(),"-").trim('-')
 
 @Composable
@@ -61,19 +61,30 @@ fun ResultsScreen(padding:PaddingValues) {
     if(player.position in 1..8) {
      val key=Normalizer.normalize(player.name,Normalizer.Form.NFD).replace("\\p{Mn}+".toRegex(),"").lowercase().trim()
      val standing=totals.getOrPut(key) { MutableAnnualStanding(player.name,0) }
-     standing.points += when(player.position) { 1->10; 2->8; 3->6; 4->5; 5->4; 6->3; 7->2; 8->1; else->0 }
-     standing.finishes[player.position-1]++
+     when(player.position) {
+      1 -> { standing.points += 10; standing.finishes[0]++ }
+      2 -> { standing.points += 7; standing.finishes[1]++ }
+      3,4 -> { standing.points += 4; standing.finishes[2]++ }
+      5,6,7,8 -> { standing.points += 2; standing.finishes[3]++ }
+     }
     }
    }
   }
-  totals.values.sortedWith(
+  val sorted=totals.values.sortedWith(
    compareByDescending<MutableAnnualStanding>{it.points}
-    .thenByDescending{it.finishes[0]}.thenByDescending{it.finishes[1]}
-    .thenByDescending{it.finishes[2]}.thenByDescending{it.finishes[3]}
-    .thenByDescending{it.finishes[4]}.thenByDescending{it.finishes[5]}
-    .thenByDescending{it.finishes[6]}.thenByDescending{it.finishes[7]}
+    .thenByDescending{it.finishes[0]}
+    .thenByDescending{it.finishes[1]}
+    .thenByDescending{it.finishes[2]}
+    .thenByDescending{it.finishes[3]}
     .thenBy{it.name.lowercase()}
-  ).mapIndexed { index, standing -> AnnualStanding(index+1,standing.name,standing.points) }
+  )
+  sorted.mapIndexed { index, standing ->
+   val previous=sorted.getOrNull(index-1)
+   val tied=previous!=null &&
+    standing.points==previous.points &&
+    standing.finishes.contentEquals(previous.finishes)
+   AnnualStanding(if(tied) index else index+1,standing.name,standing.points)
+  }
  }
  Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
   Row(verticalAlignment=Alignment.CenterVertically) {
