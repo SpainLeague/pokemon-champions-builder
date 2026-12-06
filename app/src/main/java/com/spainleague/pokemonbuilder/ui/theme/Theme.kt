@@ -104,6 +104,39 @@ private fun palette(theme: String, dark: Boolean): ColorScheme = when (theme) {
         surfaceContainerHighest = Color(0xFF1E2C43),
         scrim = Color(0xFF000000)
     )
+    "pokemon" -> if (dark) darkColorScheme(
+        primary = Color(0xFFFFD83D), onPrimary = Color(0xFF342600), primaryContainer = Color(0xFF735A08), onPrimaryContainer = Color(0xFFFFF1B8),
+        secondary = Color(0xFF4D9DE0), onSecondary = Color(0xFF062B4D), secondaryContainer = Color(0xFF245A88), onSecondaryContainer = Color(0xFFD8ECFF),
+        tertiary = Color(0xFFE94B55), onTertiary = Color.White, background = Color(0xFF101A2B), onBackground = Color(0xFFF8F4E8),
+        surface = Color(0xFF17243A), onSurface = Color(0xFFF8F4E8), surfaceVariant = Color(0xFF263750), onSurfaceVariant = Color(0xFFD5E0ED), outline = Color(0xFF7189A4)
+    ) else lightColorScheme(
+        primary = Color(0xFFE2A900), onPrimary = Color(0xFF261B00), primaryContainer = Color(0xFFFFE28A), onPrimaryContainer = Color(0xFF493500),
+        secondary = Color(0xFF286CA8), onSecondary = Color.White, secondaryContainer = Color(0xFFD6EAFE), onSecondaryContainer = Color(0xFF123A60),
+        tertiary = Color(0xFFD83D49), onTertiary = Color.White, background = Color(0xFFFFF8E7), onBackground = Color(0xFF29251A),
+        surface = Color(0xFFFFFDF7), onSurface = Color(0xFF29251A), surfaceVariant = Color(0xFFF4EBD1), onSurfaceVariant = Color(0xFF5F563E), outline = Color(0xFFAA986B)
+    )
+    "pikachu" -> if (dark) darkColorScheme(
+        primary = Color(0xFFFFD928), onPrimary = Color(0xFF332800), primaryContainer = Color(0xFF725A00), onPrimaryContainer = Color(0xFFFFF0A8),
+        secondary = Color(0xFFE94B4B), onSecondary = Color.White, secondaryContainer = Color(0xFF762727), onSecondaryContainer = Color(0xFFFFDAD6),
+        tertiary = Color(0xFFFFB52E), onTertiary = Color(0xFF3D2500), background = Color(0xFF211D12), onBackground = Color(0xFFFFF8E5),
+        surface = Color(0xFF302A19), onSurface = Color(0xFFFFF8E5), surfaceVariant = Color(0xFF48402A), onSurfaceVariant = Color(0xFFE9DDB8), outline = Color(0xFF9B8750)
+    ) else lightColorScheme(
+        primary = Color(0xFFE8B900), onPrimary = Color(0xFF2C2200), primaryContainer = Color(0xFFFFE36E), onPrimaryContainer = Color(0xFF453400),
+        secondary = Color(0xFFD83D42), onSecondary = Color.White, secondaryContainer = Color(0xFFFFDAD8), onSecondaryContainer = Color(0xFF5F1118),
+        tertiary = Color(0xFFB66A00), onTertiary = Color.White, background = Color(0xFFFFF7D8), onBackground = Color(0xFF2A2516),
+        surface = Color(0xFFFFFDF3), onSurface = Color(0xFF2A2516), surfaceVariant = Color(0xFFF4E9BD), onSurfaceVariant = Color(0xFF5E5432), outline = Color(0xFFAA9550)
+    )
+    "safari" -> if (dark) darkColorScheme(
+        primary = Color(0xFFA8C66C), onPrimary = Color(0xFF1E3210), primaryContainer = Color(0xFF40582A), onPrimaryContainer = Color(0xFFE0F0BE),
+        secondary = Color(0xFFC69B63), onSecondary = Color(0xFF39240A), secondaryContainer = Color(0xFF5B4224), onSecondaryContainer = Color(0xFFF3DDBB),
+        tertiary = Color(0xFF75B8A0), onTertiary = Color(0xFF07382C), background = Color(0xFF18251A), onBackground = Color(0xFFF0EBDD),
+        surface = Color(0xFF243426), onSurface = Color(0xFFF0EBDD), surfaceVariant = Color(0xFF394A38), onSurfaceVariant = Color(0xFFD7DDC8), outline = Color(0xFF829477)
+    ) else lightColorScheme(
+        primary = Color(0xFF54783A), onPrimary = Color.White, primaryContainer = Color(0xFFD8E8B9), onPrimaryContainer = Color(0xFF263D16),
+        secondary = Color(0xFF91663A), onSecondary = Color.White, secondaryContainer = Color(0xFFF1DFC4), onSecondaryContainer = Color(0xFF3B2813),
+        tertiary = Color(0xFF3E806D), onTertiary = Color.White, background = Color(0xFFF0EEDC), onBackground = Color(0xFF292D20),
+        surface = Color(0xFFFFFDF3), onSurface = Color(0xFF292D20), surfaceVariant = Color(0xFFE2E5D0), onSurfaceVariant = Color(0xFF4F5944), outline = Color(0xFF899574)
+    )
     "pastel" -> if (dark) darkColorScheme(
         primary = Color(0xFFE4B6D0), onPrimary = Color(0xFF48283D),
         primaryContainer = Color(0xFF69445B), onPrimaryContainer = Color(0xFFFFE5F3),
@@ -145,6 +178,9 @@ private fun shapesFor(theme: String) = when (theme) {
         medium = RoundedCornerShape(10.dp),
         large = RoundedCornerShape(16.dp)
     )
+    "pokemon" -> Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(20.dp))
+    "pikachu" -> Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(26.dp))
+    "safari" -> Shapes(small = RoundedCornerShape(7.dp), medium = RoundedCornerShape(13.dp), large = RoundedCornerShape(19.dp))
     "pastel" -> Shapes(
         small = RoundedCornerShape(16.dp),
         medium = RoundedCornerShape(22.dp),
@@ -167,11 +203,12 @@ fun PokemonBuilderTheme(
         colorScheme = palette(visualTheme, darkTheme),
         shapes = shapesFor(visualTheme),
         typography = androidx.compose.material3.Typography().let { base ->
+            val pokemonStyle = visualTheme == "pokemon"
             base.copy(
-                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.8).sp),
-                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.55).sp),
-                headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.35).sp),
-                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.25).sp),
+                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Black, letterSpacing = if (pokemonStyle) 0.7.sp else (-0.8).sp),
+                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = if (pokemonStyle) 0.45.sp else (-0.55).sp),
+                headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = if (pokemonStyle) 0.3.sp else (-0.35).sp),
+                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = if (pokemonStyle) 0.25.sp else (-0.25).sp),
                 titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold)
             )
         },
