@@ -436,7 +436,7 @@ private fun TournamentUsageScreen(players:List<TournamentPlayer>, detailedTeams:
     }
    }
   }
-  Text("Estadísticas generales",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+  Text("Estadísticas de uso generales",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
   LazyColumn(Modifier.weight(1f,false),verticalArrangement=Arrangement.spacedBy(8.dp)) {
    item { UsageRankingSection("Objetos",itemRanks,teams.size) }
    item { UsageRankingSection("Habilidades",abilities,teams.size) }
