@@ -6,42 +6,22 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.FilterQuality
+import coil.compose.rememberAsyncImagePainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.unit.dp
-import android.graphics.BitmapFactory
-import android.util.Base64
 
 @Composable
 // Decorative backgrounds for the selectable visual themes.
 fun SpainLeagueBackdrop(visualTheme: String = "classic") {
-    val context = LocalContext.current
-    val backgroundBitmap = remember(visualTheme) {
-        val assetName = when (visualTheme) {
-            "pokemon" -> "pokemon_background.webp.b64"
-            "pikachu" -> "pikachu_background.webp.b64"
-            else -> null
-        }
-        assetName?.let { name ->
-            runCatching {
-                val encoded = context.assets.open(name).bufferedReader().use { it.readText() }
-                val bytes = Base64.decode(encoded, Base64.DEFAULT)
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-            }.getOrNull()
-        }
-    }
     val colors = androidx.compose.material3.MaterialTheme.colorScheme
     val isLight = colors.background.luminance() > 0.5f
     val base = colors.background
@@ -49,61 +29,24 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
         "minimal" -> Brush.verticalGradient(listOf(base, base))
         "gaming" -> Brush.verticalGradient(listOf(if (isLight) Color(0xFFF0EAFB) else Color(0xFF090912), base, if (isLight) Color(0xFFE9E4F6) else Color(0xFF12101E)))
         "neon" -> Brush.verticalGradient(listOf(Color(0xFF05070D), Color(0xFF090E19), Color(0xFF100914)))
-        "pokemon" -> Brush.verticalGradient(listOf(if (isLight) Color(0xFFFFF7D8) else Color(0xFF101A2B), base, if (isLight) Color(0xFFE5F0FA) else Color(0xFF14233A)))
-        "pikachu" -> Brush.verticalGradient(listOf(if (isLight) Color(0xFFFFF2A8) else Color(0xFF211D12), base, if (isLight) Color(0xFFFFF9DE) else Color(0xFF352A16)))
         "safari" -> Brush.verticalGradient(listOf(if (isLight) Color(0xFFDCE6C2) else Color(0xFF18251A), base, if (isLight) Color(0xFFE7D8B8) else Color(0xFF2B3020)))
         "pastel" -> Brush.linearGradient(listOf(if (isLight) Color(0xFFFFEAF2) else Color(0xFF302532), base, if (isLight) Color(0xFFE9F4FF) else Color(0xFF252A38)))
         else -> Brush.verticalGradient(listOf(base, base, base))
     })) {
-        if (backgroundBitmap != null) {
-            Image(bitmap = backgroundBitmap, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        if (visualTheme == "pikachu") {
+            Image(
+                painter = rememberAsyncImagePainter(
+                    model = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKo_uZ07P1qL5Ae5cLQdPtAyFbEDlhg-aH-2yjY5s1hw&s"
+                ),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+                filterQuality = FilterQuality.High
+            )
         }
-        if (visualTheme != "minimal" && backgroundBitmap == null) Canvas(Modifier.fillMaxSize()) {
+        if (visualTheme != "minimal" && visualTheme != "pikachu") Canvas(Modifier.fillMaxSize()) {
             val short = size.minDimension
             when (visualTheme) {
-                "pokemon" -> {
-                    // Original retro monster sprites: a dense, subdued 8-bit collage.
-                    val sprites = listOf(
-                        listOf("....YY....", "...YYYY...", "..YBYYBY..", ".YYYYYYYY.", "YYYYYYYYYY", "YYWYYYYWYY", ".YYYYYYYY.", "..YYYYYY..", "...Y..Y...", "..YY..YY.."),
-                        listOf("...GGG....", "..GGGGG...", ".GGWGGGW..", "GGGGGGGGG.", "GGGGGGGGGG", ".GGGGGGGG.", "..GGGGGG..", "...GGGG...", "..GG..GG..."),
-                        listOf("....RR....", "...RRRR...", "..RWRRRW..", ".RRRRRRRR.", "RRRRRRRRRR", ".RRRRRRRR.", "..RRRRRR..", "...R..R...", "..RR..RR..."),
-                        listOf("...BBBB...", "..BBBBBB..", ".BBWWWWBB.", "BBBBBBBBBB", "BBBWBBBWBB", ".BBBBBBBB.", "..BBBBBB..", "...BB.BB..."),
-                        listOf("....GG....", "..GGGGGG..", ".GGGGGGGG.", "GGGWWGGGGG", "GGGGGGGGGG", "..GGGGGG..", "...GGGG...", "..GG..GG..."),
-                        listOf("..RR..RR..", ".RRRRRRRR.", "RRWWRRWWRR", "RRRRRRRRRR", ".RRRRRRRR.", "..RRRRRR..", "...RRRR...", "..RR..RR..."),
-                        listOf("...BBBB...", "..BBBBBBB.", ".BBWWWWBB.", "BBBBBBBBBB", "BBBWWWWBBB", ".BBBBBBBB.", "..BBBBBB..", "...BB.BB..."),
-                        listOf("....YYYY..", "...YYYYYY.", "..YYYYYYYY", ".YYBYYYYYY.", "YYYYYYYYYY", ".YYYYYYYY.", "..YYYYYY..", "...YY.YY...")
-                    )
-                    val places = listOf(
-                        Triple(0.03f,0.06f,0.105f), Triple(0.35f,0.04f,0.082f), Triple(0.72f,0.09f,0.10f),
-                        Triple(0.15f,0.24f,0.082f), Triple(0.52f,0.22f,0.105f), Triple(0.84f,0.30f,0.078f),
-                        Triple(0.02f,0.43f,0.09f), Triple(0.32f,0.39f,0.105f), Triple(0.68f,0.46f,0.09f),
-                        Triple(0.88f,0.55f,0.105f), Triple(0.12f,0.64f,0.10f), Triple(0.43f,0.62f,0.08f),
-                        Triple(0.72f,0.70f,0.105f), Triple(0.02f,0.83f,0.085f), Triple(0.32f,0.86f,0.10f),
-                        Triple(0.57f,0.90f,0.082f), Triple(0.84f,0.88f,0.09f)
-                    )
-                    val shades = listOf(Color(0xFFFFD83D), Color(0xFF4D9DE0), Color(0xFFE94B55), Color(0xFF62B85A))
-                    places.forEachIndexed { i, p ->
-                        drawPixelSprite(sprites[i % sprites.size], size.width*p.first, size.height*p.second, short*p.third/10f, shades[i % shades.size].copy(alpha=0.23f))
-                    }
-                    val step=24.dp.toPx()
-                    for (x in 0..(size.width/step).toInt()) drawLine(Color(0xFF7895B8).copy(alpha=0.025f), Offset(x*step,0f), Offset(x*step,size.height), 0.6.dp.toPx())
-                    for (y in 0..(size.height/step).toInt()) drawLine(Color(0xFF7895B8).copy(alpha=0.025f), Offset(0f,y*step), Offset(size.width,y*step), 0.6.dp.toPx())
-                    // Small, quiet corner mark; not a claim of ownership over Pokémon IP.
-                    drawContext.canvas.nativeCanvas.drawText("©", size.width-18.dp.toPx(), size.height-12.dp.toPx(), android.graphics.Paint().apply {
-                        color = android.graphics.Color.argb(75, 190, 205, 225)
-                        textSize = 10.dp.toPx()
-                        isAntiAlias = true
-                    })
-                }
-                "pikachu" -> {
-                    val pikachu=listOf("....Y...Y....","...YY...YY...","...YY...YY...","..YYYYYYYYY..",".YYYYYYYYYYY.",".YBYYYYYYYBY.",".YYYYYYYYYYY.","..YYYYYYYYY..","...YYYYYYY....","....YYYYY.....","...YY.YY......","..YY...YY.....")
-                    drawPixelSprite(pikachu,size.width*0.60f,size.height*0.10f,short*0.032f,Color(0xFFFFD928).copy(alpha=0.24f))
-                    drawCircle(Color(0xFFE94B4B).copy(alpha=0.18f),short*0.07f,Offset(size.width*0.70f,size.height*0.31f))
-                    drawCircle(Color(0xFFE94B4B).copy(alpha=0.18f),short*0.07f,Offset(size.width*0.88f,size.height*0.31f))
-                    val bolt=Path().apply { moveTo(size.width*0.12f,size.height*0.12f); lineTo(size.width*0.22f,size.height*0.12f); lineTo(size.width*0.16f,size.height*0.25f); lineTo(size.width*0.25f,size.height*0.25f); lineTo(size.width*0.08f,size.height*0.48f); lineTo(size.width*0.13f,size.height*0.30f); lineTo(size.width*0.05f,size.height*0.30f); close() }
-                    drawPath(bolt,Color(0xFFFFD928).copy(alpha=0.22f))
-                    drawCircle(Color(0xFFFFD928).copy(alpha=0.10f),short*0.34f,Offset(size.width*0.84f,size.height*0.78f),style=Stroke(2.dp.toPx()))
-                }
                 "safari" -> {
                     // Layered Safari landscape: distant hills, dense canopy, a winding pond and tall grass.
                     val canopy = if (isLight) Color(0xFF547B3D) else Color(0xFF78945D)
@@ -183,12 +126,11 @@ fun SpainLeagueBackdrop(visualTheme: String = "classic") {
                 }
             }
         }
+        Box(
+            Modifier.fillMaxSize().background(
+                if (isLight) Color.White.copy(alpha = 0.22f)
+                else Color.Black.copy(alpha = 0.28f)
+            )
+        )
     }
-}
-
-private fun DrawScope.drawPixelSprite(pattern: List<String>, left: Float, top: Float, pixel: Float, tint: Color) {
-    val colors=mapOf('Y' to Color(0xFFFFD83D),'B' to Color(0xFF4D9DE0),'R' to Color(0xFFE94B55),'G' to Color(0xFF62B85A),'W' to Color.White)
-    pattern.forEachIndexed { row,line -> line.forEachIndexed { col,char ->
-        if(char!='.') { val color=colors[char] ?: tint; drawRect(color.copy(alpha=tint.alpha),Offset(left+col*pixel,top+row*pixel),Size(pixel,pixel)) }
-    } }
 }
